@@ -7,21 +7,21 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 
 - Earth (`space/assets/bodies/earth.js`)
 - the Moon (`space/assets/bodies/moon.js`)
+- Venus (`space/assets/bodies/venus.js`)
 
 ## Next, in order
 
-1. Venus
-2. Mercury
-3. The Sun
-4. Mars, then Phobos and Deimos
-5. Ceres and the asteroid belt
-6. Jupiter, then Io, Europa, Ganymede, Callisto
-7. Saturn, then Titan and Enceladus
-8. Uranus
-9. Neptune, then Triton
-10. Pluto, then Charon
-11. Kuiper belt, heliopause, Oort Cloud
-12. Interstellar space and the galaxy: plan this stage when 11 is done
+1. Mercury
+2. The Sun
+3. Mars, then Phobos and Deimos
+4. Ceres and the asteroid belt
+5. Jupiter, then Io, Europa, Ganymede, Callisto
+6. Saturn, then Titan and Enceladus
+7. Uranus
+8. Neptune, then Triton
+9. Pluto, then Charon
+10. Kuiper belt, heliopause, Oort Cloud
+11. Interstellar space and the galaxy: plan this stage when 10 is done
 
 Which smaller moons count as significant is decided when the route reaches their planet.
 A body too big for one run (the Sun, Jupiter) is built across days on a branch and only joins the page when complete.
@@ -54,8 +54,9 @@ No engine, drawing or UI code changes are needed to add a body. If one seems nee
 ## Known gaps to improve when a NASA figure is found
 
 - Earth: temperature at the top of the stratosphere and inside the thermosphere, pressure above 50 km, and wind speeds by layer are `null`.
+- Venus: NASA gives air figures only for the surface and for about 50 km up, so there are two layers split at 50 km; the 100 km top is just where the dive starts. Temperature and pressure in the upper layer, the heights of the cloud decks and a single figure for 50 km are `null`. The dive comes down at Maxwell Montes because no Venera landing coordinates could be read from a NASA page; move `descent.lookAt` to a landing site when one is found. The drawing code cannot hide the ground completely under cloud, so in orbit the radar-mapped highlands show faintly through.
 - The speed slider's spacecraft and their sources are in `SPEEDS` at the top of `space-engine.js`.
 - Before the Sun is added: `space-draw.js` paints a night side on every globe, which is wrong for a star. Skip the shading when `type` is `star`.
-- Before stage 11: the asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. Plan that with James first.
+- Before stage 10: the asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. Plan that with James first.
 - `validate` does not yet check that `look.features[].amount` is between 0 and 1 or that colours are hex. Keep amounts between 0 and 1 and colours as `#rrggbb`.
 - In reduced-motion mode the dive steps from layer floor to layer floor, so it never shows a reading part-way through a layer.
