@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ohm's Law Lab: Interactive V = IR Practice for KS3 and GCSE | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive Ohm's law lab: change the voltage and resistance, read the ammeter and voltmeter, plot an I-V graph, practise V = I × R calculations, read resistor graphs and take the quiz. Ages 11-16.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/electricity/ohms-law/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/electricity/ohms-law/">
+<meta property="og:title" content="Ohm's Law Lab: Interactive V = IR Practice">
+<meta property="og:description" content="Do the Ohm's law experiment, plot an I-V graph, practise V = I × R and take the quiz.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  /* Tabs */
+  .wi-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .wi-tab{font:800 16px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .wi-tab[aria-selected="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .wi-tab:focus-visible,.wi-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .wi-panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:20px;margin-top:14px}
+  .wi-panel[hidden]{display:none}
+  .wi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .wi-card{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px}
+  .wi-card h3{margin:0 0 4px;font-size:18px}
+  .wi-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .wi-emoji{font-size:30px;line-height:1}
+  .wi-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:6px}
+  .wi-tag.ren{background:#1d4a3a;color:#4CC38A}.wi-tag.non{background:#4a3a1d;color:#F4B942}
+  .wi-btn{font:800 16px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+  .wi-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .wi-btn[disabled]{opacity:.45;cursor:default}
+  .wi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .wi-status{font-weight:700;margin:10px 0 0;min-height:1.5em}
+  .wi-ok{color:#4CC38A}.wi-no{color:#FF6B6B}
+  /* Journey */
+  .wi-journey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+  .wi-step{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:8px 12px;text-align:center;opacity:.4;transition:opacity .3s,border-color .3s}
+  .wi-step.on{opacity:1;border-color:#F4B942}
+  .wi-step .wi-emoji{display:block}
+  .wi-arrow{color:#C7D2EE;font-weight:800}
+  .wi-explain{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:12px 14px;min-height:3em}
+  /* Sort + safety games */
+  .wi-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px}
+  .wi-item .wi-name{flex:1 1 140px;font-weight:700}
+  .wi-item.right{border-color:#4CC38A}.wi-item.wrong{border-color:#FF6B6B}
+  .wi-item .wi-fb{flex-basis:100%;font-size:14px;color:#C7D2EE;margin:0}
+  .wi-list{display:grid;gap:10px;margin-top:12px}
+  .wi-score{font:800 20px 'Baloo 2',sans-serif}
+  /* Quiz */
+  .wi-q{font-weight:700;font-size:18px;margin:6px 0 10px}
+  .wi-opts{display:grid;gap:8px}
+  .wi-opt{text-align:left;font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .wi-opt.right{border-color:#4CC38A;background:#1d4a3a}.wi-opt.wrong{border-color:#FF6B6B;background:#4a1d27}
+  .wi-opt[disabled]{cursor:default}
+  .wi-progress{color:#C7D2EE;font-size:14px}
+  .wi-facts{margin:14px 0 0;padding-left:20px;color:#C7D2EE}
+</style>
+<style>
+  .cb-chal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .cb-chal .wi-btn{font-size:15px;padding:6px 12px}
+  .cb-chal .wi-btn.done::after{content:" ✓"}
+  .cb-task{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+  .cb-hint{color:#C7D2EE;font-size:15px;margin:8px 0 0}
+  .cb-count{font:800 20px 'Baloo 2',sans-serif;min-width:1.5em;text-align:center}
+  .cb-ctrl{display:flex;align-items:center;gap:8px;background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:6px 10px}
+  .cb-ctrl span.lbl{font-weight:700;color:#C7D2EE}
+  .cb-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+  .cb-table th,.cb-table td{padding:6px 10px;border-bottom:1px solid #26356b;text-align:left}
+  .cb-table th{color:#F4B942;font-family:'Baloo 2',sans-serif}
+</style>
+<style>
+  .ol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:10px}
+  .ol-box{background:#0F1C3F;border:1px solid #26356b;border-radius:14px;padding:10px}
+  .ol-ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0}
+  .ol-ctrl label{font-weight:700;color:#C7D2EE}
+  .ol-ctrl input[type=range]{width:180px;accent-color:#F4B942}
+  .ol-ctrl select{font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:10px;padding:6px 10px}
+  .ol-val{font:800 20px 'Baloo 2',sans-serif;color:#F4B942;min-width:3.5em;display:inline-block}
+  .ol-graph svg{width:100%;height:auto;display:block}
+  .ol-tri{max-width:220px}
+  .ol-tri svg{width:100%;height:auto}
+  .ol-ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .ol-ans input{font:700 18px 'Nunito Sans',sans-serif;width:9em;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:10px;padding:8px 10px}
+  .ol-ans .unit{font-weight:800;color:#C7D2EE}
+  .ol-key{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:#C7D2EE;margin-top:6px}
+  .ol-key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+  .ol-box .cb-bar .cb-btn,.ol-box .cb-help{display:none}
+</style>
+<link rel="stylesheet" href="/electricity/assets/electricity.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Ohm's Law Lab",
+  "description": "Interactive Ohm's law lab: change potential difference and resistance, read an ammeter and voltmeter, plot an I-V graph, practise V = I x R calculations, read resistor graphs and take a quiz.",
+  "url": "https://classroom.ellisknowledgestudio.com/electricity/ohms-law/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "11-16",
+  "educationalLevel": "KS3, GCSE",
+  "teaches": "Ohm's law: potential difference = current x resistance",
+  "keywords": "Ohm's law, V = IR, Ohm's law calculator practice, I-V graph resistor, GCSE physics resistance, KS3 resistance",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "CollectionPage", "name": "Electricity & Electronics", "url": "https://classroom.ellisknowledgestudio.com/electricity/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a> › Ohm's Law Lab</nav>
+  <h1>Ohm's Law Lab</h1>
+  <p class="lead">Ohm's law links <strong>potential difference</strong> (V, in volts), <strong>current</strong> (I, in amps) and <strong>resistance</strong> (R, in ohms): <strong>V = I × R</strong>. Do the experiment, plot the graph, practise the calculations and take the quiz. <span class="ek-ages">Ages 11-16.</span></p>
+
+  <div class="wi-tabs" role="tablist" aria-label="Ohm's Law Lab sections">
+    <button class="wi-tab" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="true">1. Experiment</button>
+    <button class="wi-tab" role="tab" id="t-calc" aria-controls="p-calc" aria-selected="false" tabindex="-1">2. Calculate</button>
+    <button class="wi-tab" role="tab" id="t-graph" aria-controls="p-graph" aria-selected="false" tabindex="-1">3. Read the graph</button>
+    <button class="wi-tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">4. Quiz</button>
+  </div>
+
+  <!-- 1. EXPERIMENT -->
+  <section class="wi-panel" role="tabpanel" id="p-lab" aria-labelledby="t-lab">
+    <h2>The experiment</h2>
+    <p>The ammeter (A) measures the current through the resistor. The voltmeter (V) measures the potential difference across it. Change the supply voltage, <strong>record</strong> each reading, and watch the graph grow. Then pick a different resistor and do it again.</p>
+    <div class="ol-ctrl">
+      <label for="vIn">Supply</label><input type="range" id="vIn" min="1" max="8" step="1" value="2" aria-describedby="vOut"><span class="ol-val" id="vOut" aria-live="polite">3.0 V</span>
+      <label for="rIn">Resistor</label><select id="rIn"><option value="2">2 Ω</option><option value="5" selected>5 Ω</option><option value="10">10 Ω</option><option value="20">20 Ω</option></select>
+      <button class="wi-btn" id="recBtn" type="button">Record reading</button>
+      <button class="wi-btn ghost" id="clrBtn" type="button">Clear results</button>
+    </div>
+    <div class="ol-grid">
+      <div class="ol-box"><div id="labBoard"></div></div>
+      <div class="ol-box ol-graph"><div id="labGraph"></div><div class="ol-key" id="labKey"></div></div>
+    </div>
+    <p class="wi-status" id="labRead" role="status" aria-live="polite"></p>
+    <table class="cb-table" aria-label="Your results">
+      <thead><tr><th>Resistor</th><th>V (volts)</th><th>I (amps)</th><th>V ÷ I (ohms)</th></tr></thead>
+      <tbody id="labLog"></tbody>
+    </table>
+    <p class="cb-hint"><strong>What does it show?</strong> For a resistor, the graph is a <strong>straight line through the origin</strong>: double the voltage and the current doubles. V ÷ I is always the same, and that number is the <strong>resistance</strong>. A bigger resistance gives a <strong>less steep</strong> line.</p>
+  </section>
+
+  <!-- 2. CALCULATE -->
+  <section class="wi-panel" role="tabpanel" id="p-calc" aria-labelledby="t-calc" hidden>
+    <h2>Use V = I × R</h2>
+    <div class="ol-grid">
+      <div class="ol-tri" id="tri" aria-hidden="true"></div>
+      <div><p>Cover the quantity you want to find:</p><ul class="wi-facts"><li><strong>V = I × R</strong> to find potential difference</li><li><strong>I = V ÷ R</strong> to find current</li><li><strong>R = V ÷ I</strong> to find resistance</li></ul></div>
+    </div>
+    <p class="wi-progress" id="cProgress"></p>
+    <p class="wi-q" id="cQ"></p>
+    <form class="ol-ans" id="cForm" autocomplete="off"><label for="cIn" class="unit" id="cLbl">Answer</label><input id="cIn" inputmode="decimal" aria-describedby="cFb"><span class="unit" id="cUnit"></span><button class="wi-btn" type="submit" id="cCheck">Check</button></form>
+    <p class="wi-status" id="cFb" role="status" aria-live="polite"></p>
+    <div class="wi-row"><button class="wi-btn" id="cNext" type="button" hidden>Next question →</button><span class="wi-score" id="cScore"></span></div>
+  </section>
+
+  <!-- 3. READ THE GRAPH -->
+  <section class="wi-panel" role="tabpanel" id="p-graph" aria-labelledby="t-graph" hidden>
+    <h2>Read the graph</h2>
+    <p>Each line shows how the current through a resistor changes with the potential difference across it.</p>
+    <div class="ol-box ol-graph" style="max-width:560px"><div id="gGraph"></div><div class="ol-key" id="gKey"></div></div>
+    <p class="wi-q" id="gQ"></p>
+    <div class="wi-opts" id="gOpts"></div>
+    <p class="wi-status" id="gFb" role="status" aria-live="polite"></p>
+    <div class="wi-row"><button class="wi-btn" id="gNext" type="button" hidden>Next graph →</button><span class="wi-score" id="gScore"></span></div>
+  </section>
+
+  <!-- 4. QUIZ -->
+  <section class="wi-panel" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
+    <h2>Quiz</h2>
+    <p class="wi-progress" id="qProgress"></p>
+    <div id="qBox">
+      <p class="wi-q" id="qText"></p>
+      <div class="wi-opts" id="qOpts"></div>
+      <p class="wi-status" id="qFeedback" role="status" aria-live="polite"></p>
+      <div class="wi-row"><button class="wi-btn" id="qNext" type="button" hidden>Next question →</button></div>
+    </div>
+    <div id="qDone" hidden>
+      <p class="wi-score" id="qScore"></p>
+      <div class="wi-row"><button class="wi-btn" id="qAgain" type="button">Try again</button></div>
+    </div>
+  </section>
+
+  <section class="ek-also" aria-labelledby="ekNext">
+    <h2 id="ekNext">Try this next</h2>
+    <div class="ek-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px">
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 11-14</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/series-parallel/">Series vs Parallel</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Compare series and parallel circuits and measure current and potential difference.</p>
+      </article>
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 7-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/">All Electricity &amp; Electronics tools</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Resistor colour codes, energy bills, motors and the National Grid.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="ek-shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+
+<script src="/electricity/assets/circuit-engine.js"></script>
+<script src="/electricity/assets/circuit-ui.js"></script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function num(x) { var s = (Math.round(x * 1000) / 1000).toString(); return s; }
+  function fmt(x, d) { return (Math.round(x * 100) / 100).toFixed(d === undefined ? 2 : d); }
+
+  /* ---------------- Tabs ---------------- */
+  var made = {};
+  var tabs = [].slice.call(document.querySelectorAll('.wi-tab'));
+  function showTab(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) { tab.focus(); }
+    track('tool_tab', { tool: 'ohms-law', tab: tab.id });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
+      if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+      if (e.key === 'Home') { j = 0; }
+      if (e.key === 'End') { j = tabs.length - 1; }
+      if (j !== null) { e.preventDefault(); showTab(tabs[j], true); }
+    });
+  });
+
+  /* ---------------- Shared I-V graph ----------------
+     lines: [{ R, colour, label, points: [[V, I], ...], line: true/false }] */
+  var COLS = { 2: '#F4B942', 5: '#4CC38A', 10: '#6FB7FF', 20: '#FF8FA3', 4: '#C9A7FF', 8: '#FFB37A', 15: '#9EE6E6', 25: '#E6E39E' };
+  function niceMax(x) { var steps = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10]; for (var i = 0; i < steps.length; i++) { if (x <= steps[i] + 1e-9) { return steps[i]; } } return Math.ceil(x); }
+  function graphSVG(lines, vMax, iMax, opts) {
+    opts = opts || {};
+    var W = 440, H = 300, L = 56, B = 250, T = 16, R = 424, s = '', i;
+    var xs = function (v) { return L + (R - L) * v / vMax; }, ys = function (a) { return B - (B - T) * a / iMax; };
+    var vStep = vMax <= 6 ? 1 : 2, iStep = iMax / 5;
+    for (i = 0; i <= vMax + 1e-9; i += vStep) { s += '<line x1="' + xs(i) + '" y1="' + T + '" x2="' + xs(i) + '" y2="' + B + '" stroke="#26356b"/><text x="' + xs(i) + '" y="' + (B + 18) + '" fill="#C7D2EE" font-size="12" text-anchor="middle">' + num(i) + '</text>'; }
+    for (i = 0; i <= 5; i++) { var a = iStep * i; s += '<line x1="' + L + '" y1="' + ys(a) + '" x2="' + R + '" y2="' + ys(a) + '" stroke="#26356b"/><text x="' + (L - 8) + '" y="' + (ys(a) + 4) + '" fill="#C7D2EE" font-size="12" text-anchor="end">' + num(Math.round(a * 1000) / 1000) + '</text>'; }
+    s += '<line x1="' + L + '" y1="' + B + '" x2="' + R + '" y2="' + B + '" stroke="#F7F9FC" stroke-width="2"/><line x1="' + L + '" y1="' + B + '" x2="' + L + '" y2="' + T + '" stroke="#F7F9FC" stroke-width="2"/>';
+    s += '<text x="' + ((L + R) / 2) + '" y="' + (H - 6) + '" fill="#F7F9FC" font-size="13" font-weight="700" text-anchor="middle">Potential difference (V)</text>';
+    s += '<text transform="translate(16 ' + ((T + B) / 2) + ') rotate(-90)" fill="#F7F9FC" font-size="13" font-weight="700" text-anchor="middle">Current (A)</text>';
+    lines.forEach(function (ln) {
+      var c = ln.colour || COLS[ln.R] || '#fff';
+      if (ln.line) {
+        var vEnd = Math.min(vMax, iMax * ln.R);
+        s += '<line x1="' + xs(0) + '" y1="' + ys(0) + '" x2="' + xs(vEnd) + '" y2="' + ys(vEnd / ln.R) + '" stroke="' + c + '" stroke-width="3"/>';
+        if (ln.label) { var ly = ys(vEnd / ln.R) - 8, lx = xs(vEnd) - 6; if (ly < T + 14) { ly = T + 18; lx = xs(vEnd) - 22; } s += '<text x="' + lx + '" y="' + ly + '" fill="' + c + '" font-size="15" font-weight="800" text-anchor="end">' + ln.label + '</text>'; }
+      }
+      (ln.points || []).forEach(function (p) { s += '<circle cx="' + xs(p[0]) + '" cy="' + ys(p[1]) + '" r="5" fill="' + c + '" stroke="#0F1C3F" stroke-width="1.5"/>'; });
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (opts.label || 'Current against potential difference graph') + '">' + s + '</svg>';
+  }
+
+  /* ---------------- 1. Experiment ----------------
+     Board 8 x 7. Battery (4,1): + end (3,1), - end (5,1). Ammeter upright (1,3). Resistor (4,4): ends (3,4), (5,4).
+     Voltmeter (4,6) hangs under the resistor: ends (3,6) and (5,6). */
+  var VOLTS = [1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12];
+  function labPreset(v, r) {
+    function w(id, a, at, b, bt) { return { id: id, from: { c: a, t: at }, to: { c: b, t: bt } }; }
+    return { version: 1, cols: 8, rows: 7, components: [
+      { id: 'bat1', type: 'battery', x: 4, y: 1, rot: 0, props: { emf: v }, locked: true },
+      { id: 'amm1', type: 'ammeter', x: 1, y: 3, rot: 1, props: {}, locked: true },
+      { id: 'res1', type: 'resistor', x: 4, y: 4, rot: 0, props: { resistance: r }, locked: true },
+      { id: 'vm1', type: 'voltmeter', x: 4, y: 6, rot: 0, props: {}, locked: true }
+    ], wires: [w('w1', 'bat1', 0, 'amm1', 0), w('w2', 'amm1', 1, 'res1', 0), w('w3', 'res1', 1, 'bat1', 1), w('w4', 'res1', 0, 'vm1', 0), w('w5', 'res1', 1, 'vm1', 1)] };
+  }
+  var labBoard = null, results = [];
+  function readMeters() {
+    var r = labBoard.getResult(), a = r.list.filter(function (x) { return x.type === 'ammeter'; })[0], v = r.list.filter(function (x) { return x.type === 'voltmeter'; })[0];
+    return { V: Math.abs(v.reading), I: a.reading };
+  }
+  function curV() { return VOLTS[+$('vIn').value - 1]; }
+  function curR() { return +$('rIn').value; }
+  function drawLab() {
+    var used = {}, lines = [];
+    results.forEach(function (p) { (used[p.R] = used[p.R] || []).push([p.V, p.I]); });
+    var iMax = 0.5; results.forEach(function (p) { iMax = Math.max(iMax, p.I); });
+    iMax = niceMax(iMax * 1.05);
+    Object.keys(used).forEach(function (R) { lines.push({ R: +R, points: used[R], line: used[R].length >= 2 }); });
+    $('labGraph').innerHTML = graphSVG(lines, 12, iMax);
+    $('labKey').innerHTML = Object.keys(used).map(function (R) { return '<span style="--c:' + COLS[R] + '">' + R + ' Ω</span>'; }).join('') || '<span style="--c:#26356b">Record a reading to start the graph</span>';
+  }
+  function updateLab() {
+    labBoard.load(labPreset(curV(), curR()));
+    $('vOut').textContent = fmt(curV(), 1) + ' V';
+    var m = readMeters();
+    $('labRead').textContent = 'Voltmeter: ' + fmt(m.V) + ' V. Ammeter: ' + fmt(m.I) + ' A. V ÷ I = ' + fmt(m.V / m.I, 1) + ' Ω.';
+    return m;
+  }
+  function record() {
+    var m = readMeters(), R = curR();
+    for (var i = 0; i < results.length; i++) { if (results[i].R === R && Math.abs(results[i].V - m.V) < 1e-6) { $('labRead').textContent = 'You already recorded that reading. Change the supply voltage or the resistor.'; return false; } }
+    results.push({ R: R, V: m.V, I: m.I });
+    var tr = el('tr'); [R + ' Ω', fmt(m.V), fmt(m.I), fmt(m.V / m.I, 1)].forEach(function (t) { tr.appendChild(el('td', '', t)); }); $('labLog').appendChild(tr);
+    drawLab(); track('ohm_record', { tool: 'ohms-law', r: R });
+    return true;
+  }
+  $('vIn').addEventListener('input', updateLab);
+  $('rIn').addEventListener('change', updateLab);
+  $('recBtn').addEventListener('click', record);
+  $('clrBtn').addEventListener('click', function () { results = []; $('labLog').innerHTML = ''; drawLab(); });
+  function makeLab() {
+    labBoard = CircuitUI.create('#labBoard', { tray: [], cols: 8, rows: 7, mode: 'symbol', modeToggle: true, preset: labPreset(curV(), curR()) });
+    updateLab(); drawLab();
+  }
+
+  /* ---------------- 2. Calculate ---------------- */
+  function triSVG(hl) {
+    var c = function (k) { return hl === k ? '#F4B942' : '#F7F9FC'; };
+    return '<svg viewBox="0 0 200 170"><path d="M100 8 L192 162 L8 162 Z" fill="#0F1C3F" stroke="#F7F9FC" stroke-width="3"/><line x1="54" y1="86" x2="146" y2="86" stroke="#F7F9FC" stroke-width="3"/><line x1="100" y1="86" x2="100" y2="162" stroke="#F7F9FC" stroke-width="3"/>' +
+      '<text x="100" y="72" font-size="36" font-weight="800" fill="' + c('V') + '" text-anchor="middle">V</text><text x="64" y="140" font-size="34" font-weight="800" fill="' + c('I') + '" text-anchor="middle">I</text><text x="136" y="140" font-size="34" font-weight="800" fill="' + c('R') + '" text-anchor="middle">R</text></svg>';
+  }
+  var RS = [2, 4, 5, 6, 8, 10, 12, 15, 20, 25, 50, 100], IS = [0.1, 0.2, 0.25, 0.5, 1, 1.5, 2, 3];
+  var CONTEXT = ['a resistor', 'a heater coil', 'a lamp', 'a component', 'a motor coil'];
+  function makeCalc() {
+    var R = pick(RS), I = pick(IS), V = Math.round(I * R * 1000) / 1000, t = rnd(3), thing = pick(CONTEXT), q;
+    if (t === 0) { q = { find: 'V', ans: V, unit: 'V', text: 'A current of ' + num(I) + ' A flows through ' + thing + ' with a resistance of ' + num(R) + ' Ω. What is the potential difference across it?', work: 'V = I × R = ' + num(I) + ' × ' + num(R) + ' = ' + num(V) + ' V' }; }
+    else if (t === 1) { q = { find: 'I', ans: I, unit: 'A', text: 'There is a potential difference of ' + num(V) + ' V across ' + thing + ' with a resistance of ' + num(R) + ' Ω. What current flows through it?', work: 'I = V ÷ R = ' + num(V) + ' ÷ ' + num(R) + ' = ' + num(I) + ' A' }; }
+    else { q = { find: 'R', ans: R, unit: 'Ω', text: 'A potential difference of ' + num(V) + ' V makes a current of ' + num(I) + ' A flow through ' + thing + '. What is its resistance?', work: 'R = V ÷ I = ' + num(V) + ' ÷ ' + num(I) + ' = ' + num(R) + ' Ω' }; }
+    return q;
+  }
+  function parseAns(s) { s = String(s).replace(/,/g, '.').replace(/[^0-9.\-]/g, ''); if (!s) { return NaN; } return parseFloat(s); }
+  function isRight(q, val) { return !isNaN(val) && Math.abs(val - q.ans) <= Math.max(0.005, Math.abs(q.ans) * 0.01); }
+  var cq, cDone = 0, cRight = 0, cLocked = false;
+  function nextCalc() {
+    cq = makeCalc(); cLocked = false;
+    $('tri').innerHTML = triSVG(cq.find);
+    $('cProgress').textContent = 'Question ' + (cDone + 1);
+    $('cQ').textContent = cq.text; $('cUnit').textContent = cq.unit; $('cLbl').textContent = cq.find + ' =';
+    $('cIn').value = ''; $('cFb').textContent = ''; $('cFb').className = 'wi-status'; $('cNext').hidden = true; $('cCheck').disabled = false;
+  }
+  function checkCalc(val) {
+    if (cLocked) { return null; }
+    if (isNaN(val)) { $('cFb').textContent = 'Type a number first.'; $('cFb').className = 'wi-status wi-no'; return null; }
+    var ok = isRight(cq, val); cLocked = true; cDone++; if (ok) { cRight++; }
+    $('cFb').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + cq.work + '.'; $('cFb').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+    $('cScore').textContent = cRight + ' right out of ' + cDone; $('cNext').hidden = false; $('cCheck').disabled = true; $('cNext').focus();
+    if (cDone % 10 === 0) { track('calc_round', { tool: 'ohms-law', score: cRight, total: cDone }); }
+    return ok;
+  }
+  $('cForm').addEventListener('submit', function (e) { e.preventDefault(); checkCalc(parseAns($('cIn').value)); });
+  $('cNext').addEventListener('click', function () { nextCalc(); $('cIn').focus(); });
+
+  /* ---------------- 3. Read the graph ---------------- */
+  var GR = [2, 4, 5, 10, 20], GL = ['A', 'B', 'C'];
+  function makeGraphQ() {
+    var rs = shuffle(GR).slice(0, 3), lines = rs.map(function (R, i) { return { R: R, label: GL[i], line: true }; });
+    var iMax = niceMax(12 / Math.min.apply(null, rs)), t = rnd(3), q;
+    if (iMax > 6) { iMax = 6; }
+    if (t === 0) {
+      var big = rs.indexOf(Math.max.apply(null, rs));
+      q = { q: 'Which resistor has the largest resistance?', ans: GL[big], opts: GL.slice(), why: 'The least steep line has the largest resistance: for the same potential difference, the least current flows. That is ' + GL[big] + ' (' + rs[big] + ' Ω).' };
+    } else {
+      var k = rnd(3), R = rs[k];
+      var vs = [1, 2, 3, 4, 5, 6, 8, 10, 12].filter(function (v) { var I = v / R; return I <= iMax && Math.abs(I * 4 - Math.round(I * 4)) < 1e-9 && I > 0; });
+      var V = pick(vs.length ? vs : [12]), I = V / R;
+      if (t === 1) {
+        var o = [I, I * 2, I / 2, V].map(function (x) { return num(Math.round(x * 1000) / 1000) + ' A'; });
+        q = { q: 'Read the graph: what current flows through ' + GL[k] + ' when the potential difference is ' + V + ' V?', ans: o[0], opts: dedupe(o, I), why: 'Go up from ' + V + ' V to line ' + GL[k] + ', then across: ' + num(I) + ' A.' };
+      } else {
+        var o2 = [R, R * 2, R / 2, R + 5].map(function (x) { return num(x) + ' Ω'; });
+        q = { q: 'Use the graph to work out the resistance of ' + GL[k] + '.', ans: o2[0], opts: dedupe(o2, R), why: 'Pick a point on line ' + GL[k] + ': ' + V + ' V and ' + num(I) + ' A. R = V ÷ I = ' + V + ' ÷ ' + num(I) + ' = ' + num(R) + ' Ω.' };
+      }
+    }
+    q.lines = lines; q.iMax = iMax; q.rs = rs;
+    return q;
+  }
+  function dedupe(o) { var seen = {}, out = []; o.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } }); var extra = 3; while (out.length < 4) { var c = out[0].replace(/[0-9.]+/, function (n) { return num(parseFloat(n) * extra); }); if (!seen[c]) { seen[c] = 1; out.push(c); } extra++; } return out; }
+  var gq, gDone = 0, gRight = 0;
+  function nextGraph() {
+    gq = makeGraphQ();
+    $('gGraph').innerHTML = graphSVG(gq.lines, 12, gq.iMax, { label: 'Graph of current against potential difference for resistors A, B and C' });
+    $('gKey').innerHTML = gq.lines.map(function (l) { return '<span style="--c:' + COLS[l.R] + '">' + l.label + '</span>'; }).join('');
+    $('gQ').textContent = gq.q; $('gFb').textContent = ''; $('gFb').className = 'wi-status'; $('gNext').hidden = true;
+    var box = $('gOpts'); box.innerHTML = '';
+    var btns = shuffle(gq.opts).map(function (o) {
+      var b = el('button', 'wi-opt', o); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = o === gq.ans; gDone++; if (ok) { gRight++; }
+        btns.forEach(function (x) { x.disabled = true; if (x.textContent === gq.ans) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('gFb').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + gq.why; $('gFb').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        $('gScore').textContent = gRight + ' right out of ' + gDone; $('gNext').hidden = false; $('gNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('gNext').addEventListener('click', nextGraph);
+
+  /* ---------------- 4. Quiz (first option is the answer) ---------------- */
+  var BANK = [
+    ['What is the equation for Ohm\'s law?', ['V = I × R', 'V = I ÷ R', 'I = V × R', 'R = V × I'], 'Potential difference = current × resistance.'],
+    ['What is the unit of resistance?', ['Ohm (Ω)', 'Amp (A)', 'Volt (V)', 'Watt (W)'], 'Resistance is measured in ohms, symbol Ω.'],
+    ['What is the unit of current?', ['Amp (A)', 'Ohm (Ω)', 'Volt (V)', 'Joule (J)'], 'Current is measured in amps.'],
+    ['A 10 Ω resistor has 2 A flowing through it. What is the potential difference across it?', ['20 V', '5 V', '12 V', '0.2 V'], 'V = I × R = 2 × 10 = 20 V.'],
+    ['There is 12 V across a 4 Ω resistor. What current flows?', ['3 A', '48 A', '16 A', '0.33 A'], 'I = V ÷ R = 12 ÷ 4 = 3 A.'],
+    ['6 V makes 0.5 A flow through a component. What is its resistance?', ['12 Ω', '3 Ω', '6.5 Ω', '0.08 Ω'], 'R = V ÷ I = 6 ÷ 0.5 = 12 Ω.'],
+    ['What does the I-V graph of a resistor at constant temperature look like?', ['A straight line through the origin', 'A curve that levels off', 'A horizontal line', 'A line that only goes up in steps'], 'Current is directly proportional to potential difference, so it is a straight line through the origin.'],
+    ['Two resistors are plotted on the same I-V graph. Which one has the larger resistance?', ['The one with the less steep line', 'The one with the steeper line', 'They are always the same', 'The one plotted first'], 'A less steep line means less current for the same voltage: more resistance.'],
+    ['You double the potential difference across a resistor. What happens to the current?', ['It doubles', 'It halves', 'It stays the same', 'It drops to zero'], 'For a resistor, current is directly proportional to potential difference.'],
+    ['You keep the voltage the same and use a bigger resistance. What happens to the current?', ['It gets smaller', 'It gets bigger', 'It stays the same', 'It reverses'], 'I = V ÷ R, so a bigger R gives a smaller I.'],
+    ['Which meter measures the potential difference across a resistor?', ['A voltmeter connected in parallel with it', 'An ammeter connected in series', 'A voltmeter connected in series', 'An ammeter connected in parallel'], 'Voltmeters go across (in parallel with) the component.'],
+    ['Which meter measures the current through a resistor?', ['An ammeter connected in series with it', 'A voltmeter connected across it', 'An ammeter connected across it', 'A thermometer'], 'Ammeters go in the loop, in series.'],
+    ['What is 250 mA in amps?', ['0.25 A', '2.5 A', '25 A', '250 A'], 'There are 1000 mA in 1 A, so 250 mA = 0.25 A.'],
+    ['Why must the current be kept small in an Ohm\'s law experiment?', ['So the resistor does not heat up and change its resistance', 'So the ammeter reads backwards', 'To make the battery bigger', 'So the voltmeter shows zero'], 'A hot resistor changes resistance, so the results would no longer be a straight line.']
+  ];
+  var QN = 10, quiz, qi, qRight;
+  function startQuiz() { quiz = shuffle(BANK).slice(0, QN); qi = 0; qRight = 0; $('qDone').hidden = true; $('qBox').hidden = false; showQ(); }
+  function showQ() {
+    var q = quiz[qi];
+    $('qProgress').textContent = 'Question ' + (qi + 1) + ' of ' + QN; $('qText').textContent = q[0];
+    $('qFeedback').textContent = ''; $('qFeedback').className = 'wi-status'; $('qNext').hidden = true;
+    var box = $('qOpts'); box.innerHTML = '';
+    var btns = shuffle(q[1]).map(function (o) {
+      var b = el('button', 'wi-opt', o); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = o === q[1][0]; if (ok) { qRight++; }
+        btns.forEach(function (x) { x.disabled = true; if (x.textContent === q[1][0]) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('qFeedback').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + q[2]; $('qFeedback').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        $('qNext').textContent = qi === QN - 1 ? 'See my score →' : 'Next question →'; $('qNext').hidden = false; $('qNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('qNext').addEventListener('click', function () {
+    qi++;
+    if (qi < QN) { showQ(); return; }
+    $('qBox').hidden = true; $('qDone').hidden = false; $('qProgress').textContent = '';
+    $('qScore').textContent = 'You scored ' + qRight + ' out of ' + QN + '. ' + (qRight === QN ? 'Ohm-azing!' : qRight >= 7 ? 'Great work!' : 'Have another go at the Calculate tab and try again.');
+    track('quiz_complete', { tool: 'ohms-law', score: qRight, total: QN });
+  });
+  $('qAgain').addEventListener('click', startQuiz);
+
+  makeLab(); nextCalc(); nextGraph(); startQuiz();
+  window.__ol = { labPreset: labPreset, updateLab: updateLab, record: record, results: function () { return results; }, setV: function (i) { $('vIn').value = i; return updateLab(); }, setR: function (r) { $('rIn').value = r; return updateLab(); },
+    makeCalc: makeCalc, checkCalc: checkCalc, cur: function () { return cq; }, isRight: isRight, parseAns: parseAns, makeGraphQ: makeGraphQ, gcur: function () { return gq; }, BANK: BANK, showTab: showTab, quizCur: function () { return quiz[qi]; } };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+</body>
+</html>
