@@ -135,6 +135,8 @@
     wireStart: 'Now tap another terminal to finish the wire.',
     wireAdded: 'Wire added.',
     wireHint: 'To add a wire, tap one terminal (a round end) and then another.',
+    trayWire: 'Wire: tap two ends',
+    wireTap: 'Wires join two parts. Tap a glowing round end on one part, then a round end on another part. You can also drag from one end to the other.',
     added: ' added.',
     removed: ' removed.',
     limit: 'You have used all of those.',
@@ -863,7 +865,7 @@
       cfg.tray.forEach(function (type) {
         if (type !== 'wire' && PLACEABLE.indexOf(type) < 0) { return; }
         var b = h('button', { type: 'button', 'class': 'cb-tool', 'data-type': type, 'aria-label': fill(T.aria.add, { name: T.names[type] }) }, trayEl);
-        b.innerHTML = symbolSVG(type, { mode: mode, props: propsFor(type) }) + '<span>' + esc(T.names[type]) + '</span>';
+        b.innerHTML = symbolSVG(type, { mode: mode, props: propsFor(type) }) + '<span>' + esc(type === 'wire' && T.trayWire ? T.trayWire : T.names[type]) + '</span>';
       });
     }
 
@@ -1169,8 +1171,8 @@
       var type = b.getAttribute('data-type');
       if (type === 'wire') {
         rootEl.classList.add('is-wiring');
-        root.setTimeout(function () { rootEl.classList.remove('is-wiring'); }, 4000);
-        setMessage(T.wireHint, '');
+        root.setTimeout(function () { rootEl.classList.remove('is-wiring'); }, 6000);
+        setMessage(T.wireTap || T.wireHint, 'hint');
         return;
       }
       var id = addComponent(type);
