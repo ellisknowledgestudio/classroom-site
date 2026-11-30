@@ -169,14 +169,16 @@
       });
     }
 
-    /* day and night: light comes from the upper left */
-    var shade = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.4, R * 0.15, cx - R * 0.1, cy - R * 0.05, R * 1.25);
-    shade.addColorStop(0, 'rgba(255,255,255,0.14)');
-    shade.addColorStop(0.45, rgba(look.shade, 0));
-    shade.addColorStop(0.85, rgba(look.shade, 0.82));
-    shade.addColorStop(1, 'rgba(0,0,8,0.94)');
-    ctx.fillStyle = shade;
-    ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    /* day and night: light comes from the upper left. A star makes its own light, so it has no night side. */
+    if (body.type !== 'star') {
+      var shade = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.4, R * 0.15, cx - R * 0.1, cy - R * 0.05, R * 1.25);
+      shade.addColorStop(0, 'rgba(255,255,255,0.14)');
+      shade.addColorStop(0.45, rgba(look.shade, 0));
+      shade.addColorStop(0.85, rgba(look.shade, 0.82));
+      shade.addColorStop(1, 'rgba(0,0,8,0.94)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+    }
     ctx.restore();
 
     if (rings) { ringHalf(ctx, cx, cy, R, rings, false); }
