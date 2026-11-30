@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Volcano Explorer and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive volcano tool for ages 7-11. Tap a labelled volcano diagram to learn the parts of a volcano, find out about active, dormant and extinct volcanoes around the world and take an auto-marked volcano quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/geography/volcanoes/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn:focus-visible,.tab:focus-visible,.pt:focus-visible,.choice:focus-visible,.vf:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.explore{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.dia{flex:1 1 380px;min-width:0;background:var(--navy);border-radius:16px;padding:8px}
+.dia svg{width:100%;height:auto;display:block}
+.dia .mk{cursor:pointer}
+.side{flex:1 1 260px;min-width:0}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.pt{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:8px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer;text-align:left}
+.pt b{display:inline-block;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--navy);text-align:center;line-height:22px;margin-right:6px;font-size:13px}
+.pt[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.pt[aria-pressed="true"] b{background:var(--gold)}
+.info{background:var(--navy);border-radius:16px;padding:14px}
+.info h3{font-size:26px;color:var(--gold)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}
+.vf{background:var(--navy);border-radius:14px;padding:12px}
+.vf h3{font-size:20px;margin:0}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px;color:var(--navy)}
+.tag.Active{background:#FF8A5C}.tag.Dormant{background:var(--gold)}.tag.Extinct{background:#9FB0D8}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qpic{max-width:320px;margin:6px 0;background:var(--navy);border-radius:14px;padding:6px}
+.qpic svg{width:100%;height:auto;display:block}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.parts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a> › Volcanoes</nav>
+  <h1>Volcano Explorer 🌋</h1>
+  <p class="lead">What is inside a volcano, and why do they erupt? Tap the diagram to learn the parts of a volcano, meet famous volcanoes from around the world, then test yourself. Ages 7-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Volcano Explorer modes">
+    <button class="tab" role="tab" id="t-explore" aria-controls="explore" aria-selected="true" data-p="explore">Inside a Volcano</button>
+    <button class="tab" role="tab" id="t-famous" aria-controls="famous" aria-selected="false" tabindex="-1" data-p="famous">Famous Volcanoes</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Volcano Quiz</button>
+  </div>
+
+  <section class="panel on" id="explore" role="tabpanel" aria-labelledby="t-explore">
+    <h2>Parts of a volcano</h2>
+    <p>Tap a number on the diagram, or a name in the list, to find out what each part does.</p>
+    <div class="explore">
+      <div class="dia" id="bigDia"></div>
+      <div class="side">
+        <div class="info" aria-live="polite">
+          <h3 id="ptName"></h3>
+          <p id="ptText"></p>
+        </div>
+        <div class="parts" id="parts" role="group" aria-label="Parts of a volcano"></div>
+      </div>
+    </div>
+    <p class="tip"><b>Why do volcanoes erupt?</b> Deep under the ground it is so hot that some rock melts into runny <b>magma</b>. Magma is lighter than the solid rock around it, so it rises and collects in a magma chamber. Gas bubbles in the magma build up pressure, like shaking a fizzy drink. When the pressure gets too strong, the magma bursts up through the vent and out of the volcano. Once it is outside, we call it <b>lava</b>.</p>
+  </section>
+
+  <section class="panel" id="famous" role="tabpanel" aria-labelledby="t-famous">
+    <h2>Famous volcanoes</h2>
+    <p><span class="tag Active">Active</span> has erupted recently and could erupt again. <span class="tag Dormant">Dormant</span> means sleeping: it has not erupted for a very long time, but it could one day. <span class="tag Extinct">Extinct</span> will never erupt again.</p>
+    <div class="filters" role="group" aria-label="Show volcanoes">
+      <button class="tab" type="button" data-f="All" aria-pressed="true">All</button>
+      <button class="tab" type="button" data-f="Active" aria-pressed="false">Active</button>
+      <button class="tab" type="button" data-f="Dormant" aria-pressed="false">Dormant</button>
+      <button class="tab" type="button" data-f="Extinct" aria-pressed="false">Extinct</button>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+    <p class="tip"><b>The Ring of Fire:</b> about three out of every four active volcanoes on land are found in a giant horseshoe around the edge of the Pacific Ocean, called the Ring of Fire. Japan, Indonesia and the west coast of the Americas are all on it.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Volcano Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="qpic" id="qPic"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Get the printable geography packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  var PARTS=[
+    {id:"ash",n:"Ash cloud",x:290,y:34,t:"A huge cloud of gas, dust and tiny bits of rock shoots high into the sky. Ash can drift for hundreds of miles and can even stop planes from flying."},
+    {id:"crater",n:"Crater",x:200,y:88,t:"The bowl-shaped hollow at the top of the volcano, where the main vent opens out."},
+    {id:"lava",n:"Lava",x:118,y:176,t:"Magma that has come out of the volcano is called lava. It can be about 700 to 1,200 °C, hot enough to burn through almost anything in its path. When it cools it turns into solid rock."},
+    {id:"layers",n:"Layers of ash and lava",x:280,y:206,t:"Every eruption leaves a new layer of cooled lava and ash on the outside. Layer by layer, the volcano grows taller."},
+    {id:"vent",n:"Main vent",x:200,y:172,t:"The main pipe that magma rushes up through, all the way from the magma chamber to the crater."},
+    {id:"side",n:"Side vent",x:262,y:158,t:"A smaller pipe that branches off the main vent. Magma can escape out of the side of the volcano."},
+    {id:"chamber",n:"Magma chamber",x:200,y:276,t:"A huge pool of hot melted rock, called magma, deep underground. When the pressure builds up, the magma pushes its way upwards."},
+    {id:"crust",n:"Earth's crust",x:56,y:268,t:"The solid, rocky outer layer of the Earth. Volcanoes form where magma finds a way up through cracks and weak spots in the crust."}
+  ];
+  var VOLCANOES=[
+    {n:"Mount Etna",c:"Italy",s:"Active",f:"Europe's most active volcano, on the island of Sicily. It erupts very often."},
+    {n:"Mount Vesuvius",c:"Italy",s:"Active",f:"In AD 79 it buried the Roman town of Pompeii under ash. It last erupted in 1944."},
+    {n:"Mauna Loa",c:"USA (Hawaii)",s:"Active",f:"The biggest active volcano on Earth. It last erupted in 2022."},
+    {n:"Mount St Helens",c:"USA",s:"Active",f:"When it erupted in 1980 the top blew off and the mountain lost about 400 metres of height."},
+    {n:"Mount Fuji",c:"Japan",s:"Active",f:"Japan's highest mountain at 3,776 metres. It last erupted in 1707."},
+    {n:"Eyjafjallajökull",c:"Iceland",s:"Active",f:"In 2010 its ash cloud stopped planes flying across much of Europe for days."},
+    {n:"Krakatoa",c:"Indonesia",s:"Active",f:"Its eruption in 1883 was one of the loudest sounds ever recorded. People heard it about 4,800 km away."},
+    {n:"Mount Kilimanjaro",c:"Tanzania",s:"Dormant",f:"Africa's highest mountain at 5,895 metres. It has not erupted for a very long time, but it could one day."},
+    {n:"Arthur's Seat",c:"UK (Scotland)",s:"Extinct",f:"A hill in the middle of Edinburgh that was a volcano about 350 million years ago. It will never erupt again."}
+  ];
+  var FACTS=[
+    {q:"What is magma called once it comes out of a volcano?",a:"Lava",o:["Ash","Steam","Crust"]},
+    {q:"What is hot melted rock under the ground called?",a:"Magma",o:["Lava","Ash","Granite"]},
+    {q:"A volcano that has not erupted for a very long time, but could one day, is called…",a:"Dormant",o:["Active","Extinct","Frozen"]},
+    {q:"A volcano that will never erupt again is called…",a:"Extinct",o:["Active","Dormant","Sleeping"]},
+    {q:"A volcano that has erupted recently and could erupt again is called…",a:"Active",o:["Dormant","Extinct","Empty"]},
+    {q:"What is the giant ring of volcanoes around the Pacific Ocean called?",a:"The Ring of Fire",o:["The Lava Line","The Pacific Circle","The Hot Belt"]},
+    {q:"What is the biggest volcano in the whole Solar System?",a:"Olympus Mons on Mars",o:["Mount Etna in Italy","Mount Fuji in Japan","Arthur's Seat in Scotland"]},
+    {q:"Which Roman town was buried by Mount Vesuvius in AD 79?",a:"Pompeii",o:["Rome","Venice","Athens"]},
+    {q:"What are scientists who study volcanoes called?",a:"Volcanologists",o:["Astronomers","Meteorologists","Botanists"]},
+    {q:"Roughly how hot can lava be?",a:"About 700 to 1,200 °C",o:["About 40 °C","About 100 °C","About 50,000 °C"]},
+    {q:"Why does magma rise up through the crust?",a:"It is lighter than the solid rock around it",o:["The Moon pulls it up","Rain pushes it up","Wind sucks it out"]}
+  ];
+  function $(id){return document.getElementById(id);}
+  function partById(id){for(var i=0;i<PARTS.length;i++){if(PARTS[i].id===id){return PARTS[i];}}return null;}
+
+  /* hand-drawn volcano cross-section. mode "explore": numbered markers, sel = selected id.
+     mode "quiz": no numbers, one gold "?" marker on part sel. */
+  function volcanoSVG(sel,mode,label){
+    var hl=function(id){return id===sel?' stroke="#F4B942" stroke-width="4"':'';};
+    var s='<svg viewBox="0 0 400 300" role="img" aria-label="'+label+'">';
+    s+='<rect x="0" y="0" width="400" height="300" fill="#24386E"/>';
+    /* crust */
+    s+='<rect x="0" y="236" width="400" height="64" fill="#6B4A32"'+hl("crust")+'/>';
+    s+='<g stroke="#5A3D28" stroke-width="2"><line x1="0" y1="256" x2="400" y2="256"/><line x1="0" y1="278" x2="400" y2="278"/></g>';
+    /* ash cloud */
+    s+='<g fill="#8C93A8"'+hl("ash")+'><circle cx="200" cy="52" r="20"/><circle cx="222" cy="36" r="22"/><circle cx="252" cy="30" r="20"/><circle cx="284" cy="34" r="22"/><circle cx="316" cy="40" r="17"/><circle cx="180" cy="34" r="16"/></g>';
+    /* cone with layers */
+    s+='<polygon points="30,236 172,82 184,96 216,96 228,82 370,236" fill="#7A5A44"'+hl("layers")+'/>';
+    s+='<g fill="none" stroke="#5C4130" stroke-width="3"><polyline points="62,236 178,110 222,110 338,236"/><polyline points="96,236 184,140 216,140 304,236"/><polyline points="130,236 190,170 210,170 270,236"/></g>';
+    /* magma chamber */
+    s+='<ellipse cx="200" cy="276" rx="80" ry="18" fill="#E2462C"'+hl("chamber")+'/>';
+    /* main vent */
+    s+='<rect x="192" y="96" width="16" height="170" fill="#F06A2E"'+hl("vent")+'/>';
+    /* side vent */
+    s+='<polygon points="208,196 208,182 284,140 290,150" fill="#F06A2E"'+hl("side")+'/>';
+    /* crater */
+    s+='<path d="M172,82 L184,96 L216,96 L228,82" fill="none" stroke="#3B2A1E" stroke-width="'+(sel==="crater"?6:3)+'"'+(sel==="crater"?' style="stroke:#F4B942"':'')+'/>';
+    /* lava flow */
+    s+='<path d="M184,94 C170,120 150,140 132,160 C118,176 104,196 92,214 L104,218 C116,200 130,182 144,166 C160,148 178,124 192,98 Z" fill="#FF9A3C"'+hl("lava")+'/>';
+    if(mode==="explore"){
+      for(var i=0;i<PARTS.length;i++){
+        var p=PARTS[i],on=p.id===sel;
+        s+='<g class="mk" data-id="'+p.id+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="12" fill="'+(on?'#F4B942':'#FFFFFF')+'" stroke="#0F1C3F" stroke-width="2"/>'+
+           '<text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="14" fill="#0F1C3F">'+(i+1)+'</text></g>';
+      }
+    } else if(sel){
+      var q=partById(sel);
+      s+='<circle cx="'+q.x+'" cy="'+q.y+'" r="14" fill="#F4B942" stroke="#0F1C3F" stroke-width="2"/>'+
+         '<text x="'+q.x+'" y="'+(q.y+6)+'" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="17" fill="#0F1C3F">?</text>';
+    }
+    return s+'</svg>';
+  }
+
+  /* ---------- explore ---------- */
+  var ptBtns=[];
+  function showPart(id){
+    var p=partById(id);
+    $("bigDia").innerHTML=volcanoSVG(id,"explore","Cross-section of a volcano. Selected part: "+p.n);
+    $("ptName").textContent=p.n;
+    $("ptText").textContent=p.t;
+    for(var j=0;j<ptBtns.length;j++){ptBtns[j].setAttribute("aria-pressed",PARTS[j].id===id?"true":"false");}
+  }
+  $("bigDia").addEventListener("click",function(e){
+    var t=e.target;
+    while(t&&t!==this){if(t.getAttribute&&t.getAttribute("data-id")){showPart(t.getAttribute("data-id"));return;}t=t.parentNode;}
+  });
+  for(var i=0;i<PARTS.length;i++){
+    (function(i){
+      var b=document.createElement("button");
+      b.className="pt";b.type="button";b.setAttribute("aria-pressed","false");
+      b.innerHTML="<b>"+(i+1)+"</b>"+PARTS[i].n;
+      b.addEventListener("click",function(){showPart(PARTS[i].id);});
+      $("parts").appendChild(b);ptBtns.push(b);
+    })(i);
+  }
+  showPart("chamber");
+
+  /* ---------- famous ---------- */
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function showVolcanoes(f){
+    var h="";
+    for(var i=0;i<VOLCANOES.length;i++){
+      var v=VOLCANOES[i];
+      if(f!=="All"&&v.s!==f){continue;}
+      h+='<div class="vf"><h3>🌋 '+esc(v.n)+'</h3><p class="muted" style="margin:2px 0 6px">'+esc(v.c)+' · <span class="tag '+v.s+'">'+v.s+'</span></p><p style="margin:0">'+esc(v.f)+'</p></div>';
+    }
+    $("vgrid").innerHTML=h;
+  }
+  var fBtns=document.querySelectorAll(".filters .tab");
+  for(var fi=0;fi<fBtns.length;fi++){
+    fBtns[fi].addEventListener("click",function(){
+      for(var k=0;k<fBtns.length;k++){fBtns[k].setAttribute("aria-pressed",fBtns[k]===this?"true":"false");fBtns[k].setAttribute("aria-selected",fBtns[k]===this?"true":"false");}
+      showVolcanoes(this.getAttribute("data-f"));
+    });
+  }
+  fBtns[0].setAttribute("aria-selected","true");
+  showVolcanoes("All");
+
+  /* ---------- quiz ---------- */
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function othersFrom(list,ans,n){var u=[];for(var i=0;i<list.length;i++){if(list[i]!==ans&&u.indexOf(list[i])<0){u.push(list[i]);}}return shuffle(u).slice(0,n);}
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*5), q;
+    if(type<=1){
+      var p=pick(PARTS),names=[];
+      for(var i=0;i<PARTS.length;i++){names.push(PARTS[i].n);}
+      q={pic:p.id,text:"Which part of the volcano is marked with the ?",ans:p.n,opts:othersFrom(names,p.n,3),why:"That is the "+p.n.toLowerCase()+"."};
+    } else if(type===2){
+      var v=pick(VOLCANOES),cs=[];
+      for(var j=0;j<VOLCANOES.length;j++){cs.push(VOLCANOES[j].c);}
+      q={pic:null,text:v.n+" is in which country?",ans:v.c,opts:othersFrom(cs,v.c,3),why:v.n+" is in "+v.c+"."};
+    } else if(type===3){
+      var w=pick(VOLCANOES);
+      q={pic:null,text:"Is "+w.n+" active, dormant or extinct?",ans:w.s,opts:othersFrom(["Active","Dormant","Extinct"],w.s,2),why:w.n+" is "+w.s.toLowerCase()+". "+w.f};
+    } else {
+      var F=pick(FACTS);
+      q={pic:null,text:F.q,ans:F.a,opts:F.o.slice(0),why:"The answer is: "+F.a+"."};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    $("qPic").innerHTML=cur.pic===null?"":volcanoSVG(cur.pic,"quiz","Volcano diagram with one part marked by a question mark");
+    $("qPic").style.display=cur.pic===null?"none":"";
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Explosive! ":qRight>=7?"Brilliant volcanologist! ":qRight>=4?"Good work! ":"Keep exploring! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tabs .tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__volc={PARTS:PARTS,VOLCANOES:VOLCANOES,FACTS:FACTS,makeQuestion:makeQuestion};
+})();
+</script>
+</body>
+</html>
