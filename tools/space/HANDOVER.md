@@ -9,19 +9,19 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - the Moon (`space/assets/bodies/moon.js`)
 - Venus (`space/assets/bodies/venus.js`)
 - Mercury (`space/assets/bodies/mercury.js`)
+- the Sun (`space/assets/bodies/sun.js`)
 
 ## Next, in order
 
-1. The Sun
-2. Mars, then Phobos and Deimos
-3. Ceres and the asteroid belt
-4. Jupiter, then Io, Europa, Ganymede, Callisto
-5. Saturn, then Titan and Enceladus
-6. Uranus
-7. Neptune, then Triton
-8. Pluto, then Charon
-9. Kuiper belt, heliopause, Oort Cloud
-10. Interstellar space and the galaxy: plan this stage when 9 is done
+1. Mars, then Phobos and Deimos
+2. Ceres and the asteroid belt
+3. Jupiter, then Io, Europa, Ganymede, Callisto
+4. Saturn, then Titan and Enceladus
+5. Uranus
+6. Neptune, then Triton
+7. Pluto, then Charon
+8. Kuiper belt, heliopause, Oort Cloud
+9. Interstellar space and the galaxy: plan this stage when 8 is done
 
 Which smaller moons count as significant is decided when the route reaches their planet.
 A body too big for one run (the Sun, Jupiter) is built across days on a branch and only joins the page when complete.
@@ -57,7 +57,7 @@ No engine, drawing or UI code changes are needed to add a body. If one seems nee
 - Venus: NASA gives air figures only for the surface and for about 50 km up, so there are two layers split at 50 km; the 100 km top is just where the dive starts. Temperature and pressure in the upper layer, the heights of the cloud decks and a single figure for 50 km are `null`. The dive comes down at Maxwell Montes because no Venera landing coordinates could be read from a NASA page; move `descent.lookAt` to a landing site when one is found. The drawing code cannot hide the ground completely under cloud, so in orbit the radar-mapped highlands show faintly through.
 - Mercury: Lugus Planitia and Mearcair Planitia are left off the map because their IAU sizes could not be read reliably; add them when confirmed. There is no landing site, so the dive comes down at MESSENGER's 2015 impact point. NASA's mission pages read so far give no MESSENGER orbit dates or BepiColombo arrival date, so the fact file leaves them out.
 - The speed slider's spacecraft and their sources are in `SPEEDS` at the top of `space-engine.js`.
-- Before the Sun is added: `space-draw.js` paints a night side on every globe, which is wrong for a star. Skip the shading when `type` is `star`.
-- Before stage 9: the asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. Plan that with James first.
+- The Sun: `space-draw.js` now skips the night-side shading on the globe when `type` is `star` (tested in `sun.test.js`). The dive still darkens the whole view as you fall into any world with no solid surface, which is wrong for a star: the Sun's dive gets dimmer towards the photosphere. Fixing that is a drawing change for James to agree. Sunspots are not drawn, because they come and go and have no fixed map; the globe has only random fine texture. NASA gives no pressure for the top of the chromosphere and no wind figure, so those are `null`. The fact sheet's thicknesses (photosphere about 500 km, chromosphere about 2,500 km) set the layers; `science.nasa.gov` says the photosphere is about 400 km thick.
+- Before stage 8: the asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. Plan that with James first.
 - `validate` does not yet check that `look.features[].amount` is between 0 and 1 or that colours are hex. Keep amounts between 0 and 1 and colours as `#rrggbb`.
 - In reduced-motion mode the dive steps from layer floor to layer floor, so it never shows a reading part-way through a layer.
