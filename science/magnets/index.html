@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Magnets Explorer and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive magnets tool for ages 7-11. Flip two bar magnets to see poles attract and repel, test which everyday objects are magnetic, then take an auto-marked magnets quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/science/magnets/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--red:#E5484D;--blue:#3E7BFA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:focus-visible,.tab:focus-visible,.item:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.stage{background:var(--navy);border-radius:16px;padding:14px;overflow:hidden}
+.stage svg{width:100%;height:auto;display:block}
+.mag{transition:transform .6s ease}
+.result{font:800 clamp(22px,5vw,30px) "Baloo 2",sans-serif;text-align:center;margin:8px 0 0}
+.result.att{color:var(--good)}.result.rep{color:var(--bad)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.item{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 6px;cursor:pointer;font:700 14px "Nunito Sans",sans-serif;text-align:center;line-height:1.25}
+.item .em{display:block;font-size:30px;margin-bottom:4px}
+.item .res{display:block;margin-top:4px;font-size:13px}
+.item.yes{border-color:var(--good)}.item.yes .res{color:var(--good)}
+.item.no{border-color:var(--bad)}.item.no .res{color:var(--bad)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qpic{max-width:420px;margin:6px 0}
+.qpic svg{width:100%;height:auto;display:block}
+.qem{font-size:56px;line-height:1;margin:6px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/science/">Science</a> › Magnet Lab</nav>
+  <h1>Magnet Lab 🧲</h1>
+  <p class="lead">Why do magnets sometimes snap together and sometimes push apart? Flip two magnets to find out, test which everyday things a magnet can pick up, then try the quiz. Ages 7-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Magnet Lab modes">
+    <button class="tab" role="tab" id="t-poles" aria-controls="poles" aria-selected="true" data-p="poles">Poles</button>
+    <button class="tab" role="tab" id="t-test" aria-controls="test" aria-selected="false" tabindex="-1" data-p="test">Magnetic or not?</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Magnet Quiz</button>
+  </div>
+
+  <section class="panel on" id="poles" role="tabpanel" aria-labelledby="t-poles">
+    <h2>Attract or repel?</h2>
+    <p>Every magnet has a <b style="color:#ff8a8d">north pole (N)</b> and a <b style="color:#8fb3ff">south pole (S)</b>. Flip a magnet to change which ends face each other.</p>
+    <div class="stage"><div id="poleSvg"></div></div>
+    <p class="result" id="poleResult" aria-live="polite"></p>
+    <div class="row" style="justify-content:center">
+      <button class="btn" id="flipL" type="button">↔ Flip left magnet</button>
+      <button class="btn" id="flipR" type="button">↔ Flip right magnet</button>
+    </div>
+    <p class="tip"><b>The magnet rule:</b> opposite poles attract (N and S pull together). Like poles repel (N and N, or S and S, push apart). A magnet's pull is strongest at its poles, the two ends.</p>
+  </section>
+
+  <section class="panel" id="test" role="tabpanel" aria-labelledby="t-test">
+    <h2>Will the magnet pick it up?</h2>
+    <p>Make a guess, then tap each object to test it with the magnet. <span class="score" id="testCount">Tested: 0 of 0</span></p>
+    <div class="items" id="items"></div>
+    <div class="row"><button class="btn ghost" id="testReset" type="button">Start again</button></div>
+    <p class="tip"><b>What did you find?</b> Magnets attract things made of <b>iron</b>, <b>steel</b> (which is mostly iron), <b>nickel</b> and <b>cobalt</b>. Most other metals, like aluminium, copper, brass, gold and silver, are <b>not</b> magnetic. So not every metal is magnetic, but every magnetic material here is a metal.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Magnet Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="qpic" id="qPic"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Find printable science packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  /* ---------- poles ---------- */
+  /* a magnet is described by the pole on its LEFT end; the other end is the opposite */
+  function other(p){return p==="N"?"S":"N";}
+  function result(facingL,facingR){return facingL===facingR?"repel":"attract";}
+  function poleName(p){return p==="N"?"north":"south";}
+  function barSVG(x,leftPole,id){
+    var rp=other(leftPole), cl=leftPole==="N"?"#E5484D":"#3E7BFA", cr=rp==="N"?"#E5484D":"#3E7BFA";
+    return '<g class="mag" id="'+id+'"><rect x="'+x+'" y="40" width="70" height="50" rx="8" fill="'+cl+'"/>'+
+      '<rect x="'+(x+70)+'" y="40" width="70" height="50" rx="8" fill="'+cr+'"/>'+
+      '<rect x="'+(x+62)+'" y="40" width="16" height="50" fill="'+cr+'"/>'+
+      '<text x="'+(x+35)+'" y="75" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="30" font-weight="800" fill="#fff">'+leftPole+'</text>'+
+      '<text x="'+(x+105)+'" y="75" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="30" font-weight="800" fill="#fff">'+rp+'</text></g>';
+  }
+  function polesSVG(leftA,leftB,res,label){
+    /* magnet A at x=20..160, magnet B at x=260..400; arrows between */
+    var arrows=res==="none"?"":res==="attract"?
+      '<path d="M190 65 h18 M208 65 l-8 -7 M208 65 l-8 7 M230 65 h-18 M212 65 l8 -7 M212 65 l8 7" stroke="#4CC38A" stroke-width="4" fill="none" stroke-linecap="round"/>':
+      '<path d="M200 65 h-22 M178 65 l8 -7 M178 65 l8 7 M220 65 h22 M242 65 l-8 -7 M242 65 l-8 7" stroke="#FF6B6B" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    return '<svg viewBox="0 0 420 130" role="img" aria-label="'+label+'">'+barSVG(20,leftA,"magA")+arrows+barSVG(260,leftB,"magB")+'</svg>';
+  }
+  var magA="N", magB="N"; /* left-end poles */
+  function drawPoles(){
+    var fL=other(magA), fR=magB, res=result(fL,fR);
+    var label="Left magnet's "+poleName(fL)+" pole faces the right magnet's "+poleName(fR)+" pole. They "+res+".";
+    $("poleSvg").innerHTML=polesSVG(magA,magB,res,label);
+    var shift=res==="attract"?28:-28;
+    var a=$("magA"), b=$("magB");
+    setTimeout(function(){a.style.transform="translateX("+shift+"px)";b.style.transform="translateX("+(-shift)+"px)";},30);
+    $("poleResult").className="result "+(res==="attract"?"att":"rep");
+    $("poleResult").textContent=fL+" and "+fR+": they "+(res==="attract"?"ATTRACT and pull together!":"REPEL and push apart!");
+  }
+  $("flipL").addEventListener("click",function(){magA=other(magA);drawPoles();});
+  $("flipR").addEventListener("click",function(){magB=other(magB);drawPoles();});
+  drawPoles();
+
+  /* ---------- magnetic or not ---------- */
+  var ITEMS=[
+    {n:"Iron nail",e:"🔩",m:true,why:"It is made of iron."},
+    {n:"Paperclip",e:"📎",m:true,why:"Most paperclips are made of steel, which contains iron."},
+    {n:"Drawing pin",e:"📌",m:true,why:"The pin is made of steel."},
+    {n:"Food tin",e:"🥫",m:true,why:"Most food tins are made of steel with a thin coat of tin."},
+    {n:"Iron filings",e:"⚫",m:true,why:"They are tiny bits of iron."},
+    {n:"Nickel strip",e:"🔘",m:true,why:"Nickel is one of the few magnetic metals."},
+    {n:"Drinks can",e:"🥤",m:false,why:"Most drinks cans are made of aluminium, which is not magnetic."},
+    {n:"Kitchen foil",e:"✨",m:false,why:"Foil is aluminium, which is not magnetic."},
+    {n:"Copper wire",e:"🧵",m:false,why:"Copper is a metal, but it is not magnetic."},
+    {n:"Brass key",e:"🔑",m:false,why:"Brass is made of copper and zinc, which are not magnetic."},
+    {n:"Gold ring",e:"💍",m:false,why:"Gold is a metal, but it is not magnetic."},
+    {n:"Plastic ruler",e:"📏",m:false,why:"Plastic is not magnetic."},
+    {n:"Wooden pencil",e:"✏️",m:false,why:"Wood is not magnetic."},
+    {n:"Glass marble",e:"🔵",m:false,why:"Glass is not magnetic."},
+    {n:"Paper",e:"📄",m:false,why:"Paper is not magnetic."},
+    {n:"Wool sock",e:"🧦",m:false,why:"Wool is not magnetic."}
+  ];
+  var tested=0;
+  function buildItems(){
+    var box=$("items");box.innerHTML="";tested=0;
+    $("testCount").textContent="Tested: 0 of "+ITEMS.length;
+    for(var i=0;i<ITEMS.length;i++){
+      (function(it){
+        var b=document.createElement("button");b.type="button";b.className="item";
+        b.innerHTML='<span class="em" aria-hidden="true">'+it.e+'</span>'+it.n+'<span class="res"></span>';
+        b.setAttribute("aria-label","Test the "+it.n.toLowerCase());
+        b.addEventListener("click",function(){
+          if(b.getAttribute("data-done")){return;}
+          b.setAttribute("data-done","1");tested++;
+          b.className="item "+(it.m?"yes":"no");
+          b.getElementsByTagName("span")[1].textContent=(it.m?"🧲 Magnetic! ":"Not magnetic. ")+it.why;
+          b.setAttribute("aria-label",it.n+": "+(it.m?"magnetic. ":"not magnetic. ")+it.why);
+          $("testCount").textContent="Tested: "+tested+" of "+ITEMS.length;
+        });
+        box.appendChild(b);
+      })(ITEMS[i]);
+    }
+  }
+  $("testReset").addEventListener("click",buildItems);
+  buildItems();
+
+  /* ---------- quiz ---------- */
+  var FACTS=[
+    {q:"What happens when you push two north poles together?",a:"They repel",o:["They attract","They melt","Nothing at all"]},
+    {q:"What happens when a north pole meets a south pole?",a:"They attract",o:["They repel","They spin round","Nothing at all"]},
+    {q:"Which of these metals is magnetic?",a:"Iron",o:["Copper","Aluminium","Gold"]},
+    {q:"Which of these metals is NOT magnetic?",a:"Aluminium",o:["Iron","Steel","Nickel"]},
+    {q:"Where is a bar magnet's pull strongest?",a:"At its poles (the ends)",o:["In the middle","It is the same everywhere","Only on the top"]},
+    {q:"Can a magnet pull a paperclip through a sheet of paper?",a:"Yes, magnetism works through paper",o:["No, it must touch it","Only if the paper is wet","Only in the dark"]},
+    {q:"Does a magnet have to touch an object to pull it?",a:"No, it can pull from a short distance",o:["Yes, always","Only if the object is heavy","Only if it is plastic"]},
+    {q:"A compass needle is a tiny magnet. Which way does it point?",a:"North",o:["Up to the sky","Towards the nearest wall","It never stops spinning"]},
+    {q:"Are all metals magnetic?",a:"No, only a few metals are",o:["Yes, every metal is","Only shiny metals are","Only heavy metals are"]},
+    {q:"What do you get if you cut a bar magnet in half?",a:"Two magnets, each with N and S poles",o:["One north piece and one south piece","Two pieces that are not magnets","Nothing changes, it is still one magnet"]},
+    {q:"Steel is magnetic because it is mostly made of which metal?",a:"Iron",o:["Gold","Copper","Silver"]}
+  ];
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*3), q;
+    if(type===0){
+      var la=Math.random()<0.5?"N":"S", lb=Math.random()<0.5?"N":"S";
+      var fL=other(la), fR=lb, res=result(fL,fR);
+      var ans=res==="attract"?"Attract":"Repel";
+      q={pic:polesSVG(la,lb,"none",fL+" pole facing "+fR+" pole"),text:"The "+fL+" pole faces the "+fR+" pole. Will these magnets attract or repel?",
+         ans:ans,opts:[ans==="Attract"?"Repel":"Attract"],
+         why:fL===fR?"Like poles repel, so "+fL+" and "+fR+" push apart.":"Opposite poles attract, so "+fL+" and "+fR+" pull together.",fL:fL,fR:fR};
+    } else if(type===1){
+      var it=ITEMS[Math.floor(Math.random()*ITEMS.length)];
+      var a=it.m?"Magnetic":"Not magnetic";
+      q={em:it.e,text:"Will a magnet pick up a "+it.n.toLowerCase()+"?",ans:a,opts:[it.m?"Not magnetic":"Magnetic"],why:it.why,item:it};
+    } else {
+      var F=FACTS[Math.floor(Math.random()*FACTS.length)];
+      q={text:F.q,ans:F.a,opts:F.o.slice(0),why:"The answer is: "+F.a+".",fact:F};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    var pic=$("qPic");
+    if(cur.pic){pic.className="qpic";pic.innerHTML=cur.pic;}
+    else if(cur.em){pic.className="qem";pic.innerHTML='<span aria-hidden="true">'+cur.em+'</span>';}
+    else{pic.className="qpic";pic.innerHTML="";}
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Magnetic marks! ":qRight>=7?"Brilliant scientist! ":qRight>=4?"Good work! ":"Keep exploring! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__magnets={ITEMS:ITEMS,FACTS:FACTS,result:result,other:other,makeQuestion:makeQuestion};
+})();
+</script>
+</body>
+</html>

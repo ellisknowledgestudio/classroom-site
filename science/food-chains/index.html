@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Food Chains Builder and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive food chains tool for ages 7-11. Explore six habitat food chains, learn producers, consumers, predators and prey, build food chains in the right order and take an auto-marked food chains quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/science/food-chains/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn:focus-visible,.tab:focus-visible,.hab:focus-visible,.org:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.habs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.hab{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:6px 12px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.hab[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0;min-height:96px}
+.org{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:8px 6px;width:104px;text-align:center;cursor:pointer;font:700 14px "Nunito Sans",sans-serif;line-height:1.2}
+.org .em{display:block;font-size:34px;line-height:1.2}
+.org[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.org.done{border-color:var(--good);cursor:default}
+.org.no{border-color:var(--bad)}
+.arrow{color:var(--gold);font:800 26px "Baloo 2",sans-serif}
+.card{background:var(--navy);border-radius:16px;padding:16px;margin-top:12px}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:1px 10px;font-weight:700;font-size:14px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qchain{font-weight:700;color:var(--gold);font-size:18px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.org{width:86px;font-size:13px}.org .em{font-size:28px}.arrow{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/science/">Science</a> › Food Chains</nav>
+  <h1>Food Chains 🌿➜🐇➜🦊</h1>
+  <p class="lead">Who eats who? Explore food chains from six habitats, learn the words producer, consumer, predator and prey, build your own chains in the right order, then test yourself. Ages 7-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Food Chains modes">
+    <button class="tab" role="tab" id="t-explore" aria-controls="explore" aria-selected="true" data-p="explore">Explore</button>
+    <button class="tab" role="tab" id="t-build" aria-controls="build" aria-selected="false" tabindex="-1" data-p="build">Build a Chain</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Food Chain Quiz</button>
+  </div>
+
+  <section class="panel on" id="explore" role="tabpanel" aria-labelledby="t-explore">
+    <h2>Pick a habitat</h2>
+    <div class="habs" id="habs" role="group" aria-label="Habitats"></div>
+    <p class="muted">Tap a living thing in the chain to find out about it.</p>
+    <div class="chain" id="exChain" role="group" aria-label="Food chain"></div>
+    <div class="card" aria-live="polite">
+      <h3 id="orgName" style="font-size:26px"></h3>
+      <span class="tag" id="orgRole"></span>
+      <p id="orgEats"></p>
+      <p id="orgFact" class="muted"></p>
+    </div>
+    <p class="tip"><b>Reading a food chain:</b> the arrow means <b>"is eaten by"</b>. It points the way the energy goes. Every chain starts with a <b>producer</b>, a green plant that makes its own food using sunlight. Animals are <b>consumers</b>: they get their energy by eating. A <b>predator</b> hunts other animals, and the animals it hunts are its <b>prey</b>. The animal at the end, which nothing else in the chain eats, is the <b>top predator</b>.</p>
+  </section>
+
+  <section class="panel" id="build" role="tabpanel" aria-labelledby="t-build">
+    <h2>Build a Chain</h2>
+    <p class="muted"><span id="bHab"></span> Tap the living things in order, starting with the producer. <span class="score" id="bScore">Chains built: 0</span></p>
+    <div class="chain" id="bChain" aria-live="polite" aria-label="Your food chain"></div>
+    <div class="pool" id="bPool" role="group" aria-label="Living things to put in order"></div>
+    <div class="fb" id="bFb" aria-live="polite"></div>
+    <button class="btn" id="bNext" style="display:none">Next chain →</button>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Food Chain Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="qchain" id="qChain"></p>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Find printable science packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  var HABITATS=[
+    {h:"Woodland",e:"🌳",c:[
+      {n:"Oak leaves",e:"🍃",f:"Oak trees use sunlight, air and water to make food in their leaves."},
+      {n:"Caterpillar",e:"🐛",f:"Caterpillars munch leaves all day. Later they turn into moths or butterflies."},
+      {n:"Blue tit",e:"🐦",f:"Blue tit parents collect thousands of caterpillars to feed their chicks."},
+      {n:"Sparrowhawk",e:"🦅",f:"Sparrowhawks hunt small birds, flying fast and low between the trees."}]},
+    {h:"Pond",e:"💧",c:[
+      {n:"Pondweed",e:"🌿",f:"Pondweed makes its food from sunlight under the water and gives off bubbles of oxygen."},
+      {n:"Tadpole",e:"🐸",f:"Tadpoles are baby frogs. They nibble pondweed and tiny green algae."},
+      {n:"Stickleback",e:"🐟",f:"Sticklebacks are small fish with sharp spines on their backs."},
+      {n:"Heron",e:"🪶",f:"Herons stand very still in the water, then grab fish with their long sharp beaks."}]},
+    {h:"Ocean",e:"🌊",c:[
+      {n:"Phytoplankton",e:"🦠",f:"Phytoplankton are tiny floating living things, too small to see, that make food from sunlight like plants."},
+      {n:"Krill",e:"🦐",f:"Krill are small shrimp-like animals that live in giant swarms in the cold Southern Ocean."},
+      {n:"Penguin",e:"🐧",f:"Penguins cannot fly, but they are speedy swimmers that catch krill and fish."},
+      {n:"Leopard seal",e:"🦭",f:"Leopard seals are big hunters in the icy waters around Antarctica."}]},
+    {h:"Field",e:"🌾",c:[
+      {n:"Grass",e:"🌾",f:"Grass grows from near the ground, so it keeps growing after animals nibble it."},
+      {n:"Rabbit",e:"🐇",f:"Rabbits eat grass and use their long ears to listen out for danger."},
+      {n:"Fox",e:"🦊",f:"Foxes mostly hunt at night and early in the morning."}]},
+    {h:"Savanna",e:"🌍",c:[
+      {n:"Savanna grass",e:"🌱",f:"Tall grasses cover the African savanna and feed huge herds of animals."},
+      {n:"Zebra",e:"🦓",f:"Zebras graze on grass. No two zebras have exactly the same stripes."},
+      {n:"Lion",e:"🦁",f:"Lions live in groups called prides. The lionesses do most of the hunting."}]},
+    {h:"Garden",e:"🏡",c:[
+      {n:"Lettuce",e:"🥬",f:"Lettuce is a green plant, so it makes its own food using sunlight."},
+      {n:"Snail",e:"🐌",f:"Snails scrape up leaves with a tongue covered in thousands of tiny teeth."},
+      {n:"Hedgehog",e:"🦔",f:"Hedgehogs snuffle around gardens at night, eating snails, slugs and beetles."},
+      {n:"Badger",e:"🦡",f:"Badgers have strong claws and are one of the few animals that can eat hedgehogs."}]}
+  ];
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(n){return Math.floor(Math.random()*n);}
+  function lc(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+  function the(s){return "the "+lc(s);}
+
+  /* role of position i in a chain of length len */
+  function role(i,len){
+    if(i===0){return "Producer";}
+    if(i===len-1){return "Top predator";}
+    if(i===1){return "Consumer and prey";}
+    return "Predator and prey";
+  }
+  function chainText(c){var s=[];for(var i=0;i<c.length;i++){s.push(c[i].n);}return s.join(" → ");}
+
+  /* ---------- explore ---------- */
+  var habBtns=[], curHab=0, orgBtns=[];
+  function showOrg(i){
+    var c=HABITATS[curHab].c, o=c[i];
+    for(var j=0;j<orgBtns.length;j++){orgBtns[j].setAttribute("aria-pressed",j===i?"true":"false");}
+    $("orgName").textContent=o.e+" "+o.n;
+    $("orgRole").textContent=role(i,c.length);
+    var eats=i===0?"It does not eat other living things. It makes its own food using energy from the Sun.":"It eats "+the(c[i-1].n)+".";
+    var eatenBy=i===c.length-1?" Nothing else in this chain eats it.":" It is eaten by "+the(c[i+1].n)+".";
+    $("orgEats").textContent=eats+eatenBy;
+    $("orgFact").textContent=o.f;
+  }
+  function drawChain(box,c,clickable){
+    box.innerHTML="";var btns=[];
+    for(var i=0;i<c.length;i++){
+      if(i>0){var a=document.createElement("span");a.className="arrow";a.setAttribute("aria-hidden","true");a.textContent="→";box.appendChild(a);}
+      (function(i){
+        var b=document.createElement(clickable?"button":"div");
+        b.className="org";
+        if(clickable){b.type="button";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",c[i].n+(i<c.length-1?", eaten by "+c[i+1].n:""));b.addEventListener("click",function(){showOrg(i);});}
+        else{b.className="org done";}
+        b.innerHTML='<span class="em" aria-hidden="true">'+c[i].e+'</span>'+c[i].n;
+        box.appendChild(b);btns.push(b);
+      })(i);
+    }
+    return btns;
+  }
+  function showHab(h){
+    curHab=h;
+    for(var j=0;j<habBtns.length;j++){habBtns[j].setAttribute("aria-pressed",j===h?"true":"false");}
+    orgBtns=drawChain($("exChain"),HABITATS[h].c,true);
+    showOrg(0);
+  }
+  for(var hi=0;hi<HABITATS.length;hi++){
+    (function(h){
+      var b=document.createElement("button");b.className="hab";b.type="button";
+      b.textContent=HABITATS[h].e+" "+HABITATS[h].h;
+      b.addEventListener("click",function(){showHab(h);});
+      $("habs").appendChild(b);habBtns.push(b);
+    })(hi);
+  }
+  showHab(0);
+
+  /* ---------- build ---------- */
+  var bHab=-1, bStep=0, bBuilt=0, bMistakes=0;
+  function newBuild(){
+    var h;do{h=rnd(HABITATS.length);}while(h===bHab&&HABITATS.length>1);
+    bHab=h;bStep=0;bMistakes=0;
+    var c=HABITATS[h].c;
+    $("bHab").textContent=HABITATS[h].e+" "+HABITATS[h].h+" food chain.";
+    $("bChain").innerHTML="";$("bFb").textContent="";$("bFb").className="fb";$("bNext").style.display="none";
+    var pool=$("bPool");pool.innerHTML="";
+    var order=[];for(var i=0;i<c.length;i++){order.push(i);}
+    shuffle(order);
+    for(var k=0;k<order.length;k++){
+      (function(idx){
+        var b=document.createElement("button");b.className="org";b.type="button";b.setAttribute("data-i",idx);
+        b.setAttribute("aria-label",c[idx].n);
+        b.innerHTML='<span class="em" aria-hidden="true">'+c[idx].e+'</span>'+c[idx].n;
+        b.addEventListener("click",function(){buildTap(b,idx);});
+        pool.appendChild(b);
+      })(order[k]);
+    }
+  }
+  function buildTap(btn,idx){
+    var c=HABITATS[bHab].c;
+    if(btn.disabled){return;}
+    if(idx===bStep){
+      btn.disabled=true;btn.style.display="none";
+      bStep++;
+      drawChain($("bChain"),c.slice(0,bStep),false);
+      var bs=$("bPool").getElementsByTagName("button");for(var k=0;k<bs.length;k++){bs[k].className="org";}
+      if(bStep===c.length){
+        bBuilt++;$("bScore").textContent="Chains built: "+bBuilt;
+        $("bFb").textContent="Well done! "+chainText(c)+(bMistakes===0?". Perfect, no mistakes!":". You did it with "+bMistakes+" mistake"+(bMistakes===1?"":"s")+".");
+        $("bFb").className="fb ok";$("bNext").style.display="";$("bNext").focus();
+      } else {
+        $("bFb").textContent=bStep===1?"Yes! "+c[0].n+" is the producer. What eats it?":"Yes! "+c[bStep-1].n+" eats "+the(c[bStep-2].n)+". What comes next?";
+        $("bFb").className="fb ok";
+      }
+    } else {
+      bMistakes++;btn.className="org no";
+      $("bFb").textContent=bStep===0?"Not quite. Start with the producer: the green plant that makes its own food.":"Not quite. Which animal eats "+the(c[bStep-1].n)+"?";
+      $("bFb").className="fb no";
+    }
+  }
+  $("bNext").addEventListener("click",newBuild);
+  newBuild();
+
+  /* ---------- quiz ---------- */
+  var FACTS=[
+    {q:"What does the arrow in a food chain mean?",a:"Is eaten by",o:["Eats","Lives next to","Is bigger than"]},
+    {q:"What does almost every food chain start with?",a:"A green plant",o:["A top predator","A big animal","A rock"]},
+    {q:"Where do green plants get the energy to make their food?",a:"Sunlight",o:["Soil","Rain","Animals"]},
+    {q:"What is a producer?",a:"A living thing that makes its own food",o:["An animal that hunts","An animal that is hunted","A living thing that eats plants"]},
+    {q:"What is a consumer?",a:"A living thing that eats other living things",o:["A plant that makes food","The Sun","Water in a pond"]},
+    {q:"What is a predator?",a:"An animal that hunts other animals",o:["An animal that is hunted","A plant","A baby animal"]},
+    {q:"What is prey?",a:"An animal that is hunted and eaten",o:["An animal that hunts","A green plant","The end of the chain"]},
+    {q:"Which way does the energy pass along a food chain?",a:"From the plant to the animals",o:["From the top predator to the plant","From the animals to the Sun","It does not move"]}
+  ];
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function allNames(){var a=[];for(var h=0;h<HABITATS.length;h++){for(var i=0;i<HABITATS[h].c.length;i++){a.push(HABITATS[h].c[i].n);}}return a;}
+  function fill(opts,ans,pool,n){
+    var have={};have[ans]=1;for(var i=0;i<opts.length;i++){have[opts[i]]=1;}
+    pool=shuffle(pool.slice(0));
+    for(var k=0;k<pool.length&&opts.length<n;k++){if(!have[pool[k]]){opts.push(pool[k]);have[pool[k]]=1;}}
+    return opts;
+  }
+  function others(c,except){var a=[];for(var i=0;i<c.length;i++){if(except.indexOf(i)<0){a.push(c[i].n);}}return a;}
+  /* animals higher up the chain eat it, so they are never its food; living things lower down never eat it */
+  function above(c,i){var a=[];for(var k=i+1;k<c.length;k++){a.push(c[k].n);}return a;}
+  function below(c,i){var a=[];for(var k=0;k<i;k++){a.push(c[k].n);}return a;}
+  /* top predators from other habitats: safe wrong answers that never eat or get eaten in this chain */
+  function otherTops(h){var a=[];for(var k=0;k<HABITATS.length;k++){if(k!==h){var c=HABITATS[k].c;a.push(c[c.length-1].n);}}return a;}
+  /* producers from other habitats: plants never eat anything, so they are safe wrong answers to "what eats ...?" */
+  function otherProducers(h){var a=[];for(var k=0;k<HABITATS.length;k++){if(k!==h){a.push(HABITATS[k].c[0].n);}}return a;}
+  function makeQuestion(){
+    var type=rnd(7), h=rnd(HABITATS.length), H=HABITATS[h], c=H.c, L=c.length, q, i;
+    if(type===0){
+      q={chain:chainText(c),text:"Which is the producer in this "+lc(H.h)+" food chain?",ans:c[0].n,opts:others(c,[0]),why:c[0].n+" is the producer. It makes its own food using sunlight."};
+    } else if(type===1){
+      q={chain:chainText(c),text:"Which is the top predator in this food chain?",ans:c[L-1].n,opts:others(c,[L-1]),pool:otherProducers(h),why:"The "+lc(c[L-1].n)+" is at the end of the chain. Nothing else in the chain eats it."};
+    } else if(type===2){
+      i=1+rnd(L-1);
+      q={chain:chainText(c),text:"In this chain, what does the "+lc(c[i].n)+" eat?",ans:c[i-1].n,opts:above(c,i),why:"The arrow goes from "+the(c[i-1].n)+" to "+the(c[i].n)+", so the "+lc(c[i].n)+" eats "+the(c[i-1].n)+"."};
+    } else if(type===3){
+      i=rnd(L-1);
+      q={chain:chainText(c),text:"In this chain, what eats the "+lc(c[i].n)+"?",ans:c[i+1].n,opts:below(c,i),pool:otherProducers(h),why:"The arrow goes from "+the(c[i].n)+" to "+the(c[i+1].n)+", so the "+lc(c[i+1].n)+" eats "+the(c[i].n)+"."};
+    } else if(type===4){
+      i=1+rnd(L-1);var parts=[];for(var k=0;k<L;k++){parts.push(k===i?"?":c[k].n);}
+      var same=[];for(var g=0;g<HABITATS.length;g++){if(g!==h&&HABITATS[g].c.length>i){same.push(HABITATS[g].c[i].n);}}
+      q={chain:parts.join(" → "),text:"Which living thing is missing from this "+lc(H.h)+" food chain?",ans:c[i].n,opts:[],why:"The full chain is "+chainText(c)+".",pool:same};
+    } else if(type===5){
+      i=1+rnd(L-2);
+      q={chain:c[i+1].n+" hunts and eats the "+lc(c[i].n)+".",text:"Which animal is the prey?",ans:c[i].n,opts:[c[i+1].n],why:"The "+lc(c[i].n)+" is hunted, so it is the prey. The "+lc(c[i+1].n)+" is the predator."};
+    } else {
+      var F=FACTS[rnd(FACTS.length)];
+      q={chain:"",text:F.q,ans:F.a,opts:F.o.slice(0),why:"The answer is: "+F.a+"."};
+    }
+    if(type!==5&&type!==6){
+      fill(q.opts,q.ans,q.pool||otherTops(h),3);
+      if(q.opts.length<3){fill(q.opts,q.ans,otherProducers(h),3);}
+    }
+    q.type=type;q.h=h;
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    $("qChain").textContent=cur.chain;$("qChain").style.display=cur.chain?"":"none";
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Top predator of food chains! ":qRight>=7?"Brilliant nature detective! ":qRight>=4?"Good work! ":"Keep exploring! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__food={otherTops:otherTops,otherProducers:otherProducers,HABITATS:HABITATS,FACTS:FACTS,makeQuestion:makeQuestion,role:role,allNames:allNames};
+})();
+</script>
+</body>
+</html>
