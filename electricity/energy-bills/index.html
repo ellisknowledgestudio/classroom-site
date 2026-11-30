@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power and Energy Bills: kWh and Cost Calculator for KS3 and GCSE | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive tool for electrical power, kilowatt-hours and energy costs. Compare what appliances cost to run, practise P = V × I and kWh calculations, and read an electricity bill. Ages 11-16.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/electricity/energy-bills/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/electricity/energy-bills/">
+<meta property="og:title" content="Power and Energy Bills: kWh and Cost Calculator">
+<meta property="og:description" content="Work out power, kilowatt-hours and running costs, compare appliances and read an electricity bill.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  /* Tabs */
+  .wi-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .wi-tab{font:800 16px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .wi-tab[aria-selected="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .wi-tab:focus-visible,.wi-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .wi-panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:20px;margin-top:14px}
+  .wi-panel[hidden]{display:none}
+  .wi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .wi-card{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px}
+  .wi-card h3{margin:0 0 4px;font-size:18px}
+  .wi-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .wi-emoji{font-size:30px;line-height:1}
+  .wi-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:6px}
+  .wi-tag.ren{background:#1d4a3a;color:#4CC38A}.wi-tag.non{background:#4a3a1d;color:#F4B942}
+  .wi-btn{font:800 16px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+  .wi-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .wi-btn[disabled]{opacity:.45;cursor:default}
+  .wi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .wi-status{font-weight:700;margin:10px 0 0;min-height:1.5em}
+  .wi-ok{color:#4CC38A}.wi-no{color:#FF6B6B}
+  /* Journey */
+  .wi-journey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+  .wi-step{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:8px 12px;text-align:center;opacity:.4;transition:opacity .3s,border-color .3s}
+  .wi-step.on{opacity:1;border-color:#F4B942}
+  .wi-step .wi-emoji{display:block}
+  .wi-arrow{color:#C7D2EE;font-weight:800}
+  .wi-explain{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:12px 14px;min-height:3em}
+  /* Sort + safety games */
+  .wi-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px}
+  .wi-item .wi-name{flex:1 1 140px;font-weight:700}
+  .wi-item.right{border-color:#4CC38A}.wi-item.wrong{border-color:#FF6B6B}
+  .wi-item .wi-fb{flex-basis:100%;font-size:14px;color:#C7D2EE;margin:0}
+  .wi-list{display:grid;gap:10px;margin-top:12px}
+  .wi-score{font:800 20px 'Baloo 2',sans-serif}
+  /* Quiz */
+  .wi-q{font-weight:700;font-size:18px;margin:6px 0 10px}
+  .wi-opts{display:grid;gap:8px}
+  .wi-opt{text-align:left;font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .wi-opt.right{border-color:#4CC38A;background:#1d4a3a}.wi-opt.wrong{border-color:#FF6B6B;background:#4a1d27}
+  .wi-opt[disabled]{cursor:default}
+  .wi-progress{color:#C7D2EE;font-size:14px}
+  .wi-facts{margin:14px 0 0;padding-left:20px;color:#C7D2EE}
+</style>
+<style>
+  .cb-chal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .cb-chal .wi-btn{font-size:15px;padding:6px 12px}
+  .cb-chal .wi-btn.done::after{content:" ✓"}
+  .cb-task{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+  .cb-hint{color:#C7D2EE;font-size:15px;margin:8px 0 0}
+  .cb-count{font:800 20px 'Baloo 2',sans-serif;min-width:1.5em;text-align:center}
+  .cb-ctrl{display:flex;align-items:center;gap:8px;background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:6px 10px}
+  .cb-ctrl span.lbl{font-weight:700;color:#C7D2EE}
+  .cb-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+  .cb-table th,.cb-table td{padding:6px 10px;border-bottom:1px solid #26356b;text-align:left}
+  .cb-table th{color:#F4B942;font-family:'Baloo 2',sans-serif}
+</style>
+<style>
+  [hidden]{display:none !important}
+  .eb-formula{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .eb-formula div{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:12px 14px}
+  .eb-formula b{display:block;font:800 22px 'Baloo 2',sans-serif;color:#F4B942}
+  .eb-formula p{margin:4px 0 0;color:#C7D2EE;font-size:14px}
+  .eb-work{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:10px 0}
+  .eb-work p{margin:2px 0}
+  .eb-price{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+  .eb-in{font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:10px;padding:6px 8px;width:90px}
+  .eb-in:focus{outline:3px solid #fff;outline-offset:1px}
+  .eb-in.ok{border-color:#4CC38A}.eb-in.bad{border-color:#FF6B6B}
+  .eb-tablewrap{overflow-x:auto}
+  .eb-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px;min-width:560px}
+  .eb-table th,.eb-table td{padding:6px 8px;border-bottom:1px solid #26356b;text-align:left}
+  .eb-table th{color:#F4B942;font-family:'Baloo 2',sans-serif}
+  .eb-table td.n,.eb-table th.n{text-align:right;white-space:nowrap}
+  .eb-table tr.off td{opacity:.45}
+  .eb-table tfoot td{font-weight:800;color:#F4B942;border-top:2px solid #F4B942}
+  .eb-table input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:6px}
+  .eb-table .eb-in{width:70px;padding:4px 6px}
+  .eb-chart{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:10px;margin-top:12px}
+  .eb-chart svg{width:100%;height:auto;display:block}
+  .eb-big{font:800 26px 'Baloo 2',sans-serif;color:#F4B942;margin:10px 0 0}
+  .eb-qcard{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px;margin-top:10px}
+  .eb-ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .eb-ans .eb-in{width:130px}
+  .eb-unit{font-weight:700;color:#C7D2EE}
+  .eb-bill{background:#F7F9FC;color:#0F1C3F;border-radius:12px;padding:16px 18px;max-width:560px;margin-top:10px;font-size:15px}
+  .eb-bill h3{color:#0F1C3F;margin:0 0 2px;font-size:20px}
+  .eb-bill .co{font-size:13px;color:#4a5578;margin:0 0 10px}
+  .eb-bill table{border-collapse:collapse;width:100%}
+  .eb-bill td{padding:5px 4px;border-bottom:1px solid #d8dcea}
+  .eb-bill td.n{text-align:right;font-weight:700}
+  .eb-bill .gap{color:#9aa3bf;font-style:italic}
+  .eb-steps{display:grid;gap:10px;margin-top:12px}
+  .eb-step{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px}
+  .eb-step.right{border-color:#4CC38A}.eb-step.wrong{border-color:#FF6B6B}
+  .eb-step label{font-weight:700;display:block;margin-bottom:6px}
+  .eb-step .wi-status{margin:6px 0 0;font-size:14px}
+</style>
+<link rel="stylesheet" href="/electricity/assets/electricity.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Power & Energy Bills",
+  "description": "Interactive tool to learn electrical power, kilowatt-hours and the cost of energy: compare appliance running costs, practise calculations and read an electricity bill.",
+  "url": "https://classroom.ellisknowledgestudio.com/electricity/energy-bills/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "11-16",
+  "educationalLevel": "KS3, GCSE",
+  "teaches": "Electrical power, kilowatt-hours and the cost of energy",
+  "keywords": "kilowatt hours calculator, energy cost calculator, electricity bill worksheet, power P = VI, KS3 energy costs, GCSE physics power and energy, appliance running costs",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "CollectionPage", "name": "Electricity & Electronics", "url": "https://classroom.ellisknowledgestudio.com/electricity/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a> › Power &amp; Energy Bills</nav>
+  <h1>Power &amp; Energy Bills</h1>
+  <p class="lead">Why does a kettle cost more to run than a phone charger? Learn about <strong>power</strong>, <strong>kilowatt-hours</strong> and <strong>energy costs</strong>, compare what your appliances cost, practise the calculations and read a real-style electricity bill. <span class="ek-ages">Ages 11-16.</span></p>
+
+  <div class="wi-tabs" role="tablist" aria-label="Power and Energy Bills sections">
+    <button class="wi-tab" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="true">1. Learn</button>
+    <button class="wi-tab" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1">2. Appliance Lab</button>
+    <button class="wi-tab" role="tab" id="t-calc" aria-controls="p-calc" aria-selected="false" tabindex="-1">3. Calculate</button>
+    <button class="wi-tab" role="tab" id="t-bill" aria-controls="p-bill" aria-selected="false" tabindex="-1">4. Read the Bill</button>
+    <button class="wi-tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">5. Quiz</button>
+  </div>
+
+  <!-- 1. LEARN -->
+  <section class="wi-panel" role="tabpanel" id="p-learn" aria-labelledby="t-learn">
+    <h2>Power, energy and cost</h2>
+    <p><strong>Power</strong> is how fast an appliance transfers energy. It is measured in <strong>watts (W)</strong>. 1 kilowatt (kW) = 1000 W. A kettle is about 3000 W (3 kW); an LED bulb is about 10 W.</p>
+    <div class="eb-formula">
+      <div><b>P = V × I</b><p>Power (W) = potential difference (V) × current (A)</p></div>
+      <div><b>E = P × t</b><p>Energy (kWh) = power (kW) × time (hours)<br>or energy (J) = power (W) × time (s)</p></div>
+      <div><b>Cost = E × price</b><p>Cost (p) = energy (kWh) × price per kWh (p)</p></div>
+    </div>
+    <h3 style="margin-top:16px">What is a kilowatt-hour?</h3>
+    <p>A <strong>kilowatt-hour (kWh)</strong> is the energy a 1 kW appliance uses in 1 hour. Energy companies call it a <strong>unit</strong>. 1 kWh = 3,600,000 J, which is why bills use kWh instead of joules.</p>
+    <h3 style="margin-top:16px">Worked example</h3>
+    <div class="eb-work">
+      <p><strong>A 2000 W heater is on for 3 hours. Electricity costs 25p per kWh. How much does it cost?</strong></p>
+      <p>1. Change watts to kilowatts: 2000 W ÷ 1000 = 2 kW</p>
+      <p>2. Energy: E = P × t = 2 kW × 3 h = 6 kWh</p>
+      <p>3. Cost: 6 kWh × 25p = 150p = <strong>£1.50</strong></p>
+    </div>
+    <div class="eb-work">
+      <p><strong>Watch the time units.</strong> A 1500 W microwave on for 20 minutes: 1.5 kW × (20 ÷ 60) h = 1.5 × 0.333 = <strong>0.5 kWh</strong>.</p>
+    </div>
+    <ul class="wi-facts">
+      <li>Appliances that <strong>heat</strong> things (kettles, heaters, ovens, showers) have the highest power.</li>
+      <li>A low-power appliance can still cost a lot if it is on all day, like a fridge.</li>
+      <li>An LED bulb gives the same light as an old 60 W bulb but uses about 10 W, because far less energy is wasted as heat.</li>
+      <li>UK mains electricity is 230 V.</li>
+    </ul>
+  </section>
+
+  <!-- 2. LAB -->
+  <section class="wi-panel" role="tabpanel" id="p-lab" aria-labelledby="t-lab" hidden>
+    <h2>Appliance Lab</h2>
+    <p>Tick the appliances in your home and set how long each is used <strong>per day</strong>. The table works out the energy and the cost.</p>
+    <div class="eb-price">
+      <label for="price"><strong>Price per kWh:</strong></label>
+      <input class="eb-in" id="price" type="number" min="1" max="100" step="0.1" value="25"><span class="eb-unit">p</span>
+      <span class="cb-hint" style="margin:0">Use the price on your own bill if you have one. Prices change over time.</span>
+    </div>
+    <div class="eb-tablewrap">
+      <table class="eb-table" aria-label="Appliance running costs">
+        <thead><tr><th>Appliance</th><th class="n">Power</th><th>Minutes a day</th><th class="n">kWh a day</th><th class="n">Cost a day</th><th class="n">Cost a year</th></tr></thead>
+        <tbody id="labBody"></tbody>
+        <tfoot><tr><td colspan="3">Total (ticked)</td><td class="n" id="totKwh"></td><td class="n" id="totDay"></td><td class="n" id="totYear"></td></tr></tfoot>
+      </table>
+    </div>
+    <p class="eb-big" id="labSummary" aria-live="polite"></p>
+    <div class="eb-chart" id="labChart"></div>
+    <h3 style="margin-top:14px">Things to try</h3>
+    <ul class="wi-facts">
+      <li>Which appliance costs the most per year? Is it the one with the highest power?</li>
+      <li>Swap the old 60 W bulb for an LED bulb. How much would a year save?</li>
+      <li>What happens to the yearly cost if you halve the time on the electric heater?</li>
+    </ul>
+  </section>
+
+  <!-- 3. CALCULATE -->
+  <section class="wi-panel" role="tabpanel" id="p-calc" aria-labelledby="t-calc" hidden>
+    <h2>Calculate</h2>
+    <div class="cb-chal" role="group" aria-label="Question type">
+      <button class="wi-btn" type="button" data-kind="mix" aria-pressed="true">Mixed</button>
+      <button class="wi-btn ghost" type="button" data-kind="power" aria-pressed="false">Power (P = V × I)</button>
+      <button class="wi-btn ghost" type="button" data-kind="energy" aria-pressed="false">Energy (kWh and J)</button>
+      <button class="wi-btn ghost" type="button" data-kind="cost" aria-pressed="false">Cost</button>
+    </div>
+    <div class="eb-qcard">
+      <p class="wi-progress" id="cProgress"></p>
+      <p class="wi-q" id="cQ"></p>
+      <div class="eb-ans">
+        <label for="cIn" class="eb-unit">Answer:</label>
+        <input class="eb-in" id="cIn" type="text" inputmode="decimal" autocomplete="off">
+        <span class="eb-unit" id="cUnit"></span>
+        <button class="wi-btn" id="cCheck" type="button">Check</button>
+        <button class="wi-btn ghost" id="cShow" type="button">Show me</button>
+      </div>
+      <p class="wi-status" id="cFb" role="status" aria-live="polite"></p>
+      <div class="eb-work" id="cWork" hidden></div>
+      <div class="wi-row"><button class="wi-btn" id="cNext" type="button">New question →</button><span class="wi-score" id="cScore"></span></div>
+    </div>
+  </section>
+
+  <!-- 4. BILL -->
+  <section class="wi-panel" role="tabpanel" id="p-bill" aria-labelledby="t-bill" hidden>
+    <h2>Read the bill</h2>
+    <p>Fill in the missing numbers on this electricity bill. Give money answers in pounds, to 2 decimal places.</p>
+    <div class="eb-bill" id="bill"></div>
+    <div class="eb-steps" id="bSteps"></div>
+    <div class="wi-row"><button class="wi-btn" id="bCheck" type="button">Check my answers</button><button class="wi-btn ghost" id="bShow" type="button">Show answers</button><button class="wi-btn ghost" id="bNew" type="button">New bill</button></div>
+    <p class="wi-status" id="bFb" role="status" aria-live="polite"></p>
+    <p class="cb-hint"><strong>Standing charge:</strong> a fixed amount you pay every day for being connected, however much electricity you use. The prices on this bill include VAT.</p>
+  </section>
+
+  <!-- 5. QUIZ -->
+  <section class="wi-panel" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
+    <h2>Quiz</h2>
+    <p class="wi-progress" id="qProgress"></p>
+    <div id="qBox">
+      <p class="wi-q" id="qText"></p>
+      <div class="wi-opts" id="qOpts"></div>
+      <p class="wi-status" id="qFeedback" role="status" aria-live="polite"></p>
+      <div class="wi-row"><button class="wi-btn" id="qNext" type="button" hidden>Next question →</button></div>
+    </div>
+    <div id="qDone" hidden>
+      <p class="wi-score" id="qScore"></p>
+      <div class="wi-row"><button class="wi-btn" id="qAgain" type="button">Try again</button></div>
+    </div>
+  </section>
+
+  <aside class="ek-safety" role="note" aria-label="Electrical safety">
+    <span class="ek-safety-icon" aria-hidden="true">⚠</span>
+    <p style="margin:0"><strong>Stay safe.</strong> Mains electricity can kill. Read power ratings from labels or manuals, never by opening an appliance.</p>
+  </aside>
+
+  <section class="ek-also" aria-labelledby="ekNext">
+    <h2 id="ekNext">Try this next</h2>
+    <div class="ek-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px">
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 11-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/ohms-law/">Ohm's Law Lab</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Measure current and potential difference, and use V = I × R.</p>
+      </article>
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 7-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/">All Electricity &amp; Electronics tools</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Circuits, symbols, resistors, motors and the National Grid.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="ek-shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function r(x, dp) { var f = Math.pow(10, dp); return Math.round(x * f) / f; }
+  function num(x) { return String(r(x, 4)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pounds(p) { return '£' + (Math.round(p) / 100).toFixed(2); }
+  function money(p) { if (p >= 100) { return pounds(p); } if (p < 0.1 && p > 0) { return 'under 0.1p'; } return r(p, 1) + 'p'; }
+  function watts(w) { return w >= 1000 ? r(w / 1000, 2) + ' kW' : w + ' W'; }
+  function parseNum(s) { s = String(s).replace(/[£,\s]/g, '').replace(/p$/i, ''); if (s === '' || isNaN(Number(s))) { return null; } return Number(s); }
+  function withUnit(v, u) { return num(v) + (u === 'p' ? 'p' : ' ' + u); }
+  function close(v, ans) { return v !== null && Math.abs(v - ans) <= Math.max(Math.abs(ans) * 0.01, 0.005); }
+
+  /* ---------------- Tabs ---------------- */
+  var tabs = [].slice.call(document.querySelectorAll('.wi-tab'));
+  function showTab(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) { tab.focus(); }
+    track('tool_tab', { tool: 'energy-bills', tab: tab.id });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
+      if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+      if (e.key === 'Home') { j = 0; }
+      if (e.key === 'End') { j = tabs.length - 1; }
+      if (j !== null) { e.preventDefault(); showTab(tabs[j], true); }
+    });
+  });
+
+  /* ---------------- 2. Appliance Lab ---------------- */
+  var APPS = [
+    { id: 'kettle', n: 'Kettle', w: 3000, min: 15, on: true },
+    { id: 'shower', n: 'Electric shower', w: 9000, min: 10, on: false },
+    { id: 'heater', n: 'Electric heater', w: 2000, min: 120, on: false },
+    { id: 'oven', n: 'Electric oven', w: 2500, min: 45, on: false },
+    { id: 'washer', n: 'Washing machine', w: 2000, min: 40, on: false },
+    { id: 'hair', n: 'Hairdryer', w: 2000, min: 10, on: false },
+    { id: 'micro', n: 'Microwave', w: 1000, min: 10, on: false },
+    { id: 'fridge', n: 'Fridge-freezer (average)', w: 40, min: 1440, on: true },
+    { id: 'tv', n: 'TV', w: 100, min: 240, on: true },
+    { id: 'console', n: 'Games console', w: 150, min: 120, on: true },
+    { id: 'laptop', n: 'Laptop', w: 50, min: 180, on: false },
+    { id: 'router', n: 'Wi-Fi router', w: 10, min: 1440, on: false },
+    { id: 'led', n: 'LED bulb', w: 10, min: 300, on: true },
+    { id: 'old', n: 'Old 60 W filament bulb', w: 60, min: 300, on: false },
+    { id: 'phone', n: 'Phone charger', w: 5, min: 120, on: true }
+  ];
+  function price() { var p = parseNum($('price').value); return p && p > 0 ? p : 25; }
+  function rowCalc(a, p) { var kwh = a.w / 1000 * a.min / 60, day = kwh * p; return { kwh: kwh, day: day, year: day * 365 }; }
+  function drawLab() {
+    var body = $('labBody'); body.innerHTML = '';
+    APPS.forEach(function (a) {
+      var tr = el('tr'); tr.id = 'row-' + a.id;
+      var td = el('td'), cb = el('input'); cb.type = 'checkbox'; cb.id = 'cb-' + a.id; cb.checked = a.on;
+      var lab = el('label', '', a.n); lab.htmlFor = cb.id;
+      cb.addEventListener('change', function () { a.on = cb.checked; updateLab(); });
+      td.appendChild(cb); td.appendChild(lab); tr.appendChild(td);
+      tr.appendChild(el('td', 'n', watts(a.w)));
+      var tm = el('td'), inp = el('input', 'eb-in'); inp.type = 'number'; inp.min = '0'; inp.max = '1440'; inp.step = '5'; inp.value = a.min; inp.id = 'min-' + a.id;
+      inp.setAttribute('aria-label', 'Minutes a day for ' + a.n);
+      inp.addEventListener('input', function () { var v = parseNum(inp.value); a.min = v === null ? 0 : Math.max(0, Math.min(1440, v)); updateLab(); });
+      tm.appendChild(inp); tr.appendChild(tm);
+      tr.appendChild(el('td', 'n')); tr.appendChild(el('td', 'n')); tr.appendChild(el('td', 'n'));
+      body.appendChild(tr);
+    });
+    updateLab();
+  }
+  function updateLab() {
+    var p = price(), tk = 0, td = 0, rows = [];
+    APPS.forEach(function (a) {
+      var c = rowCalc(a, p), tr = $('row-' + a.id), cells = tr.children;
+      tr.className = a.on ? '' : 'off';
+      cells[3].textContent = r(c.kwh, 3); cells[4].textContent = money(c.day); cells[5].textContent = pounds(c.year);
+      if (a.on) { tk += c.kwh; td += c.day; rows.push({ n: a.n, y: c.year }); }
+    });
+    $('totKwh').textContent = r(tk, 2); $('totDay').textContent = money(td); $('totYear').textContent = pounds(td * 365);
+    $('labSummary').textContent = rows.length ? 'Ticked appliances: ' + r(tk, 2) + ' kWh a day, about ' + pounds(td * 365) + ' a year.' : 'Tick some appliances to see the cost.';
+    rows.sort(function (x, y) { return y.y - x.y; });
+    $('labChart').innerHTML = chartSVG(rows);
+    return { kwh: tk, day: td, year: td * 365 };
+  }
+  function chartSVG(rows) {
+    if (!rows.length) { return ''; }
+    var W = 640, row = 30, H = 34 + rows.length * row, max = rows[0].y || 1, s = '';
+    s += '<text x="10" y="20" font-size="15" font-weight="800" fill="#F4B942" font-family="Baloo 2,sans-serif">Cost a year</text>';
+    rows.forEach(function (d, i) {
+      var y = 30 + i * row, len = Math.max(2, d.y / max * 330);
+      s += '<text x="200" y="' + (y + 19) + '" font-size="14" fill="#F7F9FC" text-anchor="end" font-family="Nunito Sans,sans-serif">' + d.n + '</text>';
+      s += '<rect x="210" y="' + (y + 4) + '" width="' + len + '" height="20" rx="4" fill="#F4B942"/>';
+      s += '<text x="' + (216 + len) + '" y="' + (y + 19) + '" font-size="14" font-weight="700" fill="#C7D2EE" font-family="Nunito Sans,sans-serif">' + pounds(d.y) + '</text>';
+    });
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bar chart of the yearly cost of each ticked appliance">' + s + '</svg>';
+  }
+  $('price').addEventListener('input', updateLab);
+  drawLab();
+
+  /* ---------------- 3. Calculate ---------------- */
+  var GEN = {
+    power: [
+      function () { var I = pick([2, 3, 4, 5, 6, 8, 10, 13]), n = pick(['toaster', 'iron', 'heater', 'hairdryer', 'vacuum cleaner']), P = 230 * I;
+        return { q: 'A ' + n + ' runs on 230 V mains and the current is ' + I + ' A. What is its power?', ans: P, unit: 'W', work: ['P = V × I', 'P = 230 V × ' + I + ' A', 'P = ' + num(P) + ' W'] }; },
+      function () { var k = pick([2, 3, 4, 5, 6, 8, 10, 12]), P = 230 * k, n = pick(['kettle', 'heater', 'toaster', 'microwave']);
+        return { q: 'A ' + num(P) + ' W ' + n + ' is plugged into 230 V mains. What current does it draw?', ans: k, unit: 'A', work: ['I = P ÷ V', 'I = ' + num(P) + ' W ÷ 230 V', 'I = ' + k + ' A'] }; },
+      function () { var V = pick([3, 6, 9, 12]), I = pick([0.5, 1.5, 2, 3, 4]), P = r(V * I, 3);
+        return { q: 'A ' + V + ' V battery pushes a current of ' + I + ' A through a motor. What is the power of the motor?', ans: P, unit: 'W', work: ['P = V × I', 'P = ' + V + ' V × ' + I + ' A', 'P = ' + P + ' W'] }; }
+    ],
+    energy: [
+      function () { var P = pick([500, 1000, 1500, 2000, 2500, 3000]), h = pick([0.5, 1, 2, 3, 4]), E = r(P / 1000 * h, 4);
+        return { q: 'A ' + num(P) + ' W heater is on for ' + h + ' hour' + (h === 1 ? '' : 's') + '. How many kilowatt-hours does it use?', ans: E, unit: 'kWh', work: [num(P) + ' W = ' + P / 1000 + ' kW', 'E = P × t = ' + P / 1000 + ' kW × ' + h + ' h', 'E = ' + E + ' kWh'] }; },
+      function () { var opts = [[1500, 20], [3000, 10], [2400, 15], [1200, 30], [600, 30], [1800, 40], [3000, 6], [1000, 45]], o = pick(opts), P = o[0], m = o[1], E = r(P / 1000 * m / 60, 4);
+        return { q: 'A ' + num(P) + ' W appliance is used for ' + m + ' minutes. How much energy does it transfer in kWh?', ans: E, unit: 'kWh', work: [num(P) + ' W = ' + P / 1000 + ' kW and ' + m + ' min = ' + m + ' ÷ 60 = ' + r(m / 60, 4) + ' h', 'E = ' + P / 1000 + ' × ' + r(m / 60, 4), 'E = ' + E + ' kWh'] }; },
+      function () { var P = pick([5, 10, 40, 60, 100, 1000, 2000]), m = pick([1, 2, 5, 10]), E = P * m * 60;
+        return { q: 'A ' + num(P) + ' W device is on for ' + m + ' minute' + (m === 1 ? '' : 's') + '. How much energy does it transfer in joules?', ans: E, unit: 'J', work: [m + ' min = ' + m * 60 + ' s', 'E = P × t = ' + num(P) + ' W × ' + m * 60 + ' s', 'E = ' + num(E) + ' J'] }; },
+      function () { var kW = pick([0.5, 1, 1.5, 2, 3]), h = pick([2, 3, 4, 5]), E = r(kW * h, 3);
+        return { q: 'A heater used ' + E + ' kWh in ' + h + ' hours. What is its power in kW?', ans: kW, unit: 'kW', work: ['P = E ÷ t', 'P = ' + E + ' kWh ÷ ' + h + ' h', 'P = ' + kW + ' kW'] }; }
+    ],
+    cost: [
+      function () { var E = pick([2, 3, 4, 5, 6, 8, 10, 12]), p = pick([20, 24, 25, 28, 30]), c = E * p;
+        return { q: 'A family uses ' + E + ' kWh of electricity. It costs ' + p + 'p per kWh. What is the cost in pence?', ans: c, unit: 'p', work: ['Cost = energy × price', 'Cost = ' + E + ' kWh × ' + p + 'p', 'Cost = ' + c + 'p' + (c >= 100 ? ' = ' + pounds(c) : '')] }; },
+      function () { var o = pick([[100, 5, 30], [60, 10, 25], [2000, 3, 25], [3000, 0.5, 28], [150, 4, 25], [10, 20, 30], [1500, 2, 24]]), P = o[0], h = o[1], p = o[2], E = r(P / 1000 * h, 4), c = r(E * p, 4);
+        return { q: 'A ' + num(P) + ' W appliance is used for ' + h + ' hour' + (h === 1 ? '' : 's') + '. Electricity costs ' + p + 'p per kWh. What does it cost in pence?', ans: c, unit: 'p', work: ['Energy: ' + P / 1000 + ' kW × ' + h + ' h = ' + E + ' kWh', 'Cost: ' + E + ' kWh × ' + p + 'p', 'Cost = ' + c + 'p'] }; },
+      function () { var kW = pick([0.5, 1, 2, 2.5]), p = pick([20, 25]), E = 100 / p, h = r(E / kW, 4);
+        return { q: 'Electricity costs ' + p + 'p per kWh. How many hours can a ' + kW + ' kW heater run for £1?', ans: h, unit: 'hours', work: ['£1 = 100p buys 100 ÷ ' + p + ' = ' + E + ' kWh', 't = E ÷ P = ' + E + ' kWh ÷ ' + kW + ' kW', 't = ' + h + ' hours'] }; },
+      function () { var o = pick([[3000, 10, 25], [2000, 30, 24], [9000, 10, 30], [1000, 6, 25], [2400, 15, 25]]), P = o[0], m = o[1], p = o[2], E = r(P / 1000 * m / 60, 4), c = r(E * p, 4);
+        return { q: 'A ' + num(P) + ' W appliance is used for ' + m + ' minutes. Electricity costs ' + p + 'p per kWh. What does it cost in pence?', ans: c, unit: 'p', work: ['Energy: ' + P / 1000 + ' kW × (' + m + ' ÷ 60) h = ' + E + ' kWh', 'Cost: ' + E + ' kWh × ' + p + 'p', 'Cost = ' + c + 'p'] }; }
+    ]
+  };
+  var cKind = 'mix', cq, cDone = 0, cRight = 0, cAnswered = false;
+  function makeCalc(kind) { var k = kind === 'mix' ? pick(['power', 'energy', 'energy', 'cost', 'cost']) : kind; var q = pick(GEN[k])(); q.kind = k; return q; }
+  function nextCalc() {
+    cq = makeCalc(cKind); cAnswered = false;
+    $('cProgress').textContent = 'Question ' + (cDone + 1); $('cQ').textContent = cq.q; $('cUnit').textContent = cq.unit;
+    $('cIn').value = ''; $('cIn').className = 'eb-in'; $('cFb').textContent = ''; $('cFb').className = 'wi-status'; $('cWork').hidden = true;
+    return cq;
+  }
+  function showWork() { $('cWork').innerHTML = cq.work.map(function (w) { return '<p>' + w + '</p>'; }).join(''); $('cWork').hidden = false; }
+  function checkCalc() {
+    var v = parseNum($('cIn').value);
+    if (v === null) { $('cFb').textContent = 'Type a number first.'; $('cFb').className = 'wi-status wi-no'; return null; }
+    var ok = close(v, cq.ans);
+    if (!cAnswered) { cAnswered = true; cDone++; if (ok) { cRight++; } $('cScore').textContent = cRight + ' right out of ' + cDone; }
+    $('cIn').className = 'eb-in ' + (ok ? 'ok' : 'bad');
+    $('cFb').textContent = ok ? '✓ Correct! ' + withUnit(cq.ans, cq.unit) : '✗ Not quite. Check your working, or press Show me.';
+    $('cFb').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+    if (ok) { showWork(); }
+    return ok;
+  }
+  $('cCheck').addEventListener('click', checkCalc);
+  $('cIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { checkCalc(); } });
+  $('cShow').addEventListener('click', function () { if (!cAnswered) { cAnswered = true; cDone++; $('cScore').textContent = cRight + ' right out of ' + cDone; } $('cFb').textContent = 'The answer is ' + withUnit(cq.ans, cq.unit) + '.'; $('cFb').className = 'wi-status'; showWork(); });
+  $('cNext').addEventListener('click', nextCalc);
+  [].slice.call(document.querySelectorAll('[data-kind]')).forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      cKind = b.getAttribute('data-kind');
+      all.forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('ghost', !on); });
+      nextCalc();
+    });
+  });
+
+  /* ---------------- 4. Read the Bill ---------------- */
+  var bq;
+  function makeBill() {
+    var days = pick([30, 31, 92]), perDay = 6 + rnd(7), used = days * perDay + rnd(9) - 4, prev = 10000 + rnd(50000), cur = prev + used;
+    var rate = pick([24.5, 25, 26, 27.5, 28]), stand = pick([45, 50, 52, 55, 60]);
+    if (rate % 1 !== 0 && used % 2 === 1) { used += 1; cur += 1; }
+    var energy = r(used * rate / 100, 2), standing = r(days * stand / 100, 2), total = r(energy + standing, 2);
+    var period = days === 92 ? '1 October to 31 December' : days === 31 ? '1 to 31 ' + pick(['January', 'March', 'May', 'July', 'October']) : '1 to 30 ' + pick(['April', 'June', 'September', 'November']);
+    return { days: days, prev: prev, cur: cur, used: used, rate: rate, stand: stand, energy: energy, standing: standing, total: total, period: period };
+  }
+  var STEPS = [
+    { k: 'used', label: 'A. Units used (kWh) = current reading − previous reading', unit: 'kWh', why: function (b) { return num(b.cur) + ' − ' + num(b.prev) + ' = ' + num(b.used) + ' kWh'; } },
+    { k: 'energy', label: 'B. Cost of the electricity used (£)', unit: '£', why: function (b) { return num(b.used) + ' kWh × ' + b.rate + 'p = ' + num(r(b.used * b.rate, 2)) + 'p = £' + b.energy.toFixed(2); } },
+    { k: 'standing', label: 'C. Standing charge for the period (£)', unit: '£', why: function (b) { return b.days + ' days × ' + b.stand + 'p = ' + num(b.days * b.stand) + 'p = £' + b.standing.toFixed(2); } },
+    { k: 'total', label: 'D. Total to pay (£) = B + C', unit: '£', why: function (b) { return '£' + b.energy.toFixed(2) + ' + £' + b.standing.toFixed(2) + ' = £' + b.total.toFixed(2); } }
+  ];
+  function drawBill() {
+    var b = bq;
+    $('bill').innerHTML = '<h3>Brightside Energy</h3><p class="co">Electricity bill · ' + b.period + ' (' + b.days + ' days)</p>' +
+      '<table><tr><td>Previous meter reading</td><td class="n">' + num(b.prev) + '</td></tr>' +
+      '<tr><td>Current meter reading</td><td class="n">' + num(b.cur) + '</td></tr>' +
+      '<tr><td>Units used</td><td class="n gap">A</td></tr>' +
+      '<tr><td>Price per unit (kWh)</td><td class="n">' + b.rate + 'p</td></tr>' +
+      '<tr><td>Electricity cost</td><td class="n gap">B</td></tr>' +
+      '<tr><td>Standing charge: ' + b.stand + 'p per day</td><td class="n gap">C</td></tr>' +
+      '<tr><td><strong>Total to pay</strong></td><td class="n gap">D</td></tr></table>';
+    var box = $('bSteps'); box.innerHTML = '';
+    STEPS.forEach(function (s) {
+      var d = el('div', 'eb-step'); d.id = 'st-' + s.k;
+      var id = 'bin-' + s.k, lab = el('label', '', s.label); lab.htmlFor = id;
+      var row = el('div', 'eb-ans'); row.style.marginTop = '0';
+      if (s.unit === '£') { row.appendChild(el('span', 'eb-unit', '£')); }
+      var inp = el('input', 'eb-in'); inp.id = id; inp.type = 'text'; inp.setAttribute('inputmode', 'decimal'); inp.autocomplete = 'off';
+      row.appendChild(inp); if (s.unit !== '£') { row.appendChild(el('span', 'eb-unit', s.unit)); }
+      d.appendChild(lab); d.appendChild(row); d.appendChild(el('p', 'wi-status'));
+      box.appendChild(d);
+    });
+    $('bFb').textContent = '';
+  }
+  function billOk(k, v) { var a = bq[k]; return v !== null && (k === 'used' ? v === a : Math.abs(v - a) <= 0.011); }
+  function checkBill(reveal) {
+    var right = 0;
+    STEPS.forEach(function (s) {
+      var d = $('st-' + s.k), inp = $('bin-' + s.k), fb = d.querySelector('.wi-status'), v = parseNum(inp.value), ok = billOk(s.k, v);
+      if (reveal) { inp.value = s.k === 'used' ? bq.used : bq[s.k].toFixed(2); ok = true; }
+      if (ok) { right++; }
+      d.className = 'eb-step ' + (ok ? 'right' : 'wrong');
+      fb.textContent = ok ? '✓ ' + s.why(bq) : (v === null ? 'Fill this one in.' : '✗ Not quite. Try again.');
+      fb.className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+    });
+    $('bFb').textContent = reveal ? 'Here are the answers with the working.' : right === 4 ? 'All four correct. You can read an electricity bill!' : right + ' out of 4 correct.';
+    $('bFb').className = 'wi-status ' + (reveal ? '' : right === 4 ? 'wi-ok' : 'wi-no');
+    if (!reveal) { track('bill_check', { tool: 'energy-bills', right: right }); }
+    return right;
+  }
+  $('bCheck').addEventListener('click', function () { checkBill(false); });
+  $('bShow').addEventListener('click', function () { checkBill(true); });
+  $('bNew').addEventListener('click', function () { bq = makeBill(); drawBill(); });
+  bq = makeBill(); drawBill();
+
+  /* ---------------- 5. Quiz (first option is the answer) ---------------- */
+  var BANK = [
+    ['What is the unit of power?', ['Watt (W)', 'Volt (V)', 'Amp (A)', 'Kilowatt-hour (kWh)'], 'Power is measured in watts. 1 W = 1 joule every second.'],
+    ['How many watts are in 1 kilowatt?', ['1000', '100', '10', '1,000,000'], 'Kilo means 1000, so 1 kW = 1000 W.'],
+    ['Which equation links power, potential difference and current?', ['P = V × I', 'P = V ÷ I', 'P = I ÷ V', 'P = V + I'], 'Power = potential difference × current.'],
+    ['What is a kilowatt-hour?', ['The energy a 1 kW appliance uses in 1 hour', 'The power of a 1 kW appliance', 'The time an appliance is on', 'The current in a 1 kW appliance'], 'A kilowatt-hour is an amount of energy, also called a unit on a bill.'],
+    ['A 2 kW heater is on for 3 hours. How much energy does it use?', ['6 kWh', '1.5 kWh', '5 kWh', '6000 kWh'], 'E = P × t = 2 kW × 3 h = 6 kWh.'],
+    ['6 kWh of electricity at 25p per kWh costs:', ['£1.50', '£6.25', '£0.15', '£15.00'], '6 × 25p = 150p = £1.50.'],
+    ['Which uses the most energy in 1 hour?', ['A 3 kW kettle', 'A 100 W TV', 'A 10 W LED bulb', 'A 5 W phone charger'], 'The kettle has the highest power, so it transfers the most energy each hour.'],
+    ['Why is an LED bulb cheaper to run than an old filament bulb?', ['It needs less power for the same light', 'It gives out more heat', 'It uses a higher voltage', 'It is switched on for less time'], 'Filament bulbs waste most of their energy as heat; LEDs waste much less.'],
+    ['What is a standing charge on an electricity bill?', ['A fixed daily amount you pay however much you use', 'The price of each kWh', 'A fine for using too much', 'The cost of the meter reading'], 'You pay the standing charge every day just for being connected.'],
+    ['Meter readings go from 12,340 to 12,590. How many units were used?', ['250 kWh', '24,930 kWh', '350 kWh', '25 kWh'], '12,590 − 12,340 = 250 kWh.'],
+    ['A 2300 W kettle is used on 230 V mains. What current does it draw?', ['10 A', '0.1 A', '2070 A', '529,000 A'], 'I = P ÷ V = 2300 ÷ 230 = 10 A.'],
+    ['How many joules are in 1 kWh?', ['3,600,000 J', '1000 J', '3600 J', '60,000 J'], '1000 W × 3600 s = 3,600,000 J.'],
+    ['What is the mains voltage in the UK?', ['230 V', '12 V', '110 V', '1000 V'], 'UK mains is about 230 V.'],
+    ['A 2 kW appliance runs for 30 minutes. How much energy does it use?', ['1 kWh', '60 kWh', '4 kWh', '2 kWh'], '30 minutes is 0.5 h, so 2 kW × 0.5 h = 1 kWh.'],
+    ['Which change would lower an electricity bill the most?', ['Using an electric heater for one hour less each day', 'Unplugging a phone charger at night', 'Turning off one LED bulb for ten minutes', 'Charging a laptop less often'], 'High-power heating appliances use the most energy, so cutting their time saves the most.']
+  ];
+  var QN = 10, quiz, qi, qRight;
+  function startQuiz() { quiz = shuffle(BANK).slice(0, QN); qi = 0; qRight = 0; $('qDone').hidden = true; $('qBox').hidden = false; showQ(); }
+  function showQ() {
+    var q = quiz[qi];
+    $('qProgress').textContent = 'Question ' + (qi + 1) + ' of ' + QN; $('qText').textContent = q[0];
+    $('qFeedback').textContent = ''; $('qFeedback').className = 'wi-status'; $('qNext').hidden = true;
+    var box = $('qOpts'); box.innerHTML = '';
+    var btns = shuffle(q[1]).map(function (o) {
+      var b = el('button', 'wi-opt', o); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = o === q[1][0]; if (ok) { qRight++; }
+        btns.forEach(function (x) { x.disabled = true; if (x.textContent === q[1][0]) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('qFeedback').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + q[2]; $('qFeedback').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        $('qNext').textContent = qi === QN - 1 ? 'See my score →' : 'Next question →'; $('qNext').hidden = false; $('qNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('qNext').addEventListener('click', function () {
+    qi++;
+    if (qi < QN) { showQ(); return; }
+    $('qBox').hidden = true; $('qDone').hidden = false; $('qProgress').textContent = '';
+    $('qScore').textContent = 'You scored ' + qRight + ' out of ' + QN + '. ' + (qRight === QN ? 'Energy expert!' : qRight >= 7 ? 'Great work!' : 'Have another look at the Learn page and try again.');
+    track('quiz_complete', { tool: 'energy-bills', score: qRight, total: QN });
+  });
+  $('qAgain').addEventListener('click', startQuiz);
+
+  nextCalc(); startQuiz();
+  window.__eb = { APPS: APPS, updateLab: updateLab, rowCalc: rowCalc, makeCalc: makeCalc, GEN: GEN, calcCur: function () { return cq; }, checkCalc: checkCalc, nextCalc: nextCalc,
+    makeBill: makeBill, billCur: function () { return bq; }, checkBill: checkBill, newBill: function () { bq = makeBill(); drawBill(); return bq; }, BANK: BANK, showTab: showTab, quizCur: function () { return quiz[qi]; } };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+</body>
+</html>
