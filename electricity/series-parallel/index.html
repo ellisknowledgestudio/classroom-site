@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series vs Parallel Circuits: Interactive KS3 Electricity for Ages 11-14 | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive series and parallel circuits tool for KS3: compare bulb brightness side by side, break a bulb, measure current and potential difference with ammeters and voltmeters, build circuits and take the quiz. Ages 11-14.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/electricity/series-parallel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/electricity/series-parallel/">
+<meta property="og:title" content="Series vs Parallel Circuits: Interactive KS3 Electricity">
+<meta property="og:description" content="Compare series and parallel circuits, measure current and potential difference, build circuits and take the quiz.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  /* Tabs */
+  .wi-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .wi-tab{font:800 16px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .wi-tab[aria-selected="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .wi-tab:focus-visible,.wi-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .wi-panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:20px;margin-top:14px}
+  .wi-panel[hidden]{display:none}
+  .wi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .wi-card{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px}
+  .wi-card h3{margin:0 0 4px;font-size:18px}
+  .wi-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .wi-emoji{font-size:30px;line-height:1}
+  .wi-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:6px}
+  .wi-tag.ren{background:#1d4a3a;color:#4CC38A}.wi-tag.non{background:#4a3a1d;color:#F4B942}
+  .wi-btn{font:800 16px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+  .wi-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .wi-btn[disabled]{opacity:.45;cursor:default}
+  .wi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .wi-status{font-weight:700;margin:10px 0 0;min-height:1.5em}
+  .wi-ok{color:#4CC38A}.wi-no{color:#FF6B6B}
+  /* Journey */
+  .wi-journey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+  .wi-step{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:8px 12px;text-align:center;opacity:.4;transition:opacity .3s,border-color .3s}
+  .wi-step.on{opacity:1;border-color:#F4B942}
+  .wi-step .wi-emoji{display:block}
+  .wi-arrow{color:#C7D2EE;font-weight:800}
+  .wi-explain{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:12px 14px;min-height:3em}
+  /* Sort + safety games */
+  .wi-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px}
+  .wi-item .wi-name{flex:1 1 140px;font-weight:700}
+  .wi-item.right{border-color:#4CC38A}.wi-item.wrong{border-color:#FF6B6B}
+  .wi-item .wi-fb{flex-basis:100%;font-size:14px;color:#C7D2EE;margin:0}
+  .wi-list{display:grid;gap:10px;margin-top:12px}
+  .wi-score{font:800 20px 'Baloo 2',sans-serif}
+  /* Quiz */
+  .wi-q{font-weight:700;font-size:18px;margin:6px 0 10px}
+  .wi-opts{display:grid;gap:8px}
+  .wi-opt{text-align:left;font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .wi-opt.right{border-color:#4CC38A;background:#1d4a3a}.wi-opt.wrong{border-color:#FF6B6B;background:#4a1d27}
+  .wi-opt[disabled]{cursor:default}
+  .wi-progress{color:#C7D2EE;font-size:14px}
+  .wi-facts{margin:14px 0 0;padding-left:20px;color:#C7D2EE}
+</style>
+<style>
+  .cb-chal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .cb-chal .wi-btn{font-size:15px;padding:6px 12px}
+  .cb-chal .wi-btn.done::after{content:" ✓"}
+  .cb-task{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+  .cb-hint{color:#C7D2EE;font-size:15px;margin:8px 0 0}
+  .cb-count{font:800 20px 'Baloo 2',sans-serif;min-width:1.5em;text-align:center}
+  .cb-ctrl{display:flex;align-items:center;gap:8px;background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:6px 10px}
+  .cb-ctrl span.lbl{font-weight:700;color:#C7D2EE}
+  .cb-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+  .cb-table th,.cb-table td{padding:6px 10px;border-bottom:1px solid #26356b;text-align:left}
+  .cb-table th{color:#F4B942;font-family:'Baloo 2',sans-serif}
+</style>
+<style>
+  .sp-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:10px}
+  .sp-col{background:#0F1C3F;border:1px solid #26356b;border-radius:14px;padding:10px}
+  .sp-col h3{margin:2px 0 6px;font-size:20px}
+  .sp-read{font-size:15px;color:#E6EAF5;margin:6px 0 0;min-height:3em}
+  .sp-read b{color:#F4B942}
+  .sp-breaks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .sp-breaks .wi-btn{font-size:14px;padding:5px 10px}
+  .sp-breaks .wi-btn[aria-pressed="true"]{background:#4a1d27;border-color:#FF6B6B;color:#fff}
+  .sp-dia{background:#0F1C3F;border:1px solid #26356b;border-radius:14px;padding:8px;max-width:560px}
+  .sp-dia svg{width:100%;height:auto;display:block}
+  .sp-rule{background:#0F1C3F;border-left:5px solid #4CC38A;border-radius:8px;padding:10px 14px;margin-top:12px}
+  .sp-rules[hidden]{display:none}
+  .sp-col .cb-bar .cb-btn,.sp-col .cb-help{display:none}
+  .sp-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+  .sp-rules div{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:12px}
+  .sp-rules h3{margin:0 0 6px;font-size:18px}
+  .sp-rules ul{margin:0;padding-left:18px;color:#E6EAF5}
+</style>
+<link rel="stylesheet" href="/electricity/assets/electricity.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Series vs Parallel",
+  "description": "Interactive tool comparing series and parallel circuits: bulb brightness, what happens when a bulb breaks, current and potential difference measured with ammeters and voltmeters, build challenges and a quiz.",
+  "url": "https://classroom.ellisknowledgestudio.com/electricity/series-parallel/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "11-14",
+  "educationalLevel": "KS3",
+  "teaches": "Current and potential difference in series and parallel circuits",
+  "keywords": "series and parallel circuits KS3, series vs parallel, current in parallel circuits, potential difference series circuit, ammeter voltmeter practice",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "CollectionPage", "name": "Electricity & Electronics", "url": "https://classroom.ellisknowledgestudio.com/electricity/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a> › Series vs Parallel</nav>
+  <h1>Series vs Parallel</h1>
+  <p class="lead">In a <strong>series</strong> circuit everything is in one loop. In a <strong>parallel</strong> circuit the current splits into branches. Compare them side by side, break a bulb, measure current and potential difference, build your own and take the quiz. <span class="ek-ages">Ages 11-14.</span></p>
+
+  <div class="wi-tabs" role="tablist" aria-label="Series vs Parallel sections">
+    <button class="wi-tab" role="tab" id="t-compare" aria-controls="p-compare" aria-selected="true">1. Compare</button>
+    <button class="wi-tab" role="tab" id="t-measure" aria-controls="p-measure" aria-selected="false" tabindex="-1">2. Measure</button>
+    <button class="wi-tab" role="tab" id="t-build" aria-controls="p-build" aria-selected="false" tabindex="-1">3. Build it</button>
+    <button class="wi-tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">4. Quiz</button>
+  </div>
+
+  <!-- 1. COMPARE -->
+  <section class="wi-panel" role="tabpanel" id="p-compare" aria-labelledby="t-compare">
+    <h2>Series and parallel, side by side</h2>
+    <p>Both circuits use the same cell and the same bulbs. The ammeter (A) shows the current from the cell. Change the number of bulbs, then <strong>break a bulb</strong> and see what happens to the others.</p>
+    <div class="wi-row">
+      <div class="cb-ctrl"><span class="lbl">Bulbs in each circuit</span><button class="wi-btn ghost" id="nMinus" type="button" aria-label="One fewer bulb">−</button><span class="cb-count" id="nCount" aria-live="polite">2</span><button class="wi-btn ghost" id="nPlus" type="button" aria-label="One more bulb">+</button></div>
+    </div>
+    <div class="sp-pair">
+      <div class="sp-col"><h3>Series</h3><div id="serBoard"></div><div class="sp-breaks" id="serBreaks" role="group" aria-label="Break a bulb in the series circuit"></div><p class="sp-read" id="serRead" role="status" aria-live="polite"></p></div>
+      <div class="sp-col"><h3>Parallel</h3><div id="parBoard"></div><div class="sp-breaks" id="parBreaks" role="group" aria-label="Break a bulb in the parallel circuit"></div><p class="sp-read" id="parRead" role="status" aria-live="polite"></p></div>
+    </div>
+    <div class="wi-row"><button class="wi-btn ghost" id="cmpReveal" type="button" aria-expanded="false">What did you notice?</button></div>
+    <div class="sp-rules" id="cmpRules" hidden>
+      <div><h3>Series</h3><ul><li>One loop: the current has only one path.</li><li>Adding bulbs makes every bulb <strong>dimmer</strong> and the current <strong>smaller</strong>.</li><li>If one bulb breaks, the loop is broken and <strong>all</strong> the bulbs go out.</li></ul></div>
+      <div><h3>Parallel</h3><ul><li>Each bulb has its own branch joined straight to the cell.</li><li>Every bulb stays at <strong>normal brightness</strong>, but the cell has to supply <strong>more current</strong>, so it runs down faster.</li><li>If one bulb breaks, the <strong>others stay on</strong>. That is why lights in a house are wired in parallel.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 2. MEASURE -->
+  <section class="wi-panel" role="tabpanel" id="p-measure" aria-labelledby="t-measure" hidden>
+    <h2>Measure current and potential difference</h2>
+    <p>Ammeters (A) measure <strong>current</strong> in amps. Voltmeters (V) measure <strong>potential difference</strong> in volts. All the bulbs are identical. Use the readings you are given to predict the missing ones.</p>
+    <div class="cb-chal" id="mBtns" role="group" aria-label="Circuits to measure"></div>
+    <div class="sp-dia" id="mDia"></div>
+    <p class="wi-progress" id="mProgress"></p>
+    <p class="wi-q" id="mQ"></p>
+    <div class="wi-opts" id="mOpts"></div>
+    <p class="wi-status" id="mFb" role="status" aria-live="polite"></p>
+    <div class="wi-row"><button class="wi-btn" id="mNext" type="button" hidden>Next question →</button></div>
+    <div class="sp-rules">
+      <div><h3>Series rules</h3><ul><li>The current is the <strong>same everywhere</strong> in the loop.</li><li>The potential difference of the cells is <strong>shared</strong> between the components.</li></ul></div>
+      <div><h3>Parallel rules</h3><ul><li>The current <strong>splits</strong> between the branches, and the branch currents <strong>add up</strong> to the current from the cell.</li><li>Every branch has the <strong>same potential difference</strong> as the cell.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 3. BUILD IT -->
+  <section class="wi-panel" role="tabpanel" id="p-build" aria-labelledby="t-build" hidden>
+    <h2>Build it</h2>
+    <p>Drag parts onto the board, or tap a part to add it. To join two parts, tap a round end, then tap another. Tap a switch to open or close it. Add an ammeter if you want to measure the current.</p>
+    <div class="cb-chal" id="chalBtns" role="group" aria-label="Challenges"></div>
+    <div class="cb-task" id="chalTask" role="status" aria-live="polite"></div>
+    <div id="buildBoard"></div>
+    <p class="cb-hint" id="chalHint"></p>
+  </section>
+
+  <!-- 4. QUIZ -->
+  <section class="wi-panel" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
+    <h2>Quiz</h2>
+    <p class="wi-progress" id="qProgress"></p>
+    <div id="qBox">
+      <p class="wi-q" id="qText"></p>
+      <div class="wi-opts" id="qOpts"></div>
+      <p class="wi-status" id="qFeedback" role="status" aria-live="polite"></p>
+      <div class="wi-row"><button class="wi-btn" id="qNext" type="button" hidden>Next question →</button></div>
+    </div>
+    <div id="qDone" hidden>
+      <p class="wi-score" id="qScore"></p>
+      <div class="wi-row"><button class="wi-btn" id="qAgain" type="button">Try again</button></div>
+    </div>
+  </section>
+
+  <section class="ek-also" aria-labelledby="ekNext">
+    <h2 id="ekNext">Try this next</h2>
+    <div class="ek-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px">
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 9-12</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/circuit-symbols/">Circuit Symbols</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Learn the symbols for cells, lamps, switches, ammeters and voltmeters.</p>
+      </article>
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 7-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/">All Electricity &amp; Electronics tools</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Ohm's law, resistor colour codes, energy bills and more.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="ek-shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+
+<script src="/electricity/assets/circuit-engine.js"></script>
+<script src="/electricity/assets/circuit-ui.js"></script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function fmt(x, d) { return (Math.round(x * 100) / 100).toFixed(d === undefined ? 2 : d); }
+  function bulbs(result) { return result.list.filter(function (r) { return r.type === 'bulb'; }); }
+  function solveWithSwitches(board, closed) {
+    var c = board.getCircuit();
+    var comps = c.components.map(function (x) {
+      var y = {}, k; for (k in x) { if (Object.prototype.hasOwnProperty.call(x, k)) { y[k] = x[k]; } }
+      if (y.type === 'switch') { y.closed = closed; }
+      return y;
+    });
+    return CircuitEngine.solve({ components: comps });
+  }
+
+  /* ---------------- Tabs ---------------- */
+  var made = {};
+  var tabs = [].slice.call(document.querySelectorAll('.wi-tab'));
+  function showTab(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    var p = tab.getAttribute('aria-controls');
+    if (p === 'p-build' && !made.build) { made.build = true; makeBuild(); }
+    if (focus) { tab.focus(); }
+    track('tool_tab', { tool: 'series-parallel', tab: tab.id });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
+      if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+      if (e.key === 'Home') { j = 0; }
+      if (e.key === 'End') { j = tabs.length - 1; }
+      if (j !== null) { e.preventDefault(); showTab(tabs[j], true); }
+    });
+  });
+
+  /* ---------------- 1. Compare ----------------
+     Board 8 x 8. Cell centre (4,1): + end (3,1), - end (5,1). Ammeter upright at (1,3): ends (1,2) and (1,4).
+     Series: bulbs in one row at y = 5, touching end to end.  Parallel: one bulb per branch at y = 3, 5, 7.
+     A broken bulb keeps its place but gets a huge resistance, so no current can pass through it. */
+  var BROKEN = 1e9;
+  function wire(id, a, at, b, bt) { return { id: id, from: { c: a, t: at }, to: { c: b, t: bt } }; }
+  function base() {
+    return [{ id: 'cell1', type: 'cell', x: 4, y: 1, rot: 0, props: { emf: 1.5 }, locked: true },
+            { id: 'amm1', type: 'ammeter', x: 1, y: 3, rot: 1, props: {}, locked: true }];
+  }
+  function bulbProps(i, broken) { return broken[i] ? { resistance: BROKEN, ratedVoltage: 1e6 } : {}; }
+  function seriesPreset(n, broken) {
+    var comps = base(), wires = [wire('w1', 'cell1', 0, 'amm1', 0)], xs = n === 2 ? [3, 5] : [2, 4, 6], i;
+    for (i = 0; i < n; i++) { comps.push({ id: 'bulb' + (i + 1), type: 'bulb', x: xs[i], y: 5, rot: 0, props: bulbProps(i, broken), locked: true }); }
+    wires.push(wire('w2', 'amm1', 1, 'bulb1', 0));
+    wires.push(wire('w3', 'bulb' + n, 1, 'cell1', 1));
+    return { version: 1, cols: 8, rows: 8, components: comps, wires: wires };
+  }
+  function parallelPreset(n, broken) {
+    var comps = base(), wires = [wire('w1', 'cell1', 0, 'amm1', 0)], ys = n === 2 ? [4, 6] : [3, 5, 7], i;
+    for (i = 0; i < n; i++) { comps.push({ id: 'bulb' + (i + 1), type: 'bulb', x: 4, y: ys[i], rot: 0, props: bulbProps(i, broken), locked: true }); }
+    wires.push(wire('w2', 'amm1', 1, 'bulb1', 0));
+    wires.push(wire('w3', 'bulb1', 1, 'cell1', 1));
+    for (i = 1; i < n; i++) {
+      wires.push(wire('wl' + i, 'bulb' + i, 0, 'bulb' + (i + 1), 0));
+      wires.push(wire('wr' + i, 'bulb' + i, 1, 'bulb' + (i + 1), 1));
+    }
+    return { version: 1, cols: 8, rows: 8, components: comps, wires: wires };
+  }
+  var nB = 2, broken = { ser: {}, par: {} }, serBoard = null, parBoard = null;
+  var WORD = { 'off': 'off', 'very dim': 'very dim', 'dim': 'dim', 'normal': 'normal brightness', 'bright': 'bright', 'very bright': 'very bright' };
+  function describe(board, which) {
+    var r = board.getResult(), bs = bulbs(r), parts = [];
+    bs.forEach(function (b, i) { parts.push('bulb ' + (i + 1) + (broken[which][i] ? ' is broken' : ' is ' + (b.lit ? WORD[b.brightnessLabel] : 'off'))); });
+    return { amps: r.summary.sourceCurrent, lit: r.summary.bulbsLit, text: 'Current from the cell: <b>' + fmt(r.summary.sourceCurrent) + ' A</b>. ' + parts.join(', ') + '.' };
+  }
+  function drawBreaks(which) {
+    var box = $(which + 'Breaks'); box.innerHTML = '';
+    for (var i = 0; i < nB; i++) {
+      (function (i) {
+        var b = el('button', 'wi-btn ghost', broken[which][i] ? 'Fix bulb ' + (i + 1) : 'Break bulb ' + (i + 1));
+        b.type = 'button'; b.setAttribute('aria-pressed', broken[which][i] ? 'true' : 'false');
+        b.addEventListener('click', function () { broken[which][i] = !broken[which][i]; updateCompare(); track('break_bulb', { tool: 'series-parallel', circuit: which }); });
+        box.appendChild(b);
+      })(i);
+    }
+  }
+  function updateCompare() {
+    serBoard.load(seriesPreset(nB, broken.ser)); parBoard.load(parallelPreset(nB, broken.par));
+    $('nCount').textContent = nB; $('nMinus').disabled = nB <= 2; $('nPlus').disabled = nB >= 3;
+    var s = describe(serBoard, 'ser'), p = describe(parBoard, 'par');
+    $('serRead').innerHTML = s.text; $('parRead').innerHTML = p.text;
+    drawBreaks('ser'); drawBreaks('par');
+    return { ser: s, par: p };
+  }
+  function makeCompare() {
+    var opt = { tray: [], cols: 8, rows: 8, mode: 'symbol', modeToggle: true };
+    opt.preset = seriesPreset(2, {}); serBoard = CircuitUI.create('#serBoard', opt);
+    opt = { tray: [], cols: 8, rows: 8, mode: 'symbol', modeToggle: true, preset: parallelPreset(2, {}) }; parBoard = CircuitUI.create('#parBoard', opt);
+    updateCompare();
+  }
+  $('nPlus').addEventListener('click', function () { if (nB < 3) { nB++; broken = { ser: {}, par: {} }; updateCompare(); } });
+  $('nMinus').addEventListener('click', function () { if (nB > 2) { nB--; broken = { ser: {}, par: {} }; updateCompare(); } });
+  $('cmpReveal').addEventListener('click', function () { var h = !$('cmpRules').hidden; $('cmpRules').hidden = h; this.setAttribute('aria-expanded', h ? 'false' : 'true'); this.textContent = h ? 'What did you notice?' : 'Hide the answers'; });
+
+  /* ---------------- 2. Measure ---------------- */
+  var INK = '#F7F9FC', GOLD = '#F4B942';
+  function line(a, b, c, d) { return '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '"/>'; }
+  /* Symbols are centred on (x, y). h = true for horizontal, false for vertical. Each covers 34 px along the wire. */
+  function cellSym(x, y) { return '<line x1="' + (x - 6) + '" y1="' + (y - 16) + '" x2="' + (x - 6) + '" y2="' + (y + 16) + '"/><line x1="' + (x + 6) + '" y1="' + (y - 8) + '" x2="' + (x + 6) + '" y2="' + (y + 8) + '" stroke-width="6"/>'; }
+  function lampSym(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="#0F1C3F"/><line x1="' + (x - 10.6) + '" y1="' + (y - 10.6) + '" x2="' + (x + 10.6) + '" y2="' + (y + 10.6) + '"/><line x1="' + (x + 10.6) + '" y1="' + (y - 10.6) + '" x2="' + (x - 10.6) + '" y2="' + (y + 10.6) + '"/>'; }
+  function meterSym(x, y, letter) { return '<circle cx="' + x + '" cy="' + y + '" r="14" fill="#0F1C3F"/><text x="' + x + '" y="' + (y + 6) + '" font-size="16" font-weight="800" fill="' + INK + '" stroke="none" text-anchor="middle">' + letter + '</text>'; }
+  function tag(x, y, name, val, anchor) {
+    var known = val !== null;
+    return '<text x="' + x + '" y="' + y + '" font-size="15" font-weight="800" fill="' + (known ? INK : GOLD) + '" stroke="none" text-anchor="' + (anchor || 'middle') + '">' + name + ' = ' + (known ? val : '?') + '</text>';
+  }
+  function dot(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + INK + '"/>'; }
+  /* Series: cells on top, A1 on the left, lamps (and A2 between them) on the bottom, A3 on the right. Voltmeters hang under the lamps. */
+  function seriesSVG(m, show) {
+    var L = 50, T = 50, R = 390, B = 190, n = m.lamps, s = '', cx = (L + R) / 2, i;
+    var cellXs = []; for (i = 0; i < m.cells; i++) { cellXs.push(cx + (i - (m.cells - 1) / 2) * 34); }
+    var w0 = cellXs[0] - 6, w1 = cellXs[cellXs.length - 1] + 6;
+    s += line(L, T, w0, T) + line(w1, T, R, T);
+    for (i = 0; i < m.cells - 1; i++) { s += line(cellXs[i] + 6, T, cellXs[i + 1] - 6, T); }
+    cellXs.forEach(function (x) { s += cellSym(x, T); });
+    s += tag(cx, T - 24, 'Cells', show.cells ? fmt(m.emf, 1) + ' V' : null);
+    s += line(L, T, L, B) + line(R, T, R, B) + line(L, B, R, B);
+    s += meterSym(L, (T + B) / 2, 'A') + tag(L + 22, (T + B) / 2 + 5, 'A1', show.A1 ? fmt(m.A1) + ' A' : null, 'start');
+    s += meterSym(R, (T + B) / 2, 'A') + tag(R - 22, (T + B) / 2 + 5, 'A3', show.A3 ? fmt(m.A3) + ' A' : null, 'end');
+    var slots = n + 1, lx = [], ax = [];
+    for (i = 0; i < slots; i++) { var x = L + (R - L) * (i + 1) / (slots + 1); if (i === 1) { ax.push(x); } else { lx.push(x); } }
+    if (n === 3) { lx = [L + (R - L) * 1 / 5, L + (R - L) * 3 / 5, L + (R - L) * 4 / 5]; ax = [L + (R - L) * 2 / 5]; }
+    lx.forEach(function (x, k) {
+      s += lampSym(x, B);
+      if (k < m.volts) {
+        var y2 = B + 54;
+        s += line(x - 26, B, x - 26, y2) + line(x - 26, y2, x - 14, y2) + line(x + 14, y2, x + 26, y2) + line(x + 26, y2, x + 26, B) + dot(x - 26, B) + dot(x + 26, B);
+        s += meterSym(x, y2, 'V') + tag(x, y2 + 32, 'V' + (k + 1), show['V' + (k + 1)] ? fmt(m.V, 2) + ' V' : null);
+      }
+    });
+    ax.forEach(function (x) { s += meterSym(x, B, 'A') + tag(x, B - 24, 'A2', show.A2 ? fmt(m.A2) + ' A' : null); });
+    return '<svg viewBox="0 0 440 300" role="img" aria-label="A series circuit with ammeters and voltmeters"><g stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round">' + s + '</g></svg>';
+  }
+  /* Parallel: cell on the top wire with A1, one branch per lamp, each branch with its own ammeter. V1 hangs under lamp 1. */
+  function parallelSVG(m, show) {
+    var L = 60, R = 380, T = 46, n = m.lamps, s = '', i, ys = [];
+    for (i = 0; i < n; i++) { ys.push(122 + 82 * i); }
+    var Bt = ys[n - 1], cx = 250;
+    s += line(L, T, cx - 6, T) + line(cx + 6, T, R, T) + cellSym(cx, T) + tag(cx, T - 22, 'Cell', show.cells ? fmt(m.emf, 1) + ' V' : null);
+    s += meterSym(130, T, 'A') + tag(130, T - 22, 'A1', show.A1 ? fmt(m.A1) + ' A' : null);
+    s += line(L, T, L, Bt) + line(R, T, R, Bt);
+    ys.forEach(function (y, k) {
+      s += line(L, y, R, y) + dot(L, y) + dot(R, y);
+      s += lampSym(170, y);
+      s += meterSym(300, y, 'A') + tag(300, y - 22, 'A' + (k + 2), show['A' + (k + 2)] ? fmt(m.branch) + ' A' : null);
+      if (k === 0 && m.volts) {
+        var y2 = y + 40;
+        s += line(144, y, 144, y2) + line(144, y2, 156, y2) + line(184, y2, 196, y2) + line(196, y2, 196, y) + dot(144, y) + dot(196, y);
+        s += meterSym(170, y2, 'V') + tag(212, y2 + 5, 'V1', show.V1 ? fmt(m.V, 2) + ' V' : null, 'start');
+      }
+    });
+    var H = Bt + 40;
+    return '<svg viewBox="0 0 440 ' + H + '" role="img" aria-label="A parallel circuit with ammeters and a voltmeter"><g stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round">' + s + '</g></svg>';
+  }
+  /* Engine netlists, so every reading comes from the same solver as the boards. */
+  function solveSeries(cells, lamps) {
+    var c = [], i, prev = 'p';
+    for (i = 0; i < cells; i++) { var nx = i === cells - 1 ? 'q' : 'k' + i; c.push({ id: 'c' + i, type: 'cell', emf: 1.5, nodes: [prev, nx] }); prev = nx; }
+    c.push({ id: 'A1', type: 'ammeter', nodes: ['p', 'a0'] });
+    c.push({ id: 'L0', type: 'bulb', nodes: ['a0', 'b0'] });
+    c.push({ id: 'A2', type: 'ammeter', nodes: ['b0', 'a1'] });
+    for (i = 1; i < lamps; i++) { c.push({ id: 'L' + i, type: 'bulb', nodes: ['a' + i, i === lamps - 1 ? 'z' : 'a' + (i + 1)] }); }
+    c.push({ id: 'A3', type: 'ammeter', nodes: ['z', 'q'] });
+    c.push({ id: 'V1', type: 'voltmeter', nodes: ['a0', 'b0'] });
+    c.push({ id: 'V2', type: 'voltmeter', nodes: ['a1', lamps === 2 ? 'z' : 'a2'] });
+    var r = CircuitEngine.solve({ components: c });
+    return { emf: 1.5 * cells, A1: r.components.A1.reading, A2: r.components.A2.reading, A3: r.components.A3.reading,
+             V: Math.abs(r.components.V1.reading), V2: Math.abs(r.components.V2.reading), ok: r.ok };
+  }
+  function solveParallel(lamps) {
+    var c = [{ id: 'c0', type: 'cell', emf: 1.5, nodes: ['p', 'q'] }, { id: 'A1', type: 'ammeter', nodes: ['p', 'r'] }], i;
+    for (i = 0; i < lamps; i++) { c.push({ id: 'L' + i, type: 'bulb', nodes: ['r', 's' + i] }); c.push({ id: 'B' + i, type: 'ammeter', nodes: ['s' + i, 'q'] }); }
+    c.push({ id: 'V1', type: 'voltmeter', nodes: ['r', 's0'] });
+    var r = CircuitEngine.solve({ components: c });
+    return { emf: 1.5, A1: r.components.A1.reading, branch: r.components.B0.reading, branches: c.filter(function (x) { return x.id.charAt(0) === 'B'; }).map(function (x) { return r.components[x.id].reading; }), V: Math.abs(r.components.V1.reading), ok: r.ok };
+  }
+  function opts(ans, list) { var o = list.map(function (x) { return fmt(x); }); if (o.indexOf(fmt(ans)) < 0) { o[0] = fmt(ans); } return shuffle(o); }
+  function optsV(ans, list) { var o = list.map(function (x) { return fmt(x, 1); }); if (o.indexOf(fmt(ans, 1)) < 0) { o[0] = fmt(ans, 1); } return shuffle(o); }
+  var MEAS = [
+    { name: 'Series: 2 lamps', kind: 's', cells: 2, lamps: 2, volts: 2 },
+    { name: 'Parallel: 2 lamps', kind: 'p', lamps: 2, volts: 1 },
+    { name: 'Series: 3 lamps', kind: 's', cells: 3, lamps: 3, volts: 1 },
+    { name: 'Parallel: 3 lamps', kind: 'p', lamps: 3, volts: 1 }
+  ];
+  MEAS.forEach(function (m) {
+    var v;
+    if (m.kind === 's') {
+      v = solveSeries(m.cells, m.lamps); m.v = v; m.emf = v.emf; m.A1 = v.A1; m.A2 = v.A2; m.A3 = v.A3; m.V = v.V;
+      m.given = { cells: 1, A1: 1 };
+      m.qs = [
+        { q: 'A1 reads ' + fmt(v.A1) + ' A. What does A2 read?', ans: fmt(v.A2), o: opts(v.A2, [v.A1 / 2, v.A1, v.A1 * 2, 0]), show: 'A2', why: 'In a series circuit the current is the same everywhere, so A2 reads ' + fmt(v.A2) + ' A.' },
+        { q: 'What does A3 read?', ans: fmt(v.A3), o: opts(v.A3, [v.A1 / 3, v.A1, v.A1 * m.lamps, 0]), show: 'A3', why: 'Still the same: the current does not get used up. A3 reads ' + fmt(v.A3) + ' A.' },
+        { q: 'The cells give ' + fmt(v.emf, 1) + ' V. What does V1, across lamp 1, read?', ans: fmt(v.V, 1), o: optsV(v.V, [v.V, v.emf, v.emf * 2, v.V / 2]), show: 'V1', why: 'The ' + fmt(v.emf, 1) + ' V is shared equally between the ' + m.lamps + ' identical lamps, so each gets ' + fmt(v.V, 1) + ' V.' }
+      ];
+      if (m.volts === 2) { m.qs.push({ q: 'What does V2, across lamp 2, read?', ans: fmt(v.V2, 1), o: optsV(v.V2, [v.V2, v.emf, 0, v.emf * 2]), show: 'V2', why: 'V1 + V2 = ' + fmt(v.emf, 1) + ' V, the potential difference of the cells. So V2 = ' + fmt(v.V2, 1) + ' V.' }); }
+    } else {
+      v = solveParallel(m.lamps); m.v = v; m.emf = v.emf; m.A1 = v.A1; m.branch = v.branch; m.V = v.V;
+      m.given = { cells: 1, A2: 1 };
+      m.qs = [
+        { q: 'A2 reads ' + fmt(v.branch) + ' A. All the lamps are identical. What does A3 read?', ans: fmt(v.branches[1]), o: opts(v.branches[1], [v.branch / 2, v.branch, v.branch * 2, 0]), show: 'A3', why: 'Identical lamps in parallel each get the same current: ' + fmt(v.branches[1]) + ' A.' },
+        { q: 'What does A1, before the current splits, read?', ans: fmt(v.A1), o: opts(v.A1, [v.branch, v.A1, v.branch / 2, v.A1 + v.branch]), show: 'A1', why: 'The branch currents add up: ' + v.branches.map(function (b) { return fmt(b); }).join(' + ') + ' = ' + fmt(v.A1) + ' A.' },
+        { q: 'The cell gives ' + fmt(v.emf, 1) + ' V. What does V1, across lamp 1, read?', ans: fmt(v.V, 1), o: optsV(v.V, [v.V, v.V / 2, v.V * 2, 0]), show: 'V1', why: 'Each branch is joined straight across the cell, so every lamp gets the full ' + fmt(v.V, 1) + ' V.' }
+      ];
+      if (m.lamps === 3) { m.qs[0].show = 'A3'; m.qs.splice(1, 0, { q: 'What does A4 read?', ans: fmt(v.branches[2]), o: opts(v.branches[2], [v.branch / 3, v.branch, v.branch * 3, 0]), show: 'A4', why: 'Same lamp, same potential difference, same current: ' + fmt(v.branches[2]) + ' A.' }); }
+    }
+  });
+  var mi = 0, mq = 0, mShow = {};
+  var mBtns = MEAS.map(function (m, i) {
+    var b = el('button', 'wi-btn ghost', (i + 1) + '. ' + m.name); b.type = 'button';
+    b.addEventListener('click', function () { setMeas(i); });
+    $('mBtns').appendChild(b); return b;
+  });
+  function drawMeas() { var m = MEAS[mi]; $('mDia').innerHTML = m.kind === 's' ? seriesSVG(m, mShow) : parallelSVG(m, mShow); }
+  function setMeas(i) {
+    mi = i; mq = 0; mShow = {}; var k; for (k in MEAS[i].given) { mShow[k] = true; }
+    mBtns.forEach(function (b, n) { b.classList.toggle('ghost', n !== i); b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+    drawMeas(); showMQ();
+  }
+  function showMQ() {
+    var m = MEAS[mi], q = m.qs[mq];
+    $('mProgress').textContent = 'Question ' + (mq + 1) + ' of ' + m.qs.length;
+    $('mQ').textContent = q.q; $('mFb').textContent = ''; $('mFb').className = 'wi-status'; $('mNext').hidden = true;
+    var box = $('mOpts'); box.innerHTML = '';
+    var unit = /V1|V2/.test(q.show) ? ' V' : ' A';
+    var btns = q.o.map(function (o) {
+      var b = el('button', 'wi-opt', o + unit); b.type = 'button'; b.setAttribute('data-v', o);
+      b.addEventListener('click', function () {
+        var ok = o === q.ans;
+        btns.forEach(function (x) { x.disabled = true; if (x.getAttribute('data-v') === q.ans) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('mFb').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + q.why; $('mFb').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        mShow[q.show] = true; drawMeas();
+        if (mq < m.qs.length - 1) { $('mNext').textContent = 'Next question →'; } else { $('mNext').textContent = mi < MEAS.length - 1 ? 'Next circuit →' : 'Start again →'; }
+        $('mNext').hidden = false; $('mNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('mNext').addEventListener('click', function () {
+    if (mq < MEAS[mi].qs.length - 1) { mq++; showMQ(); } else { track('measure_done', { tool: 'series-parallel', circuit: mi + 1 }); setMeas((mi + 1) % MEAS.length); }
+  });
+
+  /* ---------------- 3. Build it ---------------- */
+  function bulbCurrents(r) { return bulbs(r).map(function (b) { return Math.abs(b.current); }); }
+  var CHALLENGES = [
+    { name: 'Series', task: 'Challenge 1: build a series circuit with one cell and two bulbs.',
+      hint: 'Clue: one loop only: cell → bulb → bulb → back to the cell.',
+      check: function (b) {
+        var r = b.getResult();
+        if (b.count('cell') !== 1 || b.count('bulb') !== 2) { return { ok: false, message: 'Use exactly one cell and two bulbs.' }; }
+        if (r.shortCircuit) { return { ok: false, message: 'That is a short circuit. Make sure the current goes through the bulbs.' }; }
+        if (r.summary.bulbsLit < 2) { return { ok: false, message: 'Both bulbs should be lit.' }; }
+        var I = bulbCurrents(r), s = r.summary.sourceCurrent;
+        if (Math.abs(I[0] - s) < 1e-3 && Math.abs(I[1] - s) < 1e-3) { return { ok: true, message: 'Series! The same current (' + fmt(s) + ' A) goes through both bulbs, so they are dim.' }; }
+        return { ok: false, message: 'Both bulbs are lit, but the current splits between them. That is parallel. Put them in one loop.' };
+      } },
+    { name: 'Parallel', task: 'Challenge 2: build a parallel circuit with one cell and two bulbs, each on its own branch.',
+      hint: 'Clue: join both ends of each bulb straight to the two ends of the cell.',
+      check: function (b) {
+        var r = b.getResult();
+        if (b.count('cell') !== 1 || b.count('bulb') !== 2) { return { ok: false, message: 'Use exactly one cell and two bulbs.' }; }
+        if (r.shortCircuit) { return { ok: false, message: 'That is a short circuit. Make sure the current goes through the bulbs.' }; }
+        if (r.summary.bulbsLit < 2) { return { ok: false, message: 'Both bulbs should be lit.' }; }
+        var I = bulbCurrents(r), s = r.summary.sourceCurrent;
+        if (Math.abs(I[0] + I[1] - s) < 1e-3 && Math.abs(I[0] - s) > 1e-3) { return { ok: true, message: 'Parallel! The current splits: ' + fmt(I[0]) + ' A + ' + fmt(I[1]) + ' A = ' + fmt(s) + ' A, and both bulbs are at normal brightness.' }; }
+        return { ok: false, message: 'Both bulbs are lit, but they are in one loop (series). Give each bulb its own branch.' };
+      } },
+    { name: 'Switch one bulb', task: 'Challenge 3: two bulbs in parallel, with a switch that turns off just ONE of them.',
+      hint: 'Clue: put the switch in the same branch as one of the bulbs, not in the main wire.',
+      check: function (b) {
+        if (b.count('switch') !== 1 || b.count('bulb') !== 2 || b.count('cell') !== 1) { return { ok: false, message: 'Use one cell, two bulbs and one switch.' }; }
+        var on = solveWithSwitches(b, true), off = solveWithSwitches(b, false);
+        if (on.shortCircuit || off.shortCircuit) { return { ok: false, message: 'There is a short circuit. The current must go through the bulbs.' }; }
+        if (on.summary.bulbsLit < 2) { return { ok: false, message: 'With the switch closed, both bulbs should light.' }; }
+        if (off.summary.bulbsLit !== 1) { return { ok: false, message: off.summary.bulbsLit === 0 ? 'Opening the switch turns off both bulbs. Move it into one branch.' : 'Opening the switch should turn one bulb off.' }; }
+        var still = bulbs(off).filter(function (x) { return x.lit; })[0];
+        if (still.brightnessLabel !== 'normal') { return { ok: false, message: 'One bulb goes off, but they are not in parallel. Give each bulb its own branch.' }; }
+        return { ok: true, message: 'The switch controls one branch only. The other bulb stays on at normal brightness.' };
+      } },
+    { name: 'Master switch', task: 'Challenge 4: two bulbs in parallel at normal brightness, with ONE switch that turns both off.',
+      hint: 'Clue: the switch goes in the main wire, before the current splits.',
+      check: function (b) {
+        if (b.count('switch') !== 1 || b.count('bulb') !== 2 || b.count('cell') !== 1) { return { ok: false, message: 'Use one cell, two bulbs and one switch.' }; }
+        var on = solveWithSwitches(b, true), off = solveWithSwitches(b, false);
+        if (on.shortCircuit) { return { ok: false, message: 'There is a short circuit when the switch is closed.' }; }
+        if (on.summary.bulbsLit < 2) { return { ok: false, message: 'With the switch closed, both bulbs should light.' }; }
+        if (bulbs(on).some(function (x) { return x.brightnessLabel !== 'normal'; })) { return { ok: false, message: 'Both bulbs light but they are dim, so they are in series. Put them in parallel.' }; }
+        if (off.summary.bulbsLit > 0) { return { ok: false, message: 'When the switch is open, both bulbs should go off. Move it into the main wire.' }; }
+        return { ok: true, message: 'A master switch! It is in the main wire, so it controls every branch.' };
+      } },
+    { name: 'Three bright bulbs', task: 'Challenge 5: light three bulbs from ONE cell, all at normal brightness.',
+      hint: 'Clue: in series they would be very dim. What other way can you connect them?',
+      check: function (b) {
+        var r = b.getResult();
+        if (b.count('cell') !== 1 || b.count('bulb') !== 3) { return { ok: false, message: 'Use exactly one cell and three bulbs.' }; }
+        if (r.shortCircuit) { return { ok: false, message: 'That is a short circuit.' }; }
+        var bs = bulbs(r);
+        if (r.summary.bulbsLit < 3) { return { ok: false, message: 'All three bulbs should be lit.' }; }
+        if (bs.some(function (x) { return x.brightnessLabel !== 'normal'; })) { return { ok: false, message: 'They are lit but not all at normal brightness. Give every bulb its own branch.' }; }
+        return { ok: true, message: 'Three branches, three bright bulbs. The cell supplies ' + fmt(r.summary.sourceCurrent) + ' A: three times as much as one bulb.' };
+      } }
+  ];
+  var chal = 0, done = {}, buildBoard = null, chalBtns = [];
+  function setChal(i) {
+    chal = i;
+    chalBtns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); b.classList.toggle('ghost', k !== i); });
+    $('chalTask').textContent = CHALLENGES[i].task; $('chalHint').textContent = CHALLENGES[i].hint;
+    if (buildBoard) { buildBoard.setMessage('', ''); }
+  }
+  chalBtns = CHALLENGES.map(function (c, i) {
+    var b = el('button', 'wi-btn ghost', (i + 1) + '. ' + c.name); b.type = 'button';
+    b.addEventListener('click', function () { setChal(i); });
+    $('chalBtns').appendChild(b); return b;
+  });
+  setChal(0);
+  function makeBuild() {
+    buildBoard = window.board = CircuitUI.create('#buildBoard', {
+      tray: ['cell', 'bulb', 'switch', 'ammeter', 'wire'], limits: { cell: 2, bulb: 3, 'switch': 2, ammeter: 3 }, cols: 10, rows: 7, small: { cols: 7, rows: 8 },
+      mode: 'symbol',
+      onCheck: function (b) {
+        var out = CHALLENGES[chal].check(b);
+        if (out.ok && !done[chal]) { done[chal] = true; chalBtns[chal].classList.add('done'); track('challenge_complete', { tool: 'series-parallel', challenge: chal + 1 }); }
+        return out;
+      }
+    });
+  }
+
+  /* ---------------- 4. Quiz (first option is the answer) ---------------- */
+  var BANK = [
+    ['What is a series circuit?', ['A circuit where all the components are in one loop', 'A circuit with more than one branch', 'A circuit with no cell', 'A circuit with only one component'], 'In series everything is in one loop, so the current has only one path.'],
+    ['What is a parallel circuit?', ['A circuit where the current splits into two or more branches', 'A circuit with all the components in one loop', 'A circuit with two cells', 'A circuit that has a switch'], 'Parallel circuits have branches, so the current can take more than one path.'],
+    ['In a series circuit, how does the current compare at different points?', ['It is the same everywhere', 'It is biggest next to the cell', 'It gets smaller after each bulb', 'It is zero after the last bulb'], 'Current is not used up. In series it is the same at every point.'],
+    ['In a parallel circuit, what happens to the current at a junction?', ['It splits between the branches', 'It stops', 'It doubles', 'It turns around'], 'The current splits at a junction, and the branch currents add up to the total.'],
+    ['A1 reads 0.6 A before a junction. One branch carries 0.2 A. What is the current in the other branch?', ['0.4 A', '0.6 A', '0.2 A', '0.8 A'], 'The branches add up to the total: 0.6 − 0.2 = 0.4 A.'],
+    ['Two identical bulbs are in series with a 3 V battery. What is the potential difference across each bulb?', ['1.5 V', '3 V', '6 V', '0.75 V'], 'In series the potential difference is shared: 3 V ÷ 2 = 1.5 V each.'],
+    ['Two identical bulbs are in parallel with a 1.5 V cell. What is the potential difference across each bulb?', ['1.5 V', '0.75 V', '3 V', '0 V'], 'Each parallel branch gets the full potential difference of the cell.'],
+    ['One bulb in a series circuit breaks. What happens to the other bulbs?', ['They all go out', 'They get brighter', 'They stay the same', 'Only the next bulb goes out'], 'The loop is broken, so no current can flow anywhere.'],
+    ['One bulb in a parallel circuit breaks. What happens to the other bulbs?', ['They stay on', 'They all go out', 'They flash', 'They get dimmer'], 'The other branches are still complete loops, so they stay on.'],
+    ['Why are the lights in a house wired in parallel?', ['Each light can be switched on and off separately, and one broken bulb does not turn the others off', 'It uses less wire', 'It makes all the lights dimmer', 'It stops the fuse working'], 'Parallel wiring gives every light its own branch.'],
+    ['You add more bulbs in series. What happens?', ['Each bulb gets dimmer and the current gets smaller', 'Each bulb gets brighter', 'Nothing changes', 'The current gets bigger'], 'More bulbs in one loop means more resistance, so less current.'],
+    ['You add more bulbs in parallel. What happens to the current from the cell?', ['It gets bigger', 'It gets smaller', 'It stays the same', 'It drops to zero'], 'Each new branch needs its own current, so the cell supplies more in total.'],
+    ['How should an ammeter be connected?', ['In series, in the loop', 'In parallel, across a component', 'Not connected to anything', 'Across the cell only'], 'An ammeter measures the current flowing through it, so it goes in the loop.'],
+    ['How should a voltmeter be connected?', ['In parallel, across the component', 'In series, in the loop', 'Instead of the cell', 'Next to the switch only'], 'A voltmeter compares two points, so it goes across the component.']
+  ];
+  var QN = 10, quiz, qi, qRight;
+  function startQuiz() { quiz = shuffle(BANK).slice(0, QN); qi = 0; qRight = 0; $('qDone').hidden = true; $('qBox').hidden = false; showQ(); }
+  function showQ() {
+    var q = quiz[qi];
+    $('qProgress').textContent = 'Question ' + (qi + 1) + ' of ' + QN; $('qText').textContent = q[0];
+    $('qFeedback').textContent = ''; $('qFeedback').className = 'wi-status'; $('qNext').hidden = true;
+    var box = $('qOpts'); box.innerHTML = '';
+    var btns = shuffle(q[1]).map(function (o) {
+      var b = el('button', 'wi-opt', o); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = o === q[1][0]; if (ok) { qRight++; }
+        btns.forEach(function (x) { x.disabled = true; if (x.textContent === q[1][0]) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('qFeedback').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + q[2]; $('qFeedback').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        $('qNext').textContent = qi === QN - 1 ? 'See my score →' : 'Next question →'; $('qNext').hidden = false; $('qNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('qNext').addEventListener('click', function () {
+    qi++;
+    if (qi < QN) { showQ(); return; }
+    $('qBox').hidden = true; $('qDone').hidden = false; $('qProgress').textContent = '';
+    $('qScore').textContent = 'You scored ' + qRight + ' out of ' + QN + '. ' + (qRight === QN ? 'Circuit champion!' : qRight >= 7 ? 'Great work!' : 'Have another look at the Compare and Measure tabs and try again.');
+    track('quiz_complete', { tool: 'series-parallel', score: qRight, total: QN });
+  });
+  $('qAgain').addEventListener('click', startQuiz);
+
+  makeCompare(); setMeas(0); startQuiz();
+  window.__sp = { seriesPreset: seriesPreset, parallelPreset: parallelPreset, updateCompare: updateCompare, setN: function (n) { nB = n; broken = { ser: {}, par: {} }; return updateCompare(); },
+    brk: function (which, i) { broken[which][i] = !broken[which][i]; return updateCompare(); }, MEAS: MEAS, solveSeries: solveSeries, solveParallel: solveParallel, setMeas: setMeas,
+    CHALLENGES: CHALLENGES, setChal: setChal, BANK: BANK, showTab: showTab, quizCur: function () { return quiz[qi]; }, build: function () { return buildBoard; }, serBoard: function () { return serBoard; }, parBoard: function () { return parBoard; } };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+</body>
+</html>
