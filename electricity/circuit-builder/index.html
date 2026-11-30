@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuit Builder: Interactive KS2 Circuits for Ages 8-11 | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive KS2 circuit builder: build circuits with cells, bulbs, switches and wires, fix broken circuits, see how more cells or bulbs change brightness, solve challenges and take the quiz. Ages 8-11.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/electricity/circuit-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/electricity/circuit-builder/">
+<meta property="og:title" content="Circuit Builder: Interactive KS2 Circuits">
+<meta property="og:description" content="Build circuits with cells, bulbs, switches and wires, fix broken circuits, make bulbs brighter or dimmer, solve challenges and take the quiz.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  /* Tabs */
+  .wi-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .wi-tab{font:800 16px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .wi-tab[aria-selected="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .wi-tab:focus-visible,.wi-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .wi-panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:20px;margin-top:14px}
+  .wi-panel[hidden]{display:none}
+  .wi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .wi-card{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px}
+  .wi-card h3{margin:0 0 4px;font-size:18px}
+  .wi-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .wi-emoji{font-size:30px;line-height:1}
+  .wi-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:6px}
+  .wi-tag.ren{background:#1d4a3a;color:#4CC38A}.wi-tag.non{background:#4a3a1d;color:#F4B942}
+  .wi-btn{font:800 16px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+  .wi-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .wi-btn[disabled]{opacity:.45;cursor:default}
+  .wi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .wi-status{font-weight:700;margin:10px 0 0;min-height:1.5em}
+  .wi-ok{color:#4CC38A}.wi-no{color:#FF6B6B}
+  /* Journey */
+  .wi-journey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+  .wi-step{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:8px 12px;text-align:center;opacity:.4;transition:opacity .3s,border-color .3s}
+  .wi-step.on{opacity:1;border-color:#F4B942}
+  .wi-step .wi-emoji{display:block}
+  .wi-arrow{color:#C7D2EE;font-weight:800}
+  .wi-explain{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:12px 14px;min-height:3em}
+  /* Sort + safety games */
+  .wi-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px}
+  .wi-item .wi-name{flex:1 1 140px;font-weight:700}
+  .wi-item.right{border-color:#4CC38A}.wi-item.wrong{border-color:#FF6B6B}
+  .wi-item .wi-fb{flex-basis:100%;font-size:14px;color:#C7D2EE;margin:0}
+  .wi-list{display:grid;gap:10px;margin-top:12px}
+  .wi-score{font:800 20px 'Baloo 2',sans-serif}
+  /* Quiz */
+  .wi-q{font-weight:700;font-size:18px;margin:6px 0 10px}
+  .wi-opts{display:grid;gap:8px}
+  .wi-opt{text-align:left;font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .wi-opt.right{border-color:#4CC38A;background:#1d4a3a}.wi-opt.wrong{border-color:#FF6B6B;background:#4a1d27}
+  .wi-opt[disabled]{cursor:default}
+  .wi-progress{color:#C7D2EE;font-size:14px}
+  .wi-facts{margin:14px 0 0;padding-left:20px;color:#C7D2EE}
+</style>
+<style>
+  .cb-chal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .cb-chal .wi-btn{font-size:15px;padding:6px 12px}
+  .cb-chal .wi-btn.done::after{content:" ✓"}
+  .cb-task{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+  .cb-hint{color:#C7D2EE;font-size:15px;margin:8px 0 0}
+  .cb-count{font:800 20px 'Baloo 2',sans-serif;min-width:1.5em;text-align:center}
+  .cb-ctrl{display:flex;align-items:center;gap:8px;background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:6px 10px}
+  .cb-ctrl span.lbl{font-weight:700;color:#C7D2EE}
+  .cb-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+  .cb-table th,.cb-table td{padding:6px 10px;border-bottom:1px solid #26356b;text-align:left}
+  .cb-table th{color:#F4B942;font-family:'Baloo 2',sans-serif}
+</style>
+<link rel="stylesheet" href="/electricity/assets/electricity.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Circuit Builder",
+  "description": "Interactive KS2 circuit builder: build simple circuits with cells, bulbs, switches and wires, find and fix faults, explore how the number of cells and bulbs changes brightness, solve challenges and take a quiz.",
+  "url": "https://classroom.ellisknowledgestudio.com/electricity/circuit-builder/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "8-11",
+  "educationalLevel": "KS2",
+  "teaches": "Building simple series circuits with cells, bulbs and switches",
+  "keywords": "circuit builder KS2, simple circuits for kids, Year 4 electricity, Year 6 electricity, bulb brightness and cells, why won't my bulb light",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "CollectionPage", "name": "Electricity & Electronics", "url": "https://classroom.ellisknowledgestudio.com/electricity/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a> › Circuit Builder</nav>
+  <h1>Circuit Builder</h1>
+  <p class="lead">Build your own circuits with cells, bulbs, switches and wires. Solve the challenges, fix the broken circuits, find out what makes a bulb brighter and take the quiz. <span class="ek-ages">Ages 8-11.</span></p>
+
+  <div class="wi-tabs" role="tablist" aria-label="Circuit Builder sections">
+    <button class="wi-tab" role="tab" id="t-build" aria-controls="p-build" aria-selected="true">1. Build</button>
+    <button class="wi-tab" role="tab" id="t-fix" aria-controls="p-fix" aria-selected="false" tabindex="-1">2. Fix it</button>
+    <button class="wi-tab" role="tab" id="t-bright" aria-controls="p-bright" aria-selected="false" tabindex="-1">3. Brighter or dimmer?</button>
+    <button class="wi-tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">4. Quiz</button>
+  </div>
+
+  <!-- 1. BUILD -->
+  <section class="wi-panel" role="tabpanel" id="p-build" aria-labelledby="t-build">
+    <h2>Build a circuit</h2>
+    <p>Drag parts onto the board, or tap a part to add it. To join two parts with a wire, tap a round end, then tap another. Tap a switch to open or close it. Remember: electricity only flows round a <strong>complete loop</strong>, from one end of the cell, through the bulb and back to the other end.</p>
+    <p><strong>Pick a challenge</strong>, build it, then press <strong>Check my circuit</strong>.</p>
+    <div class="cb-chal" id="chalBtns" role="group" aria-label="Challenges"></div>
+    <div class="cb-task" id="chalTask" role="status" aria-live="polite"></div>
+    <div id="buildBoard"></div>
+    <p class="cb-hint" id="chalHint"></p>
+  </section>
+
+  <!-- 2. FIX IT -->
+  <section class="wi-panel" role="tabpanel" id="p-fix" aria-labelledby="t-fix" hidden>
+    <h2>Why won't the bulb light?</h2>
+    <p>Each of these circuits has one thing wrong. Find the problem and fix it: you can add or delete wires, move parts and flip switches. Then press <strong>Check my circuit</strong>.</p>
+    <div class="cb-chal" id="fixBtns" role="group" aria-label="Broken circuits"></div>
+    <div id="fixBoard"></div>
+    <div class="wi-row"><button class="wi-btn ghost" id="fixHint" type="button">Give me a clue</button><button class="wi-btn ghost" id="fixReset" type="button">Start this one again</button></div>
+    <p class="cb-hint" id="fixClue" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 3. BRIGHTER OR DIMMER -->
+  <section class="wi-panel" role="tabpanel" id="p-bright" aria-labelledby="t-bright" hidden>
+    <h2>Brighter or dimmer?</h2>
+    <p>Change the number of cells and bulbs in the loop. Before you press a button, <strong>predict</strong>: will the bulbs get brighter or dimmer?</p>
+    <div class="wi-row">
+      <div class="cb-ctrl"><span class="lbl">Cells</span><button class="wi-btn ghost" id="cMinus" type="button" aria-label="One fewer cell">−</button><span class="cb-count" id="cCount" aria-live="polite">1</span><button class="wi-btn ghost" id="cPlus" type="button" aria-label="One more cell">+</button></div>
+      <div class="cb-ctrl"><span class="lbl">Bulbs</span><button class="wi-btn ghost" id="bMinus" type="button" aria-label="One fewer bulb">−</button><span class="cb-count" id="bCount" aria-live="polite">1</span><button class="wi-btn ghost" id="bPlus" type="button" aria-label="One more bulb">+</button></div>
+    </div>
+    <div id="brightBoard"></div>
+    <p class="wi-status" id="brightStatus" role="status" aria-live="polite"></p>
+    <table class="cb-table" aria-label="What you found">
+      <thead><tr><th>Cells</th><th>Bulbs</th><th>Each bulb is…</th></tr></thead>
+      <tbody id="brightLog"></tbody>
+    </table>
+    <p class="cb-hint"><strong>What did you find?</strong> More cells push harder, so the bulbs get <strong>brighter</strong>. More bulbs in the same loop share the push, so each bulb gets <strong>dimmer</strong>. Too many cells for one bulb and a real bulb could blow!</p>
+  </section>
+
+  <!-- 4. QUIZ -->
+  <section class="wi-panel" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
+    <h2>Quiz</h2>
+    <p class="wi-progress" id="qProgress"></p>
+    <div id="qBox">
+      <p class="wi-q" id="qText"></p>
+      <div class="wi-opts" id="qOpts"></div>
+      <p class="wi-status" id="qFeedback" role="status" aria-live="polite"></p>
+      <div class="wi-row"><button class="wi-btn" id="qNext" type="button" hidden>Next question →</button></div>
+    </div>
+    <div id="qDone" hidden>
+      <p class="wi-score" id="qScore"></p>
+      <div class="wi-row"><button class="wi-btn" id="qAgain" type="button">Try again</button></div>
+    </div>
+  </section>
+
+  <section class="ek-also" aria-labelledby="ekNext">
+    <h2 id="ekNext">Try this next</h2>
+    <div class="ek-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px">
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 7-11</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/what-is-electricity/">What Is Electricity?</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Where electricity comes from, mains or battery, and how to stay safe.</p>
+      </article>
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 7-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/">All Electricity &amp; Electronics tools</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Conductors and insulators, circuit symbols, series and parallel and more.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="ek-shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+
+<script src="/electricity/assets/circuit-engine.js"></script>
+<script src="/electricity/assets/circuit-ui.js"></script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* Solve the board's circuit again with every switch set open or closed (to test "does the switch control it?"). */
+  function solveWithSwitches(board, closed) {
+    var c = board.getCircuit();
+    var comps = c.components.map(function (x) {
+      var y = {}, k; for (k in x) { if (Object.prototype.hasOwnProperty.call(x, k)) { y[k] = x[k]; } }
+      if (y.type === 'switch') { y.closed = closed; }
+      return y;
+    });
+    return CircuitEngine.solve({ components: comps });
+  }
+  function bulbs(result) { return result.list.filter(function (r) { return r.type === 'bulb'; }); }
+
+  /* ---------------- Tabs (boards are made the first time their tab opens, so they size correctly) ---------------- */
+  var made = {};
+  var tabs = [].slice.call(document.querySelectorAll('.wi-tab'));
+  function showTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    var p = tab.getAttribute('aria-controls');
+    if (p === 'p-fix' && !made.fix) { made.fix = true; makeFix(); }
+    if (p === 'p-bright' && !made.bright) { made.bright = true; makeBright(); }
+    if (focus) { tab.focus(); }
+    track('tool_tab', { tool: 'circuit-builder', tab: tab.id });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
+      if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+      if (e.key === 'Home') { j = 0; }
+      if (e.key === 'End') { j = tabs.length - 1; }
+      if (j !== null) { e.preventDefault(); showTab(tabs[j], true); }
+    });
+  });
+
+  /* ---------------- 1. Build + challenges ---------------- */
+  var CHALLENGES = [
+    { name: 'Light a bulb', task: 'Challenge 1: make one bulb light up using a cell, a bulb and wires.',
+      hint: 'Clue: join one end of the cell to the bulb, then the other end of the bulb back to the other end of the cell.',
+      check: function (b) {
+        var r = b.getResult();
+        if (r.shortCircuit) { return { ok: false, message: 'That is a short circuit. Make sure the current has to go through the bulb.' }; }
+        return r.summary.bulbsLit >= 1 ? { ok: true, message: 'The bulb is lit. You made a complete loop!' } : { ok: false, message: 'The bulb is not lit yet. Is there a complete loop with no gaps?' };
+      } },
+    { name: 'Add a switch', task: 'Challenge 2: build a circuit with a bulb and a switch, so the switch turns the bulb on and off.',
+      hint: 'Clue: put the switch in the loop, between the cell and the bulb. When the switch is open, it makes a gap.',
+      check: function (b) {
+        if (b.count('switch') < 1) { return { ok: false, message: 'Add a switch to your circuit.' }; }
+        var on = solveWithSwitches(b, true), off = solveWithSwitches(b, false);
+        if (on.shortCircuit) { return { ok: false, message: 'There is a short circuit when the switch is closed. The current must go through the bulb.' }; }
+        if (on.summary.bulbsLit < 1) { return { ok: false, message: 'Even with the switch closed, the bulb does not light. Check the loop.' }; }
+        if (off.summary.bulbsLit > 0) { return { ok: false, message: 'The bulb stays on when the switch is open, so the switch is not in the loop. Move it into the loop.' }; }
+        return { ok: true, message: 'Your switch turns the bulb on and off. Brilliant!' };
+      } },
+    { name: 'Two bulbs, one cell', task: 'Challenge 3: light two bulbs using only one cell.',
+      hint: 'Clue: make one big loop: cell → bulb → bulb → back to the cell.',
+      check: function (b) {
+        var r = b.getResult();
+        if (b.count('cell') !== 1) { return { ok: false, message: 'Use exactly one cell for this challenge.' }; }
+        if (r.shortCircuit) { return { ok: false, message: 'That is a short circuit. Make sure the current goes through the bulbs.' }; }
+        return r.summary.bulbsLit >= 2 ? { ok: true, message: 'Both bulbs are lit. Did you notice they are dimmer than one bulb on its own?' } : { ok: false, message: 'Light two bulbs. Is each bulb part of the loop?' };
+      } },
+    { name: 'Extra bright', task: 'Challenge 4: make a bulb shine very brightly.',
+      hint: 'Clue: what pushes the electricity round? Try adding more of those.',
+      check: function (b) {
+        var r = b.getResult();
+        if (r.shortCircuit) { return { ok: false, message: 'That is a short circuit. Make sure the current goes through the bulb.' }; }
+        var bs = bulbs(r), best = 0, over = false;
+        bs.forEach(function (x) { if (x.brightness > best) { best = x.brightness; } if (x.overloaded) { over = true; } });
+        if (over) { return { ok: false, message: 'Too many cells! A real bulb could blow. Take one cell away.' }; }
+        return best >= 0.85 ? { ok: true, message: 'Very bright! Two cells push twice as hard as one.' } : { ok: false, message: best > 0 ? 'The bulb is lit, but not very bright yet.' : 'Light a bulb first.' };
+      } },
+    { name: 'One switch, two bulbs', task: 'Challenge 5: light two bulbs, with one switch that turns both of them off.',
+      hint: 'Clue: make one loop with the cell, the switch and both bulbs in it.',
+      check: function (b) {
+        if (b.count('switch') < 1) { return { ok: false, message: 'Add a switch.' }; }
+        var on = solveWithSwitches(b, true), off = solveWithSwitches(b, false);
+        if (on.shortCircuit) { return { ok: false, message: 'There is a short circuit when the switch is closed.' }; }
+        if (on.summary.bulbsLit < 2) { return { ok: false, message: 'With the switch closed, both bulbs should light.' }; }
+        if (off.summary.bulbsLit > 0) { return { ok: false, message: 'When the switch is open, both bulbs should go off.' }; }
+        return { ok: true, message: 'One switch controls both bulbs. You are a circuit expert!' };
+      } }
+  ];
+  var chal = 0, done = {};
+  var chalBtns = CHALLENGES.map(function (c, i) {
+    var b = el('button', 'wi-btn ghost', (i + 1) + '. ' + c.name); b.type = 'button';
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () { setChal(i); });
+    $('chalBtns').appendChild(b); return b;
+  });
+  function setChal(i) {
+    chal = i;
+    chalBtns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); b.classList.toggle('ghost', k !== i); });
+    $('chalTask').textContent = CHALLENGES[i].task;
+    $('chalHint').textContent = CHALLENGES[i].hint;
+    buildBoard.setMessage('', '');
+  }
+  var buildBoard = window.board = CircuitUI.create('#buildBoard', {
+    tray: ['cell', 'bulb', 'switch', 'wire'], limits: { cell: 3, bulb: 3, 'switch': 2 },
+    mode: 'picture',
+    onCheck: function (b) {
+      var out = CHALLENGES[chal].check(b);
+      if (out.ok && !done[chal]) { done[chal] = true; chalBtns[chal].classList.add('done'); track('challenge_complete', { tool: 'circuit-builder', challenge: chal + 1 }); }
+      return out;
+    }
+  });
+  setChal(0);
+
+  /* ---------------- 2. Fix it ---------------- */
+  /* Board 8 x 5. Cell centre (4,1): + end at (3,1), - end at (5,1). Bulb centre (4,4): ends at (3,4) and (5,4). */
+  var CELL = { id: 'cell1', type: 'cell', x: 4, y: 1, rot: 0, props: { emf: 1.5 } };
+  var BULB = { id: 'bulb1', type: 'bulb', x: 4, y: 4, rot: 0, props: {} };
+  function preset(comps, wires) { return { version: 1, cols: 8, rows: 5, components: comps, wires: wires }; }
+  function w(id, a, at, b, bt) { return { id: id, from: { c: a, t: at }, to: { c: b, t: bt } }; }
+  var FAULTS = [
+    { name: 'Broken loop', clue: 'Follow the wire from each end of the cell. Does it get all the way round and back? There is a gap: one wire is missing.',
+      why: 'There was a gap in the loop. Electricity needs a complete loop to flow.',
+      p: preset([CELL, BULB], [w('w1', 'cell1', 0, 'bulb1', 0)]) },
+    { name: 'Switched off', clue: 'Look at the switch. Is it making a gap in the loop?',
+      why: 'The switch was open, which makes a gap. Closing it completes the loop.',
+      p: preset([CELL, BULB, { id: 'switch1', type: 'switch', x: 1, y: 2, rot: 1, props: { closed: false }, locked: true }],
+        [w('w1', 'cell1', 0, 'switch1', 0), w('w2', 'switch1', 1, 'bulb1', 0), w('w3', 'bulb1', 1, 'cell1', 1)]) },
+    { name: 'Short cut', clue: 'One wire gives the electricity a short cut back to the cell, so it does not go through the bulb. Find it and delete it.',
+      why: 'A wire let the current skip the bulb. That is a short circuit: the cell and wires get hot and the bulb stays off.',
+      p: preset([{ id: 'cell1', type: 'cell', x: 2, y: 1, rot: 0, props: { emf: 1.5 } }, BULB],
+        [w('w1', 'cell1', 0, 'bulb1', 0), w('w2', 'bulb1', 1, 'cell1', 1), w('w3', 'cell1', 1, 'bulb1', 0)]) },
+    { name: 'Wrong end', clue: 'Look where both bulb wires go. They both go to the same end of the cell. One must go to the other end.',
+      why: 'Both bulb wires went to the same end of the cell. The bulb must be joined to both ends of the cell.',
+      p: preset([CELL, BULB], [w('w1', 'cell1', 0, 'bulb1', 0), w('w2', 'cell1', 0, 'bulb1', 1)]) },
+    { name: 'Two bulbs, one gap', clue: 'Two bulbs share this loop. Follow the wires all the way round: where is the gap?',
+      why: 'One wire was missing between the two bulbs, so the loop was not complete.',
+      p: preset([CELL, { id: 'bulb1', type: 'bulb', x: 2, y: 4, rot: 0, props: {} }, { id: 'bulb2', type: 'bulb', x: 6, y: 4, rot: 0, props: {} }],
+        [w('w1', 'cell1', 0, 'bulb1', 0), w('w2', 'bulb2', 1, 'cell1', 1)]) }
+  ];
+  var fix = 0, fixBoard = null, fixDone = {}, fixBtns = [];
+  function makeFix() {
+    fixBtns = FAULTS.map(function (f, i) {
+      var b = el('button', 'wi-btn ghost', (i + 1) + '. ' + f.name); b.type = 'button';
+      b.addEventListener('click', function () { setFix(i); });
+      $('fixBtns').appendChild(b); return b;
+    });
+    fixBoard = window.fixBoard = CircuitUI.create('#fixBoard', {
+      tray: ['wire'], cols: 8, rows: 5, mode: 'picture', preset: FAULTS[0].p,
+      onCheck: function (b) {
+        var r = b.getResult(), bs = bulbs(r);
+        var all = bs.length > 0 && r.summary.bulbsLit === bs.length;
+        if (r.shortCircuit) { return { ok: false, message: 'There is still a short circuit.' }; }
+        if (!all) { return { ok: false, message: 'Not fixed yet: not every bulb is lit.' }; }
+        if (!fixDone[fix]) { fixDone[fix] = true; fixBtns[fix].classList.add('done'); track('fault_fixed', { tool: 'circuit-builder', fault: fix + 1 }); }
+        return { ok: true, message: 'Fixed! ' + FAULTS[fix].why };
+      }
+    });
+    setFix(0);
+  }
+  function setFix(i) {
+    fix = i;
+    fixBtns.forEach(function (b, k) { b.classList.toggle('ghost', k !== i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    fixBoard.load(FAULTS[i].p);
+    fixBoard.setMessage('', '');
+    $('fixClue').textContent = '';
+  }
+  $('fixHint').addEventListener('click', function () { $('fixClue').textContent = 'Clue: ' + FAULTS[fix].clue; });
+  $('fixReset').addEventListener('click', function () { setFix(fix); });
+
+  /* ---------------- 3. Brighter or dimmer ---------------- */
+  /* One loop: n cells in a row along the top, m bulbs along the bottom. Neighbouring ends share a grid point, so they join without wires. */
+  function loop(n, m) {
+    var comps = [], wires = [], i, lc = 4 - n, lb = 4 - m;
+    for (i = 0; i < n; i++) { comps.push({ id: 'cell' + (i + 1), type: 'cell', x: lc + 1 + 2 * i, y: 1, rot: 0, props: { emf: 1.5 }, locked: true }); }
+    for (i = 0; i < m; i++) { comps.push({ id: 'bulb' + (i + 1), type: 'bulb', x: lb + 1 + 2 * i, y: 4, rot: 0, props: {}, locked: true }); }
+    wires.push(w('wl', 'cell1', 0, 'bulb1', 0));
+    wires.push(w('wr', 'cell' + n, 1, 'bulb' + m, 1));
+    return preset(comps, wires);
+  }
+  var nc = 1, nb = 1, brightBoard = null, logged = {};
+  var WORDS = { 'off': 'off', 'very dim': 'very dim', 'dim': 'dim', 'normal': 'normal brightness', 'bright': 'bright', 'very bright': 'very bright' };
+  function brightUpdate() {
+    brightBoard.load(loop(nc, nb));
+    $('cCount').textContent = nc; $('bCount').textContent = nb;
+    $('cMinus').disabled = nc <= 1; $('cPlus').disabled = nc >= 3;
+    $('bMinus').disabled = nb <= 1; $('bPlus').disabled = nb >= 3;
+    var r = brightBoard.getResult(), b = bulbs(r)[0];
+    var word = b.overloaded ? 'too bright, so a real bulb could blow' : WORDS[b.brightnessLabel];
+    var s = $('brightStatus');
+    s.textContent = nc + (nc === 1 ? ' cell' : ' cells') + ' and ' + nb + (nb === 1 ? ' bulb' : ' bulbs') + ': each bulb is ' + word + '.';
+    s.className = 'wi-status ' + (b.overloaded ? 'wi-no' : 'wi-ok');
+    var key = nc + ',' + nb;
+    if (!logged[key]) {
+      logged[key] = true;
+      var tr = el('tr'); tr.appendChild(el('td', '', String(nc))); tr.appendChild(el('td', '', String(nb))); tr.appendChild(el('td', '', b.overloaded ? 'too bright (could blow)' : WORDS[b.brightnessLabel]));
+      $('brightLog').appendChild(tr);
+    }
+    return { label: b.brightnessLabel, overloaded: b.overloaded, brightness: b.brightness };
+  }
+  function makeBright() {
+    brightBoard = window.brightBoard = CircuitUI.create('#brightBoard', { tray: [], cols: 8, rows: 5, mode: 'picture', modeToggle: true, preset: loop(1, 1) });
+    brightUpdate();
+  }
+  $('cPlus').addEventListener('click', function () { if (nc < 3) { nc++; brightUpdate(); track('brightness_change', { tool: 'circuit-builder' }); } });
+  $('cMinus').addEventListener('click', function () { if (nc > 1) { nc--; brightUpdate(); } });
+  $('bPlus').addEventListener('click', function () { if (nb < 3) { nb++; brightUpdate(); track('brightness_change', { tool: 'circuit-builder' }); } });
+  $('bMinus').addEventListener('click', function () { if (nb > 1) { nb--; brightUpdate(); } });
+
+  /* ---------------- 4. Quiz (10 random questions from the bank) ---------------- */
+  var BANK = [
+    ['What does a bulb need to light up?', ['A complete loop joined to both ends of a cell', 'A wire joined to one end of a cell', 'A switch on its own', 'Two bulbs touching'], 'Electricity needs a complete loop from one end of the cell, through the bulb, and back to the other end.'],
+    ['What does a switch do in a circuit?', ['It opens or closes a gap in the loop', 'It makes the cell bigger', 'It stores electricity', 'It makes the wires longer'], 'An open switch makes a gap, so the electricity stops. A closed switch completes the loop.'],
+    ['The switch in a circuit is open. What happens to the bulb?', ['It goes off', 'It gets brighter', 'It flashes', 'It stays on'], 'An open switch makes a gap in the loop, so no electricity flows.'],
+    ['You add a second cell to a circuit with one bulb. What happens?', ['The bulb gets brighter', 'The bulb gets dimmer', 'The bulb goes off', 'Nothing changes'], 'Two cells push the electricity harder, so the bulb is brighter.'],
+    ['You add a second bulb to a loop with one cell. What happens?', ['Both bulbs are dimmer', 'Both bulbs are brighter', 'Only one bulb lights', 'The cell gets hotter and brighter'], 'The two bulbs share the push from one cell, so each one is dimmer.'],
+    ['What is a short circuit?', ['A wire that lets electricity skip the bulb and go straight back to the cell', 'A circuit with short wires', 'A circuit with a switch', 'A circuit with two bulbs'], 'In a short circuit the current takes a short cut. The cell and wires can get very hot.'],
+    ['Why are wires made of copper?', ['Copper is a metal that lets electricity flow easily', 'Copper is soft and squishy', 'Copper stops electricity', 'Copper is see-through'], 'Metals like copper are good conductors of electricity.'],
+    ['Why do wires have a plastic coating?', ['Plastic is an insulator, so it keeps you safe', 'Plastic makes the electricity faster', 'Plastic makes the bulb brighter', 'Plastic stores electricity'], 'Plastic does not let electricity through, so it stops it escaping from the wire.'],
+    ['Both wires from a bulb go to the same end of a cell. Will the bulb light?', ['No, it must be joined to both ends', 'Yes, very brightly', 'Yes, but dimly', 'Only if you add a switch'], 'The loop must go from one end of the cell, through the bulb, to the other end.'],
+    ['What pushes the electricity round a circuit?', ['The cell', 'The bulb', 'The switch', 'The plastic coating'], 'The cell (or battery) gives the push that makes electricity flow.'],
+    ['You join three cells to one small bulb. What might happen?', ['The bulb could blow', 'The bulb goes dimmer', 'The cells charge up', 'Nothing at all'], 'Too much push for one bulb can make it so hot that the thin wire inside breaks.'],
+    ['Two bulbs are in one loop and one bulb breaks. What happens to the other bulb?', ['It goes off too', 'It gets brighter', 'It stays the same', 'It starts flashing'], 'A broken bulb makes a gap in the loop, so the electricity stops for both.'],
+    ['Which of these is NOT needed to make a bulb light?', ['A switch', 'A cell', 'Wires', 'A complete loop'], 'A switch is useful for turning the bulb on and off, but a bulb can light without one.'],
+    ['A circuit has a gap in it. What is it called?', ['An incomplete circuit', 'A complete circuit', 'A short circuit', 'A bright circuit'], 'If there is a gap, the circuit is not complete and electricity cannot flow.']
+  ];
+  var QUIZ, qi, qRight;
+  function startQuiz() {
+    QUIZ = shuffle(BANK).slice(0, 10);
+    qi = 0; qRight = 0; $('qDone').hidden = true; $('qBox').hidden = false; showQ();
+  }
+  function showQ() {
+    var q = QUIZ[qi], answer = q[1][0], opts = shuffle(q[1]);
+    $('qProgress').textContent = 'Question ' + (qi + 1) + ' of ' + QUIZ.length;
+    $('qText').textContent = q[0];
+    $('qFeedback').textContent = ''; $('qFeedback').className = 'wi-status';
+    $('qNext').hidden = true;
+    var box = $('qOpts'); box.innerHTML = '';
+    var btns = opts.map(function (txt) {
+      var b = el('button', 'wi-opt', txt); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = txt === answer; if (ok) { qRight++; }
+        btns.forEach(function (x) { x.disabled = true; if (x.textContent === answer) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('qFeedback').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + q[2];
+        $('qFeedback').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        $('qNext').textContent = qi === QUIZ.length - 1 ? 'See my score →' : 'Next question →';
+        $('qNext').hidden = false; $('qNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('qNext').addEventListener('click', function () {
+    qi++;
+    if (qi < QUIZ.length) { showQ(); return; }
+    $('qBox').hidden = true; $('qDone').hidden = false;
+    $('qProgress').textContent = '';
+    $('qScore').textContent = 'You scored ' + qRight + ' out of ' + QUIZ.length + '. ' +
+      (qRight === QUIZ.length ? 'Circuit champion!' : qRight >= 7 ? 'Great work!' : 'Have another look at the tabs and try again.');
+    track('quiz_complete', { tool: 'circuit-builder', score: qRight, total: QUIZ.length });
+  });
+  $('qAgain').addEventListener('click', startQuiz);
+  startQuiz();
+
+  window.__cb = { CHALLENGES: CHALLENGES, FAULTS: FAULTS, loop: loop, BANK: BANK, setChal: setChal, setFix: setFix, showTab: showTab,
+    bright: function (c, b) { nc = c; nb = b; return brightUpdate(); }, quizCur: function () { return QUIZ[qi]; } };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+</body>
+</html>
