@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motors, Generators and AC/DC: Interactive Motor Effect Simulation for GCSE | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive GCSE physics tool: spin a DC motor, see the motor effect and Fleming's left-hand rule, turn a generator and watch AC and DC on an oscilloscope, and read oscilloscope traces. Ages 13-16.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/">
+<meta property="og:title" content="Motors, Generators and AC/DC: Interactive Simulation">
+<meta property="og:description" content="Spin a DC motor, use Fleming's left-hand rule, turn a generator and read AC and DC traces on an oscilloscope.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  /* Tabs */
+  .wi-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .wi-tab{font:800 16px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .wi-tab[aria-selected="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .wi-tab:focus-visible,.wi-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .wi-panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:20px;margin-top:14px}
+  .wi-panel[hidden]{display:none}
+  .wi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .wi-card{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px}
+  .wi-card h3{margin:0 0 4px;font-size:18px}
+  .wi-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .wi-emoji{font-size:30px;line-height:1}
+  .wi-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:6px}
+  .wi-tag.ren{background:#1d4a3a;color:#4CC38A}.wi-tag.non{background:#4a3a1d;color:#F4B942}
+  .wi-btn{font:800 16px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+  .wi-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .wi-btn[disabled]{opacity:.45;cursor:default}
+  .wi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .wi-status{font-weight:700;margin:10px 0 0;min-height:1.5em}
+  .wi-ok{color:#4CC38A}.wi-no{color:#FF6B6B}
+  /* Journey */
+  .wi-journey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+  .wi-step{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:8px 12px;text-align:center;opacity:.4;transition:opacity .3s,border-color .3s}
+  .wi-step.on{opacity:1;border-color:#F4B942}
+  .wi-step .wi-emoji{display:block}
+  .wi-arrow{color:#C7D2EE;font-weight:800}
+  .wi-explain{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:12px 14px;min-height:3em}
+  /* Sort + safety games */
+  .wi-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px}
+  .wi-item .wi-name{flex:1 1 140px;font-weight:700}
+  .wi-item.right{border-color:#4CC38A}.wi-item.wrong{border-color:#FF6B6B}
+  .wi-item .wi-fb{flex-basis:100%;font-size:14px;color:#C7D2EE;margin:0}
+  .wi-list{display:grid;gap:10px;margin-top:12px}
+  .wi-score{font:800 20px 'Baloo 2',sans-serif}
+  /* Quiz */
+  .wi-q{font-weight:700;font-size:18px;margin:6px 0 10px}
+  .wi-opts{display:grid;gap:8px}
+  .wi-opt{text-align:left;font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .wi-opt.right{border-color:#4CC38A;background:#1d4a3a}.wi-opt.wrong{border-color:#FF6B6B;background:#4a1d27}
+  .wi-opt[disabled]{cursor:default}
+  .wi-progress{color:#C7D2EE;font-size:14px}
+  .wi-facts{margin:14px 0 0;padding-left:20px;color:#C7D2EE}
+</style>
+<style>
+  .cb-chal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .cb-chal .wi-btn{font-size:15px;padding:6px 12px}
+  .cb-chal .wi-btn.done::after{content:" ✓"}
+  .cb-task{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+  .cb-hint{color:#C7D2EE;font-size:15px;margin:8px 0 0}
+  .cb-count{font:800 20px 'Baloo 2',sans-serif;min-width:1.5em;text-align:center}
+  .cb-ctrl{display:flex;align-items:center;gap:8px;background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:6px 10px}
+  .cb-ctrl span.lbl{font-weight:700;color:#C7D2EE}
+  .cb-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+  .cb-table th,.cb-table td{padding:6px 10px;border-bottom:1px solid #26356b;text-align:left}
+  .cb-table th{color:#F4B942;font-family:'Baloo 2',sans-serif}
+</style>
+<style>
+  [hidden]{display:none !important}
+  .mg-stage{background:#0F1C3F;border:1px solid #26356b;border-radius:14px;padding:10px;max-width:520px}
+  .mg-stage svg{width:100%;height:auto;display:block}
+  .mg-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+  @media (max-width:700px){.mg-wrap{grid-template-columns:1fr}}
+  .mg-ctrls{display:grid;gap:10px}
+  .mg-ctrl{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:8px 12px}
+  .mg-ctrl label,.mg-ctrl .lbl{font-weight:700;color:#C7D2EE;display:block;margin-bottom:4px}
+  .mg-ctrl input[type=range]{width:100%;accent-color:#F4B942}
+  .mg-seg{display:flex;flex-wrap:wrap;gap:6px}
+  .mg-seg .wi-btn{font-size:14px;padding:5px 11px}
+  .mg-read{font:800 20px 'Baloo 2',sans-serif;color:#F4B942;margin:4px 0 0}
+  .mg-sub{color:#C7D2EE;font-size:14px;margin:2px 0 0}
+  .mg-check{display:flex;align-items:center;gap:8px;font-weight:700;color:#C7D2EE}
+  .mg-check input{width:18px;height:18px;accent-color:#F4B942}
+  .mg-scope{background:#05140c;border:2px solid #26356b;border-radius:12px;padding:6px;margin-top:10px}
+  .mg-scope svg{width:100%;height:auto;display:block}
+  .mg-rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .mg-rule div{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:10px}
+  .mg-rule b{display:block;color:#F4B942;font-family:'Baloo 2',sans-serif;font-size:17px}
+  .mg-learn svg{width:100%;height:auto;display:block;background:#0F1C3F;border:1px solid #26356b;border-radius:12px}
+  .eb-ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+  .eb-in{font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:10px;padding:6px 8px;width:120px}
+  .eb-in.ok{border-color:#4CC38A}.eb-in.bad{border-color:#FF6B6B}
+  .eb-unit{font-weight:700;color:#C7D2EE}
+  .mg-q{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px;margin-top:10px}
+  .mg-q.right{border-color:#4CC38A}.mg-q.wrong{border-color:#FF6B6B}
+  .mg-q .wi-status{font-size:14px;margin:6px 0 0}
+</style>
+<link rel="stylesheet" href="/electricity/assets/electricity.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Motors, Generators & AC/DC",
+  "description": "Interactive simulation of the motor effect, a DC motor with a split-ring commutator, a generator producing AC and DC, and oscilloscope trace practice.",
+  "url": "https://classroom.ellisknowledgestudio.com/electricity/motors-generators/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "13-16",
+  "educationalLevel": "GCSE",
+  "teaches": "The motor effect, generators, alternating and direct current",
+  "keywords": "motor effect simulation, Fleming's left hand rule, DC motor split ring commutator, AC generator, alternating current direct current, oscilloscope trace, GCSE physics electromagnetism",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "CollectionPage", "name": "Electricity & Electronics", "url": "https://classroom.ellisknowledgestudio.com/electricity/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a> › Motors, Generators &amp; AC/DC</nav>
+  <h1>Motors, Generators &amp; AC/DC</h1>
+  <p class="lead">Put a current in a magnetic field and you get a force: that is how a <strong>motor</strong> spins. Spin a coil in a magnetic field and you get a voltage: that is how a <strong>generator</strong> works. Try both, and see the difference between <strong>AC</strong> and <strong>DC</strong>. <span class="ek-ages">Ages 13-16.</span></p>
+
+  <div class="wi-tabs" role="tablist" aria-label="Motors and generators sections">
+    <button class="wi-tab" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="true">1. Learn</button>
+    <button class="wi-tab" role="tab" id="t-motor" aria-controls="p-motor" aria-selected="false" tabindex="-1">2. Motor Lab</button>
+    <button class="wi-tab" role="tab" id="t-gen" aria-controls="p-gen" aria-selected="false" tabindex="-1">3. Generator Lab</button>
+    <button class="wi-tab" role="tab" id="t-scope" aria-controls="p-scope" aria-selected="false" tabindex="-1">4. AC or DC?</button>
+    <button class="wi-tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">5. Quiz</button>
+  </div>
+
+  <!-- 1. LEARN -->
+  <section class="wi-panel mg-learn" role="tabpanel" id="p-learn" aria-labelledby="t-learn">
+    <h2>The motor effect</h2>
+    <p>A wire carrying a current has a <strong>magnetic field</strong> around it. Put that wire between the poles of a magnet and the two fields push on each other: the wire feels a <strong>force</strong>. This is the <strong>motor effect</strong>.</p>
+    <div class="mg-rule">
+      <div><b>Bigger force</b>More current, a stronger magnet, or a longer wire in the field.</div>
+      <div><b>Reverse the force</b>Reverse the current, or swap the magnet's poles.</div>
+      <div><b>F = B × I × L</b>Force (N) = magnetic flux density (T) × current (A) × length (m)</div>
+    </div>
+    <h3 style="margin-top:14px">Fleming's left-hand rule</h3>
+    <div id="flemingSvg"></div>
+    <p class="cb-hint">Hold your left hand with the thumb, first finger and second finger at right angles. <strong>F</strong>irst finger = <strong>F</strong>ield (N to S). Se<strong>c</strong>ond finger = <strong>C</strong>urrent (+ to −). Thu<strong>m</strong>b = <strong>M</strong>otion (the force).</p>
+    <h3 style="margin-top:14px">How a DC motor keeps spinning</h3>
+    <p>A coil sits between two magnets. The current goes one way along one side and the other way along the other side, so one side is pushed up and the other is pushed down: the coil turns. Every half turn, a <strong>split-ring commutator</strong> swaps the connections, so the current in the coil reverses and the coil keeps turning the same way.</p>
+    <h3 style="margin-top:14px">Generators and AC/DC</h3>
+    <p>A generator is a motor in reverse. Turning a coil in a magnetic field <strong>induces</strong> a potential difference (electromagnetic induction). Spin it faster, use more turns or a stronger magnet, and the voltage is bigger.</p>
+    <ul class="wi-facts">
+      <li><strong>Alternating current (AC)</strong> keeps changing direction. An alternator uses <strong>slip rings</strong>. UK mains is AC at <strong>230 V</strong> and <strong>50 Hz</strong>.</li>
+      <li><strong>Direct current (DC)</strong> flows one way only. Cells and batteries give DC. A dynamo uses a split-ring commutator, so its output never changes direction.</li>
+      <li>On an oscilloscope, AC looks like a wave; DC from a battery is a flat line.</li>
+    </ul>
+  </section>
+
+  <!-- 2. MOTOR LAB -->
+  <section class="wi-panel" role="tabpanel" id="p-motor" aria-labelledby="t-motor" hidden>
+    <h2>Motor Lab</h2>
+    <p>You are looking along the axle of the motor. The two dots are the sides of the coil: <strong>⊗</strong> means current going into the screen, <strong>⊙</strong> means current coming out.</p>
+    <div class="mg-wrap">
+      <div>
+        <div class="mg-stage" id="motorSvg"></div>
+        <p class="mg-read" id="mStatus" aria-live="polite"></p>
+        <p class="mg-sub" id="mForce"></p>
+      </div>
+      <div class="mg-ctrls">
+        <div class="mg-ctrl"><label for="mI">Current: <span id="mIv">3</span> A</label><input type="range" id="mI" min="0" max="5" step="0.5" value="3"></div>
+        <div class="mg-ctrl"><span class="lbl">Magnet strength</span><div class="mg-seg" role="group" aria-label="Magnet strength" id="mB">
+          <button class="wi-btn ghost" type="button" data-v="0.1" aria-pressed="false">Weak 0.1 T</button><button class="wi-btn" type="button" data-v="0.2" aria-pressed="true">Medium 0.2 T</button><button class="wi-btn ghost" type="button" data-v="0.4" aria-pressed="false">Strong 0.4 T</button></div></div>
+        <div class="mg-ctrl"><span class="lbl">Turns on the coil</span><div class="mg-seg" role="group" aria-label="Turns on the coil" id="mN">
+          <button class="wi-btn ghost" type="button" data-v="1" aria-pressed="false">1</button><button class="wi-btn" type="button" data-v="5" aria-pressed="true">5</button><button class="wi-btn ghost" type="button" data-v="10" aria-pressed="false">10</button></div></div>
+        <div class="mg-ctrl">
+          <label class="mg-check"><input type="checkbox" id="mRevI"> Reverse the current</label>
+          <label class="mg-check"><input type="checkbox" id="mRevB"> Swap the magnets</label>
+          <label class="mg-check"><input type="checkbox" id="mComm" checked> Split-ring commutator</label>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:16px">Predict the spin</h3>
+    <p>Use Fleming's left-hand rule on the <strong>left</strong> side of the coil. Which way will this coil start to turn?</p>
+    <div class="mg-wrap">
+      <div class="mg-stage" id="predSvg"></div>
+      <div>
+        <div class="wi-opts" id="predOpts">
+          <button class="wi-opt" type="button" data-v="acw">Anticlockwise ↺</button>
+          <button class="wi-opt" type="button" data-v="cw">Clockwise ↻</button>
+        </div>
+        <p class="wi-status" id="predFb" role="status" aria-live="polite"></p>
+        <div class="wi-row"><button class="wi-btn" id="predNext" type="button" hidden>Next one →</button><span class="wi-score" id="predScore"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GENERATOR LAB -->
+  <section class="wi-panel" role="tabpanel" id="p-gen" aria-labelledby="t-gen" hidden>
+    <h2>Generator Lab</h2>
+    <p>Now turn the coil yourself. As it cuts through the magnetic field, a potential difference is induced. Watch the output on the oscilloscope.</p>
+    <div class="mg-wrap">
+      <div><div class="mg-stage" id="genSvg"></div></div>
+      <div class="mg-ctrls">
+        <div class="mg-ctrl"><label for="gF">Speed: <span id="gFv">2</span> turns per second</label><input type="range" id="gF" min="0" max="10" step="0.5" value="2"></div>
+        <div class="mg-ctrl"><span class="lbl">Magnet strength</span><div class="mg-seg" role="group" aria-label="Generator magnet strength" id="gB">
+          <button class="wi-btn ghost" type="button" data-v="0.1" aria-pressed="false">Weak</button><button class="wi-btn" type="button" data-v="0.2" aria-pressed="true">Medium</button><button class="wi-btn ghost" type="button" data-v="0.4" aria-pressed="false">Strong</button></div></div>
+        <div class="mg-ctrl"><span class="lbl">Turns on the coil</span><div class="mg-seg" role="group" aria-label="Generator turns" id="gN">
+          <button class="wi-btn ghost" type="button" data-v="10" aria-pressed="false">10</button><button class="wi-btn" type="button" data-v="50" aria-pressed="true">50</button><button class="wi-btn ghost" type="button" data-v="100" aria-pressed="false">100</button></div></div>
+        <div class="mg-ctrl"><span class="lbl">Connection</span><div class="mg-seg" role="group" aria-label="Connection" id="gMode">
+          <button class="wi-btn" type="button" data-v="ac" aria-pressed="true">Slip rings (AC)</button><button class="wi-btn ghost" type="button" data-v="dc" aria-pressed="false">Split ring (DC)</button></div>
+          <label class="mg-check" style="margin-top:8px"><input type="checkbox" id="gSlow" checked> Slow motion (10 times slower)</label></div>
+      </div>
+    </div>
+    <div class="mg-scope" id="genScope"></div>
+    <p class="mg-read" id="gRead" aria-live="polite"></p>
+    <p class="mg-sub" id="gSub"></p>
+  </section>
+
+  <!-- 4. AC OR DC -->
+  <section class="wi-panel" role="tabpanel" id="p-scope" aria-labelledby="t-scope" hidden>
+    <h2>Read the oscilloscope</h2>
+    <p>Each square on the screen is one <strong>division</strong>. The settings tell you how many volts and how much time one division stands for.</p>
+    <p class="wi-progress" id="sProgress"></p>
+    <p class="wi-q" id="sSettings"></p>
+    <div class="mg-scope" id="sScope" style="max-width:560px"></div>
+    <div id="sQs"></div>
+    <div class="wi-row"><button class="wi-btn" id="sCheck" type="button">Check</button><button class="wi-btn ghost" id="sShow" type="button">Show me</button><button class="wi-btn ghost" id="sNext" type="button">New trace →</button><span class="wi-score" id="sScore"></span></div>
+    <p class="cb-hint"><strong>Peak voltage</strong> = height from the middle line to the top of the wave (divisions × volts per division). <strong>Period</strong> = time for one complete wave. <strong>Frequency</strong> = 1 ÷ period.</p>
+  </section>
+
+  <!-- 5. QUIZ -->
+  <section class="wi-panel" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
+    <h2>Quiz</h2>
+    <p class="wi-progress" id="qProgress"></p>
+    <div id="qBox">
+      <p class="wi-q" id="qText"></p>
+      <div class="wi-opts" id="qOpts"></div>
+      <p class="wi-status" id="qFeedback" role="status" aria-live="polite"></p>
+      <div class="wi-row"><button class="wi-btn" id="qNext" type="button" hidden>Next question →</button></div>
+    </div>
+    <div id="qDone" hidden>
+      <p class="wi-score" id="qScore"></p>
+      <div class="wi-row"><button class="wi-btn" id="qAgain" type="button">Try again</button></div>
+    </div>
+  </section>
+
+  <aside class="ek-safety" role="note" aria-label="Electrical safety">
+    <span class="ek-safety-icon" aria-hidden="true">⚠</span>
+    <p style="margin:0"><strong>Stay safe.</strong> Mains electricity can kill. Build motors only with low-voltage cells or a lab power supply, as your teacher shows you.</p>
+  </aside>
+
+  <section class="ek-also" aria-labelledby="ekNext">
+    <h2 id="ekNext">Try this next</h2>
+    <div class="ek-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px">
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 11-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/energy-bills/">Power &amp; Energy Bills</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">What does it cost to run a motor, a kettle or a TV? Work it out in kWh.</p>
+      </article>
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 7-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/">All Electricity &amp; Electronics tools</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Circuits, symbols, Ohm's law, resistors and the National Grid.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="ek-shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function r(x, dp) { var f = Math.pow(10, dp); return Math.round(x * f) / f; }
+  function parseNum(s) { s = String(s).replace(/[,\s]/g, '').replace(/[a-zA-Z]+$/, ''); if (s === '' || isNaN(Number(s))) { return null; } return Number(s); }
+  function close(v, ans) { return v !== null && Math.abs(v - ans) <= Math.max(Math.abs(ans) * 0.01, 0.005); }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- Tabs ---------------- */
+  var tabs = [].slice.call(document.querySelectorAll('.wi-tab'));
+  function showTab(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) { tab.focus(); }
+    track('tool_tab', { tool: 'motors-generators', tab: tab.id });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
+      if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+      if (e.key === 'Home') { j = 0; }
+      if (e.key === 'End') { j = tabs.length - 1; }
+      if (j !== null) { e.preventDefault(); showTab(tabs[j], true); }
+    });
+  });
+  function segGroup(id, onChange) {
+    var btns = [].slice.call($(id).querySelectorAll('button'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('ghost', !on); });
+        onChange(b.getAttribute('data-v'));
+      });
+    });
+    var cur = btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+    return cur.getAttribute('data-v');
+  }
+
+  /* ---------------- Drawing helpers ---------------- */
+  var CX = 200, CY = 150, RAD = 70;
+  function magnets(nLeft) {
+    var s = '';
+    var lc = nLeft ? '#D7262C' : '#2563C9', rc = nLeft ? '#2563C9' : '#D7262C';
+    s += '<rect x="10" y="70" width="70" height="160" rx="8" fill="' + lc + '"/><text x="45" y="162" font-size="40" font-weight="800" fill="#fff" text-anchor="middle" font-family="Baloo 2,sans-serif">' + (nLeft ? 'N' : 'S') + '</text>';
+    s += '<rect x="320" y="70" width="70" height="160" rx="8" fill="' + rc + '"/><text x="355" y="162" font-size="40" font-weight="800" fill="#fff" text-anchor="middle" font-family="Baloo 2,sans-serif">' + (nLeft ? 'S' : 'N') + '</text>';
+    for (var k = 0; k < 5; k++) {
+      var y = 90 + k * 30, x1 = 88, x2 = 312;
+      s += '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#5B6FA8" stroke-width="1.5" stroke-dasharray="6 5"/>';
+      var ax = nLeft ? 300 : 100, dir = nLeft ? 1 : -1;
+      s += '<path d="M' + (ax - 8 * dir) + ' ' + (y - 6) + ' L' + ax + ' ' + y + ' L' + (ax - 8 * dir) + ' ' + (y + 6) + '" fill="none" stroke="#5B6FA8" stroke-width="1.8"/>';
+    }
+    return s;
+  }
+  function sideSym(x, y, into) {
+    var s = '<circle cx="' + x + '" cy="' + y + '" r="15" fill="#F4B942" stroke="#0F1C3F" stroke-width="2"/>';
+    if (into) { s += '<line x1="' + (x - 7) + '" y1="' + (y - 7) + '" x2="' + (x + 7) + '" y2="' + (y + 7) + '" stroke="#0F1C3F" stroke-width="3"/><line x1="' + (x + 7) + '" y1="' + (y - 7) + '" x2="' + (x - 7) + '" y2="' + (y + 7) + '" stroke="#0F1C3F" stroke-width="3"/>'; }
+    else { s += '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#0F1C3F"/>'; }
+    return s;
+  }
+  function arrow(x, y, dy, col) {
+    if (Math.abs(dy) < 3) { return ''; }
+    var y2 = y + dy, h = dy > 0 ? 9 : -9;
+    return '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="4"/><path d="M' + (x - 8) + ' ' + (y2 - h) + ' L' + x + ' ' + y2 + ' L' + (x + 8) + ' ' + (y2 - h) + ' Z" fill="' + col + '"/>';
+  }
+  /* coil drawn end-on: side A at angle th, side B opposite. intoA: is the current in side A going into the screen. */
+  function coilSVG(th, nLeft, intoA, forceLen, label) {
+    var ax = CX + RAD * Math.cos(th), ay = CY - RAD * Math.sin(th), bx = CX - RAD * Math.cos(th), by = CY + RAD * Math.sin(th), s = magnets(nLeft);
+    s += '<line x1="' + ax + '" y1="' + ay + '" x2="' + bx + '" y2="' + by + '" stroke="#C98A2B" stroke-width="7" stroke-linecap="round"/>';
+    s += '<circle cx="' + CX + '" cy="' + CY + '" r="6" fill="#C7D2EE"/>';
+    if (forceLen) {
+      /* force on a side: field +x if N on left; current into = -z. F = I x B -> into side: down (screen +y) when field +x */
+      var fdirA = (intoA ? 1 : -1) * (nLeft ? 1 : -1); /* +1 means down on screen */
+      s += arrow(ax, ay + (fdirA > 0 ? 18 : -18), fdirA * forceLen, '#4CC38A');
+      s += arrow(bx, by + (fdirA > 0 ? -18 : 18), -fdirA * forceLen, '#4CC38A');
+    }
+    s += sideSym(ax, ay, intoA) + sideSym(bx, by, !intoA);
+    if (label) { s += '<text x="200" y="290" font-size="15" fill="#C7D2EE" text-anchor="middle" font-family="Nunito Sans,sans-serif">' + label + '</text>'; }
+    return '<svg viewBox="0 0 400 300" role="img" aria-label="End-on view of a coil between two magnets">' + s + '</svg>';
+  }
+
+  /* Fleming's rule diagram */
+  $('flemingSvg').innerHTML = '<svg viewBox="0 0 420 210" role="img" aria-label="Fleming\'s left-hand rule: first finger field, second finger current, thumb motion">' +
+    '<line x1="210" y1="120" x2="350" y2="120" stroke="#5B6FA8" stroke-width="10" stroke-linecap="round"/><text x="358" y="126" font-size="16" font-weight="800" fill="#F7F9FC" font-family="Nunito Sans,sans-serif">Field</text><text x="300" y="108" font-size="13" fill="#C7D2EE" font-family="Nunito Sans,sans-serif">first finger</text>' +
+    '<line x1="210" y1="120" x2="210" y2="20" stroke="#4CC38A" stroke-width="10" stroke-linecap="round"/><text x="222" y="30" font-size="16" font-weight="800" fill="#F7F9FC" font-family="Nunito Sans,sans-serif">Motion (force)</text><text x="222" y="48" font-size="13" fill="#C7D2EE" font-family="Nunito Sans,sans-serif">thumb</text>' +
+    '<line x1="210" y1="120" x2="120" y2="190" stroke="#F4B942" stroke-width="10" stroke-linecap="round"/><text x="20" y="200" font-size="16" font-weight="800" fill="#F7F9FC" font-family="Nunito Sans,sans-serif">Current</text><text x="20" y="182" font-size="13" fill="#C7D2EE" font-family="Nunito Sans,sans-serif">second finger</text>' +
+    '<circle cx="210" cy="120" r="12" fill="#C7D2EE"/></svg>';
+
+  /* ---------------- 2. Motor Lab ---------------- */
+  var M = { I: 3, B: Number(segGroup('mB', function (v) { M.B = Number(v); updMotorText(); })), N: Number(segGroup('mN', function (v) { M.N = Number(v); updMotorText(); })), revI: false, revB: false, comm: true, th: Math.PI, w: 0 };
+  var L = 0.05;
+  function motorForce() { return r(M.B * M.I * L * M.N, 4); }
+  /* s = +1 gives anticlockwise rotation (with the default: N on the left, left side current into the screen) */
+  function motorSign() { return (M.revI ? -1 : 1) * (M.revB ? -1 : 1); }
+  /* intoA in coil frame: side A carries current 'into' when A is on the left (commutator keeps it so) */
+  function sideAInto() {
+    var base = !M.revI; /* default: side A into the screen */
+    if (M.comm) { var aLeft = Math.cos(M.th) < 0; return aLeft ? base : !base; }
+    return base;
+  }
+  function torque() {
+    /* torque on coil = -(fdirA) * 2 F r cos(th) in scaled units; fdirA = +1 means A pushed down */
+    var F = motorForce(), intoA = sideAInto(), fdirA = (intoA ? 1 : -1) * (M.revB ? -1 : 1);
+    return -fdirA * 2 * F * Math.cos(M.th);
+  }
+  function stepMotor(dt) {
+    var a = 60 * torque() - 3 * M.w;
+    M.w += a * dt; M.th += M.w * dt;
+    if (M.th > Math.PI * 2) { M.th -= Math.PI * 2; } if (M.th < 0) { M.th += Math.PI * 2; }
+  }
+  function updMotorText() {
+    var F = motorForce();
+    $('mForce').textContent = 'Force on each side of the coil: F = B × I × L × turns = ' + M.B + ' × ' + M.I + ' × ' + L + ' × ' + M.N + ' = ' + F + ' N';
+  }
+  function motorStatus() {
+    if (motorForce() === 0) { return 'No current, so no force: the coil stops.'; }
+    if (!M.comm) { return 'No commutator: the coil rocks, then gets stuck upright.'; }
+    if (Math.abs(M.w) < 0.05) { return 'Starting...'; }
+    return 'Spinning ' + (M.w > 0 ? 'anticlockwise ↺' : 'clockwise ↻') + ' at ' + r(Math.abs(M.w) / (2 * Math.PI) * 60, 0) + ' turns per minute';
+  }
+  function drawMotor() {
+    var F = motorForce();
+    $('motorSvg').innerHTML = coilSVG(M.th, !M.revB, sideAInto(), F > 0 ? 18 + F * 40 : 0, M.comm ? 'Green arrows: the forces on the two sides' : 'No commutator: the current never swaps');
+    $('mStatus').textContent = motorStatus();
+  }
+  $('mI').addEventListener('input', function () { M.I = Number($('mI').value); $('mIv').textContent = M.I; updMotorText(); });
+  $('mRevI').addEventListener('change', function () { M.revI = $('mRevI').checked; });
+  $('mRevB').addEventListener('change', function () { M.revB = $('mRevB').checked; });
+  $('mComm').addEventListener('change', function () { M.comm = $('mComm').checked; track('commutator_toggle', { tool: 'motors-generators', on: M.comm }); });
+  updMotorText();
+
+  /* Predict the spin */
+  var pq, pDone = 0, pRight = 0;
+  function newPredict() {
+    pq = { nLeft: Math.random() < 0.5, leftInto: Math.random() < 0.5 };
+    /* left side pushed down if (into and field to the right) or (out and field to the left) -> anticlockwise */
+    var leftDown = (pq.leftInto ? 1 : -1) * (pq.nLeft ? 1 : -1) > 0;
+    pq.ans = leftDown ? 'acw' : 'cw';
+    $('predSvg').innerHTML = coilSVG(Math.PI, pq.nLeft, pq.leftInto, 0, 'Field goes from N to S');
+    $('predFb').textContent = ''; $('predFb').className = 'wi-status'; $('predNext').hidden = true;
+    [].slice.call($('predOpts').querySelectorAll('button')).forEach(function (b) { b.disabled = false; b.className = 'wi-opt'; });
+    return pq;
+  }
+  [].slice.call($('predOpts').querySelectorAll('button')).forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      var ok = b.getAttribute('data-v') === pq.ans; pDone++; if (ok) { pRight++; }
+      all.forEach(function (x) { x.disabled = true; if (x.getAttribute('data-v') === pq.ans) { x.classList.add('right'); } });
+      if (!ok) { b.classList.add('wrong'); }
+      var leftDir = pq.ans === 'acw' ? 'down' : 'up';
+      $('predFb').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + 'Field points ' + (pq.nLeft ? 'right' : 'left') + ' (N to S) and the current in the left side goes ' + (pq.leftInto ? 'into' : 'out of') + ' the screen, so the thumb points ' + leftDir + '. The left side goes ' + leftDir + ', so the coil turns ' + (pq.ans === 'acw' ? 'anticlockwise.' : 'clockwise.');
+      $('predFb').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+      $('predScore').textContent = pRight + ' right out of ' + pDone; $('predNext').hidden = false; $('predNext').focus();
+    });
+  });
+  $('predNext').addEventListener('click', newPredict);
+  newPredict();
+
+  /* ---------------- 3. Generator Lab ---------------- */
+  var G = { f: 2, B: Number(segGroup('gB', function (v) { G.B = Number(v); updGenText(); })), N: Number(segGroup('gN', function (v) { G.N = Number(v); updGenText(); })),
+    mode: segGroup('gMode', function (v) { G.mode = v; G.trace = []; updGenText(); track('generator_mode', { tool: 'motors-generators', mode: v }); }), slow: true, th: 0, t: 0, trace: [] };
+  var AREA = 0.01;
+  function genPeak() { return r(G.N * G.B * AREA * 2 * Math.PI * G.f, 2); }
+  function genV(th) { var v = genPeak() * Math.cos(th); return G.mode === 'dc' ? Math.abs(v) : v; }
+  var WIN = 1; /* seconds of real time across the scope */
+  function updGenText() {
+    var vp = genPeak();
+    $('gRead').textContent = G.f === 0 ? 'Not turning: no voltage is induced.' : 'Peak voltage: ' + vp + ' V · ' + (G.mode === 'ac' ? 'Frequency: ' + G.f + ' Hz (AC)' : 'Output always positive (DC)');
+    $('gSub').textContent = 'Peak voltage = turns × B × area × 2π × speed = ' + G.N + ' × ' + G.B + ' × ' + AREA + ' × 2π × ' + G.f + '. Double the speed and you double the voltage' + (G.mode === 'ac' ? ' and the frequency.' : '.');
+  }
+  function scopeSVG(pts, vmax, label, opts) {
+    opts = opts || {};
+    var W = 560, H = 240, cols = 10, rows = 8, s = '';
+    for (var i = 0; i <= cols; i++) { s += '<line x1="' + (i * W / cols) + '" y1="0" x2="' + (i * W / cols) + '" y2="' + H + '" stroke="#1d4a3a" stroke-width="' + (i === cols / 2 ? 1.6 : 1) + '"/>'; }
+    for (var j = 0; j <= rows; j++) { s += '<line x1="0" y1="' + (j * H / rows) + '" x2="' + W + '" y2="' + (j * H / rows) + '" stroke="#1d4a3a" stroke-width="' + (j === rows / 2 ? 2 : 1) + '"/>'; }
+    if (pts.length > 1) { s += '<polyline points="' + pts.map(function (p) { return r(p[0], 1) + ',' + r(p[1], 1); }).join(' ') + '" fill="none" stroke="#7CFFB2" stroke-width="3"/>'; }
+    if (label) { s += '<text x="8" y="18" font-size="14" fill="#7CFFB2" font-family="Nunito Sans,sans-serif">' + label + '</text>'; }
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (opts.aria || 'Oscilloscope trace') + '">' + s + '</svg>';
+  }
+  function drawGen() {
+    $('genSvg').innerHTML = coilSVG(G.th, true, Math.sin(G.th) >= 0, 0, G.mode === 'ac' ? 'Slip rings: output changes direction' : 'Split ring: output stays one way');
+    var vp = genPeak(), NICE = [0.2, 0.5, 1, 2, 5, 10], vdiv = NICE[NICE.length - 1];
+    for (var n = 0; n < NICE.length; n++) { if (vp / NICE[n] <= 3.5) { vdiv = NICE[n]; break; } }
+    var W = 560, H = 240;
+    var pts = G.trace.map(function (p) { return [(p[0] - (G.t - WIN)) / WIN * W, H / 2 - p[1] / (vdiv * 4) * (H / 2)]; }).filter(function (p) { return p[0] >= 0; });
+    $('genScope').innerHTML = scopeSVG(pts, vdiv * 4, vdiv + ' V per division · 0.1 s per division' + (G.slow ? ' (slowed down)' : ''), { aria: 'Oscilloscope showing the generator output' });
+  }
+  function stepGen(dtReal) {
+    var dt = G.slow ? dtReal / 10 : dtReal;
+    G.th += 2 * Math.PI * G.f * dt; G.t += dt;
+    if (G.th > Math.PI * 2) { G.th -= Math.PI * 2; }
+    G.trace.push([G.t, genV(G.th)]);
+    while (G.trace.length && G.trace[0][0] < G.t - WIN) { G.trace.shift(); }
+  }
+  $('gF').addEventListener('input', function () { G.f = Number($('gF').value); $('gFv').textContent = G.f; updGenText(); });
+  $('gSlow').addEventListener('change', function () { G.slow = $('gSlow').checked; });
+  updGenText();
+
+  /* ---------------- Animation loop ---------------- */
+  var last = null;
+  function frame(ts) {
+    if (last === null) { last = ts; }
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    if (!$('p-motor').hidden) { var steps = 4; for (var k = 0; k < steps; k++) { stepMotor(dt / steps); } drawMotor(); }
+    if (!$('p-gen').hidden) { var gs = 4; for (var q = 0; q < gs; q++) { stepGen(dt / gs); } drawGen(); }
+    window.requestAnimationFrame(frame);
+  }
+  drawMotor(); drawGen();
+  if (!reduceMotion && window.requestAnimationFrame) { window.requestAnimationFrame(frame); }
+  else {
+    /* reduced motion: advance in small steps when controls change */
+    setInterval(function () { if (!$('p-motor').hidden) { for (var k = 0; k < 10; k++) { stepMotor(0.02); } drawMotor(); } if (!$('p-gen').hidden) { for (var q = 0; q < 10; q++) { stepGen(0.02); } drawGen(); } }, 400);
+  }
+
+  /* ---------------- 4. AC or DC? (read the scope) ---------------- */
+  var sq, sDone = 0, sRight = 0, sAnswered = false;
+  function makeTrace() {
+    var vdiv = pick([0.5, 1, 2, 5, 10]), ampDiv = pick([1, 1.5, 2, 2.5, 3, 3.5]), tdiv = pick([1, 2, 5, 10]), perDiv = pick([2, 4, 5]);
+    var peak = r(vdiv * ampDiv, 3), period = perDiv * tdiv, freq = r(1000 / period, 3);
+    return { vdiv: vdiv, ampDiv: ampDiv, tdiv: tdiv, perDiv: perDiv, peak: peak, period: period, freq: freq, pp: r(peak * 2, 3) };
+  }
+  function traceSVG(t) {
+    var W = 560, H = 240, pts = [];
+    for (var x = 0; x <= W; x += 4) { var div = x / (W / 10); pts.push([x, H / 2 - Math.sin(2 * Math.PI * div / t.perDiv) * t.ampDiv * (H / 8)]); }
+    return scopeSVG(pts, 0, '', { aria: 'AC trace: peak ' + t.ampDiv + ' divisions, one wave every ' + t.perDiv + ' divisions' });
+  }
+  var SQS = [
+    { k: 'peak', label: 'Peak voltage', unit: 'V', why: function (t) { return t.ampDiv + ' divisions × ' + t.vdiv + ' V = ' + t.peak + ' V'; } },
+    { k: 'period', label: 'Period', unit: 'ms', why: function (t) { return t.perDiv + ' divisions × ' + t.tdiv + ' ms = ' + t.period + ' ms'; } },
+    { k: 'freq', label: 'Frequency', unit: 'Hz', why: function (t) { return '1 ÷ ' + (t.period / 1000) + ' s = ' + t.freq + ' Hz'; } }
+  ];
+  function nextTrace() {
+    sq = makeTrace(); sAnswered = false;
+    $('sProgress').textContent = 'Trace ' + (sDone + 1);
+    $('sSettings').textContent = 'Settings: ' + sq.vdiv + ' V per division (up), ' + sq.tdiv + ' ms per division (across).';
+    $('sScope').innerHTML = traceSVG(sq);
+    var box = $('sQs'); box.innerHTML = '';
+    SQS.forEach(function (q) {
+      var d = el('div', 'mg-q'); d.id = 'sq-' + q.k;
+      var lab = el('label', '', q.label); lab.htmlFor = 'si-' + q.k; lab.style.fontWeight = '700';
+      var row = el('div', 'eb-ans'); var inp = el('input', 'eb-in'); inp.id = 'si-' + q.k; inp.type = 'text'; inp.setAttribute('inputmode', 'decimal'); inp.autocomplete = 'off';
+      row.appendChild(inp); row.appendChild(el('span', 'eb-unit', q.unit));
+      d.appendChild(lab); d.appendChild(row); d.appendChild(el('p', 'wi-status')); box.appendChild(d);
+    });
+    return sq;
+  }
+  function checkTrace(reveal) {
+    var right = 0;
+    SQS.forEach(function (q) {
+      var d = $('sq-' + q.k), inp = $('si-' + q.k), fb = d.querySelector('.wi-status'), v = parseNum(inp.value), ok = close(v, sq[q.k]);
+      if (reveal) { inp.value = sq[q.k]; ok = true; }
+      if (ok) { right++; }
+      d.className = 'mg-q ' + (ok ? 'right' : 'wrong');
+      fb.textContent = ok ? '✓ ' + q.why(sq) : (v === null ? 'Fill this one in.' : '✗ Not quite. Count the divisions again.');
+      fb.className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+    });
+    if (!sAnswered) { sAnswered = true; sDone++; if (right === 3 && !reveal) { sRight++; } $('sScore').textContent = sRight + ' traces fully right out of ' + sDone; }
+    if (!reveal) { track('scope_check', { tool: 'motors-generators', right: right }); }
+    return right;
+  }
+  $('sCheck').addEventListener('click', function () { checkTrace(false); });
+  $('sShow').addEventListener('click', function () { checkTrace(true); });
+  $('sNext').addEventListener('click', nextTrace);
+  nextTrace();
+
+  /* ---------------- 5. Quiz (first option is the answer) ---------------- */
+  var BANK = [
+    ['What is the motor effect?', ['A force on a current-carrying wire in a magnetic field', 'A current made by heating a wire', 'A magnet losing its magnetism', 'A voltage made by a battery'], 'A wire carrying a current in a magnetic field feels a force.'],
+    ['In Fleming\'s left-hand rule, what does the first finger point along?', ['The magnetic field', 'The current', 'The motion', 'The voltage'], 'First finger = Field, second finger = Current, thumb = Motion.'],
+    ['Which change would NOT increase the force on a wire in a magnetic field?', ['Reversing the current', 'Increasing the current', 'Using a stronger magnet', 'Putting more wire in the field'], 'Reversing the current reverses the direction of the force, but not its size.'],
+    ['A wire 0.5 m long carries 2 A in a 0.1 T field at right angles. What is the force?', ['0.1 N', '1 N', '0.25 N', '10 N'], 'F = B × I × L = 0.1 × 2 × 0.5 = 0.1 N.'],
+    ['What does the split-ring commutator do in a DC motor?', ['Reverses the current in the coil every half turn', 'Makes the magnet stronger', 'Stops the coil from spinning', 'Changes DC into AC in the mains'], 'Swapping the current every half turn keeps the coil turning the same way.'],
+    ['What happens to a motor if you swap the magnets round?', ['It spins the other way', 'It spins faster', 'It stops for ever', 'Nothing changes'], 'Reversing the field reverses the force, so the motor turns the other way.'],
+    ['What is electromagnetic induction?', ['A potential difference made by moving a wire or coil in a magnetic field', 'A force on a wire carrying a current', 'Heating caused by a current', 'Storing charge in a battery'], 'Moving a conductor through a magnetic field induces a potential difference.'],
+    ['How can you increase the voltage from a generator?', ['Turn the coil faster', 'Turn the coil more slowly', 'Use fewer turns of wire', 'Use a weaker magnet'], 'Faster turning, more turns and a stronger magnet all give a bigger voltage.'],
+    ['What is alternating current (AC)?', ['Current that keeps changing direction', 'Current that flows one way only', 'Current from a battery', 'Current with no voltage'], 'AC changes direction over and over; DC flows in one direction.'],
+    ['What is the frequency of UK mains electricity?', ['50 Hz', '230 Hz', '60 Hz', '12 Hz'], 'UK mains is about 230 V at 50 Hz.'],
+    ['Which of these gives direct current (DC)?', ['A battery', 'UK mains sockets', 'An alternator with slip rings', 'The National Grid'], 'Cells and batteries give DC.'],
+    ['An alternator uses slip rings. A dynamo uses a split ring. Which one gives AC?', ['The alternator', 'The dynamo', 'Both', 'Neither'], 'Slip rings keep the same connection, so the output alternates.'],
+    ['On an oscilloscope, a peak is 3 divisions high at 2 V per division. What is the peak voltage?', ['6 V', '1.5 V', '5 V', '3 V'], '3 × 2 V = 6 V.'],
+    ['One complete wave takes 0.02 s. What is the frequency?', ['50 Hz', '20 Hz', '0.02 Hz', '200 Hz'], 'f = 1 ÷ T = 1 ÷ 0.02 = 50 Hz.'],
+    ['Why does a coil with no commutator stop spinning?', ['The forces keep pushing it back to the upright position', 'The magnets run out', 'The current gets too big', 'The coil melts'], 'Without a commutator the current never swaps, so after half a turn the forces push it back.']
+  ];
+  var QN = 10, quiz, qi, qRight;
+  function startQuiz() { quiz = shuffle(BANK).slice(0, QN); qi = 0; qRight = 0; $('qDone').hidden = true; $('qBox').hidden = false; showQ(); }
+  function showQ() {
+    var q = quiz[qi];
+    $('qProgress').textContent = 'Question ' + (qi + 1) + ' of ' + QN; $('qText').textContent = q[0];
+    $('qFeedback').textContent = ''; $('qFeedback').className = 'wi-status'; $('qNext').hidden = true;
+    var box = $('qOpts'); box.innerHTML = '';
+    var btns = shuffle(q[1]).map(function (o) {
+      var b = el('button', 'wi-opt', o); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = o === q[1][0]; if (ok) { qRight++; }
+        btns.forEach(function (x) { x.disabled = true; if (x.textContent === q[1][0]) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('qFeedback').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + q[2]; $('qFeedback').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        $('qNext').textContent = qi === QN - 1 ? 'See my score →' : 'Next question →'; $('qNext').hidden = false; $('qNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('qNext').addEventListener('click', function () {
+    qi++;
+    if (qi < QN) { showQ(); return; }
+    $('qBox').hidden = true; $('qDone').hidden = false; $('qProgress').textContent = '';
+    $('qScore').textContent = 'You scored ' + qRight + ' out of ' + QN + '. ' + (qRight === QN ? 'Electromagnetism expert!' : qRight >= 7 ? 'Great work!' : 'Have another look at the Learn page and try again.');
+    track('quiz_complete', { tool: 'motors-generators', score: qRight, total: QN });
+  });
+  $('qAgain').addEventListener('click', startQuiz);
+  startQuiz();
+
+  window.__mg = { M: M, G: G, motorForce: motorForce, motorSign: motorSign, sideAInto: sideAInto, torque: torque, stepMotor: stepMotor, motorStatus: motorStatus, drawMotor: drawMotor,
+    genPeak: genPeak, genV: genV, stepGen: stepGen, drawGen: drawGen, newPredict: newPredict, predCur: function () { return pq; },
+    makeTrace: makeTrace, nextTrace: nextTrace, traceCur: function () { return sq; }, checkTrace: checkTrace, BANK: BANK, showTab: showTab, quizCur: function () { return quiz[qi]; } };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+</body>
+</html>
