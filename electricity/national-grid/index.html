@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The National Grid and Transformers: Interactive Simulation for GCSE Physics | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive GCSE physics tool: follow electricity from the power station to your home, step voltages up and down with a transformer, see why high voltage wastes less energy and practise transformer calculations. Ages 13-16.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/electricity/national-grid/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/electricity/national-grid/">
+<meta property="og:title" content="The National Grid and Transformers: Interactive Simulation">
+<meta property="og:description" content="Follow electricity across the National Grid, build step-up and step-down transformers, and see why high voltage cuts energy losses.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  /* Tabs */
+  .wi-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .wi-tab{font:800 16px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .wi-tab[aria-selected="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .wi-tab:focus-visible,.wi-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .wi-panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:20px;margin-top:14px}
+  .wi-panel[hidden]{display:none}
+  .wi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .wi-card{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px}
+  .wi-card h3{margin:0 0 4px;font-size:18px}
+  .wi-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .wi-emoji{font-size:30px;line-height:1}
+  .wi-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:6px}
+  .wi-tag.ren{background:#1d4a3a;color:#4CC38A}.wi-tag.non{background:#4a3a1d;color:#F4B942}
+  .wi-btn{font:800 16px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+  .wi-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .wi-btn[disabled]{opacity:.45;cursor:default}
+  .wi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .wi-status{font-weight:700;margin:10px 0 0;min-height:1.5em}
+  .wi-ok{color:#4CC38A}.wi-no{color:#FF6B6B}
+  /* Journey */
+  .wi-journey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+  .wi-step{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:8px 12px;text-align:center;opacity:.4;transition:opacity .3s,border-color .3s}
+  .wi-step.on{opacity:1;border-color:#F4B942}
+  .wi-step .wi-emoji{display:block}
+  .wi-arrow{color:#C7D2EE;font-weight:800}
+  .wi-explain{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:12px 14px;min-height:3em}
+  /* Sort + safety games */
+  .wi-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px}
+  .wi-item .wi-name{flex:1 1 140px;font-weight:700}
+  .wi-item.right{border-color:#4CC38A}.wi-item.wrong{border-color:#FF6B6B}
+  .wi-item .wi-fb{flex-basis:100%;font-size:14px;color:#C7D2EE;margin:0}
+  .wi-list{display:grid;gap:10px;margin-top:12px}
+  .wi-score{font:800 20px 'Baloo 2',sans-serif}
+  /* Quiz */
+  .wi-q{font-weight:700;font-size:18px;margin:6px 0 10px}
+  .wi-opts{display:grid;gap:8px}
+  .wi-opt{text-align:left;font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .wi-opt.right{border-color:#4CC38A;background:#1d4a3a}.wi-opt.wrong{border-color:#FF6B6B;background:#4a1d27}
+  .wi-opt[disabled]{cursor:default}
+  .wi-progress{color:#C7D2EE;font-size:14px}
+  .wi-facts{margin:14px 0 0;padding-left:20px;color:#C7D2EE}
+</style>
+<style>
+  .cb-chal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .cb-chal .wi-btn{font-size:15px;padding:6px 12px}
+  .cb-chal .wi-btn.done::after{content:" ✓"}
+  .cb-task{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+  .cb-hint{color:#C7D2EE;font-size:15px;margin:8px 0 0}
+  .cb-count{font:800 20px 'Baloo 2',sans-serif;min-width:1.5em;text-align:center}
+  .cb-ctrl{display:flex;align-items:center;gap:8px;background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:6px 10px}
+  .cb-ctrl span.lbl{font-weight:700;color:#C7D2EE}
+  .cb-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+  .cb-table th,.cb-table td{padding:6px 10px;border-bottom:1px solid #26356b;text-align:left}
+  .cb-table th{color:#F4B942;font-family:'Baloo 2',sans-serif}
+</style>
+<style>
+  [hidden]{display:none !important}
+  .ng-stage{background:#0F1C3F;border:1px solid #26356b;border-radius:14px;padding:10px}
+  .ng-stage svg{width:100%;height:auto;display:block}
+  .ng-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+  @media (max-width:700px){.ng-wrap{grid-template-columns:1fr}}
+  .ng-ctrls{display:grid;gap:10px}
+  .ng-ctrl{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:8px 12px}
+  .ng-ctrl label,.ng-ctrl .lbl{font-weight:700;color:#C7D2EE;display:block;margin-bottom:4px}
+  .ng-ctrl input[type=range]{width:100%;accent-color:#F4B942}
+  .ng-seg{display:flex;flex-wrap:wrap;gap:6px}
+  .ng-seg .wi-btn{font-size:14px;padding:5px 11px}
+  .ng-read{font:800 22px 'Baloo 2',sans-serif;color:#F4B942;margin:6px 0 0}
+  .ng-sub{color:#C7D2EE;font-size:14px;margin:2px 0 0}
+  .ng-steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .ng-steps .wi-btn{font-size:14px;padding:5px 11px}
+  .ng-bar{height:26px;background:#0F1C3F;border:1px solid #26356b;border-radius:8px;overflow:hidden;margin-top:6px}
+  .ng-bar i{display:block;height:100%;background:#FF6B6B;transition:width .4s}
+  .ng-bar.ok i{background:#4CC38A}
+  .eb-ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+  .eb-in{font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:10px;padding:6px 8px;width:140px}
+  .eb-in.ok{border-color:#4CC38A}.eb-in.bad{border-color:#FF6B6B}
+  .eb-unit{font-weight:700;color:#C7D2EE}
+  .eb-work{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:10px 0}
+  .eb-work p{margin:2px 0}
+  .eb-qcard{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px;margin-top:10px}
+  .ng-flow{stroke-dasharray:10 12;animation:ngflow 1.2s linear infinite}
+  @keyframes ngflow{to{stroke-dashoffset:-22}}
+  @media (prefers-reduced-motion: reduce){.ng-flow{animation:none}}
+</style>
+<link rel="stylesheet" href="/electricity/assets/electricity.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "The National Grid & Transformers",
+  "description": "Interactive simulation of the National Grid: follow electricity from the power station to homes, build step-up and step-down transformers, compare energy losses at different voltages and practise transformer calculations.",
+  "url": "https://classroom.ellisknowledgestudio.com/electricity/national-grid/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "13-16",
+  "educationalLevel": "GCSE",
+  "teaches": "The National Grid and step-up and step-down transformers",
+  "keywords": "National Grid simulation, step-up transformer, step-down transformer, transformer equation, why high voltage transmission, power loss I squared R, GCSE physics National Grid",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "CollectionPage", "name": "Electricity & Electronics", "url": "https://classroom.ellisknowledgestudio.com/electricity/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a> › The National Grid &amp; Transformers</nav>
+  <h1>The National Grid &amp; Transformers</h1>
+  <p class="lead">How does electricity get from a power station to your plug? Follow it across the <strong>National Grid</strong>, build <strong>step-up and step-down transformers</strong> and find out why the grid uses <strong>hundreds of thousands of volts</strong>. <span class="ek-ages">Ages 13-16.</span></p>
+
+  <div class="wi-tabs" role="tablist" aria-label="National Grid sections">
+    <button class="wi-tab" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="true">1. The Journey</button>
+    <button class="wi-tab" role="tab" id="t-tr" aria-controls="p-tr" aria-selected="false" tabindex="-1">2. Transformer Lab</button>
+    <button class="wi-tab" role="tab" id="t-loss" aria-controls="p-loss" aria-selected="false" tabindex="-1">3. Why High Voltage?</button>
+    <button class="wi-tab" role="tab" id="t-calc" aria-controls="p-calc" aria-selected="false" tabindex="-1">4. Calculate</button>
+    <button class="wi-tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">5. Quiz</button>
+  </div>
+
+  <!-- 1. JOURNEY -->
+  <section class="wi-panel" role="tabpanel" id="p-learn" aria-labelledby="t-learn">
+    <h2>From power station to plug</h2>
+    <p>The <strong>National Grid</strong> is the network of cables, pylons and transformers that links power stations to homes, schools and factories across Great Britain. Step through the journey.</p>
+    <div class="ng-stage" id="gridSvg"></div>
+    <div class="ng-steps" role="group" aria-label="Journey steps" id="jSteps"></div>
+    <div class="wi-explain" id="jText" aria-live="polite"></div>
+    <div class="wi-row"><button class="wi-btn ghost" id="jPrev" type="button">← Back</button><button class="wi-btn" id="jNext" type="button">Next step →</button></div>
+    <h3 style="margin-top:14px">Key facts</h3>
+    <ul class="wi-facts">
+      <li>A <strong>step-up transformer</strong> increases the potential difference (and lowers the current). A <strong>step-down transformer</strong> decreases it.</li>
+      <li>Transformers only work with <strong>alternating current (AC)</strong>, which is why mains electricity is AC.</li>
+      <li>Transmitting at a <strong>high potential difference</strong> means a <strong>low current</strong>, so less energy is wasted heating the cables. This makes the grid efficient.</li>
+      <li>Homes in the UK get <strong>230 V AC at 50 Hz</strong>.</li>
+    </ul>
+  </section>
+
+  <!-- 2. TRANSFORMER LAB -->
+  <section class="wi-panel" role="tabpanel" id="p-tr" aria-labelledby="t-tr" hidden>
+    <h2>Transformer Lab</h2>
+    <p>A transformer has two coils wound on an iron core. The ratio of the <strong>turns</strong> on the coils sets the ratio of the <strong>voltages</strong>: <strong>Vp ÷ Vs = Np ÷ Ns</strong>.</p>
+    <div class="ng-wrap">
+      <div>
+        <div class="ng-stage" id="trSvg"></div>
+        <p class="ng-read" id="trRead" aria-live="polite"></p>
+        <p class="ng-sub" id="trWork"></p>
+        <p class="ng-sub" id="trCur"></p>
+      </div>
+      <div class="ng-ctrls">
+        <div class="ng-ctrl"><span class="lbl">Primary voltage (input), Vp</span><div class="ng-seg" role="group" aria-label="Primary voltage" id="trVp">
+          <button class="wi-btn ghost" type="button" data-v="12" aria-pressed="false">12 V</button><button class="wi-btn" type="button" data-v="230" aria-pressed="true">230 V</button><button class="wi-btn ghost" type="button" data-v="11000" aria-pressed="false">11 kV</button><button class="wi-btn ghost" type="button" data-v="25000" aria-pressed="false">25 kV</button><button class="wi-btn ghost" type="button" data-v="400000" aria-pressed="false">400 kV</button></div></div>
+        <div class="ng-ctrl"><label for="trNp">Primary turns, Np: <span id="trNpv">1000</span></label><input type="range" id="trNp" min="10" max="5000" step="10" value="1000"></div>
+        <div class="ng-ctrl"><label for="trNs">Secondary turns, Ns: <span id="trNsv">500</span></label><input type="range" id="trNs" min="10" max="5000" step="10" value="500"></div>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">Transformer challenges</h3>
+    <div class="cb-chal" id="trChal" role="group" aria-label="Transformer challenges"></div>
+    <div class="cb-task" id="trTask"></div>
+    <p class="wi-status" id="trFb" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 3. WHY HIGH VOLTAGE -->
+  <section class="wi-panel" role="tabpanel" id="p-loss" aria-labelledby="t-loss" hidden>
+    <h2>Why use such a high voltage?</h2>
+    <p>A power station sends <strong>100 MW</strong> (100,000,000 W) along the grid. The current needed is <strong>I = P ÷ V</strong>. The cables have resistance, so they waste power heating up: <strong>power lost = I² × R</strong>. Pick a transmission voltage and see what happens.</p>
+    <div class="ng-wrap">
+      <div class="ng-ctrls">
+        <div class="ng-ctrl"><span class="lbl">Transmission voltage</span><div class="ng-seg" role="group" aria-label="Transmission voltage" id="lV">
+          <button class="wi-btn ghost" type="button" data-v="230" aria-pressed="false">230 V</button><button class="wi-btn ghost" type="button" data-v="25000" aria-pressed="false">25 kV</button><button class="wi-btn ghost" type="button" data-v="132000" aria-pressed="false">132 kV</button><button class="wi-btn ghost" type="button" data-v="275000" aria-pressed="false">275 kV</button><button class="wi-btn" type="button" data-v="400000" aria-pressed="true">400 kV</button></div></div>
+        <div class="ng-ctrl"><label for="lR">Cable resistance: <span id="lRv">2</span> Ω</label><input type="range" id="lR" min="1" max="10" step="1" value="2"></div>
+      </div>
+      <div class="ng-stage" id="lossSvg"></div>
+    </div>
+    <div class="eb-work" id="lWork"></div>
+    <p class="ng-sub" style="font-weight:700">Power wasted in the cables:</p>
+    <div class="ng-bar" id="lBar"><i></i></div>
+    <p class="ng-read" id="lRead" aria-live="polite"></p>
+    <p class="cb-hint">Doubling the voltage halves the current, and because the loss depends on <strong>current squared</strong>, the power wasted drops to a <strong>quarter</strong>.</p>
+  </section>
+
+  <!-- 4. CALCULATE -->
+  <section class="wi-panel" role="tabpanel" id="p-calc" aria-labelledby="t-calc" hidden>
+    <h2>Calculate</h2>
+    <div class="cb-chal" role="group" aria-label="Question type">
+      <button class="wi-btn" type="button" data-kind="mix" aria-pressed="true">Mixed</button>
+      <button class="wi-btn ghost" type="button" data-kind="ratio" aria-pressed="false">Turns and voltage</button>
+      <button class="wi-btn ghost" type="button" data-kind="power" aria-pressed="false">Vp × Ip = Vs × Is</button>
+      <button class="wi-btn ghost" type="button" data-kind="loss" aria-pressed="false">Current and power loss</button>
+    </div>
+    <div class="eb-qcard">
+      <p class="wi-progress" id="cProgress"></p>
+      <p class="wi-q" id="cQ"></p>
+      <div class="eb-ans">
+        <label for="cIn" class="eb-unit">Answer:</label>
+        <input class="eb-in" id="cIn" type="text" inputmode="decimal" autocomplete="off">
+        <span class="eb-unit" id="cUnit"></span>
+        <button class="wi-btn" id="cCheck" type="button">Check</button>
+        <button class="wi-btn ghost" id="cShow" type="button">Show me</button>
+      </div>
+      <p class="wi-status" id="cFb" role="status" aria-live="polite"></p>
+      <div class="eb-work" id="cWork" hidden></div>
+      <div class="wi-row"><button class="wi-btn" id="cNext" type="button">New question →</button><span class="wi-score" id="cScore"></span></div>
+    </div>
+  </section>
+
+  <!-- 5. QUIZ -->
+  <section class="wi-panel" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
+    <h2>Quiz</h2>
+    <p class="wi-progress" id="qProgress"></p>
+    <div id="qBox">
+      <p class="wi-q" id="qText"></p>
+      <div class="wi-opts" id="qOpts"></div>
+      <p class="wi-status" id="qFeedback" role="status" aria-live="polite"></p>
+      <div class="wi-row"><button class="wi-btn" id="qNext" type="button" hidden>Next question →</button></div>
+    </div>
+    <div id="qDone" hidden>
+      <p class="wi-score" id="qScore"></p>
+      <div class="wi-row"><button class="wi-btn" id="qAgain" type="button">Try again</button></div>
+    </div>
+  </section>
+
+  <aside class="ek-safety" role="note" aria-label="Electrical safety">
+    <span class="ek-safety-icon" aria-hidden="true">⚠</span>
+    <p style="margin:0"><strong>Stay safe.</strong> Overhead power lines and substations carry deadly voltages. Never climb pylons or fences, and never fly kites or drones near power lines.</p>
+  </aside>
+
+  <section class="ek-also" aria-labelledby="ekNext">
+    <h2 id="ekNext">Try this next</h2>
+    <div class="ek-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px">
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 13-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/motors-generators/">Motors, Generators &amp; AC/DC</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">See how the generators in power stations make AC in the first place.</p>
+      </article>
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ages 11-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="/electricity/energy-bills/">Power &amp; Energy Bills</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">The grid delivers it, you pay for it: work out the cost in kWh.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="ek-shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function r(x, dp) { var f = Math.pow(10, dp); return Math.round(x * f) / f; }
+  function sig(x, n) { if (x === 0) { return 0; } var d = Math.ceil(Math.log10(Math.abs(x))), p = n - d, f = Math.pow(10, p); return Math.round(x * f) / f; }
+  function num(x) { var s = String(sig(x, 6)); if (/e/.test(s)) { return s; } var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return parts.join('.'); }
+  function volts(v) { if (v >= 1000) { return num(sig(v / 1000, 4)) + ' kV'; } return num(sig(v, 4)) + ' V'; }
+  function watts(w) { if (w >= 1e9) { return num(sig(w / 1e9, 3)) + ' GW'; } if (w >= 1e6) { return num(sig(w / 1e6, 3)) + ' MW'; } if (w >= 1e3) { return num(sig(w / 1e3, 3)) + ' kW'; } return num(sig(w, 3)) + ' W'; }
+  function amps(a) { return num(sig(a, 4)) + ' A'; }
+  function parseNum(s) { s = String(s).replace(/[,\s]/g, '').replace(/[a-zA-Z]+$/, ''); if (s === '' || isNaN(Number(s))) { return null; } return Number(s); }
+  function close(v, ans) { return v !== null && Math.abs(v - ans) <= Math.max(Math.abs(ans) * 0.01, 0.005); }
+
+  /* ---------------- Tabs ---------------- */
+  var tabs = [].slice.call(document.querySelectorAll('.wi-tab'));
+  function showTab(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) { tab.focus(); }
+    track('tool_tab', { tool: 'national-grid', tab: tab.id });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
+      if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+      if (e.key === 'Home') { j = 0; }
+      if (e.key === 'End') { j = tabs.length - 1; }
+      if (j !== null) { e.preventDefault(); showTab(tabs[j], true); }
+    });
+  });
+  function segGroup(id, onChange) {
+    var btns = [].slice.call($(id).querySelectorAll('button'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('ghost', !on); });
+        onChange(b.getAttribute('data-v'));
+      });
+    });
+    return btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute('data-v');
+  }
+  function setSeg(id, v) { var b = [].slice.call($(id).querySelectorAll('button')).filter(function (x) { return x.getAttribute('data-v') === String(v); })[0]; if (b) { b.click(); } }
+
+  /* ---------------- 1. Journey ---------------- */
+  var STEPS = [
+    { n: 'Power station', v: '25 kV', t: 'A <strong>generator</strong> in the power station (or a wind farm) produces alternating current at about <strong>25,000 V</strong>. Generators turn a coil in a magnetic field, as in the Motors &amp; Generators tool.' },
+    { n: 'Step-up transformer', v: '400 kV', t: 'A <strong>step-up transformer</strong> raises the potential difference to as much as <strong>400,000 V</strong>. Because power = voltage × current, raising the voltage <strong>lowers the current</strong> for the same power.' },
+    { n: 'Pylons and cables', v: '400 kV', t: 'Overhead cables on <strong>pylons</strong> carry the electricity across the country. A <strong>low current</strong> means the cables waste much less energy heating up. That is why the grid is so efficient.' },
+    { n: 'Step-down transformer', v: '11 kV → 230 V', t: 'Near towns, <strong>step-down transformers</strong> in substations lower the potential difference in stages, to about 11,000 V for local lines and then to <strong>230 V</strong> for homes.' },
+    { n: 'Your home', v: '230 V', t: 'Homes get <strong>230 V AC at 50 Hz</strong>, which is much safer to use than the grid voltage. Your meter records how many kilowatt-hours you use.' }
+  ];
+  var js = 0;
+  function gridSVG(step) {
+    var hi = function (i) { return i === step ? '#F4B942' : '#26356b'; }, s = '';
+    var xs = [70, 205, 380, 555, 690];
+    /* cables */
+    s += '<path d="M105 120 L175 120" stroke="#5B6FA8" stroke-width="4" fill="none"/>';
+    s += '<path d="M235 120 L300 80 L380 80 L460 80 L525 120" stroke="' + (step >= 2 ? '#F4B942' : '#5B6FA8') + '" stroke-width="4" fill="none"/>';
+    s += '<path d="M585 120 L655 120" stroke="#5B6FA8" stroke-width="4" fill="none"/>';
+    s += '<path class="ng-flow" d="M105 120 L175 120 M235 120 L300 80 L460 80 L525 120 M585 120 L655 120" stroke="#F7F9FC" stroke-width="2" fill="none" opacity=".7"/>';
+    /* power station */
+    s += '<rect x="35" y="90" width="70" height="60" fill="#3B4F8F" stroke="' + hi(0) + '" stroke-width="3"/><rect x="50" y="55" width="16" height="35" fill="#5B6FA8"/><rect x="74" y="65" width="16" height="25" fill="#5B6FA8"/>';
+    /* step-up */
+    s += '<rect x="175" y="95" width="60" height="50" rx="6" fill="#1d4a3a" stroke="' + hi(1) + '" stroke-width="3"/><text x="205" y="126" font-size="20" font-weight="800" fill="#4CC38A" text-anchor="middle" font-family="Baloo 2,sans-serif">UP</text>';
+    /* pylons */
+    [300, 380, 460].forEach(function (x) { s += '<path d="M' + (x - 14) + ' 150 L' + x + ' 72 L' + (x + 14) + ' 150 M' + (x - 22) + ' 82 L' + (x + 22) + ' 82 M' + (x - 9) + ' 120 L' + (x + 9) + ' 120" stroke="' + (step === 2 ? '#F4B942' : '#C7D2EE') + '" stroke-width="3" fill="none"/>'; });
+    /* step-down */
+    s += '<rect x="525" y="95" width="60" height="50" rx="6" fill="#4a3a1d" stroke="' + hi(3) + '" stroke-width="3"/><text x="555" y="126" font-size="17" font-weight="800" fill="#F4B942" text-anchor="middle" font-family="Baloo 2,sans-serif">DOWN</text>';
+    /* house */
+    s += '<path d="M655 150 L655 108 L690 82 L725 108 L725 150 Z" fill="#3B4F8F" stroke="' + hi(4) + '" stroke-width="3"/><rect x="682" y="124" width="16" height="26" fill="#F4B942"/>';
+    STEPS.forEach(function (st, i) {
+      s += '<text x="' + xs[i] + '" y="178" font-size="13" font-weight="700" fill="' + (i === step ? '#F4B942' : '#C7D2EE') + '" text-anchor="middle" font-family="Nunito Sans,sans-serif">' + st.n + '</text>';
+      s += '<text x="' + xs[i] + '" y="198" font-size="13" fill="' + (i === step ? '#F7F9FC' : '#8c98bf') + '" text-anchor="middle" font-family="Nunito Sans,sans-serif">' + st.v + '</text>';
+    });
+    return '<svg viewBox="0 0 760 210" role="img" aria-label="The National Grid: power station, step-up transformer, pylons, step-down transformer and a house. Step ' + (step + 1) + ': ' + STEPS[step].n + '">' + s + '</svg>';
+  }
+  var jBtns = STEPS.map(function (st, i) {
+    var b = el('button', 'wi-btn ghost', (i + 1) + '. ' + st.n); b.type = 'button';
+    b.addEventListener('click', function () { setJourney(i); });
+    $('jSteps').appendChild(b); return b;
+  });
+  function setJourney(i) {
+    js = Math.max(0, Math.min(STEPS.length - 1, i));
+    $('gridSvg').innerHTML = gridSVG(js);
+    $('jText').innerHTML = '<strong>' + (js + 1) + '. ' + STEPS[js].n + ' (' + STEPS[js].v + ').</strong> ' + STEPS[js].t;
+    jBtns.forEach(function (b, k) { b.classList.toggle('ghost', k !== js); b.setAttribute('aria-pressed', k === js ? 'true' : 'false'); });
+    $('jPrev').disabled = js === 0; $('jNext').disabled = js === STEPS.length - 1;
+    return js;
+  }
+  $('jPrev').addEventListener('click', function () { setJourney(js - 1); });
+  $('jNext').addEventListener('click', function () { setJourney(js + 1); if (js === STEPS.length - 1) { track('journey_complete', { tool: 'national-grid' }); } });
+  setJourney(0);
+
+  /* ---------------- 2. Transformer Lab ---------------- */
+  var T = { Vp: Number(segGroup('trVp', function (v) { T.Vp = Number(v); updTr(); })), Np: 1000, Ns: 500 };
+  var LOAD = 1000;
+  function vs() { return T.Vp * T.Ns / T.Np; }
+  function coil(x, n, col) {
+    var loops = Math.max(2, Math.min(18, Math.round(n / 250))), s = '', top = 60, bot = 200, gap = (bot - top) / loops;
+    for (var i = 0; i < loops; i++) { var y = top + gap * (i + 0.5); s += '<ellipse cx="' + x + '" cy="' + y + '" rx="34" ry="' + Math.max(3, gap * 0.45) + '" fill="none" stroke="' + col + '" stroke-width="3"/>'; }
+    return s;
+  }
+  function trSVG() {
+    var s = '<rect x="80" y="40" width="240" height="180" rx="8" fill="none" stroke="#8C8C8C" stroke-width="26"/>';
+    s += coil(80, T.Np, '#F4B942') + coil(320, T.Ns, '#4CC38A');
+    s += '<line x1="-20" y1="90" x2="46" y2="90" stroke="#F4B942" stroke-width="3"/><line x1="-20" y1="170" x2="46" y2="170" stroke="#F4B942" stroke-width="3"/>';
+    s += '<line x1="354" y1="90" x2="420" y2="90" stroke="#4CC38A" stroke-width="3"/><line x1="354" y1="170" x2="420" y2="170" stroke="#4CC38A" stroke-width="3"/>';
+    s += '<text x="80" y="250" font-size="15" font-weight="700" fill="#F4B942" text-anchor="middle" font-family="Nunito Sans,sans-serif">Primary: ' + num(T.Np) + ' turns</text>';
+    s += '<text x="320" y="250" font-size="15" font-weight="700" fill="#4CC38A" text-anchor="middle" font-family="Nunito Sans,sans-serif">Secondary: ' + num(T.Ns) + ' turns</text>';
+    s += '<text x="200" y="135" font-size="14" fill="#C7D2EE" text-anchor="middle" font-family="Nunito Sans,sans-serif">iron core</text>';
+    s += '<text x="-58" y="135" font-size="15" font-weight="700" fill="#F7F9FC" font-family="Nunito Sans,sans-serif">' + volts(T.Vp) + '</text>';
+    s += '<text x="458" y="135" font-size="15" font-weight="700" fill="#F7F9FC" text-anchor="end" font-family="Nunito Sans,sans-serif">' + volts(vs()) + '</text>';
+    return '<svg viewBox="-60 0 520 265" role="img" aria-label="Transformer with ' + T.Np + ' primary turns and ' + T.Ns + ' secondary turns">' + s + '</svg>';
+  }
+  function trType() { return T.Ns > T.Np ? 'Step-up transformer' : T.Ns < T.Np ? 'Step-down transformer' : 'Same voltage (turns are equal)'; }
+  function updTr() {
+    var V = vs();
+    $('trNpv').textContent = num(T.Np); $('trNsv').textContent = num(T.Ns);
+    $('trSvg').innerHTML = trSVG();
+    $('trRead').textContent = 'Output: ' + volts(V) + ' · ' + trType();
+    $('trWork').textContent = 'Vs = Vp × Ns ÷ Np = ' + num(T.Vp) + ' × ' + num(T.Ns) + ' ÷ ' + num(T.Np) + ' = ' + num(sig(V, 5)) + ' V';
+    $('trCur').textContent = 'If it is 100% efficient and supplies ' + LOAD + ' W: Ip = ' + amps(LOAD / T.Vp) + ', Is = ' + amps(LOAD / V) + ' (Vp × Ip = Vs × Is). More voltage out means less current out.';
+    checkTrChal();
+    return V;
+  }
+  $('trNp').addEventListener('input', function () { T.Np = Number($('trNp').value); updTr(); });
+  $('trNs').addEventListener('input', function () { T.Ns = Number($('trNs').value); updTr(); });
+  var CHAL = [
+    { name: 'Phone charger', vp: 230, target: 12, text: 'Step 230 V down to 12 V for a phone charger.' },
+    { name: 'Power station', vp: 25000, target: 400000, text: 'Step a power station\'s 25 kV up to 400 kV for the grid.' },
+    { name: 'Local substation', vp: 11000, target: 230, text: 'Step 11 kV down to 230 V for homes.' },
+    { name: 'Doubler', vp: 230, target: 460, text: 'Make a transformer that exactly doubles 230 V.' }
+  ];
+  var chal = null, chalDone = {};
+  var chalBtns = CHAL.map(function (c, i) {
+    var b = el('button', 'wi-btn ghost', c.name); b.type = 'button';
+    b.addEventListener('click', function () { setChal(i); });
+    $('trChal').appendChild(b); return b;
+  });
+  function setChal(i) {
+    chal = i; chalBtns.forEach(function (b, k) { b.classList.toggle('ghost', k !== i); });
+    setSeg('trVp', CHAL[i].vp);
+    $('trTask').textContent = CHAL[i].text + ' Set the turns so the output is within 1% of ' + volts(CHAL[i].target) + '.';
+    updTr();
+  }
+  function checkTrChal() {
+    if (chal === null) { $('trTask').textContent = 'Pick a challenge, then set the turns to get the right output.'; $('trFb').textContent = ''; return false; }
+    var c = CHAL[chal], ok = T.Vp === c.vp && Math.abs(vs() - c.target) <= c.target * 0.01;
+    if (ok) {
+      $('trFb').textContent = '✓ Done! Ratio Np : Ns = ' + num(T.Np) + ' : ' + num(T.Ns) + ' gives ' + volts(vs()) + '.'; $('trFb').className = 'wi-status wi-ok';
+      if (!chalDone[chal]) { chalDone[chal] = true; chalBtns[chal].classList.add('done'); track('transformer_challenge', { tool: 'national-grid', challenge: c.name }); }
+    } else {
+      var need = c.target / c.vp;
+      $('trFb').textContent = 'Output now: ' + volts(vs()) + '. You need Ns ÷ Np = ' + num(sig(need, 4)) + (need > 1 ? ' (more turns on the secondary).' : ' (fewer turns on the secondary).'); $('trFb').className = 'wi-status';
+    }
+    return ok;
+  }
+  updTr();
+
+  /* ---------------- 3. Why high voltage ---------------- */
+  var P_SENT = 100e6;
+  var Lz = { V: Number(segGroup('lV', function (v) { Lz.V = Number(v); updLoss(); track('loss_voltage', { tool: 'national-grid', v: v }); })), R: 2 };
+  function lossCalc(V, R) { var I = P_SENT / V, loss = I * I * R; return { I: I, loss: loss, pct: loss / P_SENT * 100 }; }
+  function lossSVG(c) {
+    var w = Math.max(3, Math.min(60, Math.log10(c.I) * 9)), glow = Math.min(1, c.pct / 20);
+    var col = c.pct > 100 ? '#FF6B6B' : 'rgb(' + Math.round(76 + glow * 179) + ',' + Math.round(195 - glow * 88) + ',' + Math.round(138 - glow * 31) + ')';
+    var s = '<rect x="10" y="60" width="60" height="70" fill="#3B4F8F"/><text x="40" y="150" font-size="12" fill="#C7D2EE" text-anchor="middle" font-family="Nunito Sans,sans-serif">Power station</text>';
+    s += '<line x1="70" y1="95" x2="330" y2="95" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"/>';
+    s += '<path d="M330 130 L330 80 L360 60 L390 80 L390 130 Z" fill="#3B4F8F"/><text x="360" y="150" font-size="12" fill="#C7D2EE" text-anchor="middle" font-family="Nunito Sans,sans-serif">Town</text>';
+    s += '<text x="200" y="40" font-size="15" font-weight="700" fill="#F7F9FC" text-anchor="middle" font-family="Nunito Sans,sans-serif">Current: ' + amps(c.I) + '</text>';
+    return '<svg viewBox="0 0 400 165" role="img" aria-label="Cable carrying ' + amps(c.I) + '; thicker and redder means more current and more heating">' + s + '</svg>';
+  }
+  function updLoss() {
+    var c = lossCalc(Lz.V, Lz.R);
+    $('lRv').textContent = Lz.R;
+    $('lossSvg').innerHTML = lossSVG(c);
+    $('lWork').innerHTML = '<p>Current: I = P ÷ V = ' + num(P_SENT) + ' ÷ ' + num(Lz.V) + ' = <strong>' + amps(c.I) + '</strong></p><p>Power lost: I² × R = ' + num(sig(c.I, 4)) + '² × ' + Lz.R + ' = <strong>' + watts(c.loss) + '</strong></p>';
+    var bar = $('lBar'); bar.querySelector('i').style.width = Math.min(100, c.pct) + '%'; bar.classList.toggle('ok', c.pct < 1);
+    $('lRead').textContent = c.pct > 100 ? 'The cables would need to waste more power than the station makes. It simply could not work!' : num(sig(c.pct, 3)) + '% of the power is wasted heating the cables.';
+    return c;
+  }
+  $('lR').addEventListener('input', function () { Lz.R = Number($('lR').value); updLoss(); });
+  updLoss();
+
+  /* ---------------- 4. Calculate ---------------- */
+  var NPS = [100, 200, 250, 400, 500, 1000, 2000], KS = [2, 4, 5, 10, 20, 25];
+  var GEN = {
+    ratio: [
+      function () { var Np = pick(NPS), k = pick(KS), up = Math.random() < 0.5, Ns = up ? Np * k : Np / k; if (Ns !== Math.round(Ns)) { Ns = Np * k; up = true; } var Vp = pick([12, 230, 400, 11000, 25000]), V = Vp * Ns / Np;
+        return { q: 'A transformer has ' + num(Np) + ' turns on the primary and ' + num(Ns) + ' turns on the secondary. The input is ' + num(Vp) + ' V. Find the output voltage.', ans: V, unit: 'V', work: ['Vs = Vp × Ns ÷ Np', 'Vs = ' + num(Vp) + ' × ' + num(Ns) + ' ÷ ' + num(Np), 'Vs = ' + num(V) + ' V (' + (up ? 'step-up' : 'step-down') + ')'] }; },
+      function () { var Np = pick(NPS), k = pick(KS), Vp = pick([230, 400, 1000, 11000]), Vs = Vp / k, Ns = Np / k; if (Ns !== Math.round(Ns)) { Np = Np * k; Ns = Np / k; }
+        return { q: 'A step-down transformer changes ' + num(Vp) + ' V to ' + num(Vs) + ' V. The primary coil has ' + num(Np) + ' turns. How many turns are on the secondary?', ans: Ns, unit: 'turns', work: ['Ns = Np × Vs ÷ Vp', 'Ns = ' + num(Np) + ' × ' + num(Vs) + ' ÷ ' + num(Vp), 'Ns = ' + num(Ns) + ' turns'] }; },
+      function () { var Ns = pick(NPS), k = pick(KS), Vp = pick([230, 25000, 11000]), Np = Ns * k, Vs = Vp / k;
+        return { q: 'A transformer gives an output of ' + num(Vs) + ' V from its ' + num(Ns) + '-turn secondary coil. The primary has ' + num(Np) + ' turns. What is the input voltage?', ans: Vp, unit: 'V', work: ['Vp = Vs × Np ÷ Ns', 'Vp = ' + num(Vs) + ' × ' + num(Np) + ' ÷ ' + num(Ns), 'Vp = ' + num(Vp) + ' V'] }; }
+    ],
+    power: [
+      function () { var Vp = pick([230, 400, 11000]), k = pick([2, 5, 10, 20]), Vs = Vp / k, Ip = pick([0.5, 1, 2, 4, 5]), Is = Ip * k;
+        return { q: 'A 100% efficient transformer has Vp = ' + num(Vp) + ' V and Ip = ' + num(Ip) + ' A. The output is ' + num(Vs) + ' V. Find the output current Is.', ans: Is, unit: 'A', work: ['Vp × Ip = Vs × Is', 'Is = Vp × Ip ÷ Vs = ' + num(Vp) + ' × ' + num(Ip) + ' ÷ ' + num(Vs), 'Is = ' + num(Is) + ' A'] }; },
+      function () { var Vs = pick([25000, 132000, 400000]), Vp = 25000, Is = pick([100, 200, 250, 500]), Ip = Vs * Is / Vp;
+        if (Vs === Vp) { Vs = 400000; Ip = Vs * Is / Vp; }
+        return { q: 'A power station transformer steps ' + num(Vp) + ' V up to ' + num(Vs) + ' V. The output current is ' + num(Is) + ' A. Assuming 100% efficiency, find the input current.', ans: Ip, unit: 'A', work: ['Vp × Ip = Vs × Is', 'Ip = Vs × Is ÷ Vp = ' + num(Vs) + ' × ' + num(Is) + ' ÷ ' + num(Vp), 'Ip = ' + num(Ip) + ' A'] }; },
+      function () { var Vp = pick([230, 12, 400]), Ip = pick([2, 3, 5, 10]), P = Vp * Ip;
+        return { q: 'The primary coil of a transformer has ' + num(Vp) + ' V across it and ' + num(Ip) + ' A through it. If the transformer is 100% efficient, what is the output power?', ans: P, unit: 'W', work: ['Power in = power out', 'P = Vp × Ip = ' + num(Vp) + ' × ' + num(Ip), 'P = ' + num(P) + ' W'] }; }
+    ],
+    loss: [
+      function () { var P = pick([10, 50, 100, 200]) * 1e6, V = pick([25000, 100000, 200000, 400000]), I = P / V;
+        return { q: 'A power station sends ' + num(P / 1e6) + ' MW along a cable at ' + num(V / 1000) + ' kV. What current flows?', ans: I, unit: 'A', work: ['I = P ÷ V', 'I = ' + num(P) + ' ÷ ' + num(V), 'I = ' + num(I) + ' A'] }; },
+      function () { var I = pick([50, 100, 200, 250, 500]), R = pick([1, 2, 4, 5, 10]), L = I * I * R;
+        return { q: 'A current of ' + num(I) + ' A flows through cables with a total resistance of ' + num(R) + ' Ω. How much power is wasted heating the cables?', ans: L, unit: 'W', work: ['P = I² × R', 'P = ' + num(I) + '² × ' + num(R), 'P = ' + num(L) + ' W'] }; },
+      function () { var I = pick([100, 200, 400]), R = pick([2, 5]), L1 = I * I * R, L2 = (I / 2) * (I / 2) * R;
+        return { q: 'Cables of resistance ' + R + ' Ω carry ' + I + ' A. The voltage is doubled so the current halves to ' + (I / 2) + ' A. What is the new power loss?', ans: L2, unit: 'W', work: ['Before: ' + I + '² × ' + R + ' = ' + num(L1) + ' W', 'After: ' + (I / 2) + '² × ' + R + ' = ' + num(L2) + ' W', 'The loss is a quarter of what it was.'] }; }
+    ]
+  };
+  var cKind = 'mix', cq, cDone = 0, cRight = 0, cAnswered = false;
+  function makeCalc(kind) { var k = kind === 'mix' ? pick(['ratio', 'ratio', 'power', 'loss']) : kind; var q = pick(GEN[k])(); q.kind = k; return q; }
+  function withUnit(v, u) { return num(v) + ' ' + u; }
+  function nextCalc() {
+    cq = makeCalc(cKind); cAnswered = false;
+    $('cProgress').textContent = 'Question ' + (cDone + 1); $('cQ').textContent = cq.q; $('cUnit').textContent = cq.unit;
+    $('cIn').value = ''; $('cIn').className = 'eb-in'; $('cFb').textContent = ''; $('cFb').className = 'wi-status'; $('cWork').hidden = true;
+    return cq;
+  }
+  function showWork() { $('cWork').innerHTML = cq.work.map(function (w) { return '<p>' + w + '</p>'; }).join(''); $('cWork').hidden = false; }
+  function checkCalc() {
+    var v = parseNum($('cIn').value);
+    if (v === null) { $('cFb').textContent = 'Type a number first.'; $('cFb').className = 'wi-status wi-no'; return null; }
+    var ok = close(v, cq.ans);
+    if (!cAnswered) { cAnswered = true; cDone++; if (ok) { cRight++; } $('cScore').textContent = cRight + ' right out of ' + cDone; }
+    $('cIn').className = 'eb-in ' + (ok ? 'ok' : 'bad');
+    $('cFb').textContent = ok ? '✓ Correct! ' + withUnit(cq.ans, cq.unit) : '✗ Not quite. Check your working, or press Show me.';
+    $('cFb').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+    if (ok) { showWork(); }
+    return ok;
+  }
+  $('cCheck').addEventListener('click', checkCalc);
+  $('cIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { checkCalc(); } });
+  $('cShow').addEventListener('click', function () { if (!cAnswered) { cAnswered = true; cDone++; $('cScore').textContent = cRight + ' right out of ' + cDone; } $('cFb').textContent = 'The answer is ' + withUnit(cq.ans, cq.unit) + '.'; $('cFb').className = 'wi-status'; showWork(); });
+  $('cNext').addEventListener('click', nextCalc);
+  [].slice.call(document.querySelectorAll('[data-kind]')).forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      cKind = b.getAttribute('data-kind');
+      all.forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('ghost', !on); });
+      nextCalc();
+    });
+  });
+
+  /* ---------------- 5. Quiz (first option is the answer) ---------------- */
+  var BANK = [
+    ['What is the National Grid?', ['The network of cables and transformers that links power stations to consumers', 'A type of power station', 'The wiring inside a house', 'A map of electricity prices'], 'It connects power stations to homes, schools and businesses.'],
+    ['What does a step-up transformer do?', ['Increases the potential difference', 'Decreases the potential difference', 'Changes AC to DC', 'Stores electrical energy'], 'Step-up transformers raise the voltage (and lower the current).'],
+    ['Where are step-down transformers used?', ['Near homes and towns, to lower the voltage', 'At power stations, to raise the voltage', 'Inside batteries', 'On the cables between pylons'], 'Step-down transformers lower the voltage to a safer level before it reaches homes.'],
+    ['Why is electricity transmitted at a very high voltage?', ['A lower current means less energy is wasted heating the cables', 'It makes the electricity travel faster', 'Homes need a high voltage', 'It makes the cables lighter'], 'For the same power, high voltage means low current, and less heating in the cables.'],
+    ['What is the mains voltage supplied to UK homes?', ['230 V', '400,000 V', '12 V', '11,000 V'], 'UK homes get about 230 V AC at 50 Hz.'],
+    ['Why do transformers only work with AC?', ['A changing current is needed to make a changing magnetic field', 'DC is too dangerous', 'DC cannot flow through wire', 'AC has a higher voltage'], 'Only a changing magnetic field in the core induces a voltage in the secondary coil.'],
+    ['A transformer has 100 turns on the primary and 2000 on the secondary. What kind is it?', ['Step-up', 'Step-down', 'Neither', 'It cannot work'], 'More turns on the secondary means a higher output voltage: step-up.'],
+    ['A transformer has Np = 1000, Ns = 50 and Vp = 230 V. What is Vs?', ['11.5 V', '4600 V', '230 V', '50 V'], 'Vs = 230 × 50 ÷ 1000 = 11.5 V.'],
+    ['What is the transformer core usually made of?', ['Iron', 'Copper', 'Plastic', 'Wood'], 'Iron is easily magnetised, so it carries the changing magnetic field between the coils.'],
+    ['A 100% efficient transformer has Vp × Ip = 2300 W. What is Vs × Is?', ['2300 W', '0 W', '4600 W', '1150 W'], 'For a 100% efficient transformer, power in = power out.'],
+    ['If the current in a cable is doubled, what happens to the power wasted heating it?', ['It becomes four times as big', 'It doubles', 'It halves', 'It stays the same'], 'Power lost = I² × R, so doubling I multiplies the loss by 4.'],
+    ['A power station sends 100 MW at 400 kV. What current flows?', ['250 A', '4 A', '4000 A', '40,000 A'], 'I = P ÷ V = 100,000,000 ÷ 400,000 = 250 A.'],
+    ['What carries electricity across the country in the National Grid?', ['Overhead cables on pylons (and some underground cables)', 'Water pipes', 'Gas pipes', 'Radio waves'], 'High-voltage cables on pylons carry the electricity.'],
+    ['Which is the right order?', ['Power station, step-up, cables, step-down, home', 'Power station, step-down, cables, step-up, home', 'Home, cables, power station, step-up', 'Step-up, home, power station, cables'], 'Up for the long journey, then down before it reaches homes.'],
+    ['Why is a high-voltage grid efficient?', ['Little energy is lost as heat in the cables', 'No energy at all is lost', 'It makes more energy than the power station', 'It uses DC'], 'A low current keeps heating losses small, so most of the energy reaches consumers.']
+  ];
+  var QN = 10, quiz, qi, qRight;
+  function startQuiz() { quiz = shuffle(BANK).slice(0, QN); qi = 0; qRight = 0; $('qDone').hidden = true; $('qBox').hidden = false; showQ(); }
+  function showQ() {
+    var q = quiz[qi];
+    $('qProgress').textContent = 'Question ' + (qi + 1) + ' of ' + QN; $('qText').textContent = q[0];
+    $('qFeedback').textContent = ''; $('qFeedback').className = 'wi-status'; $('qNext').hidden = true;
+    var box = $('qOpts'); box.innerHTML = '';
+    var btns = shuffle(q[1]).map(function (o) {
+      var b = el('button', 'wi-opt', o); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = o === q[1][0]; if (ok) { qRight++; }
+        btns.forEach(function (x) { x.disabled = true; if (x.textContent === q[1][0]) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('qFeedback').textContent = (ok ? '✓ Correct! ' : '✗ Not quite. ') + q[2]; $('qFeedback').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        $('qNext').textContent = qi === QN - 1 ? 'See my score →' : 'Next question →'; $('qNext').hidden = false; $('qNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('qNext').addEventListener('click', function () {
+    qi++;
+    if (qi < QN) { showQ(); return; }
+    $('qBox').hidden = true; $('qDone').hidden = false; $('qProgress').textContent = '';
+    $('qScore').textContent = 'You scored ' + qRight + ' out of ' + QN + '. ' + (qRight === QN ? 'Grid master!' : qRight >= 7 ? 'Great work!' : 'Have another look at The Journey and try again.');
+    track('quiz_complete', { tool: 'national-grid', score: qRight, total: QN });
+  });
+  $('qAgain').addEventListener('click', startQuiz);
+
+  nextCalc(); startQuiz();
+  window.__ng = { STEPS: STEPS, setJourney: setJourney, T: T, vs: vs, trType: trType, updTr: updTr, CHAL: CHAL, setChal: setChal, checkTrChal: checkTrChal,
+    lossCalc: lossCalc, Lz: Lz, updLoss: updLoss, makeCalc: makeCalc, GEN: GEN, calcCur: function () { return cq; }, checkCalc: checkCalc, nextCalc: nextCalc,
+    BANK: BANK, showTab: showTab, quizCur: function () { return quiz[qi]; }, setTurns: function (np, ns) { $('trNp').value = np; $('trNp').dispatchEvent(new Event('input')); $('trNs').value = ns; $('trNs').dispatchEvent(new Event('input')); return vs(); } };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+</body>
+</html>
