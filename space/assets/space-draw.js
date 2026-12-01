@@ -406,7 +406,8 @@
           ctx.fillRect(0, horizonY + rand() * (h - horizonY), w, 4 + rand() * 18);
         }
       }
-      ctx.fillStyle = 'rgba(0,0,8,' + (0.55 * fall) + ')';
+      /* deeper into a gas world it gets darker; a star makes its own light, so it gets brighter instead */
+      ctx.fillStyle = body.type === 'star' ? 'rgba(255,244,200,' + (0.3 * fall) + ')' : 'rgba(0,0,8,' + (0.55 * fall) + ')';
       ctx.fillRect(0, 0, w, h);
     }
     ctx.restore();
