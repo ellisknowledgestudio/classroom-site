@@ -11,10 +11,11 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - Mercury (`space/assets/bodies/mercury.js`)
 - the Sun (`space/assets/bodies/sun.js`)
 - Mars (`space/assets/bodies/mars.js`)
+- Phobos (`space/assets/bodies/phobos.js`)
 
 ## Next, in order
 
-1. Phobos, then Deimos (the moons of Mars)
+1. Deimos (the other moon of Mars)
 2. Ceres and the asteroid belt
 3. Jupiter, then Io, Europa, Ganymede, Callisto
 4. Saturn, then Titan and Enceladus
@@ -58,6 +59,7 @@ No engine, drawing or UI code changes are needed to add a body. If one seems nee
 - Venus: NASA gives air figures only for the surface and for about 50 km up, so there are two layers split at 50 km; the 100 km top is just where the dive starts. Temperature and pressure in the upper layer, the heights of the cloud decks and a single figure for 50 km are `null`. The dive comes down at Maxwell Montes because no Venera landing coordinates could be read from a NASA page; move `descent.lookAt` to a landing site when one is found. The drawing code cannot hide the ground completely under cloud, so in orbit the radar-mapped highlands show faintly through.
 - Mercury: Lugus Planitia and Mearcair Planitia are left off the map because their IAU sizes could not be read reliably; add them when confirmed. There is no landing site, so the dive comes down at MESSENGER's 2015 impact point. NASA's mission pages read so far give no MESSENGER orbit dates or BepiColombo arrival date, so the fact file leaves them out.
 - Mars: the air figures come from NASA Glenn's two-zone model (split at 7 km), which states no upper limit, so temperature and pressure at the 100 km top of the dive are `null`, as is a single wind figure (Viking winds are in the layer note). The model's ground pressure (6.99 mb) is a little above the fact sheet's average (6.36 mb). The average temperature is -65 °C to match Planet Explorer and NASA Space Place; the Mars fact sheet's own page says about -59 °C. The IAU gazetteer site could not be read from the scheduled run, so map coordinates were read from Wikipedia's lists of IAU values; its list of terrae prints west longitudes with an E, and they are converted as west. Vastitas Borealis is left off the map because no size could be read. NASA's press kit gives Perseverance's landing site only as about 18 N, 77 degrees longitude, so the dive aims at the centre of Jezero Crater.
+- Phobos: it is really a lumpy potato shape (NASA: 27 by 22 by 18 km), but the drawing code can only draw a round globe, so it is drawn round with the middle figure, 22 km, as its width. NASA gives its gravity only as about one thousandth of Earth's, so the gravity value is `null`. Nothing has landed there, so the dive comes down at Stickney crater. The IAU gazetteer site could not be read from the scheduled run, so the 20 named features were read from Fourmilab's copy of the IAU list (dated 2018). The NASA pages read do not mention the planned MMX mission, so the fact file leaves it out.
 - The speed slider's spacecraft and their sources are in `SPEEDS` at the top of `space-engine.js`.
 - The Sun: `space-draw.js` now skips the night-side shading on the globe when `type` is `star` (tested in `sun.test.js`). The dive into a star also gets brighter as you fall, not darker like other worlds with no solid surface (James agreed this on 1 December 2026). Sunspots are not drawn, because they come and go and have no fixed map; the globe has only random fine texture. NASA gives no pressure for the top of the chromosphere and no wind figure, so those are `null`. The fact sheet's thicknesses (photosphere about 500 km, chromosphere about 2,500 km) set the layers; `science.nasa.gov` says the photosphere is about 400 km thick.
 - Before stage 8: the asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. Plan that with James first.
