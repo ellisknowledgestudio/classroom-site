@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Parts of a Plant Explorer and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive parts of a plant tool for ages 7-11. Tap a flowering plant to learn what the roots, stem, leaves and flower do, find out what plants need to grow, then take an auto-marked plants quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/science/plants/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:focus-visible,.tab:focus-visible,.item:focus-visible,.choice:focus-visible,.pbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.explore{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.stage{background:#16305e;border-radius:16px;padding:10px;overflow:hidden}
+.stage svg{width:100%;height:auto;display:block;max-width:360px;margin:0 auto}
+.hot{cursor:pointer}
+.hot:hover .glow,.hot.sel .glow{stroke:#F4B942;stroke-width:5}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.pbtn{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:999px;padding:6px 14px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.pbtn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.card{background:var(--navy);border-radius:14px;padding:14px 16px}
+.card h3{color:var(--gold);font-size:26px}
+.card .job{font-weight:700;font-size:17px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.item{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 6px;cursor:pointer;font:700 14px "Nunito Sans",sans-serif;text-align:center;line-height:1.25}
+.item .em{display:block;font-size:30px;margin-bottom:4px}
+.item .res{display:block;margin-top:4px;font-size:13px}
+.item.yes{border-color:var(--good)}.item.yes .res{color:var(--good)}
+.item.no{border-color:var(--bad)}.item.no .res{color:var(--bad)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qpic{max-width:260px;margin:6px 0}
+.qpic svg{width:100%;height:auto;display:block}
+.qem{font-size:56px;line-height:1;margin:6px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:640px){.explore{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/science/">Science</a> › Plant Explorer</nav>
+  <h1>Plant Explorer 🌱</h1>
+  <p class="lead">What does each part of a plant do, and what does a plant need to grow well? Tap the plant to find out, test your plant-growing skills, then try the quiz. Ages 7-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Plant Explorer modes">
+    <button class="tab" role="tab" id="t-parts" aria-controls="parts" aria-selected="true" data-p="parts">Parts of a plant</button>
+    <button class="tab" role="tab" id="t-needs" aria-controls="needs" aria-selected="false" tabindex="-1" data-p="needs">What plants need</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Plant Quiz</button>
+  </div>
+
+  <section class="panel on" id="parts" role="tabpanel" aria-labelledby="t-parts">
+    <h2>Tap a part of the plant</h2>
+    <div class="explore">
+      <div class="stage" id="plantSvg"></div>
+      <div>
+        <div class="pbtns" id="pbtns"></div>
+        <div class="card" id="partCard" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="tip"><b>Remember:</b> a flowering plant has four main parts: <b>roots</b>, a <b>stem</b>, <b>leaves</b> and <b>flowers</b>. Each part has its own job, and they all work together to keep the plant alive.</p>
+  </section>
+
+  <section class="panel" id="needs" role="tabpanel" aria-labelledby="t-needs">
+    <h2>Does a plant need it to grow well?</h2>
+    <p>Make a guess, then tap each card to check. <span class="score" id="needCount">Checked: 0 of 0</span></p>
+    <div class="items" id="items"></div>
+    <div class="row"><button class="btn ghost" id="needReset" type="button">Start again</button></div>
+    <p class="tip"><b>What did you find?</b> To grow well, plants need <b>light</b>, <b>water</b>, <b>air</b>, <b>nutrients</b> (usually from the soil), the right <b>temperature</b> and <b>room to grow</b>. Leaves use light, water and air to make the plant's own food.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Plant Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="qpic" id="qPic"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Find printable science packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  /* ---------- plant parts ---------- */
+  var PARTS=[
+    {id:"flower",n:"Flower",job:"Makes seeds so new plants can grow.",
+     more:"Bright petals and sweet smells attract insects like bees. The insects carry pollen from flower to flower. This is called pollination, and it helps the flower make seeds.",mx:150,my:62},
+    {id:"leaves",n:"Leaves",job:"Make food for the plant using sunlight.",
+     more:"Leaves catch sunlight. They use the light, water from the roots and a gas from the air called carbon dioxide to make sugary food. They also give out oxygen, which we breathe.",mx:210,my:170},
+    {id:"stem",n:"Stem",job:"Holds the plant up and carries water.",
+     more:"The stem holds the leaves up towards the light and the flowers up where insects can find them. Tiny tubes inside carry water from the roots up to the leaves and flowers. A tree's stem is called a trunk.",mx:150,my:215},
+    {id:"roots",n:"Roots",job:"Take in water and nutrients from the soil.",
+     more:"Roots grow down into the soil. They soak up water and nutrients (goodness from the soil) and hold the plant firmly in the ground so it does not blow over.",mx:150,my:335}
+  ];
+  function byId(id){for(var i=0;i<PARTS.length;i++){if(PARTS[i].id===id){return PARTS[i];}}return null;}
+  function plantSVG(interactive,mark){
+    function g(id,inner){
+      return interactive?'<g class="hot" id="hot-'+id+'" role="button" tabindex="0" aria-label="'+byId(id).n+'">'+inner+'</g>':inner;
+    }
+    var s='<svg viewBox="0 0 300 390" role="img" aria-label="'+(mark?"A flowering plant with one part marked with a question mark":"A flowering plant: flower, leaves, stem and roots")+'">';
+    s+='<rect x="0" y="0" width="300" height="270" fill="#16305e"/>';
+    s+='<circle cx="262" cy="36" r="20" fill="#F4B942"/>';
+    s+='<rect x="0" y="270" width="300" height="120" fill="#6b4a2e"/>';
+    s+='<rect x="0" y="266" width="300" height="8" fill="#4a8a3a"/>';
+    /* roots */
+    s+=g("roots",'<path class="glow" d="M150 272 C148 300 140 320 120 350 M150 272 C152 305 160 325 185 352 M150 285 C130 295 110 300 88 318 M150 288 C172 296 196 302 214 322 M150 300 C148 330 150 350 148 375 M120 350 C112 358 104 360 96 366 M185 352 C192 360 200 362 210 368" stroke="#f1dcb5" stroke-width="4" fill="none" stroke-linecap="round"/>');
+    /* stem */
+    s+=g("stem",'<rect class="glow" x="143" y="92" width="14" height="182" rx="6" fill="#3d9a4a" stroke="#2c7a38" stroke-width="1"/>');
+    /* leaves */
+    s+=g("leaves",'<path class="glow" d="M150 190 C180 150 230 150 250 170 C225 195 180 205 150 190 Z" fill="#56c05f" stroke="#2c7a38" stroke-width="2"/>'+
+      '<path class="glow" d="M150 160 C120 120 70 120 50 140 C75 165 120 175 150 160 Z" fill="#56c05f" stroke="#2c7a38" stroke-width="2"/>'+
+      '<path d="M150 190 C185 175 215 170 245 170 M150 160 C115 145 85 140 55 140" stroke="#2c7a38" stroke-width="2" fill="none"/>');
+    /* flower */
+    var petals="";
+    for(var k=0;k<8;k++){petals+='<ellipse cx="150" cy="38" rx="11" ry="24" fill="#ff7aa8" stroke="#d94c80" stroke-width="1.5" transform="rotate('+(k*45)+' 150 62)"/>';}
+    s+=g("flower",'<circle class="glow" cx="150" cy="62" r="44" fill="transparent" stroke="transparent"/>'+petals+'<circle cx="150" cy="62" r="13" fill="#F4B942" stroke="#c98a14" stroke-width="2"/>');
+    if(mark){
+      var p=byId(mark);
+      s+='<circle cx="'+p.mx+'" cy="'+p.my+'" r="17" fill="#0F1C3F" stroke="#F4B942" stroke-width="3"/><text x="'+p.mx+'" y="'+(p.my+9)+'" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="26" font-weight="800" fill="#F4B942">?</text>';
+    }
+    return s+'</svg>';
+  }
+  var sel="flower";
+  function showPart(id){
+    sel=id;var p=byId(id);
+    $("partCard").innerHTML='<h3>'+p.n+'</h3><p class="job">'+p.job+'</p><p>'+p.more+'</p>';
+    for(var i=0;i<PARTS.length;i++){
+      var h=$("hot-"+PARTS[i].id);if(h){h.setAttribute("class","hot"+(PARTS[i].id===id?" sel":""));}
+      var b=$("pb-"+PARTS[i].id);if(b){b.setAttribute("aria-pressed",PARTS[i].id===id?"true":"false");}
+    }
+  }
+  $("plantSvg").innerHTML=plantSVG(true,null);
+  for(var pi=0;pi<PARTS.length;pi++){
+    (function(p){
+      var h=$("hot-"+p.id);
+      h.addEventListener("click",function(){showPart(p.id);});
+      h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){showPart(p.id);e.preventDefault();}});
+      var b=document.createElement("button");b.type="button";b.className="pbtn";b.id="pb-"+p.id;b.textContent=p.n;
+      b.addEventListener("click",function(){showPart(p.id);});
+      $("pbtns").appendChild(b);
+    })(PARTS[pi]);
+  }
+  showPart("flower");
+
+  /* ---------- what plants need ---------- */
+  var NEEDS=[
+    {n:"Light",e:"☀️",y:true,why:"Leaves need light to make food."},
+    {n:"Water",e:"💧",y:true,why:"Roots take in water, and leaves use it to make food."},
+    {n:"Air",e:"🌬️",y:true,why:"Leaves take carbon dioxide from the air to make food."},
+    {n:"Nutrients",e:"🍂",y:true,why:"Nutrients from the soil keep a plant strong and healthy."},
+    {n:"The right temperature",e:"🌡️",y:true,why:"Most plants grow badly if it is far too hot or too cold."},
+    {n:"Room to grow",e:"📐",y:true,why:"Crowded plants fight over light, water and nutrients."},
+    {n:"Total darkness",e:"🌑",y:false,why:"Without light a plant cannot make food. It goes pale and weak."},
+    {n:"Salty water",e:"🌊",y:false,why:"Salt stops most plants taking in water."},
+    {n:"Sweets",e:"🍬",y:false,why:"Plants make their own food. They do not eat sweets."},
+    {n:"Music",e:"🎵",y:false,why:"Plants do not need music to grow."},
+    {n:"A warm blanket",e:"🛏️",y:false,why:"A blanket would block the light the plant needs."},
+    {n:"A plastic bag over it",e:"🛍️",y:false,why:"A sealed bag stops fresh air reaching the leaves."}
+  ];
+  var checked=0;
+  function buildNeeds(){
+    var box=$("items");box.innerHTML="";checked=0;
+    var list=shuffle(NEEDS.slice(0));
+    $("needCount").textContent="Checked: 0 of "+list.length;
+    for(var i=0;i<list.length;i++){
+      (function(it){
+        var b=document.createElement("button");b.type="button";b.className="item";
+        b.innerHTML='<span class="em" aria-hidden="true">'+it.e+'</span>'+it.n+'<span class="res"></span>';
+        b.setAttribute("aria-label","Check: "+it.n);
+        b.addEventListener("click",function(){
+          if(b.getAttribute("data-done")){return;}
+          b.setAttribute("data-done","1");checked++;
+          b.className="item "+(it.y?"yes":"no");
+          b.getElementsByTagName("span")[1].textContent=(it.y?"✔ Needed! ":"✘ Not needed. ")+it.why;
+          b.setAttribute("aria-label",it.n+": "+(it.y?"needed. ":"not needed. ")+it.why);
+          $("needCount").textContent="Checked: "+checked+" of "+list.length;
+        });
+        box.appendChild(b);
+      })(list[i]);
+    }
+  }
+  $("needReset").addEventListener("click",buildNeeds);
+  buildNeeds();
+
+  /* ---------- quiz ---------- */
+  var FACTS=[
+    {q:"Which part of a plant takes in water from the soil?",a:"Roots",o:["Leaves","Flower","Petals"]},
+    {q:"Which part of a plant makes food using sunlight?",a:"Leaves",o:["Roots","Stem","Soil"]},
+    {q:"Which part of a plant makes seeds?",a:"Flower",o:["Roots","Stem","Leaves"]},
+    {q:"What is the stem of a tree called?",a:"A trunk",o:["A root","A branch","A twig"]},
+    {q:"Why do flowers have bright petals and sweet smells?",a:"To attract insects like bees",o:["To keep the rain off","To scare away birds","To make the plant heavier"]},
+    {q:"What is it called when insects carry pollen from flower to flower?",a:"Pollination",o:["Evaporation","Hibernation","Digestion"]},
+    {q:"Which gas do leaves give out that we breathe in?",a:"Oxygen",o:["Carbon dioxide","Steam","Smoke"]},
+    {q:"Which gas do leaves take in from the air to make food?",a:"Carbon dioxide",o:["Oxygen","Helium","Nitrogen only"]},
+    {q:"What carries water from the roots up to the leaves?",a:"The stem",o:["The petals","The flower","The seeds"]},
+    {q:"What happens to a plant kept in a dark cupboard for weeks?",a:"It goes pale and weak",o:["It grows faster","It turns blue","Nothing changes"]},
+    {q:"Which of these do plants NOT need to grow well?",a:"Sweets",o:["Light","Water","Air"]},
+    {q:"What do roots do as well as taking in water?",a:"Hold the plant in the ground",o:["Make the plant's food","Attract bees","Make the seeds"]}
+  ];
+  var PART_NAMES=["Roots","Stem","Leaves","Flower"];
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*4), q;
+    if(type===0){
+      var p=PARTS[Math.floor(Math.random()*PARTS.length)];
+      q={pic:plantSVG(false,p.id),text:"Which part of the plant is marked with the question mark?",ans:p.n,
+         opts:PART_NAMES.filter(function(x){return x!==p.n;}),why:"That is the "+p.n.toLowerCase()+". "+p.job,part:p.id};
+    } else if(type===1){
+      var p2=PARTS[Math.floor(Math.random()*PARTS.length)];
+      q={text:"Which part of a plant has this job? “"+p2.job+"”",ans:p2.n,
+         opts:PART_NAMES.filter(function(x){return x!==p2.n;}),why:"The "+p2.n.toLowerCase()+": "+p2.job.charAt(0).toLowerCase()+p2.job.slice(1),part:p2.id};
+    } else if(type===2){
+      var it=NEEDS[Math.floor(Math.random()*NEEDS.length)];
+      var a=it.y?"Needed":"Not needed";
+      q={em:it.e,text:"Does a plant need "+it.n.toLowerCase()+" to grow well?",ans:a,opts:[it.y?"Not needed":"Needed"],why:it.why,need:it};
+    } else {
+      var F=FACTS[Math.floor(Math.random()*FACTS.length)];
+      q={text:F.q,ans:F.a,opts:F.o.slice(0),why:"The answer is: "+F.a+".",fact:F};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    var pic=$("qPic");
+    if(cur.pic){pic.className="qpic";pic.innerHTML=cur.pic;}
+    else if(cur.em){pic.className="qem";pic.innerHTML='<span aria-hidden="true">'+cur.em+'</span>';}
+    else{pic.className="qpic";pic.innerHTML="";}
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Blooming brilliant! ":qRight>=7?"Super scientist! ":qRight>=4?"Good growing! ":"Keep exploring! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__plants={PARTS:PARTS,NEEDS:NEEDS,FACTS:FACTS,makeQuestion:makeQuestion};
+})();
+</script>
+</body>
+</html>
