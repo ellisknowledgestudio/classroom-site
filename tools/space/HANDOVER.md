@@ -40,6 +40,10 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
 
 No engine, drawing or UI code changes are needed to add a body. If one seems needed, stop and say so in the pull request.
 
+## Printable pack links
+
+Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box under the route buttons. The links live in `space/assets/packs.js`, keyed by body id; a world with no entry shows no box. The URLs come from the "## Listed" section of the world's row in the Notion Classroom Companion Packs database. Add the TPT URL as soon as the pack is listed; add the Tes URL only once the Tes page is live (`https://www.tes.com/teaching-resource/<slug>-<resource id>` loads with a Buy now button). `tools/space/tests/packs.test.js` checks every entry.
+
 ## Rules
 
 - Every number a visitor sees comes from a body file, and every number in a body file comes from a page in its `sources`. No NASA figure means `null`, never a guess. The dials leave out a reading that is `null`.
