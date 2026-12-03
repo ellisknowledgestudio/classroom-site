@@ -90,6 +90,8 @@
     var elPlace = $('place'), elDials = $('dials'), elStatus = $('status');
     var elSpeed = $('speed'), elSpeedOut = $('speed-out');
     var elRoute = $('route'), elFacts = $('facts'), elFactsBody = $('facts-body'), elFactsTitle = $('facts-title');
+    var elPack = $('pack');
+    var packs = (win.SpacePacks && typeof win.SpacePacks === 'object') ? win.SpacePacks : {};
 
     var reduce = !!(win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var state = {
@@ -244,6 +246,29 @@
       elFactsBody.appendChild(ul);
     }
 
+    /* the printable pack for the world you are at (data: /space/assets/packs.js) */
+    function renderPack() {
+      if (!elPack) { return; }
+      var b = body(), p = state.mode === 'zip' ? null : packs[b.id];
+      var shops = [];
+      if (p && p.tes) { shops.push({ url: p.tes, label: 'Buy on Tes', price: '£2' }); }
+      if (p && p.tpt) { shops.push({ url: p.tpt, label: 'Buy on TPT', price: '$2' }); }
+      clear(elPack);
+      elPack.hidden = !shops.length;
+      if (!shops.length) { return; }
+      elPack.appendChild(el('h2', null, 'Printable pack: ' + cap(b.name)));
+      elPack.appendChild(el('p', null, 'Take ' + b.name + ' into the classroom with a fact file, a map, the journey and the dive, a worksheet, a quiz and answers. 6 A4 pages for ages 7 to 14.'));
+      var row = el('div', 'sx-pack-links');
+      shops.forEach(function (s) {
+        var a = el('a', 'sx-pack-link');
+        a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+        a.appendChild(el('span', 'sx-btn-label', s.label));
+        a.appendChild(el('span', 'sx-btn-sub', s.price + ', opens in a new tab'));
+        row.appendChild(a);
+      });
+      elPack.appendChild(row);
+    }
+
     function renderSpeed() {
       elSpeedOut.textContent = speed().label + ': ' + kmh(speed().kmh);
       elSpeed.setAttribute('aria-valuetext', elSpeedOut.textContent);
@@ -259,7 +284,7 @@
     function renderAll(announce) {
       elPlace.textContent = placeText();
       canvas.setAttribute('aria-label', 'View from the ship: ' + placeText());
-      renderDials(); renderRoute(); renderFacts(); renderSpeed();
+      renderDials(); renderRoute(); renderFacts(); renderPack(); renderSpeed();
       if (announce) { elStatus.textContent = announce; }
     }
 
