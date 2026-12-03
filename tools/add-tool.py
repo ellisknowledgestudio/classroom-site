@@ -9,6 +9,7 @@ Usage:
 - Adds the card as the last item in SUBJECT/index.html's <div class="grid">, unless a card for the same
   href is already there.
 - Updates "N free tool(s) to explore" for SUBJECT on the homepage to the number of cards in the hub.
+- Adds/refreshes the shared site nav bar (tools/site_nav.py) on every page, including the new one.
 - Fails loudly if anything looks wrong, so nothing half-done gets committed.
 """
 import re, sys, shutil, os, html
@@ -86,6 +87,13 @@ def main():
     if hh2 != hh:
         open(home, "w", encoding="utf-8").write(hh2)
         print("homepage %s count -> %d" % (subject, n))
+    sys.path.insert(0, os.path.join(root, "tools"))
+    import site_nav
+    for rel in site_nav.pages():
+        new = site_nav.apply(rel)
+        if new != open(rel, encoding="utf-8", newline="").read():
+            open(rel, "w", encoding="utf-8", newline="").write(new)
+            print("site nav ->", rel)
     print("OK", dest)
 
 if __name__ == "__main__":
