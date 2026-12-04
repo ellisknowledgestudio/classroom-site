@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trader Voice Systems: Interactive Dealer Board, Private Wires and Hoot-and-Holler | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive trading-floor telephony simulator for ages 16+: work a dealer board (turret) with two handsets, private wires, ringdown lines and a hoot-and-holler speaker, learn the line types and see why every call on a trading floor is recorded.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/trader-voice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/trader-voice/">
+<meta property="og:title" content="Trader Voice Systems: work a trading-floor dealer board">
+<meta property="og:description" content="Two handsets, private wires and a hoot-and-holler speaker: try a dealer board and find out why every word is recorded.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  .tv-board{background:#0A1330;border:2px solid #2C3B72;border-radius:16px;padding:14px;margin:12px 0}
+  .tv-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .tv-rec{font:800 14px 'Baloo 2',sans-serif;color:#5b6690;border:2px solid #2C3B72;border-radius:999px;padding:2px 12px}
+  .tv-rec.on{color:#fff;background:#c0392b;border-color:#FF6B6B}
+  .tv-hs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tv-h{background:#16234E;border:2px solid #2C3B72;border-radius:12px;padding:10px;cursor:pointer;text-align:left;color:#F7F9FC;font:inherit}
+  .tv-h.sel{border-color:#F4B942;box-shadow:0 0 0 2px rgba(244,185,66,.25)}
+  .tv-h b{font:800 15px 'Baloo 2',sans-serif;color:#F4B942;display:block}
+  .tv-h .who{display:block;min-height:1.4em;font-weight:700;font-size:14px}
+  .tv-h .tp-row{margin:6px 0 0;gap:6px}
+  .tv-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  .tv-key{position:relative;background:#16234E;border:2px solid #2C3B72;border-radius:10px;padding:8px 6px 8px 22px;min-height:58px;text-align:left;color:#F7F9FC;font:700 13px 'Nunito Sans',sans-serif;cursor:pointer;line-height:1.25}
+  .tv-key small{display:block;color:#8C9BD1;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  .tv-key::before{content:"";position:absolute;left:7px;top:10px;width:9px;height:9px;border-radius:50%;background:#26356b}
+  .tv-key:hover{border-color:#F4B942}
+  .tv-key.ringing::before{background:#4CC38A;animation:tv-flash .5s steps(2) infinite}
+  .tv-key.active::before{background:#FF6B6B;box-shadow:0 0 8px #FF6B6B}
+  .tv-key.held::before{background:#F4B942;animation:tv-flash 1s steps(2) infinite}
+  .tv-key.ringing{border-color:#4CC38A}.tv-key.active{border-color:#FF6B6B}.tv-key.held{border-color:#F4B942}
+  @keyframes tv-flash{50%{opacity:.15}}
+  .tv-spk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tv-s{background:#16234E;border:2px solid #2C3B72;border-radius:12px;padding:8px}
+  .tv-s.on{border-color:#4CC38A}
+  .tv-s b{font:800 14px 'Baloo 2',sans-serif;color:#F4B942;display:block}
+  .tv-s span{display:block;font-size:12px;color:#C7D2EE;min-height:2.6em}
+  .tv-s .tp-btn{width:100%;margin-top:4px}
+  .tv-s .ptt.down{background:#FF6B6B;border-color:#FF6B6B;color:#fff}
+  .tv-log{font:600 13px ui-monospace,Menlo,Consolas,monospace;color:#C7D2EE;margin:0;padding:0;list-style:none}
+  .tv-log li{padding:3px 0;border-bottom:1px solid #1f2d5c}
+  .tv-log li.open{color:#FF9E9E}
+  .tv-mission{background:#0F1C3F;border:2px solid #F4B942;border-radius:12px;padding:12px 14px;margin:12px 0}
+  .tv-mission b{color:#F4B942}
+  @media (max-width:560px){.tv-keys{grid-template-columns:repeat(2,1fr)}.tv-spk{grid-template-columns:1fr}.tv-hs{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.tv-key.ringing::before,.tv-key.held::before{animation:none}}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Trader Voice Systems",
+  "description": "Free interactive trading-floor telephony simulator for ages 16+: work a dealer board (turret) with two handsets, private wires, ringdown lines and a hoot-and-holler speaker, learn the line types and see why every call on a trading floor is recorded.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/trader-voice/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "Trading-floor voice systems: dealer boards (turrets), private wires, automatic and manual ringdown, hoot-and-holler circuits, and voice recording rules for financial firms",
+  "keywords": "trader voice, dealer board, trading turret, private wire, ARD, MRD, automatic ringdown, hoot and holler, squawk box, voice recording, MiFID II call recording, FCA SYSC 10A, trading floor technology, financial services IT careers",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Telephony & Voice",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/" aria-current="page">Telephony &amp; Voice</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="/telephony/">Telephony &amp; Voice</a> › Trader Voice Systems</nav>
+  <h1>Trader Voice Systems</h1>
+  <p class="lead">A trader may need to reach any of a hundred people in under a second, listen to three markets at once and prove afterwards exactly what was said. An ordinary phone cannot do that. Meet the dealer board.</p>
+  <div class="tp-level"><span class="tp-age">Ages 16+</span><span class="tp-age">A-level</span><span class="tp-age">BTEC Level 3</span><span class="tp-age">T Level</span><span class="tp-age">College</span><span class="tp-age">Workplace training</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-floor" type="button">1. The trading floor</button>
+    <button class="tp-tab" data-panel="p-board" type="button">2. Work the dealer board</button>
+    <button class="tp-tab" data-panel="p-lines" type="button">3. Line types</button>
+    <button class="tp-tab" data-panel="p-rec" type="button">4. Why it is all recorded</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Quiz</button>
+  </div>
+
+  <section class="tp-panel" id="p-floor">
+    <h2>Why traders do not use ordinary phones</h2>
+    <p>On a trading floor, prices move in seconds and deals worth millions are agreed by voice. The phone on each desk is a <span class="tp-term">dealer board</span>, also called a <span class="tp-term">turret</span>: a specialised telephone built for speed, for many conversations at once and for a complete record of everything said.</p>
+    <div class="tp-tablewrap"><table class="tp-table">
+      <tr><th></th><th>Office desk phone</th><th>Dealer board (turret)</th></tr>
+      <tr><td>Calls at once</td><td>One, with others on hold</td><td>Two handsets plus several loudspeakers, all live together</td></tr>
+      <tr><td>Reaching someone</td><td>Dial a number and wait</td><td>One key per contact; many lines are permanently connected</td></tr>
+      <tr><td>Lines</td><td>A few, shared through the office switchboard</td><td>Dozens to hundreds of line keys per trader</td></tr>
+      <tr><td>Listening</td><td>One conversation</td><td>Several markets at once on speaker channels</td></tr>
+      <tr><td>Recording</td><td>Sometimes</td><td>Every handset and every speaker, all the time</td></tr>
+      <tr><td>If it fails</td><td>An inconvenience</td><td>The desk cannot trade, so everything is duplicated</td></tr>
+    </table></div>
+    <h3>From the trader's hand to the other bank</h3>
+    <div id="chain"></div>
+    <div class="tp-explain"><strong>Old and new.</strong> Early dealer boards were desk consoles packed with physical keys and lamps. Modern turrets are touch screens running over IP, and many traders now use a software turret on a PC, but the ideas have not changed: one touch, many lines, always recorded.</div>
+  </section>
+
+  <section class="tp-panel" id="p-board">
+    <h2>Work the dealer board</h2>
+    <p>You are a gilts trader at a London bank. Follow the tasks, or explore freely. Click a handset to choose which one the next line key will use.</p>
+    <div class="tv-mission" id="tMission" aria-live="polite"></div>
+    <div class="tv-board" id="tBoard">
+      <div class="tv-top"><strong id="tDesk">Desk 14 · Gilts</strong><span class="tv-rec" id="tRec">● REC</span></div>
+      <div class="tv-hs" id="tHs"></div>
+      <div class="tv-keys" id="tKeys"></div>
+      <div class="tv-spk" id="tSpk"></div>
+    </div>
+    <p class="tp-status" id="tStatus" aria-live="polite"></p>
+    <div class="tp-cols">
+      <div class="tp-box"><h3>Lamp guide</h3>
+        <p class="tp-small"><strong style="color:#4CC38A">Fast green flash:</strong> ringing in. <strong style="color:#FF6B6B">Steady red:</strong> live on one of your handsets. <strong style="color:#F4B942">Slow amber flash:</strong> on hold.</p>
+        <button class="tp-btn ghost small" id="tRestart" type="button">Restart the tasks</button>
+      </div>
+      <div class="tp-box"><h3>Voice recorder log</h3><ul class="tv-log" id="tLog"><li>Nothing recorded yet.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-lines">
+    <h2>The lines behind the keys</h2>
+    <div class="tp-cards">
+      <div class="tp-card"><h3>Exchange line</h3><p>An ordinary dialled line to the public network, with a direct number (DDI). Used for clients and anyone without a private circuit. Speed-dial keys seize one of these and dial for you.</p></div>
+      <div class="tp-card"><h3>Private wire</h3><p>A dedicated circuit between two firms, rented by the month. It never touches the public network, so it cannot be engaged and nobody else can call it.</p></div>
+      <div class="tp-card"><h3>ARD: automatic ringdown</h3><p>A private wire that rings the far end the instant you press the key. No dialling at all. The classic trader-to-broker line.</p></div>
+      <div class="tp-card"><h3>MRD: manual ringdown</h3><p>A private wire that stays silent until you press a signal key to ring the other end. Useful when several desks share the same circuit.</p></div>
+      <div class="tp-card"><h3>Hoot-and-holler</h3><p>A permanently open circuit joining many desks, heard on a loudspeaker. Anyone can "shout down" it with a push-to-talk key. Also called a hoot or squawk box.</p></div>
+      <div class="tp-card"><h3>Intercom</h3><p>An instant internal link to a colleague or another desk in the same firm. Their speaker opens as soon as you press the key.</p></div>
+    </div>
+    <div class="tp-box">
+      <h3>Which line would you use?</h3>
+      <p class="tp-q" id="mQ"></p>
+      <div class="tp-row" id="mOpts"></div>
+      <p class="tp-status" id="mFb" aria-live="polite"></p>
+      <p class="tp-score" id="mScore"></p>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-rec">
+    <h2>Why every word is recorded</h2>
+    <div class="tp-cards">
+      <div class="tp-card"><h3>To settle disputes</h3><p>"Did you say buy five million or fifteen?" A voice trade is a binding deal. The recording is the proof of what was agreed.</p></div>
+      <div class="tp-card"><h3>To detect market abuse</h3><p>Insider dealing and price rigging are crimes. Investigators into scandals such as LIBOR relied on recorded calls and messages.</p></div>
+      <div class="tp-card"><h3>Because the law says so</h3><p>Under the EU's MiFID II rules (2018) and the FCA's rule SYSC 10A in the UK, firms must record calls that relate to, or are meant to lead to, a deal.</p></div>
+    </div>
+    <div class="tp-tablewrap"><table class="tp-table">
+      <tr><th>The rule, in outline</th><th>What it means for the voice team</th></tr>
+      <tr><td>Record telephone conversations and electronic communications about dealing</td><td>Every handset, speaker, hoot, mobile and chat channel a trader uses for business</td></tr>
+      <tr><td>Keep records for five years, or up to seven if the regulator asks</td><td>Huge, well-indexed storage with strict retention and deletion dates</td></tr>
+      <tr><td>Give a client a copy of their calls on request</td><td>Any call must be found quickly by trader, line, date and time</td></tr>
+      <tr><td>Records must be kept so they cannot be altered or deleted</td><td>Tamper-evident storage, access controls and an audit trail of who listened</td></tr>
+      <tr><td>Take all reasonable steps to stop unrecorded business calls</td><td>Alarms if a recorder channel goes silent; no deals on personal phones</td></tr>
+    </table></div>
+    <p class="tp-small">This is an outline for students, not legal advice. The detailed rules are in the FCA Handbook, SYSC 10A.</p>
+    <h3>How much storage is that?</h3>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="sTraders">Traders</label><input type="number" id="sTraders" min="1" max="20000" value="200"></div>
+      <div class="tp-ctrl"><label for="sCh">Recorded channels per trader</label><input type="number" id="sCh" min="1" max="32" value="4"></div>
+      <div class="tp-ctrl"><label for="sHours">Hours of audio per channel per day</label><input type="number" id="sHours" min="0.1" max="24" step="0.1" value="3"></div>
+      <div class="tp-ctrl"><label for="sCodec">Recording format</label>
+        <select id="sCodec"><option value="64">G.711, uncompressed (64 kbit/s)</option><option value="13">Compressed speech (13 kbit/s)</option><option value="8">G.729 (8 kbit/s)</option></select></div>
+      <div class="tp-ctrl"><label for="sYears">Years kept</label><select id="sYears"><option value="5">5 years</option><option value="7">7 years</option></select></div>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="sChan"></b><span>Recorder channels</span></div>
+      <div class="tp-stat"><b id="sDay"></b><span>New audio per day</span></div>
+      <div class="tp-stat"><b id="sYear"></b><span>Per year (250 trading days)</span></div>
+      <div class="tp-stat good"><b id="sTotal"></b><span>Kept at any time</span></div>
+    </div>
+    <div class="tp-formula">bytes = <em>bit rate</em> ÷ 8 × <em>seconds of audio</em></div>
+  </section>
+
+  <section class="tp-panel" id="p-quiz"><h2>Quiz</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="/telephony/">← All Telephony &amp; Voice tools</a></p>
+</div>
+<script src="/telephony/assets/voice-engine.js"></script>
+<script src="/telephony/assets/voice-ui.js"></script>
+<script src="/telephony/assets/diagram.js"></script>
+<script>
+/* Trader Voice Systems. A dealer board (turret) simulator: two handsets, line keys, speaker channels and a recorder log. */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'trader-voice';
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { if (id !== 'p-board') { stopRing(); } if (id === 'p-rec') { calcStore(); } } });
+
+  /* ------------------------------------------------------- 1. the trading floor */
+  TPDiagram.signalPath($('chain'), { stages: [
+    { icon: '🎛️', label: 'Dealer board', sub: 'on the desk', text: 'The trader presses one key. The board has two handsets, a microphone and several speaker channels, so one person can hold two private calls and listen to more.' },
+    { icon: '🖥️', label: 'Turret server', sub: 'the switch', text: 'Every board connects to a central switch in the bank\'s equipment room. It joins handsets and speakers to lines, and runs as a duplicated pair so that one failure does not silence the floor.' },
+    { icon: '⏺️', label: 'Voice recorder', sub: 'every channel', text: 'A recorder takes a copy of each handset and speaker channel, tagged with the trader, the line and the time. It runs all day whether or not anyone is speaking a deal.' },
+    { icon: '🔗', label: 'Private wire', sub: 'or public network', text: 'The call leaves on a private wire to another firm, or on an ordinary exchange line. Private wires today are mostly carried over specialist IP networks linking banks and brokers.' },
+    { icon: '🏦', label: 'Counterparty', sub: 'their dealer board', text: 'At the other end a lamp flashes on a broker\'s or another bank\'s dealer board. They press one key to answer. From key press to "hello" can take under a second.' }
+  ] });
+
+  /* ----------------------------------------------------------- 2. dealer board */
+  var LINES = [
+    { id: 'A1', name: 'Harbour Brokers', type: 'ard', tag: 'ARD private wire' }, { id: 'A2', name: 'Calder Bank FX', type: 'ard', tag: 'ARD private wire' },
+    { id: 'M1', name: 'Northgate Money', type: 'mrd', tag: 'MRD private wire' }, { id: 'SIG', name: 'Signal', type: 'signal', tag: 'ring an MRD line' },
+    { id: 'L1', name: 'Line 1', type: 'ddi', tag: 'Exchange line' }, { id: 'L2', name: 'Line 2', type: 'ddi', tag: 'Exchange line' },
+    { id: 'SD', name: 'Orion Asset Mgmt', type: 'sd', tag: 'Speed dial' }, { id: 'I1', name: 'Sales desk', type: 'icm', tag: 'Intercom' }
+  ];
+  var SPEAKERS = [{ id: 'S1', name: 'Rates hoot', note: 'Hoot-and-holler: 12 desks' }, { id: 'S2', name: 'Morning call', note: 'Hoot-and-holler: research' }, { id: 'S3', name: 'Paris desk', note: 'Open line, always connected' }];
+  var st, ringTimer = null, keyEls = {}, hsEls = {}, spkEls = {};
+  function line(id) { for (var i = 0; i < LINES.length; i++) { if (LINES[i].id === id) { return LINES[i]; } } return null; }
+  function fresh() {
+    stopRing();
+    st = { sel: 'L', hs: { L: null, R: null }, state: {}, signalled: {}, spk: { S1: false, S2: false, S3: false }, log: [], open: {}, mission: 0, t0: Date.now(), ptt: 0, caller: {} };
+    LINES.forEach(function (l) { st.state[l.id] = 'idle'; });
+  }
+  function now() { return (Date.now() - st.t0) / 1000; }
+  function stamp(t) { var d = new Date(st.t0 + t * 1000), p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+  /* the recorder: one segment per channel each time it carries audio */
+  function recStart(ch, what) { recStop(ch); st.open[ch] = { ch: ch, what: what, t0: now(), t1: null }; st.log.push(st.open[ch]); }
+  function recStop(ch) { if (st.open[ch]) { st.open[ch].t1 = now(); delete st.open[ch]; } }
+  var CH = { L: 'Left handset', R: 'Right handset', S1: 'Speaker 1', S2: 'Speaker 2', S3: 'Speaker 3' };
+  function status(text, cls) { $('tStatus').textContent = text; $('tStatus').className = 'tp-status' + (cls ? ' ' + cls : ''); }
+  function beep(f) { if (!(window.EKDemo && window.EKDemo.active)) { TP.playTone(f || 1000, 0.06, { mix: true, gain: 0.25 }); } }
+  function stopRing() { if (ringTimer) { clearInterval(ringTimer); ringTimer = null; } }
+  function startRing() {
+    stopRing();
+    var burst = function () { TP.play(VE.ukTone('ringing', 1, 8000), 8000, { mix: true, gain: 0.3 }); };
+    burst(); ringTimer = setInterval(burst, 3000);
+  }
+  function holdHandset(h) {
+    var id = st.hs[h]; if (!id) { return false; }
+    st.state[id] = 'held'; st.hs[h] = null; recStop(h); return true;
+  }
+  function releaseHandset(h) {
+    var id = st.hs[h]; if (!id) { return false; }
+    st.state[id] = 'idle'; st.signalled[id] = false; st.hs[h] = null; recStop(h); return true;
+  }
+  function pressLine(id) {
+    var l = line(id), h = st.sel, s = st.state[id];
+    if (!l) { return; }
+    beep();
+    if (l.type === 'signal') {
+      var target = st.hs.L === 'M1' ? 'L' : st.hs.R === 'M1' ? 'R' : null;
+      if (!target) { status('Signal rings the far end of a manual ringdown line. Select the Northgate Money key first.', 'tp-no'); }
+      else if (st.signalled.M1) { status('Northgate have already answered.'); }
+      else { st.signalled.M1 = true; status('You pressed Signal: a lamp and buzzer go off on Northgate\'s board. "Northgate, go ahead." Until you signalled, the circuit was open but nobody there knew you were on it.', 'tp-ok'); }
+      return done('signal');
+    }
+    if (s === 'active') { status(l.name + ' is already live on your ' + (st.hs.L === id ? 'left' : 'right') + ' handset.'); return render(); }
+    var hadCall = st.hs[h] ? line(st.hs[h]).name : null;
+    if (st.hs[h]) { holdHandset(h); }
+    st.hs[h] = id; st.state[id] = 'active'; recStart(h, l.name);
+    var pre = hadCall ? hadCall + ' is on hold. ' : '', side = h === 'L' ? 'left' : 'right';
+    if (s === 'ringing') { stopRing(); status(pre + 'You answered ' + l.name + ' on the ' + side + ' handset: "' + (st.caller[id] || 'Hello') + '"', 'tp-ok'); }
+    else if (s === 'held') { status(pre + l.name + ' is back on the ' + side + ' handset.', 'tp-ok'); }
+    else if (l.type === 'ard') { status(pre + 'Automatic ringdown: the moment you pressed the key, your lamp started flashing on ' + l.name + '\'s board. No number was dialled. "' + l.name.split(' ')[0] + ' here."', 'tp-ok'); }
+    else if (l.type === 'mrd') { st.signalled[id] = false; status(pre + 'You are on the ' + l.name + ' circuit, but it is a manual ringdown: nothing has rung at their end yet. Press Signal.', ''); }
+    else if (l.type === 'ddi') { status(pre + l.name + ': dial tone. This is an ordinary exchange line, so you would now dial a number.', ''); TP.play(VE.ukTone('dial', 0.8, 8000), 8000, { mix: true, gain: 0.2 }); }
+    else if (l.type === 'sd') { status(pre + 'Speed dial: the board seized a free exchange line and dialled Orion for you. It is ringing… "Orion, good morning."', 'tp-ok'); }
+    else { status(pre + 'Intercom: the ' + l.name + '\'s speaker opened instantly. "Yes?"', 'tp-ok'); }
+    done('connect');
+  }
+  function toggleSpeaker(id) {
+    beep(700); st.spk[id] = !st.spk[id];
+    var sp = SPEAKERS.filter(function (x) { return x.id === id; })[0];
+    if (st.spk[id]) { recStart(id, sp.name); status('Speaker ' + id.charAt(1) + ' is on: you can hear the ' + sp.name + ' while both handsets stay free.', 'tp-ok'); if (!(window.EKDemo && window.EKDemo.active)) { var v = VE.synthVoice(8000); TP.play(v.samples, v.rate, { mix: true, gain: 0.12 }); } }
+    else { recStop(id); status('Speaker ' + id.charAt(1) + ' is off.'); }
+    done('speaker');
+  }
+  function talk(id) {
+    if (!st.spk[id]) { status('Turn the speaker on first: you cannot shout down a hoot you are not listening to.', 'tp-no'); return render(); }
+    st.ptt++;
+    var sp = SPEAKERS.filter(function (x) { return x.id === id; })[0];
+    status('Push-to-talk: while the key is down, your microphone is live to everyone on the ' + sp.name + '. Release it and you are listening again.', 'tp-ok');
+    done('ptt:' + id);
+  }
+  function ringIn(id, greeting) { if (st.state[id] === 'idle') { st.state[id] = 'ringing'; st.caller[id] = greeting; if (!(window.EKDemo && window.EKDemo.active)) { startRing(); } render(); } }
+
+  /* the tasks */
+  var MISSIONS = [
+    { text: 'Harbour Brokers have a price for you. Press their ARD private wire key. Watch how fast you are connected.', test: function () { return st.state.A1 === 'active'; } },
+    { text: 'A client is ringing in on Line 1 (fast green flash). Keep the broker: click the Right handset, then press Line 1 to answer on it.', enter: function () { ringIn('L1', 'It\'s Dana at Orion. Where are ten-year gilts?'); },
+      test: function () { return st.hs.R === 'L1' && st.hs.L === 'A1'; }, hint: function () { return st.state.L1 === 'active' && st.state.A1 === 'held' ? 'You answered on the left handset, which put the broker on hold. Press the Harbour key with the left handset selected to get them back… or carry on: a real trader would use the second handset.' : ''; },
+      alt: function () { return st.state.L1 === 'active' && st.state.A1 === 'held'; } },
+    { text: 'You need to hear the market too. Switch on Speaker 1, the Rates hoot.', test: function () { return st.spk.S1; } },
+    { text: 'A voice on the hoot: "Fifty of the ten-year at 12, who wants it?" Press Talk on Speaker 1 to shout back "Mine!"', test: function (e) { return e === 'ptt:S1'; } },
+    { text: 'Now cover the trade. Select a handset, press the Northgate Money key (a manual ringdown), then press Signal to ring them.', test: function () { return st.signalled.M1 && (st.hs.L === 'M1' || st.hs.R === 'M1'); } },
+    { text: 'Deals done. Release both handsets and look at the recorder log below.', test: function () { return !st.hs.L && !st.hs.R; } }
+  ];
+  function done(event) {
+    var m = MISSIONS[st.mission];
+    if (m && (m.test(event) || (m.alt && m.alt()))) {
+      st.mission++;
+      if (MISSIONS[st.mission] && MISSIONS[st.mission].enter) { setTimeout(MISSIONS[st.mission].enter, 900); }
+      if (st.mission === MISSIONS.length) { TP.track('turret_tasks_done', { tool: TOOL, recordings: st.log.length }); }
+    }
+    render();
+  }
+  function render() {
+    var m = MISSIONS[st.mission], box = $('tMission'); box.innerHTML = '';
+    if (m) { box.appendChild(TP.el('b', '', 'Task ' + (st.mission + 1) + ' of ' + MISSIONS.length + '. ')); box.appendChild(document.createTextNode(m.text)); }
+    else { box.appendChild(TP.el('b', '', 'All tasks complete. ')); box.appendChild(document.createTextNode('In about a minute you used a private wire, an exchange line, a hoot and a ringdown, held two calls at once, and the recorder made ' + st.log.length + ' recordings without you touching it. Carry on exploring.')); }
+    ['L', 'R'].forEach(function (h) {
+      var e = hsEls[h], id = st.hs[h];
+      e.box.classList.toggle('sel', st.sel === h); e.box.setAttribute('aria-pressed', st.sel === h ? 'true' : 'false');
+      e.who.textContent = id ? '● ' + line(id).name : 'Idle';
+      e.hold.disabled = !id; e.rel.disabled = !id;
+    });
+    LINES.forEach(function (l) { if (l.type !== 'signal') { keyEls[l.id].className = 'tv-key ' + st.state[l.id]; keyEls[l.id].setAttribute('aria-label', l.name + ', ' + l.tag + ', ' + st.state[l.id]); } });
+    SPEAKERS.forEach(function (s) { var e = spkEls[s.id]; e.box.classList.toggle('on', st.spk[s.id]); e.onoff.textContent = st.spk[s.id] ? 'On' : 'Off'; e.onoff.classList.toggle('is-on', st.spk[s.id]); e.onoff.setAttribute('aria-pressed', st.spk[s.id] ? 'true' : 'false'); });
+    var live = Object.keys(st.open).length;
+    $('tRec').classList.toggle('on', live > 0); $('tRec').textContent = '● REC' + (live ? ' ' + live + ' ch' : '');
+    var ul = $('tLog'); ul.innerHTML = '';
+    if (!st.log.length) { ul.appendChild(TP.el('li', '', 'Nothing recorded yet.')); }
+    st.log.slice(-9).forEach(function (r) { ul.appendChild(TP.el('li', r.t1 === null ? 'open' : '', stamp(r.t0) + '  ' + CH[r.ch] + '  ·  ' + r.what + '  ·  ' + (r.t1 === null ? 'recording…' : fmt(Math.max(1, r.t1 - r.t0)) + ' s'))); });
+  }
+  function build() {
+    var hs = $('tHs'), keys = $('tKeys'), spk = $('tSpk');
+    hs.innerHTML = ''; keys.innerHTML = ''; spk.innerHTML = '';
+    [['L', 'Left handset'], ['R', 'Right handset']].forEach(function (d) {
+      var box = TP.el('div', 'tv-h'), who = TP.el('span', 'who'), row = TP.el('div', 'tp-row'), hold = TP.el('button', 'tp-btn small ghost', 'Hold'), rel = TP.el('button', 'tp-btn small danger', 'Release');
+      box.setAttribute('role', 'button'); box.tabIndex = 0; hold.type = rel.type = 'button';
+      box.appendChild(TP.el('b', '', '📞 ' + d[1])); box.appendChild(who); row.appendChild(hold); row.appendChild(rel); box.appendChild(row);
+      function select() { st.sel = d[0]; beep(500); render(); }
+      box.addEventListener('click', function (e) { if (e.target === hold || e.target === rel) { return; } select(); });
+      box.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === box) { e.preventDefault(); select(); } });
+      hold.addEventListener('click', function () { var id = st.hs[d[0]]; if (holdHandset(d[0])) { beep(600); status(line(id).name + ' is on hold (slow amber flash). They hear nothing. Press their key to pick them up again on either handset.'); done('hold'); } });
+      rel.addEventListener('click', function () { var id = st.hs[d[0]]; if (releaseHandset(d[0])) { beep(400); status('Released ' + line(id).name + '. The recorder closed that recording.'); done('release'); } });
+      hs.appendChild(box); hsEls[d[0]] = { box: box, who: who, hold: hold, rel: rel };
+    });
+    LINES.forEach(function (l) {
+      var b = TP.el('button', 'tv-key'); b.type = 'button'; b.appendChild(document.createTextNode(l.name)); b.appendChild(TP.el('small', '', l.tag));
+      b.addEventListener('click', function () { TP.ctx(); pressLine(l.id); });
+      keys.appendChild(b); keyEls[l.id] = b;
+    });
+    SPEAKERS.forEach(function (s) {
+      var box = TP.el('div', 'tv-s'), onoff = TP.el('button', 'tp-btn small ghost', 'Off'), ptt = TP.el('button', 'tp-btn small ghost ptt', '🎤 Talk');
+      onoff.type = ptt.type = 'button';
+      box.appendChild(TP.el('b', '', '🔈 ' + s.id.charAt(1) + ' · ' + s.name)); box.appendChild(TP.el('span', '', s.note)); box.appendChild(onoff); box.appendChild(ptt);
+      onoff.addEventListener('click', function () { TP.ctx(); toggleSpeaker(s.id); });
+      ptt.addEventListener('pointerdown', function () { if (st.spk[s.id]) { ptt.classList.add('down'); } });
+      ['pointerup', 'pointerleave', 'blur'].forEach(function (ev) { ptt.addEventListener(ev, function () { ptt.classList.remove('down'); }); });
+      ptt.addEventListener('click', function () { talk(s.id); });
+      spk.appendChild(box); spkEls[s.id] = { box: box, onoff: onoff, ptt: ptt };
+    });
+  }
+  function restart() { fresh(); status(''); render(); }
+  $('tRestart').addEventListener('click', function () { restart(); TP.track('turret_restart', { tool: TOOL }); });
+  setInterval(function () { if (st && Object.keys(st.open).length && !$('p-board').hidden) { render(); } }, 1000);
+
+  /* -------------------------------------------------------------- 3. line types */
+  var TYPES = ['Exchange line', 'ARD', 'MRD', 'Hoot-and-holler', 'Intercom'];
+  var MATCH = [
+    ['You speak to the same broker forty times a day and need them the instant you press a key.', 1], ['A new client in Leeds wants a call back on their office number.', 0],
+    ['Every morning at 7:15 the research team briefs all the sales desks at once.', 3], ['You want a quick word with a colleague on the settlements desk, two floors down.', 4],
+    ['A circuit to an inter-dealer broker is shared by six desks. Nobody should be disturbed until one of you actually needs the broker.', 2], ['A broker shouts live prices all day and any trader can shout back "Mine!" or "Yours!".', 3],
+    ['You must phone a restaurant to book a client lunch.', 0], ['A line that can never be engaged, because only your firm and one other are on it and it rings without dialling.', 1],
+    ['You need your assistant, at the next bank of desks, to hear you immediately on their speaker.', 4], ['A private circuit where you press a separate key to buzz the far end.', 2]
+  ];
+  var mq = null, mRight = 0, mDone = 0, mPool = [];
+  function nextMatch() { if (!mPool.length) { mPool = TP.shuffle(MATCH); } mq = mPool.pop(); $('mQ').textContent = mq[0]; $('mFb').textContent = ''; $('mFb').className = 'tp-status'; Array.prototype.forEach.call($('mOpts').children, function (b) { b.disabled = false; }); }
+  function answerMatch(i) {
+    var ok = i === mq[1]; mDone++; if (ok) { mRight++; }
+    $('mFb').textContent = ok ? '✓ Correct: ' + TYPES[i] + '.' : '✗ Best choice: ' + TYPES[mq[1]] + '.'; $('mFb').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+    $('mScore').textContent = mRight + ' right out of ' + mDone;
+    Array.prototype.forEach.call($('mOpts').children, function (b) { b.disabled = true; });
+    if (mDone % 10 === 0) { TP.track('line_match_round', { tool: TOOL, score: mRight, total: mDone }); }
+    setTimeout(nextMatch, 1800);
+    return ok;
+  }
+  TYPES.forEach(function (t, i) { var b = TP.el('button', 'tp-btn ghost small', t); b.type = 'button'; b.addEventListener('click', function () { answerMatch(i); }); $('mOpts').appendChild(b); });
+
+  /* ------------------------------------------------------------- 4. recording */
+  function size(bytes) { return bytes >= 1e12 ? fmt(bytes / 1e12, 1) + ' TB' : bytes >= 1e9 ? fmt(bytes / 1e9, 1) + ' GB' : fmt(bytes / 1e6, 1) + ' MB'; }
+  function calcStore() {
+    var n = Math.max(1, Number($('sTraders').value) || 1), ch = Math.max(1, Number($('sCh').value) || 1), hrs = Math.max(0, Number($('sHours').value) || 0), kb = Number($('sCodec').value), yrs = Number($('sYears').value);
+    var perDay = VE.storageBytes(kb * 1000, hrs * 3600) * n * ch, perYear = perDay * 250;
+    $('sChan').textContent = fmt(n * ch); $('sDay').textContent = size(perDay); $('sYear').textContent = size(perYear); $('sTotal').textContent = size(perYear * yrs);
+    return { channels: n * ch, perDay: perDay, perYear: perYear, total: perYear * yrs };
+  }
+  ['sTraders', 'sCh', 'sHours', 'sCodec', 'sYears'].forEach(function (id) { $(id).addEventListener('input', calcStore); $(id).addEventListener('change', calcStore); });
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['What is a dealer board (turret)?', ['A specialised telephone for traders with many lines, two handsets and speakers', 'A screen that shows share prices', 'A computer that trades automatically', 'A recorder for telephone calls'], 'It is the trader\'s phone: built for speed and for several conversations at once.'],
+    ['What happens when a trader presses an ARD key?', ['The far end rings immediately, with no dialling', 'They get a dial tone', 'The call goes to voicemail', 'A recording is deleted'], 'Automatic ringdown: pressing the key (or lifting the handset) rings the other end at once.'],
+    ['How does an MRD line differ from an ARD line?', ['The far end only rings when you press a signal key', 'It uses the public telephone network', 'It cannot be recorded', 'It only works one way'], 'Manual ringdown circuits wait for a separate signal key before alerting the other end.'],
+    ['What is a hoot-and-holler circuit?', ['A permanently open line heard on speakers by many desks', 'A line that plays music on hold', 'A private wire between two people only', 'An alarm for failed recordings'], 'Everyone on the circuit hears everything, and anyone can speak with push-to-talk.'],
+    ['Why do traders use private wires rather than ordinary dialled calls for their main contacts?', ['They connect instantly and can never be engaged by anyone else', 'They are free', 'They are not recorded', 'They work without electricity'], 'A dedicated circuit is always available and needs no dialling.'],
+    ['Why does a dealer board have two handsets?', ['So a trader can hold two live private conversations at once', 'One is a spare in case of faults', 'One is for incoming calls only', 'For two traders to share a desk'], 'A trader often has a client in one ear and a broker in the other.'],
+    ['Under the FCA\'s rules, how long must a firm normally keep recordings of dealing calls?', ['Five years, or up to seven if the regulator asks', 'Six months', 'One year', 'Until the trade settles'], 'SYSC 10A requires five years, extended to up to seven on request from the FCA.'],
+    ['Which of these is a reason trading calls are recorded?', ['To prove what was agreed if a deal is disputed', 'To train the speech of new traders', 'To bill the client for call time', 'To measure line quality'], 'A voice trade is binding, so the recording is evidence. It also helps detect market abuse.'],
+    ['What does push-to-talk do on a hoot?', ['Opens your microphone to everyone on the circuit while the key is held', 'Rings one chosen desk', 'Puts the hoot on hold', 'Starts the recording'], 'Between presses you only listen, which keeps a shared circuit from becoming a wall of noise.'],
+    ['A recorder stores 64 kbit/s audio. How much space does one hour take?', ['28.8 MB', '64 MB', '3.84 MB', '230 MB'], '64,000 ÷ 8 = 8,000 bytes a second; × 3,600 s = 28.8 million bytes.'],
+    ['Why must a trading firm stop staff doing deals on unrecorded personal phones?', ['The rules require all reasonable steps to make sure relevant calls are recorded', 'Personal phones have poor sound quality', 'Mobile calls are too slow', 'It costs the firm more'], 'A deal agreed on an unrecorded phone leaves no evidence, which the rules are designed to prevent.'],
+    ['What does a slow amber flash on a line key mean in this simulator?', ['The call is on hold', 'The line is ringing', 'The line is faulty', 'The call is being recorded'], 'Fast green is ringing, steady red is live, slow amber is on hold.'],
+    ['Why is trading-floor voice equipment usually installed as a duplicated pair?', ['If the voice system fails, the desk cannot trade', 'To double the recording quality', 'Because the law requires two phones per trader', 'To allow stereo sound'], 'Voice is business-critical on a trading floor, so there must be no single point of failure.'],
+    ['Which EU rules, in force from 2018, widened the duty to record dealing conversations?', ['MiFID II', 'GDPR', 'PCI DSS', 'Basel III'], 'The second Markets in Financial Instruments Directive. In the UK the rule sits in the FCA Handbook at SYSC 10A.']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  fresh(); build(); render(); nextMatch(); calcStore();
+  window.__tv = { showTab: showTab, st: function () { return st; }, pressLine: pressLine, select: function (h) { st.sel = h; render(); }, hold: function (h) { hsEls[h].hold.click(); }, release: function (h) { hsEls[h].rel.click(); },
+    speaker: toggleSpeaker, talk: talk, ringIn: ringIn, restart: restart, MISSIONS: MISSIONS, MATCH: MATCH, answerMatch: answerMatch, curMatch: function () { return mq; }, calcStore: calcStore, BANK: BANK, quiz: quiz };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 1.5, click: '[data-panel="p-board"]' },
+  { at: 4,   click: function () { return document.querySelectorAll('#tKeys .tv-key')[0]; } },
+  { at: 9,   click: function () { return document.querySelectorAll('#tHs .tv-h')[1]; } },
+  { at: 11,  click: function () { return document.querySelectorAll('#tKeys .tv-key')[4]; } },
+  { at: 16,  click: function () { return document.querySelector('#tSpk .tv-s .tp-btn'); } },
+  { at: 20,  click: function () { return document.querySelector('#tSpk .tv-s .ptt'); } },
+  { at: 25,  click: function () { return document.querySelectorAll('#tHs .tv-h')[0]; } },
+  { at: 27,  click: function () { return document.querySelectorAll('#tKeys .tv-key')[2]; } },
+  { at: 30,  click: function () { return document.querySelectorAll('#tKeys .tv-key')[3]; } },
+  { at: 35,  click: function () { return document.querySelector('#tHs .tv-h .danger'); } },
+  { at: 37,  click: function () { return document.querySelectorAll('#tHs .tv-h .danger')[1]; } },
+  { at: 39,  scroll: '#tLog' },
+  { at: 44,  scrollTop: true },
+  { at: 45,  click: '[data-panel="p-lines"]' },
+  { at: 49,  click: '[data-panel="p-rec"]' },
+  { at: 54,  hide: true }
+]);
+</script>
+</body>
+</html>
