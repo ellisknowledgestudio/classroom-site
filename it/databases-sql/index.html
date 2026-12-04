@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Databases and SQL Basics Tool: Tables, Records, Fields, SELECT, WHERE and ORDER BY | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive databases and SQL tool for ages 14-16 (GCSE Computer Science). Explore tables, records, fields, primary and foreign keys, build real SELECT, WHERE and ORDER BY queries, predict query results and take an auto-marked quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/databases-sql/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--navy);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+/* tables */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+table.db{border-collapse:collapse;width:100%;font-size:15px;background:#0B1530;min-width:460px}
+table.db caption{text-align:left;font:800 17px "Baloo 2",sans-serif;color:var(--gold);padding:4px 2px}
+table.db th,table.db td{padding:7px 10px;border:1px solid #2C3B72;text-align:left}
+table.db th{background:#24387A;font-family:"Baloo 2",sans-serif;font-size:15px}
+table.db td.num{text-align:right}
+table.db .hl{background:#3d3412;color:#FFE3A1}
+table.db th.hl{background:#8a6a1c;color:#fff}
+table.db .pk{background:#1d4a3a}
+table.db th.pk{background:#2f7a57}
+table.db .fk{background:#21345f;outline:2px dashed var(--hi);outline-offset:-3px}
+.key{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:middle}
+.key.p{background:var(--good);color:#0B2A1C}.key.f{background:var(--hi);color:#0B1530}
+.sql{background:#0B1530;border:2px solid #2C3B72;border-radius:12px;padding:12px 14px;font:700 17px/1.6 Consolas,"Courier New",monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.sql .k{color:var(--gold)}.sql .s{color:var(--good)}.sql .n{color:var(--lo)}
+.build{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;align-items:center;background:var(--navy);border-radius:14px;padding:14px}
+.build .lab{font:800 17px Consolas,"Courier New",monospace;color:var(--gold)}
+.build select,.build input{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 15px "Nunito Sans",sans-serif}
+.cbs{display:flex;flex-wrap:wrap;gap:6px 14px}
+.cbs label{display:flex;align-items:center;gap:6px;font-weight:700}
+.cbs input{width:18px;height:18px;accent-color:#F4B942}
+.found{font-weight:800;color:var(--gold)}
+@media (max-width:600px){.build{grid-template-columns:1fr}.sql{font-size:15px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/" aria-current="page">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a> › Databases and SQL</nav>
+  <h1>Databases and SQL Basics 🗄️</h1>
+  <p class="lead">Your school, your doctor and every online shop keep their information in <b>databases</b>. Learn the key words (table, record, field, primary key), then talk to a real database using <b>SQL</b>: build <b>SELECT</b>, <b>WHERE</b> and <b>ORDER BY</b> queries, predict what they will return and test yourself with the quiz. <span style="white-space:nowrap">Ages 14-16.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Databases and SQL modes">
+    <button class="tab" role="tab" id="t-tab" aria-controls="p-tab" aria-selected="true" data-p="p-tab">Tables &amp; Keys</button>
+    <button class="tab" role="tab" id="t-qb" aria-controls="p-qb" aria-selected="false" tabindex="-1" data-p="p-qb">Query Builder</button>
+    <button class="tab" role="tab" id="t-pr" aria-controls="p-pr" aria-selected="false" tabindex="-1" data-p="p-pr">Predict the Result</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-tab" role="tabpanel" aria-labelledby="t-tab">
+    <h2>Tables, records, fields and keys</h2>
+    <p class="muted">A database stores data in <b>tables</b>. Tap a word to see where it is in the Students table.</p>
+    <div class="seg" id="tShow" role="group" aria-label="Highlight">
+      <button data-h="record" aria-pressed="true">Record</button><button data-h="field" aria-pressed="false">Field</button><button data-h="pk" aria-pressed="false">Primary key</button><button data-h="fk" aria-pressed="false">Foreign key</button>
+    </div>
+    <p class="tip" id="tExplain" aria-live="polite" style="margin-top:12px"></p>
+    <div class="tw"><table class="db" id="tStudents"></table></div>
+    <div class="tw"><table class="db" id="tForms" style="min-width:300px"></table></div>
+    <p class="tip"><b>Relational database:</b> data is split into linked tables. Each tutor's details are stored <b>once</b> in Forms, not repeated in every student's record. That avoids <b>data redundancy</b> (needless repeats) and the mistakes it causes when one copy is updated and another is not.</p>
+  </section>
+
+  <section class="panel" id="p-qb" role="tabpanel" aria-labelledby="t-qb">
+    <h2>Query Builder</h2>
+    <p class="muted">A <b>query</b> asks the database a question. Choose the parts and watch the SQL and the results change.</p>
+    <div class="build">
+      <span class="lab">SELECT</span>
+      <div class="cbs" id="qbFields"></div>
+      <span class="lab">FROM</span>
+      <span style="font-weight:800">Students</span>
+      <span class="lab">WHERE</span>
+      <div class="row" style="margin:0"><select id="qbWf" aria-label="WHERE field"></select><select id="qbOp" aria-label="Comparison"><option value="=">=</option><option value="&lt;&gt;">&lt;&gt;</option><option value="&gt;">&gt;</option><option value="&lt;">&lt;</option><option value="&gt;=">&gt;=</option><option value="&lt;=">&lt;=</option></select><select id="qbV" aria-label="Value"></select></div>
+      <span class="lab">ORDER BY</span>
+      <div class="row" style="margin:0"><select id="qbOf" aria-label="ORDER BY field"></select><select id="qbDir" aria-label="Direction"><option value="ASC">ASC (A-Z, 0-9)</option><option value="DESC">DESC (Z-A, 9-0)</option></select></div>
+    </div>
+    <p class="muted" style="margin-bottom:4px">Your SQL:</p>
+    <div class="sql" id="qbSql" aria-live="polite"></div>
+    <p class="found" id="qbFound"></p>
+    <div class="tw"><table class="db" id="qbRes"></table></div>
+    <p class="tip"><b>Tips:</b> <b>*</b> means "every field". Text values go in quotes ('10A'), numbers do not. <b>&lt;&gt;</b> means "not equal to". Leave WHERE as "(none)" to get every record.</p>
+  </section>
+
+  <section class="panel" id="p-pr" role="tabpanel" aria-labelledby="t-pr">
+    <h2>Predict the Result</h2>
+    <p class="muted">Read the query, look at the Students table, then choose the answer. <span class="score" id="pScore"></span></p>
+    <div class="sql" id="pSql"></div>
+    <p class="q" id="pQ"></p>
+    <div class="choices" id="pChoices"></div>
+    <div class="fb" id="pFb" aria-live="polite"></div>
+    <div class="tw" id="pResW" style="display:none"><table class="db" id="pRes"></table></div>
+    <div class="row"><button class="btn" id="pNext">New query →</button><button class="btn ghost sm" id="pShowT">Show the Students table</button></div>
+    <div class="tw" id="pTabW" style="display:none"><table class="db" id="pTab"></table></div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Databases and SQL Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Next question →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Play again</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Want to know more?</b> See how computers search and sort big lists with <a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/">Searching and Sorting Algorithms</a>, learn how data is stored in bits and bytes with <a href="https://classroom.ellisknowledgestudio.com/it/data-storage/">Data Storage</a>, and practise variables and conditions with <a href="https://classroom.ellisknowledgestudio.com/it/coding-basics/">Coding Basics</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  var FIELDS=["StudentID","FirstName","Surname","Form","Age","HousePoints"];
+  var NUM={StudentID:1,Age:1,HousePoints:1};
+  var DATA=[
+    [1,"Amira","Khan","10A",15,42],[2,"Ben","Clarke","10B",14,37],[3,"Chloe","Evans","10A",15,51],[4,"Daniel","Okafor","10C",16,28],[5,"Ella","Wright","10B",15,45],
+    [6,"Finn","Murphy","10C",14,33],[7,"Grace","Li","10A",14,50],[8,"Harry","Patel","10B",16,39],[9,"Isla","Brown","10C",15,47],[10,"Jack","Wilson","10A",16,31]];
+  var ROWS=DATA.map(function(d){var o={};for(var i=0;i<FIELDS.length;i++)o[FIELDS[i]]=d[i];return o;});
+  var FORMS=[["10A","Ms Shah","R12"],["10B","Mr Jones","R14"],["10C","Mrs Green","R7"]];
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  /* ---------- the mini SQL engine ---------- */
+  function test(v,op,x){
+    if(op==="=")return v===x;if(op==="<>")return v!==x;if(op===">")return v>x;if(op==="<")return v<x;if(op===">=")return v>=x;if(op==="<=")return v<=x;return false;}
+  function run(q){
+    var out=ROWS.filter(function(r){return !q.where||test(r[q.where.f],q.where.op,q.where.v);});
+    if(q.order){var f=q.order.f,d=q.order.dir==="DESC"?-1:1;out=out.slice().sort(function(a,b){return a[f]<b[f]?-d:a[f]>b[f]?d:a.StudentID-b.StudentID;});}
+    var cols=(!q.fields.length||q.fields[0]==="*")?FIELDS:q.fields;
+    return {cols:cols,rows:out};}
+  function lit(f,v){return NUM[f]?String(v):"'"+v+"'";}
+  function sqlText(q){
+    var s="SELECT "+(q.fields[0]==="*"?"*":q.fields.join(", "))+"\nFROM Students";
+    if(q.where)s+="\nWHERE "+q.where.f+" "+q.where.op+" "+lit(q.where.f,q.where.v);
+    if(q.order)s+="\nORDER BY "+q.order.f+" "+q.order.dir;
+    return s+";";}
+  function sqlHtml(q){
+    return esc(sqlText(q)).replace(/\b(SELECT|FROM|WHERE|ORDER BY|ASC|DESC)\b/g,'<span class="k">$1</span>').replace(/'([^']*)'/g,'<span class="s">\'$1\'</span>').replace(/(&[lg]t;|=|&lt;&gt;) (\d+)/g,'$1 <span class="n">$2</span>');}
+  function tableHtml(cols,rows,opts){
+    opts=opts||{};var h=opts.caption?'<caption>'+opts.caption+'</caption>':'';
+    h+='<thead><tr>'+cols.map(function(c){return '<th>'+c+'</th>';}).join("")+'</tr></thead><tbody>';
+    if(!rows.length)h+='<tr><td colspan="'+cols.length+'" class="muted">No records match.</td></tr>';
+    rows.forEach(function(r){h+='<tr>'+cols.map(function(c){return '<td'+(NUM[c]?' class="num"':'')+'>'+esc(r[c])+'</td>';}).join("")+'</tr>';});
+    return h+'</tbody>';}
+
+  /* ---------- Tables & Keys ---------- */
+  var EXPLAIN={
+    record:"<b>Record</b> = one row. It holds all the data about one thing, here one student (Chloe Evans).",
+    field:"<b>Field</b> = one column. It holds one piece of data for every record, here each student's Surname. Each field has a <b>data type</b>: Surname is text (string), Age is an integer.",
+    pk:"<b>Primary key</b> = a field that is <b>unique</b> for every record, so each record can be identified. Two students could share a name, but never a StudentID.",
+    fk:"<b>Foreign key</b> = a field that links to the primary key of <b>another table</b>. Form in Students links to Form in the Forms table, so we can look up each student's tutor and room."};
+  function drawKeys(mode){
+    var h='<caption>Table: Students</caption><thead><tr>';
+    FIELDS.forEach(function(f){var c=(mode==="field"&&f==="Surname")?"hl":(mode==="pk"&&f==="StudentID")?"pk":(mode==="fk"&&f==="Form")?"fk":"";
+      h+='<th'+(c?' class="'+c+'"':'')+'>'+f+(f==="StudentID"?'<span class="key p">PK</span>':'')+(f==="Form"?'<span class="key f">FK</span>':'')+'</th>';});
+    h+='</tr></thead><tbody>';
+    ROWS.forEach(function(r){h+='<tr>';FIELDS.forEach(function(f){var c=(mode==="record"&&r.StudentID===3)||(mode==="field"&&f==="Surname")?"hl":(mode==="pk"&&f==="StudentID")?"pk":(mode==="fk"&&f==="Form")?"fk":"";
+      if(NUM[f])c=(c?c+" ":"")+"num";h+='<td'+(c?' class="'+c+'"':'')+'>'+r[f]+'</td>';});h+='</tr>';});
+    $("tStudents").innerHTML=h+'</tbody>';
+    var g='<caption>Table: Forms</caption><thead><tr><th'+(mode==="fk"?' class="pk"':'')+'>Form<span class="key p">PK</span></th><th>Tutor</th><th>Room</th></tr></thead><tbody>';
+    FORMS.forEach(function(r){g+='<tr><td'+(mode==="fk"?' class="pk"':'')+'>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';});
+    $("tForms").innerHTML=g+'</tbody>';
+    $("tExplain").innerHTML=EXPLAIN[mode];}
+  function segInit(id,cb){var bs=$(id).querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){for(var j=0;j<bs.length;j++)bs[j].setAttribute("aria-pressed",bs[j]===this?"true":"false");cb(this);});}
+  segInit("tShow",function(b){drawKeys(b.getAttribute("data-h"));});
+
+  /* ---------- Query Builder ---------- */
+  var qb={fields:["*"]};
+  function distinct(f){var s=[];ROWS.forEach(function(r){if(s.indexOf(r[f])<0)s.push(r[f]);});return s.sort(function(a,b){return a<b?-1:a>b?1:0;});}
+  function buildUI(){
+    var h='<label><input type="checkbox" value="*" checked> * (all)</label>';
+    FIELDS.forEach(function(f){h+='<label><input type="checkbox" value="'+f+'"> '+f+'</label>';});
+    $("qbFields").innerHTML=h;
+    $("qbWf").innerHTML='<option value="">(none)</option>'+FIELDS.map(function(f){return '<option>'+f+'</option>';}).join("");
+    $("qbOf").innerHTML='<option value="">(none)</option>'+FIELDS.map(function(f){return '<option>'+f+'</option>';}).join("");
+    $("qbWf").value="Form";fillVals();$("qbV").value="10A";$("qbOf").value="HousePoints";$("qbDir").value="DESC";
+    var cbs=$("qbFields").querySelectorAll("input");
+    for(var i=0;i<cbs.length;i++)cbs[i].addEventListener("change",function(){
+      if(this.value==="*"&&this.checked){for(var j=1;j<cbs.length;j++)cbs[j].checked=false;}
+      else if(this.value!=="*"&&this.checked){cbs[0].checked=false;}
+      var any=false;for(var k=1;k<cbs.length;k++)if(cbs[k].checked)any=true;if(!any)cbs[0].checked=true;
+      updateQB();});
+    $("qbWf").addEventListener("change",function(){fillVals();updateQB();});
+    ["qbOp","qbV","qbOf","qbDir"].forEach(function(id){$(id).addEventListener("change",updateQB);});
+    updateQB();}
+  function fillVals(){var f=$("qbWf").value;$("qbV").disabled=$("qbOp").disabled=!f;
+    $("qbV").innerHTML=f?distinct(f).map(function(v){return '<option value="'+esc(v)+'">'+esc(lit(f,v))+'</option>';}).join(""):'<option>-</option>';}
+  function readQB(){
+    var cbs=$("qbFields").querySelectorAll("input"),fs=[];
+    if(cbs[0].checked)fs=["*"];else for(var i=1;i<cbs.length;i++)if(cbs[i].checked)fs.push(cbs[i].value);
+    var q={fields:fs,where:null,order:null},wf=$("qbWf").value,of=$("qbOf").value;
+    if(wf){var v=$("qbV").value;q.where={f:wf,op:$("qbOp").value,v:NUM[wf]?+v:v};}
+    if(of)q.order={f:of,dir:$("qbDir").value};
+    return q;}
+  function updateQB(){var q=readQB(),r=run(q);
+    $("qbSql").innerHTML=sqlHtml(q);
+    $("qbFound").textContent=r.rows.length+(r.rows.length===1?" record found":" records found");
+    $("qbRes").innerHTML=tableHtml(r.cols,r.rows,{caption:"Results"});}
+
+  /* ---------- Predict the Result ---------- */
+  var OPS=["=","<>",">","<",">=","<="];
+  function randWhere(){var f=pick(["Form","Age","HousePoints","Form","Age","HousePoints"]),op,v;
+    if(f==="Form"){op=pick(["=","<>"]);v=pick(["10A","10B","10C"]);}
+    else if(f==="Age"){op=pick(OPS);v=pick([14,15,16]);}
+    else{op=pick([">","<",">=","<="]);v=pick([30,35,40,42,45,47,50]);}
+    return {f:f,op:op,v:v};}
+  function makeQuestion(){
+    var type=pick(["count","count","first","first","last"]);
+    for(var tries=0;tries<200;tries++){
+      var q={fields:pick([["*"],["FirstName","Surname"],["FirstName","HousePoints"],["Surname","Form"],["FirstName","Age"]]),where:randWhere(),order:null},r,ans,wrong=[],text;
+      if(type==="count"){if(Math.random()<0.4)q.order={f:pick(["Surname","HousePoints"]),dir:pick(["ASC","DESC"])};
+        r=run(q);ans=String(r.rows.length);var c=[];for(var n=0;n<=10;n++)if(n!==r.rows.length)c.push(n);
+        c.sort(function(a,b){return Math.abs(a-r.rows.length)-Math.abs(b-r.rows.length)||Math.random()-0.5;});wrong=c.slice(0,3).map(String);
+        text="How many records will this query return?";
+      }else{
+        q.order={f:pick(["Surname","FirstName","HousePoints"]),dir:pick(["ASC","DESC"])};
+        if(q.fields.indexOf("FirstName")<0)q.fields=["FirstName"].concat(q.fields[0]==="*"?[]:q.fields);
+        r=run(q);if(r.rows.length<3)continue;
+        var row=type==="first"?r.rows[0]:r.rows[r.rows.length-1];ans=row.FirstName;
+        var others=r.rows.filter(function(x){return x!==row;}).map(function(x){return x.FirstName;});
+        var outside=ROWS.filter(function(x){return r.rows.indexOf(x)<0;}).map(function(x){return x.FirstName;});
+        wrong=shuffle(others).slice(0,2).concat(shuffle(outside).slice(0,1));
+        if(wrong.length<3)wrong=wrong.concat(shuffle(others).filter(function(x){return wrong.indexOf(x)<0;})).slice(0,3);
+        if(wrong.length<3)continue;
+        text="Whose FirstName will be "+(type==="first"?"the FIRST":"the LAST")+" row of the results?";}
+      return {q:q,type:type,text:text,ans:ans,choices:shuffle([ans].concat(wrong)),result:r};}
+  }
+  var P={cur:null,right:0,done:0};
+  function newPredict(){var it=makeQuestion();P.cur=it;P.answered=false;
+    $("pSql").innerHTML=sqlHtml(it.q);$("pQ").textContent=it.text;$("pFb").textContent="";$("pFb").className="fb";$("pResW").style.display="none";
+    var box=$("pChoices");box.innerHTML="";it.choices.forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerP(o,b);});box.appendChild(b);});}
+  function answerP(o,btn){if(P.answered)return;P.answered=true;var it=P.cur,bs=$("pChoices").children;
+    for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.ans)bs[i].className="choice ok";}
+    P.done++;if(o===it.ans){P.right++;$("pFb").textContent="✓ Correct! Here are the results:";$("pFb").className="fb ok";}
+    else{btn.className="choice no";$("pFb").textContent="✗ Not quite. The answer is "+it.ans+". Here are the results:";$("pFb").className="fb no";}
+    $("pRes").innerHTML=tableHtml(it.result.cols,it.result.rows,{caption:it.result.rows.length+" record"+(it.result.rows.length===1?"":"s")});$("pResW").style.display="";
+    $("pScore").textContent="Score: "+P.right+" / "+P.done;}
+  $("pNext").addEventListener("click",newPredict);
+  $("pShowT").addEventListener("click",function(){var w=$("pTabW"),on=w.style.display==="none";w.style.display=on?"":"none";this.textContent=on?"Hide the Students table":"Show the Students table";});
+  $("pTab").innerHTML=tableHtml(FIELDS,ROWS,{caption:"Table: Students"});
+
+  /* ---------- QUIZ ---------- */
+  var BANK=[
+    {q:"What is a database?",a:"An organised collection of data that can be searched",w:["A program for drawing charts","A type of computer memory","A list of website addresses"],why:"Databases store data in an organised, structured way so it can be searched, sorted and updated quickly."},
+    {q:"In a database table, what is a record?",a:"One row: all the data about one item",w:["One column","The name of the table","A single character"],why:"A record is a row, for example everything stored about one student."},
+    {q:"In a database table, what is a field?",a:"One column: one piece of data for each record",w:["One row","The whole table","A query"],why:"A field is a column, such as Surname or Age."},
+    {q:"What makes a field a good primary key?",a:"Its value is unique for every record",w:["It is always a text field","It is the first field alphabetically","It can be left empty"],why:"A primary key must uniquely identify each record, so no two records can share it."},
+    {q:"Which field is best as the primary key of a Students table?",a:"StudentID",w:["Surname","Age","Form"],why:"Students can share surnames, ages and forms, but each has their own unique StudentID."},
+    {q:"What is a foreign key?",a:"A field that links to the primary key of another table",w:["A field that stores passwords","The first field in every table","A key that is written in another language"],why:"Foreign keys create the links between tables in a relational database."},
+    {q:"Why are relational databases split into several linked tables?",a:"To reduce data redundancy (repeated data)",w:["To make the database bigger","So every field can be the primary key","Because SQL can only read one row per table"],why:"Storing each fact once avoids repeats and inconsistent copies when data is updated."},
+    {q:"What does SQL stand for?",a:"Structured Query Language",w:["Simple Question Language","System Quality Logic","Sorted Query List"],why:"SQL is the Structured Query Language used to search and manage relational databases."},
+    {q:"What does SELECT * FROM Students; return?",a:"Every field of every record in Students",w:["Only the first record","Only the primary key","Nothing, because * is an error"],why:"* means all fields, and with no WHERE clause every record is returned."},
+    {q:"Which SQL keyword chooses which records are returned?",a:"WHERE",w:["SELECT","FROM","ORDER BY"],why:"WHERE sets the condition that each record must meet to be included."},
+    {q:"Which SQL keyword chooses which fields (columns) are shown?",a:"SELECT",w:["WHERE","FROM","ORDER BY"],why:"SELECT lists the fields to display, such as SELECT FirstName, Age."},
+    {q:"What does ORDER BY HousePoints DESC do?",a:"Sorts the results from highest to lowest HousePoints",w:["Sorts from lowest to highest","Deletes the HousePoints field","Shows only the top record"],why:"DESC means descending: biggest first. ASC (the default) means ascending."},
+    {q:"Which WHERE clause finds students NOT in form 10B?",a:"WHERE Form <> '10B'",w:["WHERE Form = '10B'","WHERE Form > '10B'","WHERE NOT Form"],why:"<> means 'not equal to'."},
+    {q:"Why is '10A' written in quotes in WHERE Form = '10A'?",a:"It is a text (string) value",w:["It is a number","It is a field name","Quotes make the query run faster"],why:"Text values go in quotes; numbers like 15 do not."},
+    {q:"WHERE Age >= 15 AND Form = '10A' returns records where…",a:"Both conditions are true",w:["Either condition is true","Neither condition is true","Only the first condition is checked"],why:"AND needs both conditions to be true. OR needs at least one."},
+    {q:"Which data type suits a field storing a student's age in years?",a:"Integer",w:["String","Boolean","Real (float)"],why:"Ages in whole years are whole numbers, so integer is the best fit."},
+    {q:"Using the Students table, how many records does SELECT * FROM Students WHERE Form = '10A'; return?",a:"4",w:["3","5","10"],why:"Amira, Chloe, Grace and Jack are in 10A."},
+    {q:"Using the Students table, which name comes first for SELECT FirstName FROM Students ORDER BY HousePoints DESC;?",a:"Chloe",w:["Grace","Daniel","Isla"],why:"Chloe has the most house points (51), so she is first in descending order."}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" of "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Correct!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Not quite. The answer is: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Database master!":qRight>=7?"Brilliant work!":qRight>=4?"Good effort!":"Keep practising!")+" You scored "+qRight+" out of "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN);qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="p-qb"&&!started.b){started.b=1;buildUI();}
+    if(p==="p-pr"&&!started.p){started.p=1;newPredict();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  drawKeys("record");
+  window.__db={ROWS:ROWS,run:run,sqlText:sqlText,makeQuestion:makeQuestion,BANK:BANK,setTab:setTab,P:P};
+})();
+</script>
+</body>
+</html>
