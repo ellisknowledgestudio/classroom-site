@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Water Cycle Explorer and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive water cycle tool for ages 7-11. Tap a water cycle diagram to learn evaporation, condensation, precipitation, collection and transpiration, put the stages in order, then take an auto-marked water cycle quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/science/water-cycle/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:focus-visible,.tab:focus-visible,.item:focus-visible,.choice:focus-visible,.pbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.explore{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.stage{background:#16305e;border-radius:16px;padding:10px;overflow:hidden}
+.stage svg{width:100%;height:auto;display:block;max-width:360px;margin:0 auto}
+.hot{cursor:pointer}
+.hot:hover .glow,.hot.sel .glow{stroke:#F4B942;stroke-width:5}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.pbtn{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:999px;padding:6px 14px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.pbtn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.card{background:var(--navy);border-radius:14px;padding:14px 16px}
+.card h3{color:var(--gold);font-size:26px}
+.card .job{font-weight:700;font-size:17px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.item{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 6px;cursor:pointer;font:700 14px "Nunito Sans",sans-serif;text-align:center;line-height:1.25}
+.item .em{display:block;font-size:30px;margin-bottom:4px}
+.item .res{display:block;margin-top:4px;font-size:13px}
+.item.yes{border-color:var(--good)}.item.yes .res{color:var(--good)}
+.item.no{border-color:var(--bad)}.item.no .res{color:var(--bad)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qpic{max-width:260px;margin:6px 0}
+.qpic svg{width:100%;height:auto;display:block}
+.qem{font-size:56px;line-height:1;margin:6px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.slots{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;counter-reset:s}
+.slot{counter-increment:s;background:var(--navy);border:2px dashed var(--muted);border-radius:14px;padding:10px;text-align:center;font:800 17px "Baloo 2",sans-serif;color:var(--muted)}
+.slot::before{content:counter(s) ". "}
+.slot.done{border-style:solid;border-color:var(--good);color:var(--ink)}
+.item:disabled{cursor:default}
+@media (max-width:640px){.explore{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/" aria-current="page">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/science/">Science</a> › Water Cycle Explorer</nav>
+  <h1>Water Cycle Explorer 💧</h1>
+  <p class="lead">Where does rain come from, and where does it go? Tap the picture to follow water around the water cycle, put the stages in order, then try the quiz. Ages 7-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Water Cycle Explorer modes">
+    <button class="tab" role="tab" id="t-cycle" aria-controls="cycle" aria-selected="true" data-p="cycle">The water cycle</button>
+    <button class="tab" role="tab" id="t-order" aria-controls="order" aria-selected="false" tabindex="-1" data-p="order">Put it in order</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Water Cycle Quiz</button>
+  </div>
+
+  <section class="panel on" id="cycle" role="tabpanel" aria-labelledby="t-cycle">
+    <h2>Tap a part of the water cycle</h2>
+    <div class="explore">
+      <div class="stage" id="cycleSvg"></div>
+      <div>
+        <div class="pbtns" id="pbtns"></div>
+        <div class="card" id="stageCard" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="tip"><b>Remember:</b> the Earth's water is used again and again. The Sun heats it, it rises as an invisible gas called <b>water vapour</b>, cools to make clouds, falls as rain or snow, and flows back to the sea, ready to go round again.</p>
+  </section>
+
+  <section class="panel" id="order" role="tabpanel" aria-labelledby="t-order">
+    <h2>Put the water cycle in order</h2>
+    <p>Start with water in the sea. Tap the stages in the order they happen. <span class="score" id="oMist">Mistakes: 0</span></p>
+    <ol class="slots" id="slots"></ol>
+    <div class="items" id="oItems"></div>
+    <div class="fb" id="oFb" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost" id="oReset" type="button">Start again</button></div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Water Cycle Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="qpic" id="qPic"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Find printable science and geography packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  /* ---------- stages ---------- */
+  var STAGES=[
+    {id:"evaporation",n:"Evaporation",job:"The Sun heats water and turns it into water vapour.",
+     more:"The Sun warms water in seas, lakes and rivers. Some of it turns into an invisible gas called water vapour, which rises up into the air. Puddles dry up because of evaporation too.",mx:80,my:150},
+    {id:"transpiration",n:"Transpiration",job:"Plants give off water vapour from their leaves.",
+     more:"Plants suck up water through their roots. Some of it escapes as water vapour through tiny holes in their leaves and rises into the air. A big tree can give off hundreds of litres on a hot day.",mx:248,my:118},
+    {id:"condensation",n:"Condensation",job:"Water vapour cools and turns into tiny droplets that make clouds.",
+     more:"High in the sky the air is colder. The water vapour cools down and turns back into tiny drops of liquid water. Millions of these drops together make a cloud. It is the same thing that makes a cold window steamy.",mx:180,my:42},
+    {id:"precipitation",n:"Precipitation",job:"Water falls from clouds as rain, snow, sleet or hail.",
+     more:"The tiny drops in a cloud bump together and join into bigger, heavier drops. When they are too heavy to float, they fall to the ground. If it is cold enough they fall as snow, sleet or hail.",mx:290,my:96},
+    {id:"collection",n:"Collection",job:"Water gathers in seas, lakes and rivers, and soaks into the ground.",
+     more:"Rain runs off the land into streams and rivers, or soaks into the ground. Rivers carry the water back to lakes and the sea. Then the Sun heats it and the cycle starts all over again.",mx:150,my:222}
+  ];
+  var ORDER=["evaporation","condensation","precipitation","collection"];
+  function byId(id){for(var i=0;i<STAGES.length;i++){if(STAGES[i].id===id){return STAGES[i];}}return null;}
+  function nameOf(id){return byId(id).n;}
+
+  function cycleSVG(interactive,mark){
+    function g(id,inner){
+      return interactive?'<g class="hot" id="hot-'+id+'" role="button" tabindex="0" aria-label="'+nameOf(id)+'">'+inner+'</g>':inner;
+    }
+    var s='<svg viewBox="0 0 360 260" role="img" aria-label="'+(mark?"A water cycle picture with one part marked with a question mark":"The water cycle: sea, Sun, clouds, rain, mountain, tree and river")+'">';
+    s+='<rect x="0" y="0" width="360" height="260" fill="#16305e"/>';
+    /* sun */
+    s+='<circle cx="36" cy="36" r="20" fill="#F4B942"/>';
+    for(var r=0;r<8;r++){s+='<line x1="36" y1="6" x2="36" y2="12" stroke="#F4B942" stroke-width="3" stroke-linecap="round" transform="rotate('+(r*45)+' 36 36)"/>';}
+    /* land and mountain */
+    s+='<path d="M170 260 L170 200 C200 190 215 170 240 150 L290 90 L330 140 L360 160 L360 260 Z" fill="#4a8a3a"/>';
+    s+='<path d="M290 90 L275 108 L285 104 L292 112 L300 102 L307 108 Z" fill="#ffffff"/>';
+    /* collection: sea + river */
+    s+=g("collection",'<path class="glow" d="M0 200 L175 200 L175 260 L0 260 Z" fill="#2f7fd1" stroke="transparent" stroke-width="0"/>'+
+      '<path class="glow" d="M300 130 C285 160 300 175 270 190 C245 202 215 196 175 206" stroke="#5aa6f0" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+      '<path d="M10 220 q10 -5 20 0 t20 0 M70 238 q10 -5 20 0 t20 0 M120 218 q10 -5 20 0 t20 0" stroke="#9fd0ff" stroke-width="2" fill="none"/>');
+    /* evaporation: wavy arrows up from sea */
+    var ev="";
+    for(var e=0;e<3;e++){var x=50+e*30;ev+='<path d="M'+x+' 192 q-6 -10 0 -20 t0 -20 t0 -20" stroke="#cfe6ff" stroke-width="3" fill="none" stroke-dasharray="5 4"/><path d="M'+(x-6)+' 138 L'+x+' 128 L'+(x+6)+' 138" stroke="#cfe6ff" stroke-width="3" fill="none"/>';}
+    s+=g("evaporation",'<rect class="glow" x="34" y="122" width="92" height="74" rx="10" fill="transparent" stroke="transparent"/>'+ev);
+    /* transpiration: tree with arrows */
+    s+=g("transpiration",'<rect x="216" y="170" width="8" height="26" fill="#7a5230"/><circle class="glow" cx="220" cy="160" r="20" fill="#2f9a45" stroke="#1f6e30" stroke-width="2"/>'+
+      '<path d="M214 136 q-5 -8 0 -16 M228 136 q5 -8 0 -16" stroke="#cfe6ff" stroke-width="3" fill="none" stroke-dasharray="4 3"/><path d="M209 124 L214 116 L219 124 M223 124 L228 116 L233 124" stroke="#cfe6ff" stroke-width="2.5" fill="none"/>');
+    /* condensation: cloud */
+    s+=g("condensation",'<path class="glow" d="M120 60 C110 40 135 25 155 33 C165 15 200 15 210 35 C232 30 248 48 238 62 Z" fill="#e8eef9" stroke="#b9c6e0" stroke-width="2"/>');
+    /* precipitation: rain cloud over mountain */
+    var rain="";
+    for(var d=0;d<6;d++){var rx=262+d*12;rain+='<line x1="'+rx+'" y1="70" x2="'+(rx-5)+'" y2="'+(84+(d%2)*6)+'" stroke="#9fd0ff" stroke-width="3" stroke-linecap="round"/>';}
+    s+=g("precipitation",'<path class="glow" d="M252 62 C244 48 262 36 278 42 C286 28 314 28 322 44 C340 42 350 56 340 66 Z" fill="#9aa8c4" stroke="#7685a3" stroke-width="2"/>'+rain);
+    if(mark){
+      var p=byId(mark);
+      s+='<circle cx="'+p.mx+'" cy="'+p.my+'" r="15" fill="#0F1C3F" stroke="#F4B942" stroke-width="3"/><text x="'+p.mx+'" y="'+(p.my+8)+'" text-anchor="middle" font-family="Baloo 2,sans-serif" font-size="22" font-weight="800" fill="#F4B942">?</text>';
+    }
+    return s+'</svg>';
+  }
+
+  function showStage(id){
+    var p=byId(id);
+    $("stageCard").innerHTML='<h3>'+p.n+'</h3><p class="job">'+p.job+'</p><p>'+p.more+'</p>';
+    for(var i=0;i<STAGES.length;i++){
+      var h=$("hot-"+STAGES[i].id);if(h){h.setAttribute("class","hot"+(STAGES[i].id===id?" sel":""));}
+      var b=$("pb-"+STAGES[i].id);if(b){b.setAttribute("aria-pressed",STAGES[i].id===id?"true":"false");}
+    }
+  }
+  $("cycleSvg").innerHTML=cycleSVG(true,null);
+  for(var pi=0;pi<STAGES.length;pi++){
+    (function(p){
+      var h=$("hot-"+p.id);
+      h.addEventListener("click",function(){showStage(p.id);});
+      h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){showStage(p.id);e.preventDefault();}});
+      var b=document.createElement("button");b.type="button";b.className="pbtn";b.id="pb-"+p.id;b.textContent=p.n;
+      b.addEventListener("click",function(){showStage(p.id);});
+      $("pbtns").appendChild(b);
+    })(STAGES[pi]);
+  }
+  showStage("evaporation");
+
+  /* ---------- put it in order ---------- */
+  var step=0, mist=0;
+  function buildOrder(){
+    step=0;mist=0;
+    $("oMist").textContent="Mistakes: 0";
+    $("oFb").textContent="";$("oFb").className="fb";
+    var sl=$("slots");sl.innerHTML="";
+    for(var i=0;i<ORDER.length;i++){var li=document.createElement("li");li.className="slot";li.textContent="?";sl.appendChild(li);}
+    var box=$("oItems");box.innerHTML="";
+    var list=shuffle(ORDER.slice(0));
+    for(var k=0;k<list.length;k++){
+      (function(id){
+        var b=document.createElement("button");b.type="button";b.className="item";b.textContent=nameOf(id);
+        b.addEventListener("click",function(){orderTap(b,id);});
+        box.appendChild(b);
+      })(list[k]);
+    }
+  }
+  function orderTap(b,id){
+    if(b.disabled||step>=ORDER.length){return;}
+    if(id===ORDER[step]){
+      $("slots").getElementsByTagName("li")[step].textContent=nameOf(id);
+      $("slots").getElementsByTagName("li")[step].className="slot done";
+      b.disabled=true;b.className="item yes";step++;
+      if(step===ORDER.length){
+        $("oFb").textContent="You did it! Then the water evaporates again and the cycle keeps going round. Mistakes: "+mist+".";
+        $("oFb").className="fb ok";
+      } else {$("oFb").textContent="Yes! "+byId(id).job;$("oFb").className="fb ok";}
+    } else {
+      mist++;$("oMist").textContent="Mistakes: "+mist;
+      $("oFb").textContent="Not yet. What happens straight after "+(step===0?"water sits in the sea":nameOf(ORDER[step-1]).toLowerCase())+"?";
+      $("oFb").className="fb no";
+    }
+  }
+  $("oReset").addEventListener("click",buildOrder);
+  buildOrder();
+
+  /* ---------- quiz ---------- */
+  var FACTS=[
+    {q:"What is the invisible gas that water turns into when it evaporates?",a:"Water vapour",o:["Oxygen","Smoke","Ice"]},
+    {q:"What gives the water cycle its energy by heating the water?",a:"The Sun",o:["The Moon","The wind","The clouds"]},
+    {q:"What are clouds made of?",a:"Tiny drops of water",o:["Smoke","Cotton wool","Dust only"]},
+    {q:"Which of these is NOT a kind of precipitation?",a:"Fog rising from a lake",o:["Rain","Snow","Hail"]},
+    {q:"Why does a puddle dry up on a sunny day?",a:"The water evaporates",o:["The water condenses","The water freezes","The water melts"]},
+    {q:"Why does a cold window get steamy when you have a hot bath?",a:"Water vapour condenses on it",o:["Water evaporates from it","It is raining inside","The glass melts"]},
+    {q:"Why do rain drops fall from a cloud?",a:"They join up and get too heavy to float",o:["The cloud gets too hot","The wind pushes them down","The Sun melts them"]},
+    {q:"Where does most of the water on Earth collect?",a:"In the seas and oceans",o:["In clouds","In rivers","In puddles"]},
+    {q:"What carries rain water from the land back to the sea?",a:"Rivers",o:["Clouds","Trees","Mountains"]},
+    {q:"Does the Earth keep using the same water again and again?",a:"Yes, it goes round and round",o:["No, new water is made every day","No, it all gets used up","Only in winter"]},
+    {q:"When plants give off water vapour from their leaves, what is it called?",a:"Transpiration",o:["Evaporation","Precipitation","Collection"]},
+    {q:"Does air get warmer or colder as you go higher up in the sky?",a:"Colder",o:["Warmer","It stays the same","It gets wetter but not colder"]}
+  ];
+  var ALL_NAMES=["Evaporation","Transpiration","Condensation","Precipitation","Collection"];
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function others(ans,pool,n){return shuffle(pool.filter(function(x){return x!==ans;})).slice(0,n);}
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*4), q;
+    if(type===0){
+      var p=pick(STAGES);
+      q={pic:cycleSVG(false,p.id),text:"Which part of the water cycle is marked with the question mark?",ans:p.n,
+         opts:others(p.n,ALL_NAMES,3),why:"That is "+p.n.toLowerCase()+". "+p.job,stage:p.id,kind:"mark"};
+    } else if(type===1){
+      var p2=pick(STAGES);
+      q={text:"Which part of the water cycle is this? “"+p2.job+"”",ans:p2.n,
+         opts:others(p2.n,ALL_NAMES,3),why:"It is "+p2.n.toLowerCase()+".",stage:p2.id,kind:"job"};
+    } else if(type===2){
+      var i=Math.floor(Math.random()*ORDER.length);
+      var nxt=nameOf(ORDER[(i+1)%ORDER.length]);
+      q={text:"In the water cycle, what comes straight after "+nameOf(ORDER[i]).toLowerCase()+"?",ans:nxt,
+         opts:others(nxt,ORDER.map(nameOf),3),why:nameOf(ORDER[i])+" is followed by "+nxt.toLowerCase()+".",from:ORDER[i],kind:"next"};
+    } else {
+      var F=pick(FACTS);
+      q={text:F.q,ans:F.a,opts:F.o.slice(0),why:"The answer is: "+F.a+".",fact:F,kind:"fact"};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    var pic=$("qPic");
+    pic.className="qpic";pic.innerHTML=cur.pic?cur.pic:"";
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Making a splash! ":qRight>=7?"Super scientist! ":qRight>=4?"Good flow! ":"Keep exploring! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__water={STAGES:STAGES,ORDER:ORDER,FACTS:FACTS,makeQuestion:makeQuestion};
+})();
+</script>
+</body>
+</html>
