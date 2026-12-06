@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free 2D and 3D Shapes Explorer and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive 2D and 3D shapes tool for ages 7-11. Tap shapes to learn their names, sides, vertices, right angles and lines of symmetry, count faces, edges and vertices on 3D shapes, then take an auto-marked shapes quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/math/shapes/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:focus-visible,.tab:focus-visible,.sh:focus-visible,.choice:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.card{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--navy);border-radius:16px;padding:16px;margin-top:12px}
+.card .pic{flex:0 0 auto;width:190px}
+.card .pic svg{width:100%;height:auto;display:block}
+.card .info{flex:1;min-width:220px}
+.props{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.prop{background:var(--navy2);border-radius:12px;padding:8px 10px;text-align:center}
+.prop b{display:block;font:800 26px "Baloo 2",sans-serif;color:var(--gold);line-height:1.1}
+.prop span{font-size:13px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.sh{background:var(--navy);border:2px solid transparent;border-radius:12px;padding:6px 2px;color:var(--ink);cursor:pointer;font:700 12px "Nunito Sans",sans-serif;text-align:center;line-height:1.2}
+.sh svg{width:100%;max-width:60px;height:auto;display:block;margin:0 auto 4px}
+.sh[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+label.chk{display:inline-flex;gap:8px;align-items:center;font-weight:700;cursor:pointer;margin-top:6px}
+label.chk input{width:20px;height:20px;accent-color:#F4B942}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qpic{width:150px;margin:6px 0}
+.qpic svg{width:100%;height:auto;display:block}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:620px){.shapes{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.shapes{grid-template-columns:repeat(3,1fr)}.card .pic{width:150px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/" aria-current="page">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/math/">Math</a> › Shape Explorer</nav>
+  <h1>Shape Explorer 🔷</h1>
+  <p class="lead">Tap a shape to learn its name and count its sides, vertices, right angles and lines of symmetry. Then turn to 3D shapes to count faces, edges and vertices, and test yourself in the shapes quiz. Ages 7-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Shape Explorer modes">
+    <button class="tab" role="tab" id="t-two" aria-controls="two" aria-selected="true" data-p="two">2D Shapes</button>
+    <button class="tab" role="tab" id="t-three" aria-controls="three" aria-selected="false" tabindex="-1" data-p="three">3D Shapes</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Shapes Quiz</button>
+  </div>
+
+  <section class="panel on" id="two" role="tabpanel" aria-labelledby="t-two">
+    <h2>2D shapes are flat</h2>
+    <p>Tap a shape below to see what makes it special.</p>
+    <div class="shapes" id="list2" role="group" aria-label="2D shapes"></div>
+    <div class="card" aria-live="polite">
+      <div class="pic" id="pic2"></div>
+      <div class="info">
+        <h3 id="name2" style="font-size:30px"></h3>
+        <div class="props" id="props2"></div>
+        <p id="text2"></p>
+        <label class="chk"><input type="checkbox" id="symOn"> Show lines of symmetry</label>
+      </div>
+    </div>
+    <p class="tip"><b>Word check:</b> a <b>vertex</b> is a corner where two sides meet (more than one = <b>vertices</b>). A <b>right angle</b> is a square corner, a quarter turn. A <b>line of symmetry</b> splits a shape into two halves that match like a mirror. A <b>regular</b> shape has all sides and all angles the same.</p>
+  </section>
+
+  <section class="panel" id="three" role="tabpanel" aria-labelledby="t-three">
+    <h2>3D shapes are solid</h2>
+    <p>Tap a shape to count its faces, edges and vertices. Dashed lines show edges hidden at the back.</p>
+    <div class="shapes" id="list3" role="group" aria-label="3D shapes"></div>
+    <div class="card" aria-live="polite">
+      <div class="pic" id="pic3"></div>
+      <div class="info">
+        <h3 id="name3" style="font-size:30px"></h3>
+        <div class="props" id="props3"></div>
+        <p id="text3"></p>
+      </div>
+    </div>
+    <p class="tip"><b>Word check:</b> a <b>face</b> is a flat or curved surface. An <b>edge</b> is where two faces meet. A <b>vertex</b> is a point where edges meet. <b>Prisms</b> have the same shape all the way through; <b>pyramids</b> come to a point.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Shapes Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="qpic" id="qPic"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Get printable maths practice packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function reg(n,r){var p=[];for(var k=0;k<n;k++){var a=(-90+360*k/n)*Math.PI/180;p.push([50+r*Math.cos(a),50+r*Math.sin(a)]);}return p;}
+  function regSym(n){var L=[];for(var k=0;k<n;k++){var a=(-90+180*k/n)*Math.PI/180,c=Math.cos(a)*48,s=Math.sin(a)*48;L.push([50-c,50-s,50+c,50+s]);}return L;}
+
+  /* 2D shapes: sides, vertices, right angles and lines of symmetry of the shape as drawn */
+  var S2=[
+    {n:"Circle",curve:true,sides:0,v:0,ra:0,sym:"Lots",t:"A circle has one curved edge and no corners. Every point on the edge is the same distance from the centre. Any line through the centre is a line of symmetry, so it has more than we can count!"},
+    {n:"Triangle",pts:reg(3,42),sides:3,v:3,ra:0,sym:3,t:"Any shape with 3 straight sides is a triangle. This one is an equilateral triangle: all its sides and angles are equal, so it is a regular triangle."},
+    {n:"Right-angled Triangle",pts:[[18,18],[18,82],[82,82]],sides:3,v:3,ra:1,sym:1,t:"A right-angled triangle has one square corner. This one also has two equal sides, so it has 1 line of symmetry. Not every right-angled triangle does!"},
+    {n:"Square",pts:[[18,18],[82,18],[82,82],[18,82]],sides:4,v:4,ra:4,sym:4,lines:[[50,10,50,90],[10,50,90,50],[12,12,88,88],[88,12,12,88]],t:"A square has 4 equal sides and 4 right angles. It is a regular quadrilateral (a shape with 4 sides)."},
+    {n:"Rectangle",pts:[[10,28],[90,28],[90,72],[10,72]],sides:4,v:4,ra:4,sym:2,lines:[[50,20,50,80],[4,50,96,50]],t:"A rectangle has 4 right angles. Its opposite sides are equal and parallel. The diagonals are NOT lines of symmetry: try folding a piece of paper to check!"},
+    {n:"Rhombus",pts:[[50,10],[80,50],[50,90],[20,50]],sides:4,v:4,ra:0,sym:2,lines:[[50,4,50,96],[14,50,86,50]],t:"A rhombus has 4 equal sides, like a square that has been pushed over. Opposite sides are parallel."},
+    {n:"Parallelogram",pts:[[30,30],[90,30],[70,70],[10,70]],sides:4,v:4,ra:0,sym:0,t:"A parallelogram has 2 pairs of parallel sides. Opposite sides are equal. This one has no lines of symmetry."},
+    {n:"Trapezium",pts:[[32,28],[68,28],[90,72],[10,72]],sides:4,v:4,ra:0,sym:1,lines:[[50,20,50,80]],t:"A trapezium has one pair of parallel sides. This one has 2 equal slanted sides (an isosceles trapezium), so it has 1 line of symmetry. In the USA it is called a trapezoid."},
+    {n:"Kite",pts:[[50,10],[74,38],[50,90],[26,38]],sides:4,v:4,ra:0,sym:1,lines:[[50,4,50,96]],t:"A kite has 2 pairs of equal sides next to each other, like a kite you fly. It has 1 line of symmetry."},
+    {n:"Pentagon",pts:reg(5,42),sides:5,v:5,ra:0,sym:5,t:"A pentagon has 5 sides. This is a regular pentagon, so it has 5 lines of symmetry. A famous building in the USA is shaped like one."},
+    {n:"Hexagon",pts:reg(6,42),sides:6,v:6,ra:0,sym:6,t:"A hexagon has 6 sides. Bees build honeycomb out of hexagons because they fit together with no gaps."},
+    {n:"Octagon",pts:reg(8,42),sides:8,v:8,ra:0,sym:8,t:"An octagon has 8 sides, like an octopus has 8 arms. Many stop signs are regular octagons."}
+  ];
+  for(var i=0;i<S2.length;i++){
+    var s=S2[i];
+    if(s.n==="Triangle"){s.lines=regSym(3);}
+    if(s.n==="Pentagon"){s.lines=regSym(5);}
+    if(s.n==="Hexagon"){s.lines=regSym(6);}
+    if(s.n==="Octagon"){s.lines=regSym(8);}
+    if(s.n==="Circle"){s.lines=[[50,2,50,98],[2,50,98,50],[16,16,84,84],[84,16,16,84]];}
+    if(s.n==="Right-angled Triangle"){s.lines=[[12,88,58,42]];}
+  }
+  /* right-angle marks */
+  function raMarks(s){
+    var out="";
+    if(s.n==="Square"||s.n==="Rectangle"){
+      var p=s.pts,d=7;
+      out+='<path d="M'+(p[0][0]+d)+','+p[0][1]+' v'+d+' h-'+d+' M'+(p[1][0]-d)+','+p[1][1]+' v'+d+' h'+d+' M'+(p[2][0]-d)+','+p[2][1]+' v-'+d+' h'+d+' M'+(p[3][0]+d)+','+p[3][1]+' v-'+d+' h-'+d+'" fill="none" stroke="#0F1C3F" stroke-width="1.6"/>';
+    }
+    if(s.n==="Right-angled Triangle"){out+='<path d="M18,75 h7 v7" fill="none" stroke="#0F1C3F" stroke-width="1.6"/>';}
+    return out;
+  }
+  function svg2(s,showSym,label){
+    var o='<svg viewBox="0 0 100 100" role="img" aria-label="'+(label||s.n)+'">';
+    if(s.curve){o+='<circle cx="50" cy="50" r="42" fill="#F4B942" stroke="#FFE3A3" stroke-width="2"/>';}
+    else{var d="";for(var k=0;k<s.pts.length;k++){d+=(k?" L":"M")+s.pts[k][0].toFixed(1)+","+s.pts[k][1].toFixed(1);}
+      o+='<path d="'+d+' Z" fill="#F4B942" stroke="#FFE3A3" stroke-width="2" stroke-linejoin="round"/>'+raMarks(s);}
+    if(showSym&&s.lines){for(var m=0;m<s.lines.length;m++){var l=s.lines[m];o+='<line x1="'+l[0].toFixed(1)+'" y1="'+l[1].toFixed(1)+'" x2="'+l[2].toFixed(1)+'" y2="'+l[3].toFixed(1)+'" stroke="#E0464E" stroke-width="2" stroke-dasharray="5 3"/>';}}
+    return o+'</svg>';
+  }
+
+  /* 3D shapes */
+  var F="#F4B942",F2="#D99A20",F3="#FFD777",ST='stroke="#FFF1CC" stroke-width="1.8" stroke-linejoin="round"',DA='stroke="#FFF1CC" stroke-width="1.5" stroke-dasharray="4 3" fill="none"';
+  var S3=[
+    {n:"Cube",poly:true,f:6,e:12,v:8,faces:"6 square faces",t:"Every face of a cube is a square and all its edges are the same length. A dice is a cube.",
+     d:'<polygon points="20,45 45,20 105,20 80,45" fill="'+F3+'" '+ST+'/><polygon points="80,45 105,20 105,80 80,105" fill="'+F2+'" '+ST+'/><rect x="20" y="45" width="60" height="60" fill="'+F+'" '+ST+'/><path d="M45,20 L45,80 L105,80 M45,80 L20,105" '+DA+'/>'},
+    {n:"Cuboid",poly:true,f:6,e:12,v:8,faces:"6 rectangle faces",t:"A cuboid looks like a box. Its faces are rectangles (some can be squares). A cereal box is a cuboid.",
+     d:'<polygon points="10,55 35,30 110,30 85,55" fill="'+F3+'" '+ST+'/><polygon points="85,55 110,30 110,75 85,100" fill="'+F2+'" '+ST+'/><rect x="10" y="55" width="75" height="45" fill="'+F+'" '+ST+'/><path d="M35,30 L35,75 L10,100 M35,75 L110,75" '+DA+'/>'},
+    {n:"Triangular Prism",poly:true,f:5,e:9,v:6,faces:"2 triangle faces and 3 rectangle faces",t:"A triangular prism has a triangle at each end. A tent often has this shape.",
+     d:'<polygon points="40,55 85,25 110,70 65,100" fill="'+F2+'" '+ST+'/><polygon points="15,100 65,100 40,55" fill="'+F+'" '+ST+'/><path d="M15,100 L60,70 L110,70 M60,70 L85,25" '+DA+'/>'},
+    {n:"Square-based Pyramid",poly:true,f:5,e:8,v:5,faces:"1 square face and 4 triangle faces",t:"A square-based pyramid has a square at the bottom and 4 triangles that meet at the top. The Great Pyramids of Egypt have this shape.",
+     d:'<polygon points="75,95 100,72 58,12" fill="'+F2+'" '+ST+'/><polygon points="15,95 75,95 58,12" fill="'+F+'" '+ST+'/><path d="M15,95 L40,72 L100,72 M40,72 L58,12" '+DA+'/>'},
+    {n:"Tetrahedron",poly:true,f:4,e:6,v:4,faces:"4 triangle faces",t:"A tetrahedron is a triangular-based pyramid. It has the fewest faces of any shape with flat faces: just 4 triangles.",
+     d:'<polygon points="15,95 100,95 55,12" fill="'+F+'" '+ST+'/><path d="M15,95 L68,74 L100,95 M68,74 L55,12" '+DA+'/>'},
+    {n:"Cylinder",poly:false,f:3,e:2,v:0,faces:"2 flat circle faces and 1 curved face",t:"A cylinder has a circle at each end and one curved face. A tin of beans is a cylinder. It can roll!",
+     d:'<path d="M25,25 L25,95 A35,10 0 0 0 95,95 L95,25 Z" fill="'+F+'" '+ST+'/><path d="M25,95 A35,10 0 0 1 95,95" '+DA+'/><ellipse cx="60" cy="25" rx="35" ry="10" fill="'+F3+'" '+ST+'/>'},
+    {n:"Cone",poly:false,f:2,e:1,v:1,faces:"1 flat circle face and 1 curved face",t:"A cone has a circle at the bottom and a curved face that comes to a point called the apex. Think of an ice-cream cone.",
+     d:'<path d="M60,12 L25,92 A35,10 0 0 0 95,92 Z" fill="'+F+'" '+ST+'/><path d="M25,92 A35,10 0 0 1 95,92" '+DA+'/>'},
+    {n:"Sphere",poly:false,f:1,e:0,v:0,faces:"1 curved face",t:"A sphere is perfectly round, like a ball. Every point on it is the same distance from the centre. It has no edges or vertices."
+     ,d:'<circle cx="60" cy="60" r="44" fill="'+F+'" '+ST+'/><path d="M16,60 A44,12 0 0 0 104,60" fill="none" stroke="#FFF1CC" stroke-width="1.5"/><path d="M16,60 A44,12 0 0 1 104,60" '+DA+'/>'}
+  ];
+  function svg3(s,label){return '<svg viewBox="0 0 120 120" role="img" aria-label="'+(label||s.n)+'">'+s.d+'</svg>';}
+
+  /* ---------- explore ---------- */
+  var cur2=3,btn2=[],btn3=[];
+  function prop(v,l){return '<div class="prop"><b>'+v+'</b><span>'+l+'</span></div>';}
+  function show2(i){
+    cur2=i;var s=S2[i];
+    $("pic2").innerHTML=svg2(s,$("symOn").checked);
+    $("name2").textContent=s.n;
+    $("props2").innerHTML=s.curve?prop(0,"straight sides")+prop(0,"vertices")+prop(0,"right angles")+prop(s.sym,"lines of symmetry"):
+      prop(s.sides,"sides")+prop(s.v,"vertices")+prop(s.ra,"right angles")+prop(s.sym,"lines of symmetry");
+    $("text2").textContent=s.t;
+    for(var j=0;j<btn2.length;j++){btn2[j].setAttribute("aria-pressed",j===i?"true":"false");}
+  }
+  function show3(i){
+    var s=S3[i];
+    $("pic3").innerHTML=svg3(s);
+    $("name3").textContent=s.n;
+    $("props3").innerHTML=prop(s.f,"faces")+prop(s.e,"edges")+prop(s.v,"vertices")+'<div class="prop"><span>'+s.faces+'</span></div>';
+    $("text3").textContent=s.t;
+    for(var j=0;j<btn3.length;j++){btn3[j].setAttribute("aria-pressed",j===i?"true":"false");}
+  }
+  function makeBtns(list,box,arr,draw,show){
+    for(var i=0;i<list.length;i++){
+      (function(i){
+        var b=document.createElement("button");b.className="sh";b.type="button";b.setAttribute("aria-pressed","false");
+        b.innerHTML=draw(list[i])+list[i].n;
+        b.addEventListener("click",function(){show(i);});
+        box.appendChild(b);arr.push(b);
+      })(i);
+    }
+  }
+  makeBtns(S2,$("list2"),btn2,function(s){return svg2(s,false,"");},show2);
+  makeBtns(S3,$("list3"),btn3,function(s){return svg3(s,"");},show3);
+  $("symOn").addEventListener("change",function(){show2(cur2);});
+  show2(3);show3(0);
+
+  /* ---------- quiz ---------- */
+  var FACTS=[
+    {q:"What is a vertex?",a:"A corner where edges meet",o:["A flat surface","A curved line","The middle of a shape"]},
+    {q:"Which shape has 8 sides?",a:"Octagon",o:["Hexagon","Pentagon","Rectangle"]},
+    {q:"Which shape has 6 sides?",a:"Hexagon",o:["Octagon","Pentagon","Square"]},
+    {q:"Which shape has 5 sides?",a:"Pentagon",o:["Hexagon","Octagon","Triangle"]},
+    {q:"A right angle is the same as...",a:"A quarter turn",o:["A half turn","A full turn","Three quarter turns"]},
+    {q:"Which 3D shape has a circle at each end?",a:"Cylinder",o:["Cone","Sphere","Cuboid"]},
+    {q:"Which 3D shape is shaped like a ball?",a:"Sphere",o:["Cylinder","Cube","Cone"]},
+    {q:"What shape are the faces of a cube?",a:"Squares",o:["Triangles","Circles","Hexagons"]},
+    {q:"Which shape has 4 equal sides and 4 right angles?",a:"Square",o:["Rhombus","Rectangle","Kite"]},
+    {q:"What does a regular shape have?",a:"All sides and angles equal",o:["Exactly 4 sides","A curved edge","No corners"]}
+  ];
+  var ASK2=[["sides","How many sides does this shape have?"],["v","How many vertices (corners) does this shape have?"],["ra","How many right angles does this shape have?"],["sym","How many lines of symmetry does this shape have?"]];
+  var ASK3=[["f","How many faces does this shape have?"],["e","How many edges does this shape have?"],["v","How many vertices does this shape have?"]];
+  var WORD={sides:"sides",v:"vertices",ra:"right angles",sym:"lines of symmetry",f:"faces",e:"edges"};
+  var QN=10,qi=0,qRight=0,cur=null,answered=false;
+  function rnd(n){return Math.floor(Math.random()*n);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1);var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function namesExcept(list,ans,n){var all=[];for(var i=0;i<list.length;i++){if(list[i].n!==ans){all.push(list[i].n);}}return shuffle(all).slice(0,n);}
+  function numOpts(ans){
+    var o=[],c=[ans-2,ans-1,ans+1,ans+2,ans+3,ans+4];shuffle(c);
+    for(var i=0;i<c.length&&o.length<3;i++){if(c[i]>=0&&c[i]!==ans&&o.indexOf(String(c[i]))<0){o.push(String(c[i]));}}
+    return o;
+  }
+  function makeQuestion(){
+    var type=rnd(5),q,s,a;
+    if(type===0){s=S2[rnd(S2.length)];q={pic:svg2(s,false,"A 2D shape to name"),text:"What is this 2D shape called?",ans:s.n,opts:namesExcept(S2,s.n,3),why:"It is a "+s.n.toLowerCase()+"."};}
+    else if(type===1){s=S2[1+rnd(S2.length-1)];a=ASK2[rnd(4)];var v=s[a[0]];
+      q={pic:svg2(s,false,"A "+s.n.toLowerCase()),text:a[1],ans:String(v),opts:numOpts(v),why:"This "+s.n.toLowerCase()+" has "+v+" "+WORD[a[0]]+"."};}
+    else if(type===2){s=S3[rnd(S3.length)];q={pic:svg3(s,"A 3D shape to name"),text:"What is this 3D shape called?",ans:s.n,opts:namesExcept(S3,s.n,3),why:"It is a "+s.n.toLowerCase()+"."};}
+    else if(type===3){s=S3[rnd(5)];a=ASK3[rnd(3)];var w=s[a[0]];
+      q={pic:svg3(s,"A "+s.n.toLowerCase()),text:a[1],ans:String(w),opts:numOpts(w),why:"A "+s.n.toLowerCase()+" has "+s.f+" faces, "+s.e+" edges and "+s.v+" vertices."};}
+    else{var f=FACTS[rnd(FACTS.length)];q={pic:null,text:f.q,ans:f.a,opts:f.o.slice(0),why:"The answer is: "+f.a+"."};}
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    $("qPic").innerHTML=cur.pic||"";$("qPic").style.display=cur.pic?"":"none";
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Shape superstar! ":qRight>=7?"Brilliant shape spotting! ":qRight>=4?"Good work! ":"Keep exploring! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__shapes={S2:S2,S3:S3,FACTS:FACTS,makeQuestion:makeQuestion,current:function(){return cur;}};
+})();
+</script>
+</body>
+</html>
