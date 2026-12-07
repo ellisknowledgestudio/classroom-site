@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Cyber Safety and Passwords Tool: Password Strength, Phishing and 2FA | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive cyber safety tool for ages 9-14 (KS2 and KS3 Computing). Test how long a password takes to crack, make three-random-word passwords, spot phishing messages, see how two-factor authentication (2FA) blocks hackers and take the quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/cyber-safety-passwords/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--warn:#FFA94D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.red{background:var(--bad);color:#2a0b10}
+.btn.green{background:var(--good);color:#0B2A1C}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+/* password tester */
+.pw{display:flex;gap:8px;flex-wrap:wrap}
+.pw input{flex:1 1 220px;min-width:0;background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:12px;padding:10px 12px;font:700 20px Consolas,"Courier New",monospace}
+.meter{height:16px;background:var(--navy);border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.meter i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+.big{font:800 clamp(22px,5vw,30px) "Baloo 2",sans-serif;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px;background:var(--navy);color:var(--muted);border:1px solid #2C3B72}
+.chip.on{background:#1d4a3a;color:#CFF5E2;border-color:var(--good)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.stat{background:var(--navy);border-radius:12px;padding:10px 12px}
+.stat b{display:block;color:var(--gold);font:800 20px "Baloo 2",sans-serif;word-break:break-word}
+.stat span{color:var(--muted);font-size:14px}
+ul.adv{margin:6px 0;padding-left:20px}
+/* three words */
+.words{font:800 clamp(24px,6vw,36px) Consolas,"Courier New",monospace;color:var(--gold);word-break:break-all;background:#0B1530;border-radius:14px;padding:14px;text-align:center}
+/* phish */
+.msg{background:#F5F7FF;color:#1a2240;border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 4px 0 #0B1530}
+.msg .from{font-size:14px;color:#55607f;word-break:break-word}
+.msg .subj{font:800 19px "Baloo 2",sans-serif;margin:2px 0 6px;color:#0F1C3F}
+.msg .body{font-size:16px;word-break:break-word}
+.msg .lnk{color:#1d4fd1;text-decoration:underline}
+.kind{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;background:#0F1C3F;color:#F4B942;margin-bottom:6px}
+.clues{margin:6px 0;padding-left:20px}
+/* 2fa */
+.duo{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin:12px 0}
+.screen{background:#0B1530;border:2px solid #2C3B72;border-radius:14px;padding:14px;min-height:170px}
+.phone{background:#0B1530;border:3px solid var(--muted);border-radius:26px;padding:16px 12px;min-height:170px;text-align:center}
+.code{font:800 30px Consolas,"Courier New",monospace;color:var(--gold);letter-spacing:4px}
+.log{list-style:none;padding:0;margin:8px 0 0}
+.log li{padding:4px 0;border-bottom:1px solid #1f2d5c}
+.ok-t{color:var(--good);font-weight:800}.no-t{color:var(--bad);font-weight:800}
+.switch{display:flex;align-items:center;gap:8px;font-weight:800}
+.switch input{width:22px;height:22px;accent-color:#F4B942}
+@media (max-width:640px){.duo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/" aria-current="page">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a> › Cyber Safety and Passwords</nav>
+  <h1>Cyber Safety and Passwords 🔐</h1>
+  <p class="lead">Hackers guess passwords with computers that can try <b>billions of guesses every second</b>, and trick people with fake messages. Find out how long a password would last, build a strong one from <b>three random words</b>, spot the <b>phishing</b> messages and see how <b>two-factor authentication (2FA)</b> stops a hacker who has your password.</p>
+
+  <div class="tabs" role="tablist" aria-label="Cyber safety modes">
+    <button class="tab" role="tab" id="t-pw" aria-controls="p-pw" aria-selected="true" data-p="p-pw">Password Tester</button>
+    <button class="tab" role="tab" id="t-3w" aria-controls="p-3w" aria-selected="false" tabindex="-1" data-p="p-3w">Three Random Words</button>
+    <button class="tab" role="tab" id="t-ph" aria-controls="p-ph" aria-selected="false" tabindex="-1" data-p="p-ph">Spot the Phish</button>
+    <button class="tab" role="tab" id="t-2f" aria-controls="p-2f" aria-selected="false" tabindex="-1" data-p="p-2f">2FA Demo</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-pw" role="tabpanel" aria-labelledby="t-pw">
+    <h2>How long would it take to crack?</h2>
+    <p class="muted">Type a <b>made-up</b> password (never your real one). Nothing you type leaves this page.</p>
+    <div class="pw"><label for="pwIn" class="muted" style="width:100%">Password to test</label><input id="pwIn" type="text" autocomplete="off" spellcheck="false" maxlength="40" value="Tiger7"><button class="btn ghost" id="pwEx">Try another example</button></div>
+    <div class="meter" aria-hidden="true"><i id="pwBar"></i></div>
+    <p class="big" id="pwTime" aria-live="polite"></p>
+    <div class="chips" id="pwChips"></div>
+    <div class="stats">
+      <div class="stat"><b id="pwLen">0</b><span>characters long</span></div>
+      <div class="stat"><b id="pwPool">0</b><span>possible characters for each place</span></div>
+      <div class="stat"><b id="pwComb">0</b><span>possible passwords to try</span></div>
+    </div>
+    <ul class="adv" id="pwAdv"></ul>
+    <p class="tip"><b>How we work it out:</b> a <b>brute force attack</b> tries every possible password. Combinations = (characters to choose from) <sup>length</sup>. We assume a fast computer trying <b>10 billion guesses per second</b> and show the time to try them all. Passwords on hackers' lists of common passwords are cracked almost instantly.</p>
+  </section>
+
+  <section class="panel" id="p-3w" role="tabpanel" aria-labelledby="t-3w">
+    <h2>Three random words</h2>
+    <p class="muted">The UK's National Cyber Security Centre (NCSC) suggests joining <b>three random words</b>. They are long (so hard to crack) but easy to picture and remember.</p>
+    <p class="words" id="twOut" aria-live="polite"></p>
+    <div class="row"><button class="btn" id="twNew">New words</button><label class="switch"><input type="checkbox" id="twExtra"> Add a number and a symbol</label></div>
+    <div class="stats">
+      <div class="stat"><b id="twLen">0</b><span>characters long</span></div>
+      <div class="stat"><b id="twTime">-</b><span>to try every combination of those characters</span></div>
+    </div>
+    <p class="muted" id="twStory"></p>
+    <p class="tip"><b>Top tips:</b> pick words that are truly random (not your pet, team or birthday), use a <b>different</b> password for every important account, and keep your email password the strongest of all, because it can reset all the others. A <b>password manager</b> can remember them for you.</p>
+  </section>
+
+  <section class="panel" id="p-ph" role="tabpanel" aria-labelledby="t-ph">
+    <h2>Spot the Phish</h2>
+    <p class="muted"><b>Phishing</b> messages pretend to be from someone you trust to trick you into clicking a link, paying money or giving away passwords. Is this message <b>phishing</b> or <b>safe</b>? <span class="score" id="phScore"></span></p>
+    <div class="msg" id="phMsg"></div>
+    <div class="row"><button class="btn red" id="phYes">🎣 Phishing</button><button class="btn green" id="phNo">✅ Safe</button></div>
+    <div class="fb" id="phFb" aria-live="polite"></div>
+    <ul class="clues" id="phClues"></ul>
+    <button class="btn" id="phNext" style="display:none">Next message →</button>
+    <p class="tip" style="margin-top:14px"><b>Phishing clues:</b> urgent deadlines, prizes that are too good to be true, spelling mistakes, odd web addresses, requests for passwords, codes or bank details, and unexpected links, even from friends whose accounts might have been hacked. If in doubt, don't click: check another way and tell a trusted adult.</p>
+  </section>
+
+  <section class="panel" id="p-2f" role="tabpanel" aria-labelledby="t-2f">
+    <h2>How 2FA stops a hacker</h2>
+    <p class="muted">A hacker has stolen Sam's password. With <b>two-factor authentication</b>, logging in needs something you <b>know</b> (the password) <b>and</b> something you <b>have</b> (a code sent to your phone).</p>
+    <label class="switch"><input type="checkbox" id="fOn" checked> 2FA switched on</label>
+    <div class="row"><button class="btn" id="fSam">Sam logs in</button><button class="btn red" id="fHack">Hacker logs in with the stolen password</button></div>
+    <div class="duo">
+      <div class="screen"><h3 style="margin-top:0">🔑 Login screen</h3><ul class="log" id="fLog" aria-live="polite"></ul></div>
+      <div class="phone"><h3 style="margin-top:0">📱 Sam's phone</h3><div id="fPhone" class="muted">No messages</div></div>
+    </div>
+    <p class="tip"><b>Remember:</b> never tell anyone a login code, even if they say they are from the company or a friend. The real company will never ask for it.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cyber Safety Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Next question →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Play again</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Want to know more?</b> See how messages travel across the internet with <a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/">How the Internet Works</a>, make and break your own codes with <a href="https://classroom.ellisknowledgestudio.com/it/secret-codes/">Secret Codes</a>, and learn how computers store text as numbers with <a href="https://classroom.ellisknowledgestudio.com/it/binary/">Binary</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+  /* ---------- password maths ---------- */
+  var RATE=1e10;
+  var COMMON=["password","123456","123456789","12345678","1234567","12345","qwerty","qwerty123","111111","000000","123123","abc123","iloveyou","password1","letmein","football","monkey","dragon","sunshine","princess","admin","welcome","liverpool","arsenal","chelsea","pokemon","minecraft"];
+  var WEAKBITS=["password","qwerty","1234","abc","letmein","iloveyou"];
+  function classes(p){return {lower:/[a-z]/.test(p),upper:/[A-Z]/.test(p),digit:/[0-9]/.test(p),symbol:/[^a-zA-Z0-9]/.test(p)};}
+  function poolSize(p){var c=classes(p);return (c.lower?26:0)+(c.upper?26:0)+(c.digit?10:0)+(c.symbol?33:0);}
+  function combos(p){return Math.pow(poolSize(p),p.length);}
+  function isCommon(p){return COMMON.indexOf(p.toLowerCase())>=0;}
+  function crackSeconds(p){if(!p.length)return 0;if(isCommon(p))return 0;return combos(p)/RATE;}
+  var MIN=60,HOUR=3600,DAY=86400,YEAR=31557600;
+  function nice(n){if(n<10)return (Math.round(n*10)/10).toString();return Math.round(n).toLocaleString("en-GB");}
+  function fmtTime(s){
+    if(s<1)return "less than a second";
+    if(s<MIN)return nice(s)+" seconds";
+    if(s<HOUR)return nice(s/MIN)+" minutes";
+    if(s<DAY)return nice(s/HOUR)+" hours";
+    if(s<YEAR)return nice(s/DAY)+" days";
+    var y=s/YEAR;
+    if(y<1e3)return nice(y)+" years";
+    if(y<1e6)return nice(y/1e3)+" thousand years";
+    if(y<1e9)return nice(y/1e6)+" million years";
+    if(y<1e12)return nice(y/1e9)+" billion years";
+    return "more than a trillion years";}
+  function fmtBig(n){
+    if(n<1e6)return Math.round(n).toLocaleString("en-GB");
+    var names=[[1e24,"septillion"],[1e21,"sextillion"],[1e18,"quintillion"],[1e15,"quadrillion"],[1e12,"trillion"],[1e9,"billion"],[1e6,"million"]];
+    if(n>=1e27)return "about 10^"+Math.floor(Math.log(n)/Math.LN10);
+    for(var i=0;i<names.length;i++)if(n>=names[i][0])return "about "+nice(n/names[i][0])+" "+names[i][1];}
+  function rating(s){
+    if(s<DAY)return {t:"Very weak",c:"#FF6B6B",w:12};
+    if(s<100*YEAR)return {t:"Weak",c:"#FFA94D",w:38};
+    if(s<1e6*YEAR)return {t:"Strong",c:"#9BE15D",w:70};
+    return {t:"Very strong",c:"#4CC38A",w:100};}
+
+  var EXAMPLES=["Tiger7","abcdefgh","password1","Liam2014","Purple!Train","PurpleTrainCloud","purpletraincloud","PurpleTrainCloud7!","qwerty","Sunflower","Rocket_Banana_Lamp"];
+  var exI=0;
+  function drawPw(){
+    var p=$("pwIn").value,c=classes(p),s=crackSeconds(p),r=rating(s);
+    $("pwLen").textContent=p.length;$("pwPool").textContent=poolSize(p);$("pwComb").textContent=p.length?fmtBig(combos(p)):"0";
+    var chips=[["lower","a-z lower case (26)"],["upper","A-Z capitals (26)"],["digit","0-9 numbers (10)"],["symbol","symbols ! ? _ (33)"]],h="";
+    for(var i=0;i<chips.length;i++)h+='<span class="chip'+(c[chips[i][0]]?" on":"")+'">'+(c[chips[i][0]]?"✓ ":"")+chips[i][1]+"</span>";
+    $("pwChips").innerHTML=h;
+    if(!p.length){$("pwTime").textContent="Type a password to test it";$("pwBar").style.width="0";$("pwAdv").innerHTML="";return;}
+    $("pwTime").innerHTML=esc(r.t)+": cracked in "+(isCommon(p)?"no time at all (it is on hackers' lists!)":esc(fmtTime(s)));
+    $("pwTime").style.color=r.c;$("pwBar").style.width=r.w+"%";$("pwBar").style.background=r.c;
+    var adv=[],low=p.toLowerCase();
+    if(isCommon(p))adv.push("This is one of the most common passwords. Hackers try these first.");
+    else{for(var j=0;j<WEAKBITS.length;j++)if(low.indexOf(WEAKBITS[j])>=0){adv.push("It contains '"+WEAKBITS[j]+"', a pattern hackers try early, so it is weaker than the estimate.");break;}}
+    if(/(19|20)[0-9][0-9]/.test(p))adv.push("It looks like it contains a year. Birthdays and years are easy to guess.");
+    if(p.length<12)adv.push("Make it longer: length matters most. Aim for 12 or more characters, such as three random words.");
+    if(!c.upper||!c.digit||!c.symbol)adv.push("Each new type of character (capitals, numbers, symbols) gives hackers more to try.");
+    if(!adv.length)adv.push("Great password! Just remember: use it for one account only.");
+    $("pwAdv").innerHTML=adv.map(function(a){return "<li>"+esc(a)+"</li>";}).join("");}
+  $("pwIn").addEventListener("input",drawPw);
+  $("pwEx").addEventListener("click",function(){exI=(exI+1)%EXAMPLES.length;$("pwIn").value=EXAMPLES[exI];drawPw();});
+
+  /* ---------- three random words ---------- */
+  var WORDS=["Purple","Train","Cloud","Banana","Rocket","Lamp","Tiger","Pencil","Ocean","Castle","Jelly","Robot","Window","Pizza","Comet","Garden","Dragon","Violin","Mango","Ladder","Igloo","Cactus","Turtle","Marble","Kettle","Planet","Feather","Bucket","Orange","Wizard","Tractor","Lemon","Puzzle","Candle","Rainbow","Hammock","Penguin","Teapot","Saddle","Volcano","Biscuit","Anchor","Thunder","Pillow","Walrus","Glacier","Trumpet","Muffin","Lantern","Carrot","Zebra","Helmet","Spoon","Meadow","Parrot","Tunnel","Crayon","Jigsaw","Pebble","Sprout"];
+  var SYM="!?#*&";
+  function threeWords(extra){var w=shuffle(WORDS).slice(0,3),s=w.join("");if(extra)s+=Math.floor(Math.random()*10)+SYM.charAt(Math.floor(Math.random()*SYM.length));return {words:w,pw:s};}
+  function drawTw(){var t=threeWords($("twExtra").checked);$("twOut").textContent=t.pw;$("twLen").textContent=t.pw.length;$("twTime").textContent=fmtTime(crackSeconds(t.pw));
+    $("twStory").innerHTML="Picture it to remember it: a <b>"+esc(t.words[0].toLowerCase())+"</b> "+esc(t.words[1].toLowerCase())+" sitting on a <b>"+esc(t.words[2].toLowerCase())+"</b>. Silly pictures are easier to remember!";}
+  $("twNew").addEventListener("click",drawTw);$("twExtra").addEventListener("change",drawTw);
+
+  /* ---------- spot the phish ---------- */
+  var MSGS=[
+    {k:"Email",f:"ParcelPost &lt;delivery@parce1post-help.co&gt;",s:"Your parcel is waiting",b:"We tried to deliver your parcel today. Pay a £1.99 redelivery fee within 24 hours or it will be returned: <span class=\"lnk\">parce1post-help.co/pay</span>",p:true,c:["The address uses a number 1 instead of the letter l (parce1post).","It rushes you with a 24-hour deadline.","It asks you to pay through a link."]},
+    {k:"Email",f:"Oakfield School Office &lt;office@oakfieldschool.sch.uk&gt;",s:"Trip reminder",b:"Reminder: the Year 8 museum trip is on Friday. Please bring a packed lunch. The trip letter is on the school website as usual.",p:false,c:["It is from the school's usual address about something you expected.","It does not ask for passwords, money or personal details.","There is no link to click: it tells you to use the website you already know."]},
+    {k:"Game message",f:"GameZone Rewards",s:"FREE 10,000 coins!!!",b:"Congratulations! You have been chosen to win 10,000 free coins. Log in with your username and password in the next 10 minutes to claim: <span class=\"lnk\">gamezone-free-coins.win</span>",p:true,c:["The prize is too good to be true.","It asks for your username and password.","It rushes you (10 minutes) and the web address is odd."]},
+    {k:"Text message",f:"+44 7700 900123",s:"Bank alert",b:"Your account has been locked due to unusual activity. Confirm your details now at <span class=\"lnk\">secure-banking-verify.net</span>",p:true,c:["It comes from an ordinary mobile number, not your bank.","It tries to scare you so you act quickly.","Banks never ask you to confirm details through a link in a text."]},
+    {k:"Email",f:"StreamBox &lt;no-reply@streambox.example&gt;",s:"New sign-in to your account",b:"We noticed a new sign-in to your StreamBox account on Tuesday. If this was you, you do not need to do anything. If not, open the StreamBox app yourself and change your password.",p:false,c:["It does not ask for your password or details.","It tells you to open the app yourself instead of clicking a link.","Messages like this are a normal security feature."]},
+    {k:"Chat message",f:"Your friend Alex",s:"",b:"OMG is this you in this video?? 😂😂 <span class=\"lnk\">bit.ly/3vX9kQ</span>",p:true,c:["Unexpected links are risky, even from a friend: their account may have been hacked.","Shortened links hide where they really go.","Check with Alex another way before clicking."]},
+    {k:"Email",f:"IT Support &lt;helpdesk.mailbox@freemail.example&gt;",s:"Your mailbox is full",b:"Your mailbox is 99% full. Reply with your username and password and we will increase your storage today.",p:true,c:["Real IT support never asks for your password.","It comes from a free email address, not your school or company.","It pushes you to act today."]},
+    {k:"Email",f:"Town Library &lt;library@townlibrary.example&gt;",s:"Book due back soon",b:"Your book 'Space Facts' is due back on 12 March. You can renew it at the desk or by signing in to your library account.",p:false,c:["It is about something you really did (borrowed a book).","It asks for nothing and has no link.","It gives you normal ways to deal with it yourself."]},
+    {k:"Pop-up",f:"Prize Centre",s:"You have WON a new tablet!",b:"You are today's lucky visitor! Just pay £2 postage. Enter your card number below to claim your prize.",p:true,c:["You did not enter a competition, so you cannot have won.","It asks for card details.","'Lucky visitor' pop-ups are a classic trick."]},
+    {k:"Text message",f:"Mr Hughes (Football Club)",s:"",b:"Training this Saturday is at 10am instead of 9am because of the pitch booking. See you there!",p:false,c:["It is from someone you know about something you expect.","It does not ask for anything or include a link.","If unsure, you could still check with the club another way."]}];
+  var ph={order:[],i:0,right:0,done:0,answered:false};
+  function showPh(){if(ph.i>=ph.order.length){ph.order=shuffle(MSGS);ph.i=0;}
+    var m=ph.order[ph.i];ph.answered=false;
+    $("phMsg").innerHTML='<span class="kind">'+m.k+'</span><div class="from">From: '+m.f+'</div>'+(m.s?'<div class="subj">'+m.s+'</div>':'')+'<div class="body">'+m.b+'</div>';
+    $("phFb").textContent="";$("phFb").className="fb";$("phClues").innerHTML="";$("phNext").style.display="none";$("phYes").disabled=false;$("phNo").disabled=false;}
+  function answerPh(saysPhish){if(ph.answered)return;ph.answered=true;var m=ph.order[ph.i];ph.done++;
+    var ok=(saysPhish===m.p);if(ok)ph.right++;
+    $("phFb").textContent=(ok?"✓ Correct! ":"✗ Not quite. ")+"This message is "+(m.p?"PHISHING.":"SAFE.");$("phFb").className="fb "+(ok?"ok":"no");
+    $("phClues").innerHTML=m.c.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
+    $("phScore").textContent="Score: "+ph.right+" / "+ph.done;$("phYes").disabled=true;$("phNo").disabled=true;$("phNext").style.display="";$("phNext").focus({preventScroll:true});}
+  $("phYes").addEventListener("click",function(){answerPh(true);});
+  $("phNo").addEventListener("click",function(){answerPh(false);});
+  $("phNext").addEventListener("click",function(){ph.i++;showPh();});
+
+  /* ---------- 2FA demo ---------- */
+  function code6(){var s="";for(var i=0;i<6;i++)s+=Math.floor(Math.random()*10);return s;}
+  function logLine(cls,t){var li=document.createElement("li");li.innerHTML=(cls?'<span class="'+cls+'">':"")+esc(t)+(cls?"</span>":"");$("fLog").appendChild(li);}
+  function attempt(who){
+    $("fLog").innerHTML="";var on=$("fOn").checked;
+    logLine("",(who==="sam"?"Sam":"The hacker")+" types the username and the correct password.");
+    if(!on){$("fPhone").innerHTML='<span class="muted">No messages</span>';
+      if(who==="sam")logLine("ok-t","✓ Logged in. Sam can use the account.");
+      else{logLine("no-t","✗ Logged in! The hacker can read Sam's messages and change the password.");logLine("","Without 2FA, the password was the only lock.");}
+      return;}
+    var c=code6();
+    $("fPhone").innerHTML="<div>Your login code is:</div><div class=\"code\">"+c+"</div><div class=\"muted\" style=\"font-size:13px\">Never share this code with anyone.</div>";
+    logLine("","Step 2: a 6-digit code is sent to Sam's phone.");
+    if(who==="sam"){logLine("","Sam reads the code on their phone and types "+c+".");logLine("ok-t","✓ Code matches. Sam is logged in.");}
+    else{var g=code6();if(g===c)g=(g==="000000"?"111111":"000000");logLine("","The hacker does not have Sam's phone, so guesses "+g+".");logLine("ok-t","✓ Wrong code. The hacker is blocked!");
+      $("fPhone").innerHTML+="<div style=\"margin-top:8px;color:#FFA94D;font-weight:800\">⚠ Someone tried to log in. Not you? Change your password.</div>";}
+  }
+  $("fSam").addEventListener("click",function(){attempt("sam");});
+  $("fHack").addEventListener("click",function(){attempt("hacker");});
+
+  /* ---------- quiz ---------- */
+  var BANK=[
+    {q:"Which of these is the strongest password?",a:"PurpleTrainCloud7!",w:["password123","Liam2014","qwerty"],why:"It is long and uses capitals, lower case, a number and a symbol. The others are short or on hackers' lists."},
+    {q:"What does 2FA stand for?",a:"Two-factor authentication",w:["Two-file access","Twice-fast approval","Two-friend agreement"],why:"2FA needs two different things to log in, such as your password and a code on your phone."},
+    {q:"What is phishing?",a:"Fake messages that trick you into giving away details or clicking bad links",w:["A way to make passwords stronger","Catching computer viruses with antivirus","Sending emails to lots of friends"],why:"Phishing messages pretend to be from someone you trust."},
+    {q:"What does the NCSC suggest for a strong, memorable password?",a:"Three random words joined together",w:["Your pet's name and birthday","The same password everywhere","A single short word"],why:"Three random words are long, hard to crack and easy to picture."},
+    {q:"Why should you use a different password for each important account?",a:"If one is stolen, the others stay safe",w:["It makes your computer faster","Websites do not allow the same password","It stops phishing emails arriving"],why:"Hackers try a leaked password on lots of other sites."},
+    {q:"Which is a warning sign of a phishing message?",a:"\"Act in the next 10 minutes or lose your account!\"",w:["A message from a friend about something you planned","A reminder about a trip you booked","A newsletter you signed up for"],why:"Phishers rush you so you do not stop and think."},
+    {q:"A friend asks for your password so they can help with your game. What should you do?",a:"Keep it secret and say no",w:["Tell them, because they are a friend","Send it by text message","Write it on the back of their hand"],why:"Passwords are private. Friendships change and accounts get hacked."},
+    {q:"Someone phones saying they are from your bank and asks for the code just sent to your phone. What should you do?",a:"Never give the code to anyone",w:["Read it out quickly","Text it to them instead","Give them half the code"],why:"Login codes are only for you. Real companies will never ask for them."},
+    {q:"What is a brute force attack?",a:"Trying every possible password until one works",w:["Breaking the screen of a computer","Sending one phishing email","Turning a computer off and on again"],why:"Computers can try billions of guesses a second, so short passwords fall fast."},
+    {q:"Where is a safe place to keep lots of different passwords?",a:"In a password manager",w:["On a sticky note on your screen","In a post on social media","In your school bag on a card"],why:"A password manager stores them securely behind one strong password."},
+    {q:"You think someone knows your password. What should you do first?",a:"Change it straight away and tell a trusted adult",w:["Wait to see what happens","Delete all your photos","Send the hacker a message"],why:"Changing it locks them out, and an adult can help you check your other accounts."},
+    {q:"Which makes the biggest difference to how long a password takes to crack?",a:"Making it longer",w:["Typing it more slowly","Using the same one twice","Writing it in bold"],why:"Every extra character multiplies the number of combinations."},
+    {q:"A friend sends you an unexpected link saying \"Is this you?!\". What is the safest thing to do?",a:"Check with them another way before clicking",w:["Click it straight away","Forward it to everyone","Reply with your password"],why:"Their account may have been hacked and used to send phishing links."},
+    {q:"Which account password should be the strongest of all?",a:"Your email account",w:["A game you no longer play","A quiz website","A weather app"],why:"Your email can be used to reset the passwords of your other accounts."},
+    {q:"With 2FA switched on, a hacker steals your password. What happens when they try to log in?",a:"They are stopped because they do not have the code from your phone",w:["They get in straight away","Your account is deleted","Your password changes by itself"],why:"2FA needs something you know and something you have."},
+    {q:"Which of these personal details is it OK to share with a stranger online?",a:"None of them",w:["Your home address","Your school name","Your password"],why:"Strangers online may not be who they say they are. Keep personal details private."}];
+  /* generated questions: PIN combinations and which password lasts longest */
+  var PWPOOL=["cat","Tiger7","abcdefgh","Liam2014","sunflower","Sunflower1","Purple!Train","PurpleTrainCloud","PurpleTrainCloud7!","Rocket_Banana_Lamp","dog123","Zebra","Mango!","lemontree"];
+  function genPin(){var n=3+Math.floor(Math.random()*4),a=Math.pow(10,n);
+    var w=[n*10,Math.pow(10,n-1),Math.pow(9,n),Math.pow(10,n+1)].filter(function(x){return x!==a;});
+    var uniq=[];w.forEach(function(x){if(uniq.indexOf(x)<0)uniq.push(x);});
+    function f(x){return x.toLocaleString("en-GB");}
+    return {q:"How many different "+n+"-digit PINs are there (each digit 0-9)?",a:f(a),w:shuffle(uniq).slice(0,3).map(f),why:"10 choices for each of the "+n+" digits: 10 to the power "+n+" = "+f(a)+"."};}
+  function genLongest(){var c;do{c=shuffle(PWPOOL).slice(0,4);var t=c.map(crackSeconds),best=Math.max.apply(null,t),n=t.filter(function(x){return x===best;}).length;}while(n!==1||best<=0);
+    var bi=t.indexOf(best);
+    return {q:"Using brute force, which password would take longest to crack?",a:c[bi],w:c.filter(function(x,i){return i!==bi;}),why:c[bi]+" would take about "+fmtTime(best)+". Longer passwords with more types of character have far more combinations."};}
+  function makeQuestion(kind){return kind==="pin"?genPin():kind==="long"?genLongest():pick(BANK);}
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" of "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Correct!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Not quite. The answer is: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Cyber safety champion!":qRight>=7?"Brilliant work!":qRight>=4?"Good effort!":"Keep practising!")+" You scored "+qRight+" out of "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN-2).concat([genPin(),genLongest()]);qList=shuffle(qList);qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="p-3w"&&!started.w){started.w=1;drawTw();}
+    if(p==="p-ph"&&!started.p){started.p=1;ph.order=shuffle(MSGS);ph.i=0;showPh();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  drawPw();
+  window.__cs={crackSeconds:crackSeconds,poolSize:poolSize,fmtTime:fmtTime,makeQuestion:makeQuestion,BANK:BANK,MSGS:MSGS,setTab:setTab,attempt:attempt};
+})();
+</script>
+</body>
+</html>
