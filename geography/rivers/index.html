@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Rivers Explorer and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive rivers tool for ages 7-11. Follow a river from source to mouth to learn tributaries, confluences, waterfalls, meanders, ox-bow lakes and floodplains, meet famous rivers of the world and take an auto-marked rivers quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/geography/rivers/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn:focus-visible,.tab:focus-visible,.pt:focus-visible,.choice:focus-visible,.vf:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.explore{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.dia{flex:1 1 380px;min-width:0;background:var(--navy);border-radius:16px;padding:8px}
+.dia svg{width:100%;height:auto;display:block}
+.dia .mk{cursor:pointer}
+.side{flex:1 1 260px;min-width:0}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.pt{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:8px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer;text-align:left}
+.pt b{display:inline-block;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--navy);text-align:center;line-height:22px;margin-right:6px;font-size:13px}
+.pt[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.pt[aria-pressed="true"] b{background:var(--gold)}
+.info{background:var(--navy);border-radius:16px;padding:14px}
+.info h3{font-size:26px;color:var(--gold)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}
+.vf{background:var(--navy);border-radius:14px;padding:12px}
+.vf h3{font-size:20px;margin:0}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px;color:var(--navy)}
+.tag{background:#7FD1FF}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qpic{max-width:320px;margin:6px 0;background:var(--navy);border-radius:14px;padding:6px}
+.qpic svg{width:100%;height:auto;display:block}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.parts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/" aria-current="page">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a> › Rivers</nav>
+  <h1>Rivers Explorer 🏞️</h1>
+  <p class="lead">Where does a river start, and where does it end? Follow a river from its source to its mouth, meet famous rivers from every continent, then test yourself. Ages 7-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Rivers Explorer modes">
+    <button class="tab" role="tab" id="t-explore" aria-controls="explore" aria-selected="true" data-p="explore">A River's Journey</button>
+    <button class="tab" role="tab" id="t-famous" aria-controls="famous" aria-selected="false" tabindex="-1" data-p="famous">Famous Rivers</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Rivers Quiz</button>
+  </div>
+
+  <section class="panel on" id="explore" role="tabpanel" aria-labelledby="t-explore">
+    <h2>From source to mouth</h2>
+    <p>Tap a number on the map, or a name in the list, to find out about each part of a river.</p>
+    <div class="explore">
+      <div class="dia" id="bigDia"></div>
+      <div class="side">
+        <div class="info" aria-live="polite">
+          <h3 id="ptName"></h3>
+          <p id="ptText"></p>
+        </div>
+        <div class="parts" id="parts" role="group" aria-label="Parts of a river"></div>
+      </div>
+    </div>
+    <p class="tip"><b>Rivers always flow downhill.</b> In the <b>upper course</b>, near the source, the river is small and fast and rushes down steep hills, cutting deep V-shaped valleys and making waterfalls. In the <b>middle course</b> the land is less steep, so the river gets wider and starts to bend in meanders. In the <b>lower course</b> the land is flat, so the river is wide and slow, with a big floodplain, until it reaches its mouth.</p>
+  </section>
+
+  <section class="panel" id="famous" role="tabpanel" aria-labelledby="t-famous">
+    <h2>Famous rivers of the world</h2>
+    <p>Pick a continent to see some of its great rivers. Lengths are rounded, because measuring a wiggly river exactly is very hard!</p>
+    <div class="filters" role="group" aria-label="Show rivers by continent">
+      <button class="tab" type="button" data-f="All" aria-pressed="true">All</button>
+      <button class="tab" type="button" data-f="Africa" aria-pressed="false">Africa</button>
+      <button class="tab" type="button" data-f="Asia" aria-pressed="false">Asia</button>
+      <button class="tab" type="button" data-f="Europe" aria-pressed="false">Europe</button>
+      <button class="tab" type="button" data-f="North America" aria-pressed="false">North America</button>
+      <button class="tab" type="button" data-f="South America" aria-pressed="false">South America</button>
+      <button class="tab" type="button" data-f="Oceania" aria-pressed="false">Oceania</button>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+    <p class="tip"><b>Longest river?</b> The Nile and the Amazon are the two longest rivers in the world, both over 6,000 km. Most books say the Nile is a little longer, but some scientists think the Amazon wins. It depends on exactly where you decide each river starts!</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Rivers Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="qpic" id="qPic"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Get the printable geography packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  var PARTS=[
+    {id:"source",n:"Source",x:40,y:58,t:"The place where a river begins. It is usually high up in hills or mountains, where a spring bubbles out of the ground, snow melts or lots of rain falls."},
+    {id:"waterfall",n:"Waterfall",x:118,y:72,t:"Where a river flows over a band of hard rock onto softer rock, the soft rock wears away faster, making a steep drop. Waterfalls are found in the upper course."},
+    {id:"tributary",n:"Tributary",x:200,y:50,t:"A smaller river or stream that flows into a bigger river. Tributaries add more water, so the main river grows as it goes."},
+    {id:"confluence",n:"Confluence",x:160,y:116,t:"The place where two rivers meet and join together, such as where a tributary joins the main river."},
+    {id:"meander",n:"Meander",x:262,y:126,t:"A big bend or loop in a river. The water flows faster on the outside of the bend and wears the bank away, and drops sand and mud on the inside."},
+    {id:"oxbow",n:"Ox-bow lake",x:232,y:226,t:"A curved lake made when a meander gets so loopy that the river cuts straight across its neck, often in a flood. The old loop is left behind as a lake."},
+    {id:"floodplain",n:"Floodplain",x:176,y:196,t:"The wide, flat land on each side of a river in its lower course. When the river floods, water spreads over it and leaves behind rich mud that is good for farming."},
+    {id:"mouth",n:"Mouth",x:356,y:228,t:"The place where a river ends by flowing into the sea, an ocean or a lake. A wide mouth where fresh river water mixes with salty sea water is called an estuary."}
+  ];
+  var RIVERS=[
+    {n:"River Nile",k:"Africa",c:"Egypt, Sudan and more",l:6650,f:"Usually called the longest river in the world. It flows north through the desert into the Mediterranean Sea. Ancient Egypt grew up along its banks."},
+    {n:"River Congo",k:"Africa",c:"DR Congo and more",l:4700,f:"The deepest river in the world: in places it is over 220 metres deep. It crosses the Equator twice."},
+    {n:"Amazon River",k:"South America",c:"Peru, Colombia and Brazil",l:6400,f:"Carries more water than any other river on Earth. It flows through the biggest rainforest in the world into the Atlantic Ocean."},
+    {n:"Yangtze River",k:"Asia",c:"China",l:6300,f:"The longest river in Asia. It flows across China into the East China Sea."},
+    {n:"River Ganges",k:"Asia",c:"India and Bangladesh",l:2525,f:"Starts in an ice cave in the Himalayas and flows into the Bay of Bengal. It is a holy river for Hindus."},
+    {n:"Mississippi River",k:"North America",c:"USA",l:3730,f:"Flows south right through the middle of the USA, from Minnesota to the sea near New Orleans."},
+    {n:"River Volga",k:"Europe",c:"Russia",l:3530,f:"The longest river in Europe. It flows into the Caspian Sea."},
+    {n:"River Danube",k:"Europe",c:"Germany to Romania",l:2850,f:"Flows through 10 countries, more than any other river in the world, including Austria, Hungary, Serbia and Romania. It ends in the Black Sea."},
+    {n:"River Rhine",k:"Europe",c:"Switzerland, Germany and the Netherlands",l:1230,f:"Starts in the Swiss Alps and flows into the North Sea. Huge barges carry goods along it."},
+    {n:"River Thames",k:"Europe",c:"UK (England)",l:346,f:"Flows through London and out into the North Sea. The UK's longest river is the River Severn, just a little longer."},
+    {n:"Murray River",k:"Oceania",c:"Australia",l:2510,f:"The longest river in Australia. It flows into the Southern Ocean in South Australia."}
+  ];
+  var CONTINENTS=["Africa","Asia","Europe","North America","South America","Oceania"];
+  var FACTS=[
+    {q:"What is the place where a river begins called?",a:"The source",o:["The mouth","The delta","The meander"]},
+    {q:"What is the place where a river flows into the sea called?",a:"The mouth",o:["The source","The tributary","The spring"]},
+    {q:"A small river that flows into a bigger river is called a…",a:"Tributary",o:["Meander","Floodplain","Estuary"]},
+    {q:"The place where two rivers join together is called a…",a:"Confluence",o:["Waterfall","Source","Meander"]},
+    {q:"A big bend or loop in a river is called a…",a:"Meander",o:["Tributary","Confluence","Source"]},
+    {q:"What is left behind when a river cuts across the neck of a meander?",a:"An ox-bow lake",o:["A waterfall","A tributary","A volcano"]},
+    {q:"The flat land beside a river that gets covered in water when the river floods is called the…",a:"Floodplain",o:["Source","Waterfall","Valley top"]},
+    {q:"The wide mouth of a river, where fresh water mixes with salty sea water, is called an…",a:"Estuary",o:["Ox-bow lake","Island","Iceberg"]},
+    {q:"Which way do rivers always flow?",a:"Downhill",o:["Uphill","Always north","Always south"]},
+    {q:"In which part of its journey is a river small, fast and full of waterfalls?",a:"The upper course",o:["The lower course","The mouth","The floodplain"]},
+    {q:"Which river carries more water than any other river on Earth?",a:"The Amazon",o:["The Thames","The Rhine","The Volga"]},
+    {q:"What is the longest river in the UK?",a:"The River Severn",o:["The River Thames","The River Nile","The River Danube"]},
+    {q:"Which river flows through London?",a:"The River Thames",o:["The River Seine","The River Danube","The River Severn"]},
+    {q:"Which river flows through more countries than any other?",a:"The Danube",o:["The Thames","The Mississippi","The Murray"]}
+  ];
+  function $(id){return document.getElementById(id);}
+  function partById(id){for(var i=0;i<PARTS.length;i++){if(PARTS[i].id===id){return PARTS[i];}}return null;}
+  function km(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+
+  /* hand-drawn bird's-eye river map. mode "explore": numbered markers, sel = selected id.
+     mode "quiz": no numbers, one gold "?" marker on part sel. */
+  function riverSVG(sel,mode,label){
+    var s='<svg viewBox="0 0 400 300" role="img" aria-label="'+label+'">';
+    s+='<rect x="0" y="0" width="400" height="300" fill="#3E7A4A"/>';
+    /* floodplain */
+    s+='<ellipse cx="268" cy="188" rx="108" ry="64" fill="#7FB86A"'+(sel==="floodplain"?' stroke="#F4B942" stroke-width="4"':'')+'/>';
+    /* mountains */
+    s+='<g><polygon points="0,70 30,18 62,70" fill="#8A8F9E"/><polygon points="22,32 30,18 38,32" fill="#FFFFFF"/>'+
+       '<polygon points="150,48 186,4 222,48" fill="#8A8F9E"/><polygon points="176,16 186,4 196,16" fill="#FFFFFF"/>'+
+       '<polygon points="40,64 70,26 100,64" fill="#9AA0AE"/><polygon points="62,36 70,26 78,36" fill="#FFFFFF"/></g>';
+    /* sea */
+    s+='<path d="M360,300 L360,190 C366,150 372,90 380,0 L400,0 L400,300 Z" fill="#2F7FC1"/>';
+    s+='<text x="384" y="120" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="13" fill="#E6F2FF" transform="rotate(90 384 120)">SEA</text>';
+    /* ox-bow lake */
+    s+='<path d="M208,204 C214,240 252,242 256,206" fill="none" stroke="#5DB4F0" stroke-width="8" stroke-linecap="round"'+(sel==="oxbow"?' style="stroke:#F4B942"':'')+'/>';
+    /* tributary */
+    s+='<path d="M206,46 C198,70 182,96 160,115" fill="none" stroke="'+(sel==="tributary"?'#F4B942':'#5DB4F0')+'" stroke-width="4" stroke-linecap="round"/>';
+    /* upper river */
+    s+='<path d="M50,46 C70,60 86,70 100,84 C120,100 140,108 160,115" fill="none" stroke="#5DB4F0" stroke-width="5" stroke-linecap="round"/>';
+    /* lower river with meander */
+    var lower='M160,115 C185,126 192,158 215,164 C244,172 248,134 274,138 C300,142 298,186 320,196 C334,202 348,206 366,210';
+    s+='<path d="'+lower+'" fill="none" stroke="#5DB4F0" stroke-width="9" stroke-linecap="round"/>';
+    if(sel==="meander"){s+='<path d="M215,164 C244,172 248,134 274,138 C300,142 298,186 320,196" fill="none" stroke="#F4B942" stroke-width="4"/>';}
+    /* waterfall: white foam across the river */
+    s+='<g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><line x1="88" y1="86" x2="100" y2="72"/><line x1="96" y1="92" x2="100" y2="88"/><line x1="102" y1="96" x2="106" y2="92"/></g>';
+    if(sel==="waterfall"){s+='<circle cx="96" cy="82" r="13" fill="none" stroke="#F4B942" stroke-width="3"/>';}
+    if(sel==="source"){s+='<circle cx="50" cy="46" r="9" fill="none" stroke="#F4B942" stroke-width="3"/>';}
+    s+='<circle cx="50" cy="46" r="4" fill="#5DB4F0"/>';
+    if(sel==="confluence"){s+='<circle cx="160" cy="115" r="11" fill="none" stroke="#F4B942" stroke-width="3"/>';}
+    if(sel==="mouth"){s+='<circle cx="364" cy="210" r="12" fill="none" stroke="#F4B942" stroke-width="3"/>';}
+    if(mode==="explore"){
+      for(var i=0;i<PARTS.length;i++){
+        var p=PARTS[i],on=p.id===sel;
+        s+='<g class="mk" data-id="'+p.id+'"><circle cx="'+p.x+'" cy="'+p.y+'" r="12" fill="'+(on?'#F4B942':'#FFFFFF')+'" stroke="#0F1C3F" stroke-width="2"/>'+
+           '<text x="'+p.x+'" y="'+(p.y+5)+'" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="14" fill="#0F1C3F">'+(i+1)+'</text></g>';
+      }
+    } else if(sel){
+      var q=partById(sel);
+      s+='<circle cx="'+q.x+'" cy="'+q.y+'" r="14" fill="#F4B942" stroke="#0F1C3F" stroke-width="2"/>'+
+         '<text x="'+q.x+'" y="'+(q.y+6)+'" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="17" fill="#0F1C3F">?</text>';
+    }
+    return s+'</svg>';
+  }
+
+  /* ---------- explore ---------- */
+  var ptBtns=[];
+  function showPart(id){
+    var p=partById(id);
+    $("bigDia").innerHTML=riverSVG(id,"explore","Map of a river from its source in the mountains to its mouth at the sea. Selected part: "+p.n);
+    $("ptName").textContent=p.n;
+    $("ptText").textContent=p.t;
+    for(var j=0;j<ptBtns.length;j++){ptBtns[j].setAttribute("aria-pressed",PARTS[j].id===id?"true":"false");}
+  }
+  $("bigDia").addEventListener("click",function(e){
+    var t=e.target;
+    while(t&&t!==this){if(t.getAttribute&&t.getAttribute("data-id")){showPart(t.getAttribute("data-id"));return;}t=t.parentNode;}
+  });
+  for(var i=0;i<PARTS.length;i++){
+    (function(i){
+      var b=document.createElement("button");
+      b.className="pt";b.type="button";b.setAttribute("aria-pressed","false");
+      b.innerHTML="<b>"+(i+1)+"</b>"+PARTS[i].n;
+      b.addEventListener("click",function(){showPart(PARTS[i].id);});
+      $("parts").appendChild(b);ptBtns.push(b);
+    })(i);
+  }
+  showPart("source");
+
+  /* ---------- famous ---------- */
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function showRivers(f){
+    var h="";
+    for(var i=0;i<RIVERS.length;i++){
+      var r=RIVERS[i];
+      if(f!=="All"&&r.k!==f){continue;}
+      h+='<div class="vf"><h3>🌊 '+esc(r.n)+'</h3><p class="muted" style="margin:2px 0 6px"><span class="tag">'+esc(r.k)+'</span> '+esc(r.c)+' · about '+km(r.l)+' km</p><p style="margin:0">'+esc(r.f)+'</p></div>';
+    }
+    $("vgrid").innerHTML=h;
+  }
+  var fBtns=document.querySelectorAll(".filters .tab");
+  for(var fi=0;fi<fBtns.length;fi++){
+    fBtns[fi].addEventListener("click",function(){
+      for(var k=0;k<fBtns.length;k++){fBtns[k].setAttribute("aria-pressed",fBtns[k]===this?"true":"false");fBtns[k].setAttribute("aria-selected",fBtns[k]===this?"true":"false");}
+      showRivers(this.getAttribute("data-f"));
+    });
+  }
+  fBtns[0].setAttribute("aria-selected","true");
+  showRivers("All");
+
+  /* ---------- quiz ---------- */
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function othersFrom(list,ans,n){var u=[];for(var i=0;i<list.length;i++){if(list[i]!==ans&&u.indexOf(list[i])<0){u.push(list[i]);}}return shuffle(u).slice(0,n);}
+  /* two rivers whose lengths differ by at least 15%, so the answer is clear (never Nile vs Amazon) */
+  function longerPair(){
+    var a,b,tries=0;
+    do{a=pick(RIVERS);b=pick(RIVERS);tries++;}
+    while((a===b||Math.max(a.l,b.l)<Math.min(a.l,b.l)*1.15)&&tries<200);
+    return [a,b];
+  }
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*6), q;
+    if(type<=1){
+      var p=pick(PARTS),names=[];
+      for(var i=0;i<PARTS.length;i++){names.push(PARTS[i].n);}
+      q={pic:p.id,text:"Which part of the river is marked with the ?",ans:p.n,opts:othersFrom(names,p.n,3),why:"That is the "+p.n.toLowerCase()+". "+p.t};
+    } else if(type===2){
+      var r=pick(RIVERS);
+      q={pic:null,text:"The "+r.n+" is in which continent?",ans:r.k,opts:othersFrom(CONTINENTS,r.k,3),why:"The "+r.n+" is in "+r.k+" ("+r.c+")."};
+    } else if(type===3){
+      var pr=longerPair(),L=pr[0].l>pr[1].l?pr[0]:pr[1];
+      q={pic:null,text:"Which river is longer?",ans:L.n,opts:[pr[0]===L?pr[1].n:pr[0].n],why:"The "+pr[0].n+" is about "+km(pr[0].l)+" km and the "+pr[1].n+" is about "+km(pr[1].l)+" km."};
+    } else {
+      var F=pick(FACTS);
+      q={pic:null,text:F.q,ans:F.a,opts:F.o.slice(0),why:"The answer is: "+F.a+"."};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    $("qPic").innerHTML=cur.pic===null?"":riverSVG(cur.pic,"quiz","River map with one part marked by a question mark");
+    $("qPic").style.display=cur.pic===null?"none":"";
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Perfect flow! ":qRight>=7?"Brilliant river expert! ":qRight>=4?"Good work! ":"Keep exploring! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tabs .tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__rivers={PARTS:PARTS,RIVERS:RIVERS,FACTS:FACTS,CONTINENTS:CONTINENTS,makeQuestion:makeQuestion};
+})();
+</script>
+</body>
+</html>
