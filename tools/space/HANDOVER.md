@@ -12,18 +12,18 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - the Sun (`space/assets/bodies/sun.js`)
 - Mars (`space/assets/bodies/mars.js`)
 - Phobos (`space/assets/bodies/phobos.js`)
+- Deimos (`space/assets/bodies/deimos.js`)
 
 ## Next, in order
 
-1. Deimos (the other moon of Mars)
-2. Ceres and the asteroid belt
-3. Jupiter, then Io, Europa, Ganymede, Callisto
-4. Saturn, then Titan and Enceladus
-5. Uranus
-6. Neptune, then Triton
-7. Pluto, then Charon
-8. Kuiper belt, heliopause, Oort Cloud
-9. Interstellar space and the galaxy: plan this stage when 8 is done
+1. Ceres and the asteroid belt
+2. Jupiter, then Io, Europa, Ganymede, Callisto
+3. Saturn, then Titan and Enceladus
+4. Uranus
+5. Neptune, then Triton
+6. Pluto, then Charon
+7. Kuiper belt, heliopause, Oort Cloud
+8. Interstellar space and the galaxy: plan this stage when 7 is done
 
 Which smaller moons count as significant is decided when the route reaches their planet.
 A body too big for one run (the Sun, Jupiter) is built across days on a branch and only joins the page when complete.
@@ -64,8 +64,9 @@ Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box u
 - Mercury: Lugus Planitia and Mearcair Planitia are left off the map because their IAU sizes could not be read reliably; add them when confirmed. There is no landing site, so the dive comes down at MESSENGER's 2015 impact point. NASA's mission pages read so far give no MESSENGER orbit dates or BepiColombo arrival date, so the fact file leaves them out.
 - Mars: the air figures come from NASA Glenn's two-zone model (split at 7 km), which states no upper limit, so temperature and pressure at the 100 km top of the dive are `null`, as is a single wind figure (Viking winds are in the layer note). The model's ground pressure (6.99 mb) is a little above the fact sheet's average (6.36 mb). The average temperature is -65 °C to match Planet Explorer and NASA Space Place; the Mars fact sheet's own page says about -59 °C. The IAU gazetteer site could not be read from the scheduled run, so map coordinates were read from Wikipedia's lists of IAU values; its list of terrae prints west longitudes with an E, and they are converted as west. Vastitas Borealis is left off the map because no size could be read. NASA's press kit gives Perseverance's landing site only as about 18 N, 77 degrees longitude, so the dive aims at the centre of Jezero Crater.
 - Phobos: it is really a lumpy potato shape (NASA: 27 by 22 by 18 km), but the drawing code can only draw a round globe, so it is drawn round with the middle figure, 22 km, as its width. NASA gives its gravity only as about one thousandth of Earth's, so the gravity value is `null`. Nothing has landed there, so the dive comes down at Stickney crater. The IAU gazetteer site could not be read from the scheduled run, so the 20 named features were read from Fourmilab's copy of the IAU list (dated 2018). The NASA pages read do not mention the planned MMX mission, so the fact file leaves it out.
+- Deimos: it is really a lumpy shape (NASA: 15 by 12 by 11 km), drawn round with the middle figure, 12 km, as its width. NASA gives no gravity or temperature figure for it, so both are `null`. The IAU gazetteer names only two features, the craters Swift and Voltaire (read from the gazetteer's own feature pages this time), so the rest of the globe is random fine texture. Nothing has landed there, so the dive comes down at Voltaire. NASA says the largest crater is about 2.3 km wide; the IAU size for Voltaire, 1.9 km, is what is drawn.
 - The speed slider's spacecraft and their sources are in `SPEEDS` at the top of `space-engine.js`.
 - The Sun: `space-draw.js` now skips the night-side shading on the globe when `type` is `star` (tested in `sun.test.js`). The dive into a star also gets brighter as you fall, not darker like other worlds with no solid surface (James agreed this on 1 December 2026). Sunspots are not drawn, because they come and go and have no fixed map; the globe has only random fine texture. NASA gives no pressure for the top of the chromosphere and no wind figure, so those are `null`. The fact sheet's thicknesses (photosphere about 500 km, chromosphere about 2,500 km) set the layers; `science.nasa.gov` says the photosphere is about 400 km thick.
-- Before stage 8: the asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. Plan that with James first.
+- Before stage 7: the asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. Plan that with James first.
 - `validate` does not yet check that `look.features[].amount` is between 0 and 1 or that colours are hex. Keep amounts between 0 and 1 and colours as `#rrggbb`.
 - In reduced-motion mode the dive steps from layer floor to layer floor, so it never shows a reading part-way through a layer.
