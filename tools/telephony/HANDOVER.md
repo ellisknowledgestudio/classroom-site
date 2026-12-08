@@ -8,21 +8,21 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 
 | # | Tool | Folder | Notes |
 |---|------|--------|-------|
+| 1 | Bell to Smartphone | `telephony/bell-to-smartphone/` | era-filtered timeline (20 milestones), who-did-what match, ordering game |
+| 2 | How a Telephone Works | `telephony/how-a-telephone-works/` | signal path, hook switch + ringing simulator, UK call progress tones |
+| 3 | The Exchange | `telephony/the-exchange/` | cord switchboard game, Strowger selector sim, E1 time slots, Erlang B lines |
+| 4 | Signalling: Pulse, DTMF and SS7 | `telephony/signalling/` | rotary dial + loop current, DTMF keypad/grid + mystery tone, SS7 ladder |
 | 5 | Digitising Voice | `telephony/digitising-voice/` | sampling, aliasing, quantising, A-law, voice lab, bit rate practice |
 | 6 | Mobile Networks | `telephony/mobile-networks/` | cells + handover sim, frequency reuse, 1G to 5G |
 | 7 | VoIP & SIP | `telephony/voip-sip/` | circuits vs packets, network lab, SIP ladder, bandwidth |
 | 9 | Call Centres | `telephony/call-centres/` | IVR builder, live queue, Erlang C |
 | 10 | Trader Voice Systems | `telephony/trader-voice/` | dealer board sim, line types, recording rules |
 
-## Next, in order (each is a "Coming soon" card on the hub)
+## Next (a "Coming soon" card on the hub)
 
-1. **Bell to Smartphone** → `telephony/bell-to-smartphone/`
-2. **How a Telephone Works** → `telephony/how-a-telephone-works/`
-3. **The Exchange** → `telephony/the-exchange/`
-4. **Signalling: Pulse, DTMF and SS7** → `telephony/signalling/`
 8. **Call Recording & Compliance** → `telephony/call-recording/`
 
-Specs for each are at the bottom of this file. Use exactly these folder names: the hub comments and the JSON-LD already refer to them.
+Its spec is at the bottom of this file. Use exactly this folder name: the hub comment and the JSON-LD already refer to it.
 
 ## Shared files (`telephony/assets/`)
 
@@ -101,6 +101,11 @@ VoiceEngine.mos({ delayMs: 120, lossPct: 1 })    // { r, mos, verdict }
 // traffic
 VoiceEngine.agentsFor({ callsPerHour: 120, aht: 240, targetSL: 0.8, targetSec: 20, shrinkage: 0.3 })
 VoiceEngine.erlangB(10, 12)                      // blocking probability with 12 lines (use for trunks)
+VoiceEngine.linesFor(10, 0.01)                   // 18: fewest lines for 1% blocking
+
+// dialling
+VoiceEngine.pulseCount('0')                      // 10
+VoiceEngine.pulseTrain('999')                    // { segments: [[t0, t1, 'break'|'make']], pulses: 27, seconds: 4.3 }
 
 // page
 TP.play(samples, rate)        TP.playTone([400, 450], 0.4)        TP.playKey('5')
@@ -137,10 +142,13 @@ Each live tool defines a `?demo` click-through of roughly 55 seconds at the bott
 - **VoIP & SIP**: says the UK PSTN switch-off is set for 31 January 2027. Update the wording after that date.
 - **Mobile Networks**: says all UK operators have switched 3G off and that 2G goes by 2033 at the latest (Ofcom, checked 4 December 2026).
 - **VoIP & SIP**: the MOS figure is a cut-down E-model (delay and loss only). The page calls it an estimate.
+- **Bell to Smartphone**: every date on the timeline (checked 8 December 2026 against BT Archives, the IET, Grace's Guide, EE and other sources; see the pull request for the list). Update the 2027 PSTN entry after the switch-off.
+- **How a Telephone Works**: typical UK line values (about 50 V idle, 25–40 mA loop current, about 75 V AC 25 Hz ringing). These are rounded, typical figures; BT SIN 351 has the exact limits.
+- **Signalling**: UK pulse timing (10 pulses a second, 2:1 break to make) and the 2280 Hz example for UK in-band trunk signalling.
 
 ## Specs for the remaining tools
 
-All five can be built from the shared files with no engine changes, except where noted.
+Tools 1 to 4 are built (8 December 2026). Their specs are kept below for reference.
 
 ### 1. Bell to Smartphone (`bell-to-smartphone`)
 Tabs: Timeline · Who did what · Then and now · Quiz.

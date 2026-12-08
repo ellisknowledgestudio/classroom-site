@@ -190,3 +190,24 @@ test('synthVoice and wavEncode', () => {
   assert.equal(wav.byteLength, 50); assert.equal(wav.getUint32(24, true), 8000);
   assert.equal(wav.getInt16(46, true), 32767); assert.equal(wav.getInt16(48, true), -32768);
 });
+
+test('pulse dialling: counts and UK timing', () => {
+  assert.equal(VE.pulseCount('1'), 1); assert.equal(VE.pulseCount('9'), 9); assert.equal(VE.pulseCount('0'), 10); assert.equal(VE.pulseCount('*'), 0);
+  const one = VE.pulseTrain('5');
+  assert.equal(one.pulses, 5); near(one.seconds, 0.5, 1e-9);
+  near(one.segments[0][1] - one.segments[0][0], 0.2 / 3, 1e-9, 'break is two-thirds of 100 ms');
+  assert.equal(one.segments[0][2], 'break'); assert.equal(one.segments[1][2], 'make');
+  const n = VE.pulseTrain('999');
+  assert.equal(n.pulses, 27); near(n.seconds, 2.7 + 2 * 0.8, 1e-9, '27 pulses plus two pauses');
+  const z = VE.pulseTrain('0', { idp: 0.5 });
+  assert.equal(z.pulses, 10); near(z.seconds, 1, 1e-9);
+});
+
+test('linesFor is the inverse of Erlang B', () => {
+  for (const [A, target] of [[10, 0.01], [2, 0.02], [25, 0.005], [0.5, 0.01]]) {
+    const n = VE.linesFor(A, target);
+    assert.ok(VE.erlangB(A, n) <= target, 'meets target');
+    assert.ok(n === 0 || VE.erlangB(A, n - 1) > target, 'is the fewest');
+  }
+  assert.equal(VE.linesFor(10, 0.01), 18);
+});
