@@ -17,17 +17,41 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 
 ## Next, in order
 
-1. The asteroid belt (a region, not a body: plan with James first, see known gaps)
-2. Jupiter, then Io, Europa, Ganymede, Callisto
-3. Saturn, then Titan and Enceladus
-4. Uranus
-5. Neptune, then Triton
-6. Pluto, then Charon
-7. Kuiper belt, heliopause, Oort Cloud
-8. Interstellar space and the galaxy: plan this stage when 7 is done
+1. Real cloud belts in the drawing code (see "Agreed designs" below), then Jupiter, then Io, Europa, Ganymede, Callisto
+2. Saturn, then Titan and Enceladus (stop first: Saturn's rings need real radii, to be agreed with James)
+3. Uranus
+4. Neptune, then Triton
+5. Pluto, then Charon
+6. Kuiper belt, heliopause, Oort Cloud (regions: need the region type below)
+7. Interstellar space and the galaxy: plan this stage when 6 is done
+
+The asteroid belt is not in this list: it waits for the region type (see "Agreed designs") and is slotted in between Mars and Jupiter when that is built. The nightly run skips it and does not stop for it.
 
 Which smaller moons count as significant is decided when the route reaches their planet.
 A body too big for one run (the Sun, Jupiter) is built across days on a branch and only joins the page when complete.
+
+## Agreed designs (James, 8 December 2026)
+
+### Cloud belts for worlds with no solid surface (build before Jupiter)
+
+- A `bands` feature may carry real, named belts, as craters carry real `spots`:
+  `{ kind: 'bands', colour: '#C9A27A', amount: 0.5, belts: [ { name: 'North Equatorial Belt', latTop: 18, latBottom: 7, colour: '#9C6B4A' } ] }`
+  Latitudes are degrees, north positive, `latTop` greater than `latBottom`. `colour` on a belt is optional and falls back to the feature's colour.
+- In orbit each belt is drawn as a stripe at its true latitude, curved to the globe, in place of the random stripes. A `bands` feature without `belts` keeps today's random stripes.
+- In the dive, the view falls through the belt at `descent.lookAt`, and the dials name that belt. The dive ends at a stated depth, not a surface, with an honest `descent.endLabel` (for example the depth a real probe reached).
+- Storms such as the Great Red Spot stay as `spots`, drawn on top of the belts.
+- `validate` checks belts (name, numbers in range, top above bottom). Add a test, mirroring the real-map test: every planet with `solidSurface: false` must have named belts, and each belt's latitudes must come from a page in `sources`. The Sun (a star) is exempt.
+- Belt latitudes come from NASA where NASA gives figures. Where it gives none, a second published source may be used (James agreed), listed in `sources` and named in a comment, as with the Ceres crater centres.
+- Rings are unchanged for now and are revisited at Saturn.
+- This is one pull request (drawing code, engine validation, schema comment, tests, this file) with no new body. Jupiter follows in the next run.
+
+### Regions: the asteroid belt, Kuiper belt, heliopause, Oort Cloud (not built yet)
+
+- A new kind of stop, `type: 'region'`, with its own short schema: name, inner and outer edge in km from the Sun, fact file, sources and a simple look.
+- The view is a fly-through scene, not an orbit view: sparse drifting rocks against the stars with the Sun small in the distance. Keep it sparse: the real belt is mostly empty space.
+- Dials: where you are, how wide the region is, distance from the Sun. No dive.
+- The asteroid belt sits on the route between Mars and Jupiter. Ceres stays its own stop on the main route, as it is now.
+- This touches the engine, the drawing code and the page, so it is built in a chat session with James, not by the nightly run.
 
 ## How to add a body
 
@@ -56,7 +80,7 @@ Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box u
 - **Every body with a solid surface is drawn from its real map.** This is enforced by a test. Give its features real `shapes` (outlines as longitude, latitude pairs) or real `spots` (`{name, lon, lat, diameterKm}` for seas, craters, volcanoes, basins), taken from the IAU Gazetteer of Planetary Nomenclature (planetarynames.wr.usgs.gov) or NASA. Earth uses `shapes` from Natural Earth via `tools/space/make-earth-land.py`; the Moon uses `spots` for its seas and 21 named craters. A feature with neither is scattered at random and should only be used as fine texture (small unnamed craters).
 - Every solid body also needs `descent.lookAt` (longitude, latitude): a real, named place the dive comes down over, preferably a landing site. The dive draws the same map on the ground. Name the place in `descent.endLabel`.
 - A long, thin spot can take `heightKm` (north-south size) as well as `diameterKm` (east-west). If a second dimension is your own estimate, say so in a comment, as `moon.js` does.
-- Worlds with no solid surface (gas giants, the Sun) have no map test, but use `spots` for real storms such as Jupiter's Great Red Spot. Real cloud belts at true latitudes are not supported yet: add that to the drawing code, with James's agreement, before Jupiter.
+- Worlds with no solid surface (gas giants, the Sun) have no map test, but use `spots` for real storms such as Jupiter's Great Red Spot. Real cloud belts at true latitudes are agreed but not built yet: see "Agreed designs".
 
 ## Known gaps to improve when a NASA figure is found
 
@@ -69,6 +93,6 @@ Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box u
 - Ceres: NASA's fact pages give no surface temperature and give gravity only as 0.028 times Earth's, so both values are `null`. The diameter is the Dawn press kit's average, about 950 km (the fact sheet gives 965 x 961 x 891 km; `science.nasa.gov` gives a 476 km radius). The IAU gazetteer's full list for Ceres could not be read from the scheduled run (only single feature pages), so the map has 16 named features: sizes from NASA/JPL Dawn image pages or IAU feature pages, and the centres of Kerwan, Yalode, Urvara and Dantu from a table in Astronomy & Astrophysics 642, A74. Add more craters (Ezinu, Ernutet, Hanami Planum and others) when the gazetteer list can be read. Nothing has landed there, so the dive comes down at Cerealia Facula in Occator Crater. The NASA pages read give no end date for Dawn, so the fact file leaves it out.
 - The speed slider's spacecraft and their sources are in `SPEEDS` at the top of `space-engine.js`.
 - The Sun: `space-draw.js` now skips the night-side shading on the globe when `type` is `star` (tested in `sun.test.js`). The dive into a star also gets brighter as you fall, not darker like other worlds with no solid surface (James agreed this on 1 December 2026). Sunspots are not drawn, because they come and go and have no fixed map; the globe has only random fine texture. NASA gives no pressure for the top of the chromosphere and no wind figure, so those are `null`. The fact sheet's thicknesses (photosphere about 500 km, chromosphere about 2,500 km) set the layers; `science.nasa.gov` says the photosphere is about 400 km thick.
-- Before stage 7: the asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. Plan that with James first.
+- The asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. The design is agreed (see "Agreed designs") but not built.
 - `validate` does not yet check that `look.features[].amount` is between 0 and 1 or that colours are hex. Keep amounts between 0 and 1 and colours as `#rrggbb`.
 - In reduced-motion mode the dive steps from layer floor to layer floor, so it never shows a reading part-way through a layer.
