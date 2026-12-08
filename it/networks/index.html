@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Computer Networks Tool: LAN, WAN, Routers, IP Addresses and Client-Server | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive computer networks tool for ages 11-14 (KS3 Computing). Explore a school LAN and the internet WAN, learn what routers, switches and access points do, test IP addresses, cut links to watch packets reroute, sort client-server and peer-to-peer and take an auto-marked quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/networks/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--navy);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+/* network tool */
+.svgw{background:#0B1530;border-radius:14px;padding:8px;margin:12px 0}
+.svgw svg{display:block;width:100%;height:auto}
+.dev{cursor:pointer}
+.dev rect,.dev circle{fill:#24387A;stroke:#5A6FB0;stroke-width:2}
+.dev text{fill:#F5F7FF;font:800 13px "Nunito Sans",sans-serif;text-anchor:middle;pointer-events:none}
+.dev .ic{font-size:22px}
+.dev.on rect,.dev.on circle{fill:#8a6a1c;stroke:#F4B942;stroke-width:3}
+.dev:focus{outline:none}.dev:focus-visible rect,.dev:focus-visible circle{stroke:#fff;stroke-width:3}
+.wire{stroke:#5A6FB0;stroke-width:3}
+.wifi{stroke:#5AA9FF;stroke-width:2;stroke-dasharray:5 5}
+.zone{fill:none;stroke-width:2;stroke-dasharray:8 6}
+.zone.lan{stroke:#4CC38A}.zone.wan{stroke:#FF8FB1}
+.zlab{font:800 14px "Baloo 2",sans-serif}
+.devinfo{background:var(--navy);border-radius:12px;padding:12px 14px;min-height:92px}
+.devinfo h3{color:var(--gold);margin:0 0 4px}
+.ipin{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:9px 12px;font:800 20px Consolas,"Courier New",monospace;width:100%;max-width:320px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.part{border-radius:10px;padding:6px 12px;font:800 18px Consolas,"Courier New",monospace;background:#1d4a3a;border:2px solid var(--good)}
+.part.bad{background:#4a1d27;border-color:var(--bad)}
+.verdict{font:800 20px "Baloo 2",sans-serif}
+.verdict.ok{color:var(--good)}.verdict.no{color:var(--bad)}
+.link{cursor:pointer}
+.link line.vis{stroke:#5A6FB0;stroke-width:5;stroke-linecap:round}
+.link line.hit{stroke:transparent;stroke-width:22}
+.link.cut line.vis{stroke:#FF6B6B;stroke-dasharray:6 7}
+.link.path line.vis{stroke:#F4B942;stroke-width:7}
+.link:focus{outline:none}.link:focus-visible line.vis{stroke:#fff}
+.rt circle{fill:#24387A;stroke:#5A6FB0;stroke-width:2}
+.rt.path circle{stroke:#F4B942;stroke-width:3}
+.rt text{fill:#F5F7FF;font:800 13px "Nunito Sans",sans-serif;text-anchor:middle;pointer-events:none}
+.pkt{fill:#F4B942}
+.sortq{background:var(--navy);border-radius:14px;padding:14px;font:800 19px "Baloo 2",sans-serif;min-height:70px}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.bin{background:#0B1530;border:2px dashed #3B4F8F;border-radius:14px;padding:10px;min-height:90px}
+.bin h3{font-size:17px;margin:0 0 6px;color:var(--gold)}
+.bin ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+@media (max-width:520px){.bins{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/" aria-current="page">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a> › Computer Networks</nav>
+  <h1>Computer Networks 🌐</h1>
+  <p class="lead">A <b>network</b> is two or more computers connected so they can share data and resources. Explore a school <b>LAN</b> and the <b>WAN</b> beyond it, find out what <b>routers</b>, <b>switches</b> and <b>access points</b> do, test <b>IP addresses</b>, cut links to watch packets find a new route, and sort <b>client-server</b> from <b>peer-to-peer</b>. <span style="white-space:nowrap">Ages 11-14.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Computer networks modes">
+    <button class="tab" role="tab" id="t-map" aria-controls="p-map" aria-selected="true" data-p="p-map">Network Map</button>
+    <button class="tab" role="tab" id="t-ip" aria-controls="p-ip" aria-selected="false" tabindex="-1" data-p="p-ip">IP Addresses</button>
+    <button class="tab" role="tab" id="t-rt" aria-controls="p-rt" aria-selected="false" tabindex="-1" data-p="p-rt">Routing</button>
+    <button class="tab" role="tab" id="t-cs" aria-controls="p-cs" aria-selected="false" tabindex="-1" data-p="p-cs">Client-Server or P2P?</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-map" role="tabpanel" aria-labelledby="t-map">
+    <h2>Inside a school network</h2>
+    <p class="muted">Tap any device to find out what it does. The green box is the school's <b>LAN</b>; the pink box is the <b>WAN</b>.</p>
+    <div class="svgw"><svg id="mapSvg" viewBox="0 0 640 330" role="group" aria-label="Diagram of a school LAN connected to the internet"></svg></div>
+    <div class="devinfo" id="devInfo" aria-live="polite"></div>
+    <div class="row">
+      <div class="tip" style="flex:1;min-width:240px"><b>LAN (Local Area Network):</b> covers a small area such as a home, school or office. The owner usually owns all the hardware.</div>
+      <div class="tip" style="flex:1;min-width:240px"><b>WAN (Wide Area Network):</b> covers a large area such as a country or the world, often using cables and links rented from telecoms companies. The <b>internet</b> is the biggest WAN.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-ip" role="tabpanel" aria-labelledby="t-ip">
+    <h2>IP address checker</h2>
+    <p class="muted">Every device on a network needs an <b>IP address</b> so data can be sent to it. An IPv4 address is <b>4 numbers</b> from <b>0 to 255</b>, separated by dots.</p>
+    <label for="ipIn" class="muted">Type an address:</label>
+    <div class="row"><input id="ipIn" class="ipin" value="192.168.1.25" autocomplete="off" spellcheck="false"><button class="btn sm ghost" id="ipRand">Random example</button></div>
+    <div class="parts" id="ipParts"></div>
+    <p class="verdict" id="ipVerdict" aria-live="polite"></p>
+    <p class="muted" id="ipWhy"></p>
+    <h3 style="margin-top:18px">Valid or not? <span class="score" id="vScore"></span></h3>
+    <p class="q" id="vAddr" style="font-family:Consolas,'Courier New',monospace"></p>
+    <div class="row"><button class="btn" id="vYes">✓ Valid</button><button class="btn" id="vNo">✗ Not valid</button><button class="btn ghost sm" id="vNext">Next →</button></div>
+    <div class="fb" id="vFb" aria-live="polite"></div>
+    <p class="tip"><b>IP vs MAC:</b> an <b>IP address</b> can change when a device joins a different network, like a postal address. A <b>MAC address</b> is fixed into the network card when it is made, like a serial number. IPv4 gives about 4.3 billion addresses, which is not enough, so the newer <b>IPv6</b> uses much longer addresses.</p>
+  </section>
+
+  <section class="panel" id="p-rt" role="tabpanel" aria-labelledby="t-rt">
+    <h2>Routing: packets find a way</h2>
+    <p class="muted">Data is split into <b>packets</b>. Routers pass each packet towards its destination. Tap a link to <b>cut</b> it (or mend it) and see the new shortest route. <span class="score" id="rtHops"></span></p>
+    <div class="svgw"><svg id="rtSvg" viewBox="0 0 640 300" role="group" aria-label="Routers between your computer and a web server"></svg></div>
+    <p class="tip" id="rtMsg" aria-live="polite"></p>
+    <div class="row"><button class="btn" id="rtSend">Send a packet ▶</button><button class="btn ghost sm" id="rtReset">Mend all links</button></div>
+    <p class="tip"><b>Why so many links?</b> In a <b>mesh</b> network there are several routes, so if one link or router fails, packets can still get through another way. But if the only link to a device breaks (try cutting the link next to Your PC), nothing can reach it.</p>
+  </section>
+
+  <section class="panel" id="p-cs" role="tabpanel" aria-labelledby="t-cs">
+    <h2>Client-server or peer-to-peer?</h2>
+    <p class="muted">In a <b>client-server</b> network, clients ask a central <b>server</b> for files and services. In a <b>peer-to-peer</b> (P2P) network, every computer is equal and they share directly. Which one does each card describe? <span class="score" id="sScore"></span></p>
+    <div class="sortq" id="sCard" aria-live="polite"></div>
+    <div class="row"><button class="btn" id="sCS">Client-server</button><button class="btn" id="sP2P">Peer-to-peer</button></div>
+    <div class="fb" id="sFb" aria-live="polite"></div>
+    <div class="bins"><div class="bin"><h3>Client-server</h3><ul id="binCS"></ul></div><div class="bin"><h3>Peer-to-peer</h3><ul id="binP2P"></ul></div></div>
+    <div class="row"><button class="btn ghost sm" id="sAgain">Start again</button></div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Computer Networks Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Next question →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Play again</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Want to know more?</b> Follow a message across the internet with <a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/">How the Internet Works</a>, see why IP addresses are really binary with <a href="https://classroom.ellisknowledgestudio.com/it/binary/">Binary Numbers</a>, and keep your accounts safe with <a href="https://classroom.ellisknowledgestudio.com/it/cyber-safety-passwords/">Cyber Safety and Passwords</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+  function onActivate(node,fn){node.addEventListener("click",fn);node.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();}});}
+
+  /* ---------- NETWORK MAP ---------- */
+  var DEV={
+    pc1:{x:60,y:70,ic:"🖥️",n:"Desktop PC",t:"A <b>client</b> computer. It connects to the switch with an <b>Ethernet cable</b>. Inside is a <b>network interface card (NIC)</b>, which has its own unique <b>MAC address</b>."},
+    pc2:{x:60,y:160,ic:"🖥️",n:"Desktop PC",t:"Another client on the LAN. Wired connections are usually <b>faster and more reliable</b> than Wi-Fi, and harder to snoop on."},
+    prn:{x:60,y:250,ic:"🖨️",n:"Network printer",t:"A shared <b>resource</b>. Because it is on the network, everyone in the school can print to it, so the school does not need a printer for every computer."},
+    sw:{x:210,y:160,ic:"🔀",n:"Switch",t:"The <b>switch</b> connects devices <b>inside the LAN</b> with cables. It reads the <b>MAC address</b> on each frame of data and sends it <b>only to the device it is meant for</b>."},
+    srv:{x:210,y:270,ic:"🗄️",n:"Server",t:"A <b>server</b> provides services to clients: storing students' files, running logins, backing up. In a <b>client-server</b> network it is the central computer that clients make requests to."},
+    wap:{x:210,y:55,ic:"📶",n:"Wireless access point (WAP)",t:"The <b>WAP</b> lets devices join the LAN <b>without cables</b>, using <b>Wi-Fi</b> radio waves. It is plugged into the switch."},
+    lap:{x:350,y:30,ic:"💻",n:"Laptop",t:"Connects by <b>Wi-Fi</b> through the access point. Wireless is convenient because you can move around, but the signal is weaker through walls and can suffer interference."},
+    tab:{x:350,y:100,ic:"📱",n:"Tablet",t:"Another wireless device. Wi-Fi traffic should be <b>encrypted</b> (for example with WPA2 or WPA3) so people nearby cannot read it."},
+    rtr:{x:390,y:200,ic:"📡",n:"Router",t:"The <b>router</b> connects <b>different networks</b> together, here the school LAN to the internet. It reads the <b>IP address</b> on each packet and forwards it towards the right network."},
+    net:{x:560,y:120,ic:"☁️",n:"The internet",t:"The internet is a <b>WAN</b>: a worldwide network of networks, joined by routers and long-distance links such as <b>fibre-optic</b> cables, which carry data as pulses of light."},
+    web:{x:560,y:260,ic:"🌍",n:"Web server",t:"A <b>web server</b> somewhere else in the world stores websites. Your browser (the client) sends it a request and it sends back the web page in packets."}};
+  var WIRES=[["pc1","sw"],["pc2","sw"],["prn","sw"],["srv","sw"],["wap","sw"],["sw","rtr"],["rtr","net"],["net","web"]];
+  var WIFI=[["lap","wap"],["tab","wap"]];
+  var curDev=null;
+  function drawMap(){var s=$("mapSvg");
+    el("rect",{x:12,y:8,width:446,height:314,rx:16,"class":"zone lan"},s);
+    var t=el("text",{x:24,y:316,"class":"zlab",fill:"#4CC38A"},s);t.textContent="LAN (school)";
+    el("rect",{x:490,y:60,width:140,height:262,rx:16,"class":"zone wan"},s);
+    t=el("text",{x:500,y:316,"class":"zlab",fill:"#FF8FB1"},s);t.textContent="WAN";
+    WIRES.forEach(function(w){el("line",{x1:DEV[w[0]].x,y1:DEV[w[0]].y,x2:DEV[w[1]].x,y2:DEV[w[1]].y,"class":"wire"},s);});
+    WIFI.forEach(function(w){el("line",{x1:DEV[w[0]].x,y1:DEV[w[0]].y,x2:DEV[w[1]].x,y2:DEV[w[1]].y,"class":"wifi"},s);});
+    for(var k in DEV)(function(k){var d=DEV[k],g=el("g",{"class":"dev",tabindex:"0",role:"button","aria-label":d.n,id:"dev-"+k},s);
+      if(k==="net")el("circle",{cx:d.x,cy:d.y,r:38},g);else el("rect",{x:d.x-40,y:d.y-26,width:80,height:52,rx:12},g);
+      var i=el("text",{x:d.x,y:d.y+2,"class":"ic"},g);i.textContent=d.ic;
+      var l=el("text",{x:d.x,y:d.y+20},g);l.textContent=d.n.split(" (")[0].replace("Wireless access point","WAP").replace("Network printer","Printer").replace("Desktop PC","PC");
+      onActivate(g,function(){showDev(k);});})(k);
+    showDev("rtr");}
+  function showDev(k){if(curDev)$("dev-"+curDev).setAttribute("class","dev");curDev=k;$("dev-"+k).setAttribute("class","dev on");
+    $("devInfo").innerHTML="<h3>"+DEV[k].ic+" "+DEV[k].n+"</h3>"+DEV[k].t;}
+
+  /* ---------- IP ADDRESSES ---------- */
+  function checkIP(s){
+    s=String(s).replace(/^\s+|\s+$/g,"");
+    var parts=s.split("."),bad=[],reason="";
+    if(s===""){return {ok:false,parts:[],bad:[],reason:"Type an address first."};}
+    for(var i=0;i<parts.length;i++){var p=parts[i];
+      if(p===""){bad.push(i);if(!reason)reason="There is an empty part (two dots together, or a dot at the start or end).";}
+      else if(!/^[0-9]+$/.test(p)){bad.push(i);if(!reason)reason="'"+p+"' is not a whole number from 0 to 255. Only digits are allowed.";}
+      else if(p.length>1&&p.charAt(0)==="0"){bad.push(i);if(!reason)reason="'"+p+"' starts with 0. Numbers are written without leading zeros.";}
+      else if(+p>255){bad.push(i);if(!reason)reason=p+" is too big. Each number must be 0 to 255, because it is stored in 8 bits (one byte).";}}
+    if(!reason&&parts.length!==4)reason="It has "+parts.length+" number"+(parts.length===1?"":"s")+". An IPv4 address must have exactly 4.";
+    return {ok:!reason,parts:parts,bad:bad,reason:reason||"4 numbers, each from 0 to 255. That is 4 bytes = 32 bits."};}
+  function ipOctet(){return rnd(1,254);}
+  function makeIP(kind){var a=[ipOctet(),ipOctet(),ipOctet(),ipOctet()],i=rnd(0,3);
+    if(kind==="valid"){if(Math.random()<0.5){a[0]=pick([10,172,192]);if(a[0]===192)a[1]=168;}return a.join(".");}
+    if(kind==="big"){a[i]=rnd(256,999);return a.join(".");}
+    if(kind==="three"){return a.slice(0,3).join(".");}
+    if(kind==="five"){return a.join(".")+"."+ipOctet();}
+    if(kind==="letter"){a[i]=pick(["a","x7","1b","O"]);return a.join(".");}
+    if(kind==="empty"){var s=a.join(".");var cut=s.indexOf(".",rnd(0,s.length-1));if(cut<0)cut=s.indexOf(".");return s.slice(0,cut)+"."+s.slice(cut);}
+    return a.join(".");}
+  var KINDS=["valid","valid","valid","big","big","three","five","letter","empty"];
+  function drawIP(){var r=checkIP($("ipIn").value),h="";
+    r.parts.forEach(function(p,i){h+='<span class="part'+(r.bad.indexOf(i)>=0?" bad":"")+'">'+(p===""?"&nbsp;?&nbsp;":String(p).replace(/&/g,"&amp;").replace(/</g,"&lt;"))+'</span>';});
+    $("ipParts").innerHTML=h;$("ipVerdict").textContent=r.ok?"✓ Valid IPv4 address":"✗ Not a valid IPv4 address";$("ipVerdict").className="verdict "+(r.ok?"ok":"no");$("ipWhy").textContent=r.reason;}
+  var V={addr:"",right:0,done:0,answered:false};
+  function newV(){V.addr=makeIP(pick(KINDS));V.answered=false;$("vAddr").textContent=V.addr;$("vFb").textContent="";$("vFb").className="fb";}
+  function answerV(sayValid){if(V.answered)return;V.answered=true;var r=checkIP(V.addr);V.done++;
+    if(sayValid===r.ok){V.right++;$("vFb").textContent="✓ Correct! "+r.reason;$("vFb").className="fb ok";}else{$("vFb").textContent="✗ Not quite. "+r.reason;$("vFb").className="fb no";}
+    $("vScore").textContent="Score: "+V.right+" / "+V.done;}
+  $("ipIn").addEventListener("input",drawIP);
+  $("ipRand").addEventListener("click",function(){$("ipIn").value=makeIP(pick(KINDS));drawIP();});
+  $("vYes").addEventListener("click",function(){answerV(true);});
+  $("vNo").addEventListener("click",function(){answerV(false);});
+  $("vNext").addEventListener("click",newV);
+
+  /* ---------- ROUTING ---------- */
+  var NODES={PC:{x:50,y:150,n:"Your PC"},R1:{x:160,y:150,n:"R1"},R2:{x:280,y:60,n:"R2"},R3:{x:280,y:240,n:"R3"},R4:{x:420,y:60,n:"R4"},R5:{x:420,y:240,n:"R5"},WS:{x:580,y:150,n:"Web server"}};
+  var LINKS=[["PC","R1"],["R1","R2"],["R1","R3"],["R2","R3"],["R2","R4"],["R3","R5"],["R4","R5"],["R4","WS"],["R5","WS"]];
+  var cut={};
+  function lkey(a,b){return a<b?a+"-"+b:b+"-"+a;}
+  function neighbours(n,cutSet){var out=[];LINKS.forEach(function(l){if(cutSet[lkey(l[0],l[1])])return;if(l[0]===n)out.push(l[1]);else if(l[1]===n)out.push(l[0]);});return out;}
+  function route(from,to,cutSet){var prev={},seen={},q=[from];seen[from]=1;
+    while(q.length){var c=q.shift();if(c===to)break;neighbours(c,cutSet).forEach(function(nb){if(!seen[nb]){seen[nb]=1;prev[nb]=c;q.push(nb);}});}
+    if(!seen[to])return null;var p=[to];while(p[0]!==from)p.unshift(prev[p[0]]);return p;}
+  var linkEls={},nodeEls={},pkt=null,anim=null;
+  function drawRoutes(){var s=$("rtSvg");
+    LINKS.forEach(function(l){var a=NODES[l[0]],b=NODES[l[1]],k=lkey(l[0],l[1]);
+      var g=el("g",{"class":"link",tabindex:"0",role:"button","aria-label":"Link "+a.n+" to "+b.n+": tap to cut or mend"},s);
+      el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,"class":"hit"},g);el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,"class":"vis"},g);
+      linkEls[k]=g;onActivate(g,function(){if(cut[k])delete cut[k];else cut[k]=1;updateRoute();});});
+    for(var k in NODES){var d=NODES[k],g=el("g",{"class":"rt"},s);el("circle",{cx:d.x,cy:d.y,r:k==="PC"||k==="WS"?34:24},g);
+      var t=el("text",{x:d.x,y:d.y+(k==="PC"||k==="WS"?-2:5)},g);t.textContent=k==="PC"?"🖥️":k==="WS"?"🌍":d.n;
+      if(k==="PC"||k==="WS"){var t2=el("text",{x:d.x,y:d.y+16},g);t2.textContent=d.n;}nodeEls[k]=g;}
+    pkt=el("circle",{r:9,"class":"pkt",cx:NODES.PC.x,cy:NODES.PC.y,visibility:"hidden"},s);
+    updateRoute();}
+  var curPath=null;
+  function updateRoute(){if(anim){clearInterval(anim);anim=null;pkt.setAttribute("visibility","hidden");}
+    curPath=route("PC","WS",cut);var on={},k;
+    if(curPath)for(var i=0;i<curPath.length-1;i++)on[lkey(curPath[i],curPath[i+1])]=1;
+    for(k in linkEls)linkEls[k].setAttribute("class","link"+(cut[k]?" cut":on[k]?" path":""));
+    for(k in nodeEls)nodeEls[k].setAttribute("class","rt"+(curPath&&curPath.indexOf(k)>=0?" path":""));
+    var n=0;for(k in cut)n++;
+    if(curPath){$("rtHops").textContent="Shortest route: "+(curPath.length-1)+" hops";
+      $("rtMsg").innerHTML="Route: <b>"+curPath.map(function(x){return NODES[x].n;}).join(" → ")+"</b>. "+(n?"The routers found a way round the cut link"+(n>1?"s":"")+".":"Every link is working.");}
+    else{$("rtHops").textContent="No route!";$("rtMsg").innerHTML="<b>No route.</b> The packet cannot reach the web server, because every path is broken. Mend a link to reconnect.";}}
+  function sendPacket(){if(!curPath){$("rtMsg").innerHTML="<b>No route.</b> Mend a link first.";return;}
+    if(anim)clearInterval(anim);var seg=0,step=0,STEPS=18;pkt.setAttribute("visibility","visible");
+    anim=setInterval(function(){var a=NODES[curPath[seg]],b=NODES[curPath[seg+1]];step++;
+      pkt.setAttribute("cx",a.x+(b.x-a.x)*step/STEPS);pkt.setAttribute("cy",a.y+(b.y-a.y)*step/STEPS);
+      if(step>=STEPS){step=0;seg++;if(seg>=curPath.length-1){clearInterval(anim);anim=null;$("rtMsg").innerHTML="📦 Packet delivered in "+(curPath.length-1)+" hops via <b>"+curPath.slice(1,-1).join(", ")+"</b>.";}}},30);}
+  $("rtSend").addEventListener("click",sendPacket);
+  $("rtReset").addEventListener("click",function(){cut={};updateRoute();});
+
+  /* ---------- CLIENT-SERVER OR P2P ---------- */
+  var CARDS=[
+    {t:"A central computer stores everyone's files and answers requests",a:"cs"},
+    {t:"Every computer is equal: each one can share and request files",a:"p2p"},
+    {t:"Backups can all be done in one place",a:"cs"},
+    {t:"There is no central server",a:"p2p"},
+    {t:"If the main computer breaks, nobody can get their files",a:"cs"},
+    {t:"Cheap and quick to set up for a few computers at home",a:"p2p"},
+    {t:"User accounts and security are managed centrally",a:"cs"},
+    {t:"Each user has to back up their own files",a:"p2p"},
+    {t:"Logging in to your school account to open your saved work",a:"cs"},
+    {t:"A file-sharing app downloads pieces of a file from lots of other users at once",a:"p2p"},
+    {t:"Loading a page from a website",a:"cs"},
+    {t:"Usually costs more and needs a network manager to look after it",a:"cs"}];
+  var S={list:[],i:0,right:0};
+  function startSort(){S.list=shuffle(CARDS);S.i=0;S.right=0;$("binCS").innerHTML="";$("binP2P").innerHTML="";$("sScore").textContent="";$("sFb").textContent="";showCard();}
+  function showCard(){var done=S.i>=S.list.length;$("sCS").disabled=$("sP2P").disabled=done;
+    $("sCard").textContent=done?"All sorted! You got "+S.right+" out of "+S.list.length+" right first time.":S.list[S.i].t;}
+  function answerSort(ans){if(S.i>=S.list.length)return;var c=S.list[S.i];
+    if(ans===c.a){S.right++;$("sFb").textContent="✓ Correct!";$("sFb").className="fb ok";}
+    else{$("sFb").textContent="✗ That one is "+(c.a==="cs"?"client-server":"peer-to-peer")+".";$("sFb").className="fb no";}
+    var li=document.createElement("li");li.textContent=c.t;$(c.a==="cs"?"binCS":"binP2P").appendChild(li);
+    S.i++;$("sScore").textContent="Score: "+S.right+" / "+S.i;showCard();}
+  $("sCS").addEventListener("click",function(){answerSort("cs");});
+  $("sP2P").addEventListener("click",function(){answerSort("p2p");});
+  $("sAgain").addEventListener("click",startSort);
+
+  /* ---------- QUIZ ---------- */
+  var BANK=[
+    {q:"What is a computer network?",a:"Two or more computers connected to share data and resources",w:["One computer with a big hard drive","A list of websites","A program that stops viruses"],why:"Connecting computers lets them share files, printers and an internet connection."},
+    {q:"What does LAN stand for?",a:"Local Area Network",w:["Large Access Network","Linked Area Node","Local Address Number"],why:"A LAN covers a small area such as a home, school or office."},
+    {q:"Which is the best example of a WAN?",a:"The internet",w:["Two laptops in one room","A school's computer suite","A printer plugged into a PC"],why:"A WAN covers a large geographical area. The internet is the biggest WAN of all."},
+    {q:"What is the main job of a router?",a:"To connect different networks and forward packets between them",w:["To print documents","To store students' files","To give a device its MAC address"],why:"Routers read the IP address on each packet and send it towards the right network."},
+    {q:"What does a switch do in a LAN?",a:"Sends data only to the device it is meant for",w:["Connects the LAN to the internet","Turns Wi-Fi on and off","Stores web pages"],why:"A switch uses MAC addresses to send each frame to the right device on the LAN."},
+    {q:"What does a wireless access point (WAP) do?",a:"Lets devices join the network using Wi-Fi",w:["Stores backups","Blocks all viruses","Turns packets into light"],why:"The WAP connects wireless devices to the wired LAN."},
+    {q:"Which address is burned into a network card when it is made?",a:"MAC address",w:["IP address","Email address","Web address (URL)"],why:"A MAC address is fixed to the hardware. An IP address can change between networks."},
+    {q:"Why is data split into packets?",a:"So pieces can travel by different routes and be re-sent if lost",w:["To make the file bigger","So only one person can use the internet at a time","Because cables can only carry numbers"],why:"Packets share the network fairly, can take different routes and are put back in order at the end."},
+    {q:"In a client-server network, what does the server do?",a:"Provides files and services that clients request",w:["Only prints documents","Asks the clients for web pages","Nothing, all computers are equal"],why:"Clients send requests; the server responds with files, web pages, logins and so on."},
+    {q:"Which is an advantage of a peer-to-peer network?",a:"It is cheap and easy to set up",w:["All files are backed up centrally","Security is controlled in one place","It always needs a powerful server"],why:"P2P needs no server, so it suits a few computers at home. But backups and security are harder."},
+    {q:"Which is a disadvantage of a client-server network?",a:"If the server fails, clients may lose access",w:["Files cannot be shared","There is no way to back up","Every user must manage their own security"],why:"The server is a single point of failure, so important networks often have backup servers."},
+    {q:"Which is an advantage of a wired connection over Wi-Fi?",a:"It is usually faster and more reliable",w:["You can move around freely","It needs no cables","It works through any wall"],why:"Cables do not suffer from interference or weak signals, so they are faster and more stable."},
+    {q:"How do fibre-optic cables carry data?",a:"As pulses of light",w:["As sound waves","As radio waves","As tiny magnets"],why:"Fibre sends light down thin glass strands, which is very fast and works over long distances."},
+    {q:"Each number in an IPv4 address can be from…",a:"0 to 255",w:["0 to 99","1 to 1000","0 to 9"],why:"Each part is stored in 8 bits (one byte), and 8 bits can hold 0 to 255."},
+    {q:"Why was IPv6 introduced?",a:"IPv4 does not have enough addresses for every device",w:["IPv4 was too fast","IPv6 addresses are shorter","IPv4 only works on Wi-Fi"],why:"IPv4 has about 4.3 billion addresses; IPv6 has vastly more."},
+    {q:"Why do many networks have several routes between routers?",a:"So packets can still get through if a link fails",w:["To make the network slower","So every packet takes every route","Because routers can only use one link each"],why:"Spare routes make a network reliable: routers simply send packets another way."}];
+  function genIPQ(){var kind=pick(KINDS),addr=makeIP(kind),r=checkIP(addr),
+    wrongs=r.ok?["No: a number is bigger than 255","No: it needs 5 numbers","No: IP addresses cannot contain 0"]:["Yes, it is valid","Yes, any 4 or more numbers are valid","Yes, letters are allowed in IPv4"];
+    return {q:"Is "+addr+" a valid IPv4 address?",a:r.ok?"Yes, it is valid":"No, it is not valid",w:r.ok?["No, it is not valid"].concat(wrongs.slice(0,2)):wrongs,why:r.reason};}
+  function genRouteQ(){for(var t=0;t<50;t++){var c={},n=rnd(1,2),pool=shuffle(LINKS.slice(1,8));
+      for(var i=0;i<n;i++)c[lkey(pool[i][0],pool[i][1])]=1;
+      var p=route("PC","WS",c);if(!p)continue;var h=p.length-1,names=[];for(var k in c)names.push(k.replace("-","–"));
+      var opts=[3,4,5,6].filter(function(x){return x!==h;}).slice(0,3).map(String);
+      return {q:"On the Routing map, if the link"+(names.length>1?"s ":" ")+names.join(" and ")+(names.length>1?" are":" is")+" cut, how many hops is the shortest route from Your PC to the web server?",a:String(h),w:opts,why:"Shortest route: "+p.map(function(x){return NODES[x].n;}).join(" → ")+" = "+h+" hops.",cut:c};}
+    return genIPQ();}
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" of "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Correct!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Not quite. The answer is: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Network expert!":qRight>=7?"Brilliant work!":qRight>=4?"Good effort!":"Keep practising!")+" You scored "+qRight+" out of "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  function startQuiz(){qList=shuffle(shuffle(BANK).slice(0,8).concat([genIPQ(),genRouteQ()]));qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="p-ip"&&!started.i){started.i=1;drawIP();newV();}
+    if(p==="p-rt"&&!started.r){started.r=1;drawRoutes();}
+    if(p==="p-cs"&&!started.s){started.s=1;startSort();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  drawMap();
+  window.__net={checkIP:checkIP,makeIP:makeIP,KINDS:KINDS,route:route,LINKS:LINKS,lkey:lkey,genIPQ:genIPQ,genRouteQ:genRouteQ,BANK:BANK,setTab:setTab,CARDS:CARDS};
+})();
+</script>
+</body>
+</html>
