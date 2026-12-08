@@ -182,6 +182,8 @@
         if (atEnd) {
           elRoute.appendChild(el('p', 'sx-note', 'You have reached: ' + b.descent.endLabel + '.'));
           elRoute.appendChild(button('Dive again', null, dive));
+          /* the facts live in orbit mode, so this goes back up to orbit with the fact file open */
+          elRoute.appendChild(button('Fact file', 'Back to orbit, with the facts open', toggleFacts));
         }
         elRoute.appendChild(button('Back to orbit', null, toOrbit, atEnd ? 'main' : null));
       } else {
