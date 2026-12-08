@@ -122,7 +122,11 @@
     ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
 
     f = feature(body, 'bands');
-    if (f) {
+    if (f && f.belts) {
+      /* real, named belts at their true latitudes, with any storms (spots) on top, turning with the globe */
+      belts(ctx, cx, cy, R, f, 0);
+      outlines(ctx, cx, cy, R, mappedFor(body, body.look.features.indexOf(f)), f.colour, rot, 0, false);
+    } else if (f) {
       rand = rng(seedFrom(body.id + 'bands'));
       var y = cy - R;
       while (y < cy + R) {
@@ -233,6 +237,48 @@
         ctx.lineWidth = Math.max(0.8, R * 0.006);
         ctx.stroke();
       }
+    }
+  }
+
+  /* Real cloud belts on the globe. The part of the globe we can see that lies north of one latitude is added
+     to the current path: it is the area of the disc above the near side of that circle of latitude. A belt is
+     then the area north of its bottom edge but not north of its top edge (an even-odd fill of the two).
+     tilt (radians) tips the globe as in outlines(); the caller has already clipped to the disc. */
+  function northOf(ctx, cx, cy, R, latDeg, tilt) {
+    var lat = Math.max(-89.9, Math.min(89.9, latDeg)) * Math.PI / 180;
+    var ct = Math.cos(tilt), st = Math.sin(tilt), sl = Math.sin(lat), cl = Math.cos(lat);
+    var c = -sl * st / (cl * ct);                 /* the circle faces us where cos(longitude) is above this */
+    var far = R * 3, k, n = 48;
+    function px(lon) { return cx + R * cl * Math.sin(lon); }
+    function py(lon) { return cy - R * (sl * ct - cl * Math.cos(lon) * st); }
+    if (c >= 1) {                                 /* the whole circle is round the back */
+      if (tilt > lat) { ctx.rect(cx - far, cy - far, far * 2, far * 2); }
+      return;
+    }
+    if (c <= -1) {                                /* the whole circle faces us, ringing the pole we can see */
+      ctx.moveTo(px(0), py(0));
+      for (k = 1; k < n; k++) { ctx.lineTo(px(k / n * TAU), py(k / n * TAU)); }
+      ctx.closePath();
+      if (st < 0) { ctx.rect(cx - far, cy - far, far * 2, far * 2); }   /* south pole: north is everything outside the ring */
+      return;
+    }
+    var reach = Math.acos(c);
+    ctx.moveTo(px(-reach), py(-reach));
+    for (k = 1; k <= n; k++) { ctx.lineTo(px(-reach + k / n * reach * 2), py(-reach + k / n * reach * 2)); }
+    ctx.lineTo(cx + far, py(reach));
+    ctx.lineTo(cx + far, cy - far);
+    ctx.lineTo(cx - far, cy - far);
+    ctx.lineTo(cx - far, py(-reach));
+    ctx.closePath();
+  }
+  function belts(ctx, cx, cy, R, f, tilt) {
+    var alpha = clamp01(0.4 + f.amount * 0.6);
+    for (var i = 0; i < f.belts.length; i++) {
+      ctx.beginPath();
+      northOf(ctx, cx, cy, R, f.belts[i].latBottom, tilt);
+      northOf(ctx, cx, cy, R, f.belts[i].latTop, tilt);
+      ctx.fillStyle = rgba(f.belts[i].colour || f.colour, alpha);
+      ctx.fill('evenodd');
     }
   }
 
@@ -399,7 +445,13 @@
       ctx.fillStyle = deep;
       ctx.fillRect(0, horizonY - 2, w, h - horizonY + 2);
       var bands = feature(body, 'bands');
-      if (bands) {
+      if (bands && bands.belts) {
+        /* the same belts as in orbit, on the cloud tops below: the globe is tipped so that the belt we are
+           falling through (at descent.lookAt) sits just this side of the horizon, with the others beyond it */
+        var over = d.lookAt || { lon: 0, lat: 0 }, tip = (over.lat - 78) * Math.PI / 180;
+        belts(ctx, gx, gy, radius, bands, tip);
+        outlines(ctx, gx, gy, radius, mappedFor(body, body.look.features.indexOf(bands)), bands.colour, -over.lon * Math.PI / 180, tip, false);
+      } else if (bands) {
         rand = rng(seedFrom(body.id + 'deep-bands'));
         for (i = 0; i < 9; i++) {
           ctx.fillStyle = rgba(bands.colour, bands.amount * (0.2 + rand() * 0.5));

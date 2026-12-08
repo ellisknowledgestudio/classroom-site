@@ -43,6 +43,11 @@
  *       //   spots: [ {name: 'Tycho', lon: -11.36, lat: -43.31, diameterKm: 85, colour: '#E4E3DC'} ]
  *       // diameterKm is the size east-west; add heightKm (north-south) for a long, thin feature.
  *       // EVERY body with a solid surface must have shapes or spots at real coordinates, plus descent.lookAt.
+ *       // A 'bands' feature (a world with no solid surface) may carry real, named cloud belts, drawn at their
+ *       // true latitudes in place of random stripes, with any storms as spots on top:
+ *       //   belts: [ {name: 'North Equatorial Belt', latTop: 18, latBottom: 7, colour: '#9C6B4A'} ]
+ *       // Latitudes in degrees, north positive, latTop greater than latBottom; colour is optional.
+ *       // EVERY planet with no solid surface must have named belts, plus descent.lookAt (the dials name the belt there).
  *     },
  *     atmosphere: {
  *       summary: 'Mostly nitrogen and oxygen',
@@ -77,6 +82,7 @@
  *   SpaceEngine.formatDuration(seconds)   -> '3 days 2 hours'
  *   SpaceEngine.descentReadout(body, km)  -> readings for the dials at that altitude
  *   SpaceEngine.mappedOutlines(body, feature) -> a feature's shapes and spots as outlines to draw
+ *   SpaceEngine.beltAt(body, latitude)    -> the named cloud belt at that latitude, or null
  *   SpaceEngine.SPEEDS, SpaceEngine.C_KMH
  */
 (function (root, factory) {
@@ -140,6 +146,28 @@
         (sp.heightKm === undefined || (isNum(sp.heightKm) && sp.heightKm > 0)) &&
         (sp.colour === undefined || isStr(sp.colour)) && (sp.name === undefined || isStr(sp.name));
     });
+  }
+
+  /* Real cloud belts for a 'bands' feature: named stripes between two latitudes (degrees, north positive). */
+  function beltsOk(belts) {
+    if (!Array.isArray(belts) || !belts.length) { return false; }
+    return belts.every(function (bt) {
+      return isObj(bt) && isStr(bt.name) && isNum(bt.latTop) && isNum(bt.latBottom) &&
+        Math.abs(bt.latTop) <= 90 && Math.abs(bt.latBottom) <= 90 && bt.latTop > bt.latBottom &&
+        (bt.colour === undefined || isStr(bt.colour));
+    });
+  }
+
+  /* The named belt at a latitude (the first that covers it), or null: no belts, or a gap between them. */
+  function beltAt(body, lat) {
+    var found = null;
+    body.look.features.forEach(function (ft) {
+      if (ft.kind !== 'bands' || !Array.isArray(ft.belts)) { return; }
+      ft.belts.forEach(function (bt) {
+        if (!found && lat <= bt.latTop && lat >= bt.latBottom) { found = bt; }
+      });
+    });
+    return found;
   }
 
   /* The outline of a spot on a globe, as a flat list of longitude, latitude pairs (degrees), starting due
@@ -217,6 +245,9 @@
         }
         if (isObj(ft) && ft.spots !== undefined && !spotsOk(ft.spots)) {
           p.push('look.features[' + i + '].spots must be a list of {lon, lat, diameterKm} on the globe');
+        }
+        if (isObj(ft) && ft.belts !== undefined && (ft.kind !== 'bands' || !beltsOk(ft.belts))) {
+          p.push('look.features[' + i + '].belts must be on a bands feature, as a list of {name, latTop, latBottom} with latTop above latBottom');
         }
       }
     }
@@ -351,7 +382,7 @@
   /* Readings for the dials at one altitude. Numbers are null when the body file has no figure. */
   function descentReadout(body, altitudeKm) {
     var out = { layer: null, tempC: null, pressureBar: null, windKmh: null, madeOf: null, note: null,
-                airless: false, aboveAtmosphere: false, altitudeKm: 0 };
+                belt: null, airless: false, aboveAtmosphere: false, altitudeKm: 0 };
     var alt = Math.max(body.descent.endKm, Math.min(body.descent.startKm, altitudeKm));
     out.altitudeKm = alt;
     var layers = sortedLayers(body);
@@ -369,6 +400,12 @@
         out.layer = l.name;
         out.madeOf = l.madeOf;
         out.note = l.note || null;
+        /* a world with real cloud belts: name the belt the dive is falling through, on the same dial as the note */
+        var belt = body.descent.lookAt ? beltAt(body, body.descent.lookAt.lat) : null;
+        if (belt) {
+          out.belt = belt.name;
+          out.note = (out.note ? out.note + ' ' : '') + 'You are falling through the ' + belt.name + '.';
+        }
         out.windKmh = l.windKmh;
         if (l.tempBottomC !== null && l.tempTopC !== null) {
           out.tempC = l.tempBottomC + (l.tempTopC - l.tempBottomC) * f;
@@ -398,6 +435,7 @@
     distanceKind: distanceKind,
     spotOutline: spotOutline,
     mappedOutlines: mappedOutlines,
+    beltAt: beltAt,
     travelSeconds: travelSeconds,
     formatDuration: formatDuration
   };
