@@ -15,14 +15,13 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 | 5 | Digitising Voice | `telephony/digitising-voice/` | sampling, aliasing, quantising, A-law, voice lab, bit rate practice |
 | 6 | Mobile Networks | `telephony/mobile-networks/` | cells + handover sim, frequency reuse, 1G to 5G |
 | 7 | VoIP & SIP | `telephony/voip-sip/` | circuits vs packets, network lab, SIP ladder, bandwidth |
+| 8 | Call Recording & Compliance | `telephony/call-recording/` | trunk/extension/SIPREC paths, call log with PC and phone playback, storage, UK rules with sources, pause-and-resume challenge |
 | 9 | Call Centres | `telephony/call-centres/` | IVR builder, live queue, Erlang C |
 | 10 | Trader Voice Systems | `telephony/trader-voice/` | dealer board sim, line types, recording rules |
 
-## Next (a "Coming soon" card on the hub)
+## Next
 
-8. **Call Recording & Compliance** → `telephony/call-recording/`
-
-Its spec is at the bottom of this file. Use exactly this folder name: the hub comment and the JSON-LD already refer to it.
+All ten tools are live. Next steps are the printable packs, promo reels and the Telephony bundle.
 
 ## Shared files (`telephony/assets/`)
 
@@ -144,11 +143,12 @@ Each live tool defines a `?demo` click-through of roughly 55 seconds at the bott
 - **VoIP & SIP**: the MOS figure is a cut-down E-model (delay and loss only). The page calls it an estimate.
 - **Bell to Smartphone**: every date on the timeline (checked 8 December 2026 against BT Archives, the IET, Grace's Guide, EE and other sources; see the pull request for the list). Update the 2027 PSTN entry after the switch-off.
 - **How a Telephone Works**: typical UK line values (about 50 V idle, 25–40 mA loop current, about 75 V AC 25 Hz ringing). These are rounded, typical figures; BT SIN 351 has the exact limits.
+- **Call Recording, tab 2**: every legal statement links to its source (SI 2018/356 regs 3 and 4, ICO guidance, PCI SSC FAQ 1210 and the 2018 telephone guidance), checked 8 December 2026. The 999 sentence under Sector rules has no link. Re-check if the ICO updates its right of access guidance.
 - **Signalling**: UK pulse timing (10 pulses a second, 2:1 break to make) and the 2280 Hz example for UK in-band trunk signalling.
 
 ## Specs for the remaining tools
 
-Tools 1 to 4 are built (8 December 2026). Their specs are kept below for reference.
+All ten are built (8 December 2026). The specs are kept below for reference.
 
 ### 1. Bell to Smartphone (`bell-to-smartphone`)
 Tabs: Timeline · Who did what · Then and now · Quiz.
