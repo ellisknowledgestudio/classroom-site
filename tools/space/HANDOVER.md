@@ -17,7 +17,7 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 
 ## Next, in order
 
-1. Real cloud belts in the drawing code (see "Agreed designs" below), then Jupiter, then Io, Europa, Ganymede, Callisto
+1. Jupiter (with real named cloud belts: now supported, see "Agreed designs" below), then Io, Europa, Ganymede, Callisto
 2. Saturn, then Titan and Enceladus (stop first: Saturn's rings need real radii, to be agreed with James)
 3. Uranus
 4. Neptune, then Triton
@@ -32,7 +32,7 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
 
 ## Agreed designs (James, 8 December 2026)
 
-### Cloud belts for worlds with no solid surface (build before Jupiter)
+### Cloud belts for worlds with no solid surface (BUILT: supported since the "real cloud belts" pull request)
 
 - A `bands` feature may carry real, named belts, as craters carry real `spots`:
   `{ kind: 'bands', colour: '#C9A27A', amount: 0.5, belts: [ { name: 'North Equatorial Belt', latTop: 18, latBottom: 7, colour: '#9C6B4A' } ] }`
@@ -44,6 +44,7 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
 - Belt latitudes come from NASA where NASA gives figures. Where it gives none, a second published source may be used (James agreed), listed in `sources` and named in a comment, as with the Ceres crater centres.
 - Rings are unchanged for now and are revisited at Saturn.
 - This is one pull request (drawing code, engine validation, schema comment, tests, this file) with no new body. Jupiter follows in the next run.
+- How it was built: put `belts` on the `bands` feature and any storms as `spots` on that same `bands` feature (they are drawn on top of the belts, in orbit and in the dive). The globe is seen from over its equator, so in orbit each belt is a level stripe cut off by the edge of the disc; in the dive the cloud tops are tipped as the ground is for solid worlds, so the belts curve away to the horizon. The belt at `descent.lookAt` is named on the "What happens here" dial ("You are falling through the ..."), after the layer note, because the page code was not changed; `SpaceEngine.descentReadout` also returns it as `belt`. If `lookAt` sits in a gap between belts, no belt is named, so list the light zones as belts too (with their own colours) if the dive comes down in one. Tests are in `tools/space/tests/belts.test.js`.
 
 ### Regions: the asteroid belt, Kuiper belt, heliopause, Oort Cloud (not built yet)
 
@@ -80,7 +81,7 @@ Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box u
 - **Every body with a solid surface is drawn from its real map.** This is enforced by a test. Give its features real `shapes` (outlines as longitude, latitude pairs) or real `spots` (`{name, lon, lat, diameterKm}` for seas, craters, volcanoes, basins), taken from the IAU Gazetteer of Planetary Nomenclature (planetarynames.wr.usgs.gov) or NASA. Earth uses `shapes` from Natural Earth via `tools/space/make-earth-land.py`; the Moon uses `spots` for its seas and 21 named craters. A feature with neither is scattered at random and should only be used as fine texture (small unnamed craters).
 - Every solid body also needs `descent.lookAt` (longitude, latitude): a real, named place the dive comes down over, preferably a landing site. The dive draws the same map on the ground. Name the place in `descent.endLabel`.
 - A long, thin spot can take `heightKm` (north-south size) as well as `diameterKm` (east-west). If a second dimension is your own estimate, say so in a comment, as `moon.js` does.
-- Worlds with no solid surface (gas giants, the Sun) have no map test, but use `spots` for real storms such as Jupiter's Great Red Spot. Real cloud belts at true latitudes are agreed but not built yet: see "Agreed designs".
+- **Every planet with no solid surface is drawn with its real, named cloud belts** (`belts` on its `bands` feature, at true latitudes) and needs `descent.lookAt`. This is enforced by a test; the Sun (a star) is exempt. Use `spots` on the `bands` feature for real storms such as Jupiter's Great Red Spot. See "Agreed designs".
 
 ## Known gaps to improve when a NASA figure is found
 
