@@ -14,7 +14,8 @@
  *   G.711       muLawEncode/Decode, aLawEncode/Decode, compand
  *   SUMS        bitrate, storageBytes, packetBandwidth
  *   PACKETS     network (delay, jitter, loss, jitter buffer), mos (E-model estimate)
- *   TRAFFIC     erlangB, erlangC, serviceLevel, asa, agentsFor
+ *   TRAFFIC     erlangB, linesFor, erlangC, serviceLevel, asa, agentsFor
+ *   DIALLING    pulseCount, pulseTrain (loop-disconnect timing)
  *   CELLS       pathLossDb, rxDbm, reuseColour, reuseDistance, cochannelSirDb
  *   EXTRAS      rng (seedable), synthVoice (stand-in voice), wavEncode
  *
@@ -346,6 +347,12 @@
     for (var k = 1; k <= n; k++) { b = A * b / (k + A * b); }
     return b;
   };
+  /* Erlang B the other way round: fewest lines (trunks) that keep blocking at or below target (e.g. 0.01). */
+  VE.linesFor = function (A, target) {
+    var n = 0;
+    while (VE.erlangB(A, n) > target && n < 100000) { n++; }
+    return n;
+  };
   /* Erlang C: chance a caller has to wait when there are n agents and an endless queue. */
   VE.erlangC = function (A, n) {
     if (n <= A) { return 1; }
@@ -376,6 +383,31 @@
     var shrink = o.shrinkage || 0;
     return { erlangs: A, agents: n, rostered: Math.ceil(n / (1 - shrink)), serviceLevel: VE.serviceLevel(A, n, o.aht, t),
       asa: VE.asa(A, n, o.aht), occupancy: A / n, pWait: VE.erlangC(A, n) };
+  };
+
+  /* ---------------------------------------------------------------- dialling */
+  /* Loop-disconnect (pulse) dialling: digit n sends n breaks in the loop current, and 0 sends ten. */
+  VE.pulseCount = function (digit) {
+    var d = String(digit);
+    if (!/^[0-9]$/.test(d)) { return 0; }
+    return d === '0' ? 10 : Number(d);
+  };
+  /*
+   * Timing of a dialled number on the line. UK defaults: 10 pulses a second, each pulse
+   * two-thirds break and one-third make, and a pause between digits.
+   * Returns { segments: [[startSeconds, endSeconds, 'make' | 'break']], pulses, seconds }.
+   */
+  VE.pulseTrain = function (number, o) {
+    o = o || {};
+    var pps = o.pps || 10, ratio = o.breakRatio === undefined ? 2 / 3 : o.breakRatio, idp = o.idp === undefined ? 0.8 : o.idp;
+    var period = 1 / pps, segs = [], t = 0, pulses = 0, digits = String(number).replace(/[^0-9]/g, '');
+    function seg(len, kind) { segs.push([t, t + len, kind]); t += len; }
+    for (var i = 0; i < digits.length; i++) {
+      var n = VE.pulseCount(digits.charAt(i));
+      for (var k = 0; k < n; k++) { seg(period * ratio, 'break'); seg(period * (1 - ratio), 'make'); pulses++; }
+      if (i < digits.length - 1) { segs[segs.length - 1][1] += idp; t += idp; }
+    }
+    return { segments: segs, pulses: pulses, seconds: t };
   };
 
   /* ------------------------------------------------------------------- cells */
