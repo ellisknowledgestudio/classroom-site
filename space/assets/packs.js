@@ -38,6 +38,10 @@
     mars: {
       tes: 'https://www.tes.com/teaching-resource/mars-fact-file-and-worksheets-space-13709317',
       tpt: 'https://www.teacherspayteachers.com/Product/Mars-Fact-File-Map-Worksheets-Quiz-Planets-Space-Science-Ages-7-14-A4-18612006'
+    },
+    phobos: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Phobos-Moon-of-Mars-Worksheets-Fact-File-Map-and-Quiz-Space-Science-A4-18698650'
     }
   };
   if (typeof module === 'object' && module.exports) { module.exports = PACKS; }
