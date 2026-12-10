@@ -45,7 +45,8 @@
   ];
   var ERA_WIDTH = 100;
   var SLIDER_MAX = ERAS.length * ERA_WIDTH;
-  var SUMMARY_MIN = 60, SUMMARY_MAX = 80;
+  /* Summaries are written to 60 to 80 words. A correction may add a caveat, so up to 95 is allowed. */
+  var SUMMARY_MIN = 60, SUMMARY_MAX = 95;
   var DIMMEST = 0.5;
 
   function isNum(v) { return typeof v === 'number' && isFinite(v); }

@@ -15,7 +15,8 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - `history/assets/history-ui.js` and `history.css`: slider, play button, era buttons, pin card, pin list, `?demo`.
 - `history/assets/pins.json`: 141 pins, every era written (10 December 2026): Ancient world 20, Classical 23,
   Medieval 22, Exploration and empires 26, Revolutions 21, Modern world 29 (to 2026).
-  NONE has been fact-checked by James yet: that is the main job left before launch.
+  James fact-checked all 141 on 10 December 2026 in the sheet "History globe pins: fact-check" and
+  corrected 18; those corrections are in the file. Five corrected summaries run to 83 to 91 words.
 - `history/assets/trails.json`: fourteen trails. Eight are voyages, marches or roads with a `route` (points
   along the way that are not pins); a route trail may have just one pin (Columbus, Zheng He, Hannibal).
   The routes are approximate.
@@ -26,10 +27,9 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 
 ## Not done yet
 
-- The History card on the homepage and the nav pill: add them once James has fact-checked the pins
+- The History card on the homepage and the nav pill: add them when James says to go live
   (the nav reads the homepage cards, so `python3 tools/site_nav.py` picks History up by itself).
 - `sitemap.xml` entries for `/history/` and `/history/through-time/`.
-- James's fact-check of all 141 pins (dates, places, figures), then any swaps he asks for.
 - Agreed depth (James, 10 December 2026): about 20 pins per era, the same everywhere, with pins in at least
   four regions of the world (tests check both). The Classical era has no Oceania pin: nothing there is
   dated well enough.
@@ -52,7 +52,8 @@ look if the Space Explorer's Earth is ever shown from an unusual angle.
    Then run `node tools/history/set-next.js`: it fills in every "What happened next" link by one rule
    (next pin on the trail, or else next in the same region, or else next in time).
    The rest of this step: Fields are described at the top of `history-engine.js`.
-   Summaries are 60 to 80 words. BC years are negative (`-2560`). A pin's year must sit inside its era.
+   Summaries are 60 to 80 words (the check allows up to 95 for a corrected pin). Keep pins in date order
+   in the file, by month within a year. BC years are negative (`-2560`). A pin's year must sit inside its era.
 2. Run `node --test tools/history/tests/*.test.js`. It checks every pin: era, year, place on the globe,
    word count and that each `next` exists and is later in time.
 3. James checks every date and place before the pins go live. Keep to well-documented events and avoid
