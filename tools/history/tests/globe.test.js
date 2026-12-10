@@ -68,15 +68,23 @@ test('wrapLon keeps longitudes between -180 and 180', () => {
   near(G.wrapLon(45), 45, 1e-9);
 });
 
-test('the coastline file is in step with the Space Explorer Earth', () => {
-  const E = require('../../../space/assets/space-engine.js');
-  require('../../../space/assets/bodies/earth.js');
-  const land = E.get('earth').look.features.filter((f) => f.kind === 'land')[0];
-  assert.equal(LAND.length, land.shapes.length, 'run node tools/history/make-land.js');
+test('the coastline file is sound: closed outlines, inside the map, none across the 180 degree line', () => {
+  let points = 0;
+  assert.ok(LAND.length > 100, 'the finer 1:50m outlines are in use (run python3 tools/history/make-land.py)');
   LAND.forEach((shape, i) => {
-    assert.deepEqual(shape.points, land.shapes[i].points, 'shape ' + i + ': run node tools/history/make-land.js');
-    assert.equal(shape.points.length % 2, 0);
+    assert.equal(shape.points.length % 2, 0, 'shape ' + i);
+    assert.ok(shape.points.length >= 6, 'shape ' + i + ' has at least three corners');
+    for (let k = 0; k < shape.points.length; k += 2) {
+      assert.ok(shape.points[k] >= -180 && shape.points[k] <= 180, 'shape ' + i + ' longitude');
+      assert.ok(shape.points[k + 1] >= -90 && shape.points[k + 1] <= 90, 'shape ' + i + ' latitude');
+      // a jump of more than half the world between neighbours would mean an outline crossing the 180 degree line
+      const next = shape.points[(k + 2) % shape.points.length];
+      assert.ok(Math.abs(next - shape.points[k]) <= 180 || Math.abs(shape.points[k + 1]) > 85, 'shape ' + i + ' crosses the 180 degree line');
+    }
+    points += shape.points.length / 2;
   });
+  assert.ok(points < 15000, 'few enough points to draw every frame on a school Chromebook: ' + points);
+  assert.ok(LAND.some((s) => s.ice), 'Antarctica and Greenland are marked as ice');
 });
 
 test('known places are on land and open ocean is not', () => {
@@ -92,6 +100,9 @@ test('known places are on land and open ocean is not', () => {
   assert.ok(inside(31.13, 29.98), 'Giza');
   assert.ok(inside(108.71, 34.33), 'Xianyang');
   assert.ok(inside(-71.5, 42.36), 'near Boston');
+  assert.ok(inside(-1.56, 53.11), 'Cromford, in the middle of England');
+  assert.ok(inside(-109.35, -27.11), 'Rapa Nui is kept, small as it is');
+  assert.ok(!inside(-4.5, 53.8), 'the Irish Sea');
   assert.ok(!inside(-40, 30), 'mid Atlantic');
   assert.ok(!inside(-140, 0), 'mid Pacific');
 });

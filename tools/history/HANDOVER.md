@@ -9,8 +9,9 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
   tap to find a pin, glowing pins, zoom (buttons, pinch, + and - keys, up to 8 times), dotted trails, and a
   list of every pin under a tap when several are too close to tell apart. Drawing follows `outlines()` in `space/assets/space-draw.js`.
   The Space Explorer itself is untouched and does not use this file yet.
-- `history/assets/land.js`: coastlines, generated from `space/assets/bodies/earth.js` by `node tools/history/make-land.js`.
-  A test fails if the two drift apart.
+- `history/assets/land.js`: coastlines from Natural Earth 1:50m land (public domain), built by
+  `python3 tools/history/make-land.py ne_50m_land.geojson`. Finer than the Space Explorer's Earth, because
+  this globe zooms in. No outline may cross the 180 degree line (a test checks it).
 - `history/assets/history-engine.js`: the six eras, the slider-to-year sum, pin brightness, and `validate()`.
 - `history/assets/history-ui.js` and `history.css`: slider, play button, era buttons, pin card, pin list, `?demo`.
 - `history/assets/pins.json`: 141 pins, every era written (10 December 2026): Ancient world 20, Classical 23,
@@ -33,8 +34,6 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - Agreed depth (James, 10 December 2026): about 20 pins per era, the same everywhere, with pins in at least
   four regions of the world (tests check both). The Classical era has no Oceania pin: nothing there is
   dated well enough.
-- Sharper coastlines. The shared Natural Earth 1:110m outline looks blocky when zoomed right in on a small
-  country. A 1:50m outline for the History globe alone would fix it.
 - The six era packs and their links.
 
 ## A drawing bug found and fixed here (10 December 2026)
