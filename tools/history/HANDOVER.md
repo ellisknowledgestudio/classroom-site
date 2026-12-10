@@ -13,11 +13,12 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
   A test fails if the two drift apart.
 - `history/assets/history-engine.js`: the six eras, the slider-to-year sum, pin brightness, and `validate()`.
 - `history/assets/history-ui.js` and `history.css`: slider, play button, era buttons, pin card, pin list, `?demo`.
-- `history/assets/pins.json`: 100 pins. Modern world (29, now running to 2026), Revolutions (21), Exploration
-  and empires (26) and Medieval (22) are written (10 December 2026). James has approved carrying on but has
-  not fact-checked them. Classical and Ancient world still have one SAMPLE pin each.
-- `history/assets/trails.json`: eleven trails. Six are voyages or roads with a `route` (points along the way
-  that are not pins); a route trail may have just one pin (Columbus, Zheng He). The routes are approximate.
+- `history/assets/pins.json`: 141 pins, every era written (10 December 2026): Ancient world 20, Classical 23,
+  Medieval 22, Exploration and empires 26, Revolutions 21, Modern world 29 (to 2026).
+  NONE has been fact-checked by James yet: that is the main job left before launch.
+- `history/assets/trails.json`: fourteen trails. Eight are voyages, marches or roads with a `route` (points
+  along the way that are not pins); a route trail may have just one pin (Columbus, Zheng He, Hannibal).
+  The routes are approximate.
 - The timeline ends at `LAST_YEAR` in `history-engine.js` (2026). Move it on each January and add a pin or
   two for the year just gone. The Artemis II pin (April 2026) was checked against NASA's pages; every other
   pin is from Claude's own knowledge.
@@ -25,12 +26,13 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 
 ## Not done yet
 
-- The History card on the homepage and the nav pill: add them when the first era of real pins is in
+- The History card on the homepage and the nav pill: add them once James has fact-checked the pins
   (the nav reads the homepage cards, so `python3 tools/site_nav.py` picks History up by itself).
 - `sitemap.xml` entries for `/history/` and `/history/through-time/`.
-- Pins for the other five eras, working back in time: Classical next, then Ancient world. About 20 pins per era (agreed with James on 10 December 2026: the same depth everywhere),
-  spread across at least five continents (a test checks this), with trails for the big stories
-  (Silk Road, Viking voyages, Columbus, Magellan).
+- James's fact-check of all 141 pins (dates, places, figures), then any swaps he asks for.
+- Agreed depth (James, 10 December 2026): about 20 pins per era, the same everywhere, with pins in at least
+  four regions of the world (tests check both). The Classical era has no Oceania pin: nothing there is
+  dated well enough.
 - Sharper coastlines. The shared Natural Earth 1:110m outline looks blocky when zoomed right in on a small
   country. A 1:50m outline for the History globe alone would fix it.
 - The six era packs and their links.

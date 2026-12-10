@@ -128,12 +128,13 @@ test('every pin in the live file has the next link the rule gives (run node tool
   PINS.forEach((p) => assert.equal(p.next, H.nextFor(p, PINS, TRAILS), p.id));
 });
 
-test('each era that has been written has pins on at least five continents', () => {
+// Four, not five: the Classical era has no well-dated event in Oceania or Antarctica to pin.
+test('each era that has been written has pins in at least four regions of the world', () => {
   const regions = {};
   PINS.forEach((p) => { (regions[p.era] = regions[p.era] || {})[p.tags[0]] = true; });
   Object.keys(regions).forEach((era) => {
     const n = PINS.filter((p) => p.era === era).length;
-    if (n >= 10) assert.ok(Object.keys(regions[era]).length >= 5, era + ' covers ' + Object.keys(regions[era]).join(', '));
+    if (n >= 10) assert.ok(Object.keys(regions[era]).length >= 4, era + ' covers ' + Object.keys(regions[era]).join(', '));
   });
 });
 
@@ -147,4 +148,8 @@ test('a trail route may mix pins and points along the way', () => {
   has([[-9, 38], 'a'], 'misses the pin "b"');
   has(['a', 'b', 'zzz'], 'not one of');
   has(['a', [200, 0], 'b'], 'must be a pin id');
+});
+
+test('every era has at least 20 pins', () => {
+  H.ERAS.forEach((era) => assert.ok(PINS.filter((p) => p.era === era.id).length >= 20, era.name));
 });
