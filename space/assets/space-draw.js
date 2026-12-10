@@ -200,11 +200,26 @@
     return false;
   }
 
+  /* Is a place inside an outline? Counts crossings on the flat longitude and latitude pairs, which is right
+     for land outlines because none of them crosses the 180 degree line. */
+  function inShape(pts, lon, lat) {
+    var hit = false;
+    for (var i = 0, j = pts.length - 2; i < pts.length; j = i, i += 2) {
+      if ((pts[i + 1] > lat) !== (pts[j + 1] > lat) &&
+          lon < (pts[j] - pts[i]) * (lat - pts[i + 1]) / (pts[j + 1] - pts[i + 1]) + pts[i]) { hit = !hit; }
+    }
+    return hit;
+  }
+
   /* Real outlines (continents) on the turning globe: north is up and the surface moves west to east.
      A point round the back is slid to the edge of the disc, so an outline that wraps over the horizon
      still closes cleanly along the limb. rot turns the globe; tilt (optional) tips it towards us. */
   function outlines(ctx, cx, cy, R, list, colour, rot, tilt, rim) {
     var RAD = Math.PI / 180, ct = Math.cos(tilt || 0), st = Math.sin(tilt || 0);
+    /* the place exactly behind the globe, as longitude and latitude in degrees */
+    var farLat = Math.asin(Math.max(-1, Math.min(1, -st))) / RAD;
+    var farLon = ((ct >= 0 ? 180 : 0) - rot / RAD) % 360;
+    if (farLon > 180) { farLon -= 360; } else if (farLon < -180) { farLon += 360; }
     for (var s = 0; s < list.length; s++) {
       var pts = list[s].points, any = false, prevBack = false, prevAngle = 0;
       ctx.beginPath();
@@ -231,7 +246,16 @@
       if (!any) { continue; }
       ctx.closePath();
       ctx.fillStyle = list[s].colour || colour;
-      ctx.fill();
+      if (!rim && inShape(pts, farLon, farLat)) {
+        /* This land wraps right round the back of the globe, so its outline runs the whole way round the edge
+           of the disc and the path encloses the sea in the middle, not the land. Fill the other side of it.
+           (The same fix as drawLand() in /history/assets/globe.js.) */
+        ctx.moveTo(cx + R, cy);
+        ctx.arc(cx, cy, R, 0, TAU);
+        ctx.fill('evenodd');
+      } else {
+        ctx.fill();
+      }
       if (rim) {                                  /* a crater wall catching the light */
         ctx.strokeStyle = 'rgba(255,255,255,0.3)';
         ctx.lineWidth = Math.max(0.8, R * 0.006);
