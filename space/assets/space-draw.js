@@ -241,7 +241,13 @@
           var lon = o.points[k] * RAD, lat = o.points[k + 1] * RAD;
           vec[j] = Math.cos(lat) * Math.sin(lon); vec[j + 1] = Math.cos(lat) * Math.cos(lon); vec[j + 2] = Math.sin(lat);
         }
-        return { points: o.points, vec: vec, colour: o.colour, real: i < real };
+        return { points: o.points, vec: vec, colour: o.colour, real: i < real, at: i };
+      });
+      /* real outlines never overlap, so their order does not matter: put those of one colour side by side,
+         so that outlines() can fill each colour as a single path */
+      mappedCache[key].sort(function (a, b) {
+        if (a.real && b.real && a.colour !== b.colour) { return String(a.colour) < String(b.colour) ? -1 : 1; }
+        return a.at - b.at;
       });
     }
     return mappedCache[key];
