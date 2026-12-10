@@ -61,8 +61,9 @@ test('Earth is drawn with its real continents', () => {
   sea.forEach(([name, lon, lat]) => assert.ok(!onLand(e, lon, lat), name + ' should be sea'));
 });
 
-test('Earth body file stays small enough for school connections', () => {
+test('Earth and its coastlines stay small enough for school connections', () => {
   assert.ok(fs.statSync(path.join(dir, 'earth.js')).size < 40000);
+  assert.ok(fs.statSync(path.join(dir, '../../../history/assets/land.js')).size < 200000);
 });
 
 test('Earth dive looks down on Britain', () => {

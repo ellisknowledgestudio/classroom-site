@@ -4,9 +4,9 @@
 Usage:  python3 tools/history/make-land.py path/to/ne_50m_land.geojson
 Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_land.geojson
 
-The History globe can zoom in eight times, so it needs finer coastlines than the Space Explorer's Earth
-(1:110m, in space/assets/bodies/earth.js). Small islands are dropped and coastlines simplified to keep the
-file small. Ice-covered land (Antarctica, Greenland) is marked so that it is drawn white.
+The History globe can zoom in eight times, so it needs fine coastlines. The Space Explorer's Earth
+(space/assets/bodies/earth.js) draws from this same file, so both tools change together. Small islands are
+dropped and coastlines simplified to keep the file small. Ice-covered land (Antarctica, Greenland) is marked so that it is drawn white.
 No outline may cross the 180 degree line: globe.js relies on that, and a test checks it.
 """
 import json, os, sys

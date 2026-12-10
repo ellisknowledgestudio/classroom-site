@@ -8,10 +8,11 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - `history/assets/globe.js`: the shared globe. Earth on a 2D canvas, drag to spin (mouse, touch, arrow keys),
   tap to find a pin, glowing pins, zoom (buttons, pinch, + and - keys, up to 8 times), dotted trails, and a
   list of every pin under a tap when several are too close to tell apart. Drawing follows `outlines()` in `space/assets/space-draw.js`.
-  The Space Explorer itself is untouched and does not use this file yet.
+  The Space Explorer does not use this file, but it does share `land.js` (below).
 - `history/assets/land.js`: coastlines from Natural Earth 1:50m land (public domain), built by
-  `python3 tools/history/make-land.py ne_50m_land.geojson`. Finer than the Space Explorer's Earth, because
-  this globe zooms in. No outline may cross the 180 degree line (a test checks it).
+  `python3 tools/history/make-land.py ne_50m_land.geojson`. The Space Explorer's Earth draws from this same
+  file (its page loads `/history/assets/land.js` before `earth.js`), so do not move or rename it without
+  changing `space/explorer/index.html` and `space/assets/bodies/earth.js` too. No outline may cross the 180 degree line (a test checks it).
 - `history/assets/history-engine.js`: the six eras, the slider-to-year sum, pin brightness, and `validate()`.
 - `history/assets/history-ui.js` and `history.css`: slider, play button, era buttons, pin card, pin list, `?demo`.
 - `history/assets/pins.json`: 141 pins, every era written (10 December 2026): Ancient world 20, Classical 23,
@@ -57,8 +58,8 @@ Rebuild the packs after any change to the pins.
 When the globe faced a spot whose exact opposite side is on land (for example the Strait of Magellan, opposite
 Siberia), that continent wraps right round the back, its outline ran the whole way round the edge of the disc,
 and the sea was painted green. `drawLand()` in `globe.js` now checks for this and fills the other side.
-`outlines()` in `space/assets/space-draw.js` uses the same method and has NOT been checked or changed: worth a
-look if the Space Explorer's Earth is ever shown from an unusual angle.
+`outlines()` in `space/assets/space-draw.js` had the same bug (the whole Earth turned green whenever the Pacific
+faced the visitor) and was given the same fix when the Space Explorer moved to these coastlines.
 
 ## Adding pins
 
