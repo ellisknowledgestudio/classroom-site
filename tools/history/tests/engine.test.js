@@ -133,3 +133,15 @@ test('each era that has been written has pins on at least five continents', () =
     if (n >= 10) assert.ok(Object.keys(regions[era]).length >= 5, era + ' covers ' + Object.keys(regions[era]).join(', '));
   });
 });
+
+test('a trail route may mix pins and points along the way', () => {
+  const pins = [{ id: 'a', year: 1488, lon: 18, lat: -34 }, { id: 'b', year: 1498, lon: 75, lat: 11 }];
+  const ok = { id: 't', name: 'T', pins: ['a', 'b'], route: [[-9, 38], 'a', [40, -3], 'b'] };
+  assert.deepEqual(H.validateTrails([ok], pins), []);
+  assert.deepEqual(H.trailPoints(ok, { a: pins[0], b: pins[1] }), [{ lon: -9, lat: 38 }, { lon: 18, lat: -34 }, { lon: 40, lat: -3 }, { lon: 75, lat: 11 }]);
+  assert.deepEqual(H.trailPoints({ pins: ['a', 'b'] }, { a: pins[0], b: pins[1] }), [{ lon: 18, lat: -34 }, { lon: 75, lat: 11 }]);
+  const has = (route, text) => assert.ok(H.validateTrails([Object.assign({}, ok, { route })], pins).some((m) => m.indexOf(text) >= 0), text);
+  has([[-9, 38], 'a'], 'misses the pin "b"');
+  has(['a', 'b', 'zzz'], 'not one of');
+  has(['a', [200, 0], 'b'], 'must be a pin id');
+});

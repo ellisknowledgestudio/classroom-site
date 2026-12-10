@@ -118,3 +118,12 @@ test('arc follows the shortest path and ends where it should', () => {
   near(along, whole, 1e-6, 'the hops add up to the straight distance');
   assert.deepEqual(G.arc(10, 10, 10, 10, 2), [10, 10, 10, 10]);
 });
+
+test('inShape tells land from sea, for the check on land that wraps round the back of the globe', () => {
+  const holds = (lon, lat) => LAND.some((s) => G.inShape(s.points, lon, lat));
+  assert.ok(holds(109, 53.5), 'Siberia: the place behind the globe when it faces the Strait of Magellan');
+  assert.ok(holds(31.13, 29.98), 'Giza');
+  assert.ok(!holds(-140, 0), 'mid Pacific');
+  assert.ok(G.inShape([0, 0, 10, 0, 10, 10, 0, 10], 5, 5));
+  assert.ok(!G.inShape([0, 0, 10, 0, 10, 10, 0, 10], 15, 5));
+});

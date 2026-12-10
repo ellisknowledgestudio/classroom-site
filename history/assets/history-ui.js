@@ -308,6 +308,7 @@
         var p = byId[id];
         if (p && shown[id] > 0.02) { stops.push({ lon: p.lon, lat: p.lat }); glow = Math.max(glow, shown[id]); }
       });
+      if (t.route && glow > 0) { stops = H.trailPoints(t, byId); }       /* a voyage shows its whole route */
       return { points: stops, colour: on ? '#FFFFFF' : H.eraById(byId[t.pins[0]].era).colour, alpha: glow * (on ? 0.95 : 0.55) };
     }));
   }

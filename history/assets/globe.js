@@ -107,9 +107,21 @@
     return out;
   }
 
+  /* Is a place inside an outline? Counts crossings on the flat longitude and latitude pairs, which is right
+     for these outlines because none of them crosses the 180 degree line. */
+  function inShape(pts, lon, lat) {
+    var hit = false;
+    for (var i = 0, j = pts.length - 2; i < pts.length; j = i, i += 2) {
+      if ((pts[i + 1] > lat) !== (pts[j + 1] > lat) &&
+          lon < (pts[j] - pts[i]) * (lat - pts[i + 1]) / (pts[j + 1] - pts[i + 1]) + pts[i]) { hit = !hit; }
+    }
+    return hit;
+  }
+
   /* ---------- drawing ---------- */
 
   function drawLand(ctx, cx, cy, R, land, view) {
+    var farLon = wrapLon(view.lon + 180), farLat = -view.lat;      /* the place exactly behind the globe */
     for (var s = 0; s < land.length; s++) {
       var pts = land[s].points, any = false, prevBack = false, prevAngle = 0;
       ctx.beginPath();
@@ -133,7 +145,15 @@
       if (!any) { continue; }
       ctx.closePath();
       ctx.fillStyle = land[s].ice ? '#EEF4FA' : '#4CAF6A';
-      ctx.fill();
+      if (inShape(pts, farLon, farLat)) {
+        /* This land wraps right round the back of the globe, so its outline runs the whole way round the edge
+           of the disc and the path encloses the sea in the middle, not the land. Fill the other side of it. */
+        ctx.moveTo(cx + R, cy);
+        ctx.arc(cx, cy, R, 0, TAU);
+        ctx.fill('evenodd');
+      } else {
+        ctx.fill();
+      }
     }
   }
 
@@ -444,6 +464,7 @@
 
   return {
     project: project, unproject: unproject, angleBetween: angleBetween, nearest: nearest, within: within, arc: arc,
+    inShape: inShape,
     wrapLon: wrapLon, create: create, MAX_TILT: MAX_TILT, MAX_ZOOM: MAX_ZOOM
   };
 }));

@@ -13,9 +13,11 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
   A test fails if the two drift apart.
 - `history/assets/history-engine.js`: the six eras, the slider-to-year sum, pin brightness, and `validate()`.
 - `history/assets/history-ui.js` and `history.css`: slider, play button, era buttons, pin card, pin list, `?demo`.
-- `history/assets/pins.json`: Modern world and Revolutions have 21 pins each (written 10 December 2026; James has
-  read the first 12 and 11 but not fact-checked any). The other four eras still have one SAMPLE pin each.
-- `history/assets/trails.json`: four trails (Industrial Revolution, Freedom in the Americas, World Wars, flight).
+- `history/assets/pins.json`: Modern world (21 pins), Revolutions (21) and Exploration and empires (22) are
+  written (10 December 2026). James has approved carrying on but has not fact-checked them yet.
+  Medieval, Classical and Ancient world still have one SAMPLE pin each.
+- `history/assets/trails.json`: seven trails. Two are voyages with a `route` (points along the way that are
+  not pins): Magellan and the sea route to India. The routes are approximate.
 - `history/through-time/index.html` (the tool) and `history/index.html` (the hub, one card).
 
 ## Not done yet
@@ -23,14 +25,21 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - The History card on the homepage and the nav pill: add them when the first era of real pins is in
   (the nav reads the homepage cards, so `python3 tools/site_nav.py` picks History up by itself).
 - `sitemap.xml` entries for `/history/` and `/history/through-time/`.
-- Pins for the other five eras, working back in time: Exploration and empires next, then
-  Medieval, Classical, Ancient world. About 20 pins per era (agreed with James on 10 December 2026: the same depth everywhere),
+- Pins for the other five eras, working back in time: Medieval next, then Classical,
+  then Ancient world. About 20 pins per era (agreed with James on 10 December 2026: the same depth everywhere),
   spread across at least five continents (a test checks this), with trails for the big stories
   (Silk Road, Viking voyages, Columbus, Magellan).
 - Sharper coastlines. The shared Natural Earth 1:110m outline looks blocky when zoomed right in on a small
   country. A 1:50m outline for the History globe alone would fix it.
-- A trail can only join pins. Voyages will want points along the way that are not pins.
 - The six era packs and their links.
+
+## A drawing bug found and fixed here (10 December 2026)
+
+When the globe faced a spot whose exact opposite side is on land (for example the Strait of Magellan, opposite
+Siberia), that continent wraps right round the back, its outline ran the whole way round the edge of the disc,
+and the sea was painted green. `drawLand()` in `globe.js` now checks for this and fills the other side.
+`outlines()` in `space/assets/space-draw.js` uses the same method and has NOT been checked or changed: worth a
+look if the Space Explorer's Earth is ever shown from an unusual angle.
 
 ## Adding pins
 

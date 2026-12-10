@@ -18,7 +18,10 @@
  *   HistoryEngine.wordCount(text), HistoryEngine.validate(pins) -> list of problems (empty when all is well)
  *
  * A trail (history/assets/trails.json) joins pins that tell one story, in date order:
- *   { id, name, pins: [pin ids] }
+ *   { id, name, pins: [pin ids], route (optional) }
+ *   route: the line to draw when it is not simply pin to pin, e.g. a voyage. A list whose items are either
+ *   a pin id or a [lon, lat] point along the way: ["dias-cape-1488", [40.1, -3.2], "da-gama-1498"].
+ *   HistoryEngine.trailPoints(trail, pinsById) -> the route as [{ lon, lat }]
  *   HistoryEngine.validateTrails(trails, pins) -> list of problems
  *   HistoryEngine.trailsOf(trails, pinId)      -> [{ trail, index }] for every trail the pin is on
  *   HistoryEngine.nextFor(pin, pins, trails)   -> the id "next" should hold: the next pin on the pin's trail,
@@ -154,8 +157,28 @@
         var before = byId[t.pins[i - 1]];
         if (i > 0 && before && byId[id].year < before.year) { bad('pin "' + id + '" is earlier than the pin before it'); }
       });
+      if (t.route !== undefined) {
+        if (!Array.isArray(t.route) || t.route.length < 2) { bad('route needs at least two points'); return; }
+        t.route.forEach(function (stop, i) {
+          if (typeof stop === 'string') {
+            if (t.pins.indexOf(stop) < 0) { bad('route names "' + stop + '", which is not one of the trail\'s pins'); }
+          } else if (!Array.isArray(stop) || stop.length !== 2 || !isNum(stop[0]) || !isNum(stop[1]) ||
+              stop[0] < -180 || stop[0] > 180 || stop[1] < -90 || stop[1] > 90) {
+            bad('route point ' + i + ' must be a pin id or [lon, lat]');
+          }
+        });
+        t.pins.forEach(function (id) { if (t.route.indexOf(id) < 0) { bad('route misses the pin "' + id + '"'); } });
+      }
     });
     return problems;
+  }
+  function trailPoints(trail, pinsById) {
+    var out = [];
+    (trail.route || trail.pins).forEach(function (stop) {
+      var p = typeof stop === 'string' ? pinsById[stop] : { lon: stop[0], lat: stop[1] };
+      if (p) { out.push({ lon: p.lon, lat: p.lat }); }
+    });
+    return out;
   }
   function trailsOf(trails, pinId) {
     var out = [];
@@ -178,7 +201,7 @@
   }
 
   return {
-    validateTrails: validateTrails, trailsOf: trailsOf, nextFor: nextFor,
+    validateTrails: validateTrails, trailsOf: trailsOf, trailPoints: trailPoints, nextFor: nextFor,
     ERAS: ERAS, ERA_WIDTH: ERA_WIDTH, SLIDER_MAX: SLIDER_MAX, SUMMARY_MIN: SUMMARY_MIN, SUMMARY_MAX: SUMMARY_MAX,
     eraAt: eraAt, eraById: eraById, sliderToYear: sliderToYear, yearToSlider: yearToSlider, formatYear: formatYear,
     strength: strength, visiblePins: visiblePins, currentPin: currentPin, wordCount: wordCount, validate: validate
