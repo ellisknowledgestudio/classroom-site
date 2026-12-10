@@ -34,7 +34,23 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - Agreed depth (James, 10 December 2026): about 20 pins per era, the same everywhere, with pins in at least
   four regions of the world (tests check both). The Classical era has no Oceania pin: nothing there is
   dated well enough.
-- The six era packs and their links.
+- Listing the six era packs on Tes and TPT, then linking each from the tool (as `space/assets/packs.js`
+  does for the Space Explorer).
+
+## The era packs
+
+One A4 pack per era, 13 to 16 pages plus cover and terms of use, built from `pins.json` and `trails.json`
+so the facts always match the globe:
+
+    node tools/history/packs/render.js covers OUT
+    python3 tools/history/packs/make-packs.py OUT FONTS
+    node tools/history/packs/render.js pdf OUT
+
+`OUT` must be a folder outside the repo: the packs are paid products and this repo is public. `FONTS` is a
+`node_modules` folder holding `@fontsource/baloo-2` and `@fontsource/nunito-sans`. Re-save each PDF with
+pypdf before uploading to TPT (see the Space Explorer notes in Notion). Worksheets and the quiz are made
+from the pins by fixed rules with a fixed shuffle per era, so a pack only changes when its pins change.
+Rebuild the packs after any change to the pins.
 
 ## A drawing bug found and fixed here (10 December 2026)
 
