@@ -95,3 +95,26 @@ test('known places are on land and open ocean is not', () => {
   assert.ok(!inside(-40, 30), 'mid Atlantic');
   assert.ok(!inside(-140, 0), 'mid Pacific');
 });
+
+test('within lists every pin in reach, closest first', () => {
+  const pins = [{ id: 'cromford', lon: -1.56, lat: 53.11 }, { id: 'soho', lon: -1.93, lat: 52.5 }, { id: 'manchester', lon: -2.26, lat: 53.48 }, { id: 'paris', lon: 2.37, lat: 48.85 }];
+  assert.deepEqual(G.within(pins, -1.6, 53.1, 2).map((p) => p.id), ['cromford', 'manchester', 'soho']);
+  assert.deepEqual(G.within(pins, -1.6, 53.1, 0.2).map((p) => p.id), ['cromford']);
+  assert.deepEqual(G.within(pins, 100, 0, 5), []);
+});
+
+test('arc follows the shortest path and ends where it should', () => {
+  const path = G.arc(-2.26, 53.48, 72.84, 18.94, 2);       // Manchester to Mumbai
+  assert.equal(path.length % 2, 0);
+  near(path[0], -2.26, 1e-9); near(path[1], 53.48, 1e-9);
+  near(path[path.length - 2], 72.84, 1e-9); near(path[path.length - 1], 18.94, 1e-9);
+  const whole = G.angleBetween(-2.26, 53.48, 72.84, 18.94);
+  let along = 0;
+  for (let i = 2; i < path.length; i += 2) {
+    const hop = G.angleBetween(path[i - 2], path[i - 1], path[i], path[i + 1]);
+    assert.ok(hop <= 2.01, 'no hop is longer than the step');
+    along += hop;
+  }
+  near(along, whole, 1e-6, 'the hops add up to the straight distance');
+  assert.deepEqual(G.arc(10, 10, 10, 10, 2), [10, 10, 10, 10]);
+});

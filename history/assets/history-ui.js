@@ -2,7 +2,7 @@
  * Needs HistoryEngine, Globe and HistoryLand. No template literals, no libraries.
  *
  * Pins are read from the file named in data-pins on #history-app (default /history/assets/pins.json),
- * or from window.HISTORY_PINS when a page sets it.
+ * or from window.HISTORY_PINS when a page sets it. Trails the same way: data-trails, or window.HISTORY_TRAILS.
  * Add ?demo to the address for a hands-free run (for screen recordings): it plays the timeline and
  * opens each pin as it is reached.
  */
@@ -14,9 +14,10 @@
 
   var DEMO = /[?&]demo\b/.test(window.location.search);
   var still = !DEMO && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PLAY_SPEED = 14;                /* slider steps a second: the whole of history in about 43 seconds */
+  var PLAY_SPEED = 7;                 /* slider steps a second: the whole of history in about 86 seconds */
+  var HOP_GAP = 1.6;                  /* while playing, the globe turns to a new pin no more often than this (seconds) */
 
-  var pins = [], byId = {}, shown = {};
+  var pins = [], trails = [], byId = {}, shown = {}, sinceHop = 99;
   var pos = H.SLIDER_MAX, selected = null, playing = false, tween = null, lastCurrent = null, lastEra = null;
   var globe, ui = {};
 
@@ -44,7 +45,22 @@
     ui.canvas.setAttribute('role', 'img');
     ui.canvas.setAttribute('aria-label', 'A globe of the Earth with glowing pins. Drag it, or use the arrow keys, to spin it. Every pin is also in the list below.');
     left.appendChild(ui.canvas);
-    left.appendChild(el('p', 'ht-hint', 'Drag the globe to spin it. Tap a glowing pin to read about it.'));
+    var zoom = el('div', 'ht-zoom');
+    zoom.setAttribute('role', 'group');
+    zoom.setAttribute('aria-label', 'Zoom the globe');
+    ui.zoomIn = el('button', '', '+');
+    ui.zoomIn.type = 'button';
+    ui.zoomIn.setAttribute('aria-label', 'Zoom in');
+    ui.zoomOut = el('button', '', '−');
+    ui.zoomOut.type = 'button';
+    ui.zoomOut.setAttribute('aria-label', 'Zoom out');
+    ui.zoomOut.disabled = true;
+    ui.zoomIn.addEventListener('click', function () { globe.zoomBy(1.6); });
+    ui.zoomOut.addEventListener('click', function () { globe.zoomBy(1 / 1.6); });
+    zoom.appendChild(ui.zoomIn);
+    zoom.appendChild(ui.zoomOut);
+    left.appendChild(zoom);
+    left.appendChild(el('p', 'ht-hint', 'Drag the globe to spin it. Tap a glowing pin to read about it. Use + and − to zoom.'));
     ui.card = el('div', 'ht-card');
     ui.card.setAttribute('aria-live', 'polite');
     stage.appendChild(left);
@@ -130,6 +146,19 @@
     meta.appendChild(el('span', 'ht-place', pin.place));
     ui.card.appendChild(meta);
     ui.card.appendChild(el('p', 'ht-summary', pin.summary));
+    H.trailsOf(trails, pin.id).forEach(function (on) {
+      var row = el('p', 'ht-trail');
+      row.appendChild(el('strong', '', 'Trail: ' + on.trail.name));
+      row.appendChild(el('span', '', ' Stop ' + (on.index + 1) + ' of ' + on.trail.pins.length + '.'));
+      var before = byId[on.trail.pins[on.index - 1]];
+      if (before) {
+        var back = el('button', 'ht-back', '← ' + before.title);
+        back.type = 'button';
+        back.addEventListener('click', function () { stopPlay(); select(before, { sweep: true }); });
+        row.appendChild(back);
+      }
+      ui.card.appendChild(row);
+    });
     if (pin.link) {
       var a = el('a', 'ht-link', pin.link.label + ' →');
       a.href = pin.link.href;
@@ -144,6 +173,29 @@
       b.addEventListener('click', function () { stopPlay(); select(next, { sweep: true }); track('history_next', { pin: next.id }); });
       ui.card.appendChild(b);
     }
+  }
+
+  /* Several pins sit under one tap: let the student choose. */
+  function showChooser(list) {
+    var era = eraNow();
+    selected = null;
+    ui.card.textContent = '';
+    ui.card.style.setProperty('--era', era.colour);
+    ui.card.appendChild(el('p', 'ht-tag', era.name));
+    ui.card.appendChild(el('h2', '', list.length + ' pins are close together here'));
+    ui.card.appendChild(el('p', 'ht-summary', 'Pick one, or zoom in with + to pull them apart.'));
+    var box = el('div', 'ht-choose');
+    list.slice().sort(function (a, b) { return a.year - b.year; }).forEach(function (pin) {
+      var b = el('button', 'ht-pin');
+      b.type = 'button';
+      b.style.setProperty('--era', era.colour);
+      b.appendChild(el('strong', '', pin.title));
+      b.appendChild(el('span', '', dateOf(pin) + ' · ' + pin.place));
+      b.addEventListener('click', function () { select(pin); });
+      box.appendChild(b);
+    });
+    ui.card.appendChild(box);
+    renderList();
   }
 
   /* ---------- moving through time ---------- */
@@ -234,8 +286,9 @@
     } else if (playing) {
       setPos(pos + dt * PLAY_SPEED);
       var now = H.currentPin(pins, pos);
-      if (now && now !== lastCurrent) {
-        lastCurrent = now;
+      sinceHop += dt;
+      if (now && now !== lastCurrent && sinceHop >= HOP_GAP) {
+        lastCurrent = now; sinceHop = 0;
         globe.flyTo(now.lon, now.lat, 1100);
         if (DEMO) { selected = now; showPinCard(now); renderList(); }
       }
@@ -248,12 +301,22 @@
       shown[p.id] = (shown[p.id] || 0) + (want - (shown[p.id] || 0)) * ease;
       return { id: p.id, lon: p.lon, lat: p.lat, colour: H.eraById(p.era).colour, glow: shown[p.id], selected: p === selected, label: p.title };
     }));
+    /* a trail joins its pins while they glow, and stands out when the chosen pin is on it */
+    globe.setTrails(trails.map(function (t) {
+      var on = selected && t.pins.indexOf(selected.id) >= 0, stops = [], glow = 0;
+      t.pins.forEach(function (id) {
+        var p = byId[id];
+        if (p && shown[id] > 0.02) { stops.push({ lon: p.lon, lat: p.lat }); glow = Math.max(glow, shown[id]); }
+      });
+      return { points: stops, colour: on ? '#FFFFFF' : H.eraById(byId[t.pins[0]].era).colour, alpha: glow * (on ? 0.95 : 0.55) };
+    }));
   }
 
   /* ---------- start ---------- */
 
-  function start(list) {
-    var problems = H.validate(list);
+  function start(list, trailList) {
+    var problems = H.validate(list).concat(H.validateTrails(trailList || [], list));
+    trails = problems.length ? [] : (trailList || []);
     if (problems.length && window.console) { window.console.warn('History pins need attention:\n' + problems.join('\n')); }
     pins = list;
     pins.forEach(function (p) { byId[p.id] = p; });
@@ -262,9 +325,14 @@
       land: window.HistoryLand || [],
       reducedMotion: still,
       onFrame: frame,
-      onPick: function (hit) {
+      onZoom: function (z) {
+        ui.zoomOut.disabled = z <= 1.001;
+        ui.zoomIn.disabled = z >= G.MAX_ZOOM - 0.001;
+      },
+      onPick: function (hit, all) {
         if (!hit) { return; }
-        stopPlay();
+        stopPlay(); tween = null;
+        if (all && all.length > 1) { showChooser(all.map(function (h) { return byId[h.id]; })); return; }
         select(byId[hit.id]);
       }
     });
@@ -281,17 +349,25 @@
     app.appendChild(el('p', 'ht-error', 'Sorry, the history pins could not be loaded. Please refresh the page to try again.'));
   }
 
-  if (Array.isArray(window.HISTORY_PINS)) {
-    start(window.HISTORY_PINS);
-  } else {
+  function load(url, done) {
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', app.getAttribute('data-pins') || '/history/assets/pins.json');
+    xhr.open('GET', url);
     xhr.onload = function () {
       var list = null;
       try { list = JSON.parse(xhr.responseText); } catch (err) { list = null; }
-      if (xhr.status >= 200 && xhr.status < 300 && Array.isArray(list)) { start(list); } else { fail(); }
+      done(xhr.status >= 200 && xhr.status < 300 && Array.isArray(list) ? list : null);
     };
-    xhr.onerror = fail;
+    xhr.onerror = function () { done(null); };
     xhr.send();
+  }
+
+  if (Array.isArray(window.HISTORY_PINS)) {
+    start(window.HISTORY_PINS, window.HISTORY_TRAILS || []);
+  } else {
+    load(app.getAttribute('data-pins') || '/history/assets/pins.json', function (list) {
+      if (!list) { fail(); return; }
+      /* the globe still works without its trails, so a missing trails file is not an error */
+      load(app.getAttribute('data-trails') || '/history/assets/trails.json', function (trailList) { start(list, trailList || []); });
+    });
   }
 }());

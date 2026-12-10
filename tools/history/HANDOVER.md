@@ -6,14 +6,16 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 ## Built (stage 1: the foundation)
 
 - `history/assets/globe.js`: the shared globe. Earth on a 2D canvas, drag to spin (mouse, touch, arrow keys),
-  tap to find a pin, glowing pins. Drawing follows `outlines()` in `space/assets/space-draw.js`.
+  tap to find a pin, glowing pins, zoom (buttons, pinch, + and - keys, up to 8 times), dotted trails, and a
+  list of every pin under a tap when several are too close to tell apart. Drawing follows `outlines()` in `space/assets/space-draw.js`.
   The Space Explorer itself is untouched and does not use this file yet.
 - `history/assets/land.js`: coastlines, generated from `space/assets/bodies/earth.js` by `node tools/history/make-land.js`.
   A test fails if the two drift apart.
 - `history/assets/history-engine.js`: the six eras, the slider-to-year sum, pin brightness, and `validate()`.
 - `history/assets/history-ui.js` and `history.css`: slider, play button, era buttons, pin card, pin list, `?demo`.
-- `history/assets/pins.json`: Modern world has 12 pins (James read them over on 10 December 2026) and Revolutions
-  has 11 (written 10 December 2026, waiting for James's fact-check). The other four eras still have one SAMPLE pin each.
+- `history/assets/pins.json`: Modern world and Revolutions have 21 pins each (written 10 December 2026; James has
+  read the first 12 and 11 but not fact-checked any). The other four eras still have one SAMPLE pin each.
+- `history/assets/trails.json`: four trails (Industrial Revolution, Freedom in the Americas, World Wars, flight).
 - `history/through-time/index.html` (the tool) and `history/index.html` (the hub, one card).
 
 ## Not done yet
@@ -22,15 +24,21 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
   (the nav reads the homepage cards, so `python3 tools/site_nav.py` picks History up by itself).
 - `sitemap.xml` entries for `/history/` and `/history/through-time/`.
 - Pins for the other five eras, working back in time: Exploration and empires next, then
-  Medieval, Classical, Ancient world. About 10 pins per era, spread across every continent. One era a day.
-- "What happened next": a pin points to the next pin in its own region, or, when its region has no later
-  pin yet, to the next pin in time. Re-point the older links as each era is filled in.
-- Trails (Silk Road, Viking voyages, Columbus, Magellan).
+  Medieval, Classical, Ancient world. About 20 pins per era (agreed with James on 10 December 2026: the same depth everywhere),
+  spread across at least five continents (a test checks this), with trails for the big stories
+  (Silk Road, Viking voyages, Columbus, Magellan).
+- Sharper coastlines. The shared Natural Earth 1:110m outline looks blocky when zoomed right in on a small
+  country. A 1:50m outline for the History globe alone would fix it.
+- A trail can only join pins. Voyages will want points along the way that are not pins.
 - The six era packs and their links.
 
 ## Adding pins
 
-1. Add entries to `history/assets/pins.json`. Fields are described at the top of `history-engine.js`.
+0. The first tag of a pin is its region: `europe`, `asia`, `africa`, `americas`, `oceania`, `antarctica` or `oceans`.
+1. Add entries to `history/assets/pins.json`, with `"next": null`, and any new trail to `trails.json`.
+   Then run `node tools/history/set-next.js`: it fills in every "What happened next" link by one rule
+   (next pin on the trail, or else next in the same region, or else next in time).
+   The rest of this step: Fields are described at the top of `history-engine.js`.
    Summaries are 60 to 80 words. BC years are negative (`-2560`). A pin's year must sit inside its era.
 2. Run `node --test tools/history/tests/*.test.js`. It checks every pin: era, year, place on the globe,
    word count and that each `next` exists and is later in time.

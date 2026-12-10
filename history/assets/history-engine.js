@@ -16,6 +16,13 @@
  *   HistoryEngine.strength(pin, pos)   -> 0 (hidden) to 1 (brightest) for the slider position
  *   HistoryEngine.visiblePins(pins, pos), HistoryEngine.currentPin(pins, pos)
  *   HistoryEngine.wordCount(text), HistoryEngine.validate(pins) -> list of problems (empty when all is well)
+ *
+ * A trail (history/assets/trails.json) joins pins that tell one story, in date order:
+ *   { id, name, pins: [pin ids] }
+ *   HistoryEngine.validateTrails(trails, pins) -> list of problems
+ *   HistoryEngine.trailsOf(trails, pinId)      -> [{ trail, index }] for every trail the pin is on
+ *   HistoryEngine.nextFor(pin, pins, trails)   -> the id "next" should hold: the next pin on the pin's trail,
+ *     or the next pin in its region (its first tag), or the next pin in time. null for the very last pin.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) { module.exports = factory(); }
@@ -128,7 +135,50 @@
     return problems;
   }
 
+  function validateTrails(trails, pins) {
+    var problems = [], byId = {}, seen = {};
+    if (!Array.isArray(trails)) { return ['trails must be a list']; }
+    (pins || []).forEach(function (p) { byId[p.id] = p; });
+    trails.forEach(function (t, n) {
+      var who = 'trail ' + ((t && t.id) || n);
+      function bad(msg) { problems.push(who + ': ' + msg); }
+      if (!t || typeof t !== 'object') { bad('is not an object'); return; }
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id || '')) { bad('id must be lower case words joined by hyphens'); }
+      if (seen[t.id]) { bad('id is used more than once'); }
+      seen[t.id] = true;
+      if (typeof t.name !== 'string' || !t.name.trim()) { bad('name is missing'); }
+      if (!Array.isArray(t.pins) || t.pins.length < 2) { bad('needs at least two pins'); return; }
+      t.pins.forEach(function (id, i) {
+        if (!byId[id]) { bad('pin "' + id + '" does not exist'); return; }
+        if (t.pins.indexOf(id) !== i) { bad('pin "' + id + '" is listed twice'); }
+        var before = byId[t.pins[i - 1]];
+        if (i > 0 && before && byId[id].year < before.year) { bad('pin "' + id + '" is earlier than the pin before it'); }
+      });
+    });
+    return problems;
+  }
+  function trailsOf(trails, pinId) {
+    var out = [];
+    (trails || []).forEach(function (t) {
+      var i = t.pins.indexOf(pinId);
+      if (i >= 0) { out.push({ trail: t, index: i }); }
+    });
+    return out;
+  }
+  function nextFor(pin, pins, trails) {
+    var on = trailsOf(trails, pin.id);
+    for (var i = 0; i < on.length; i++) {
+      if (on[i].index < on[i].trail.pins.length - 1) { return on[i].trail.pins[on[i].index + 1]; }
+    }
+    var later = pins.filter(function (p) { return p.year > pin.year; })
+      .sort(function (a, b) { return a.year - b.year; });
+    var region = pin.tags && pin.tags[0];
+    var same = later.filter(function (p) { return p.tags && p.tags[0] === region; });
+    return same.length ? same[0].id : (later.length ? later[0].id : null);
+  }
+
   return {
+    validateTrails: validateTrails, trailsOf: trailsOf, nextFor: nextFor,
     ERAS: ERAS, ERA_WIDTH: ERA_WIDTH, SLIDER_MAX: SLIDER_MAX, SUMMARY_MIN: SUMMARY_MIN, SUMMARY_MAX: SUMMARY_MAX,
     eraAt: eraAt, eraById: eraById, sliderToYear: sliderToYear, yearToSlider: yearToSlider, formatYear: formatYear,
     strength: strength, visiblePins: visiblePins, currentPin: currentPin, wordCount: wordCount, validate: validate

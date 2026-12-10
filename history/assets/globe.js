@@ -14,12 +14,18 @@
  *   Globe.unproject(x, y, view)          -> { lon, lat } for a point on the disc, or null if it misses the globe
  *   Globe.angleBetween(lonA, latA, lonB, latB) -> degrees apart, measured round the globe
  *   Globe.nearest(points, lon, lat, maxDeg)    -> the closest of points (each { lon, lat }) within maxDeg, or null
+ *   Globe.within(points, lon, lat, maxDeg)     -> every point within maxDeg, closest first
+ *   Globe.arc(lonA, latA, lonB, latB, stepDeg) -> [lon, lat, lon, lat, ...] along the shortest path between two places
  *   Globe.wrapLon(lon)                   -> the same longitude between -180 and 180
  *
  *   Globe.create(canvas, options)        -> a live globe. options: { land, onPick, onFrame, reducedMotion }
  *     land: shapes as in history/assets/land.js. onPick(pin or null) is called on a tap.
  *     onFrame(seconds) is called before each drawing, for anything that should move in step with the globe.
  *   globe.setPins(list)   each { id, lon, lat, colour, glow (0 to 1), selected, label }
+ *   globe.setTrails(list) each { points: [{ lon, lat }, ...], colour, alpha (0 to 1) }: a dotted line joining places
+ *   globe.setZoom(z), globe.zoomBy(factor), globe.zoom(), options.onZoom(z): 1 is the whole globe, up to MAX_ZOOM
+ *   globe.pinsAt(clientX, clientY) -> the showing pins under a tap, closest first. onPick(pin, all) gets the
+ *     closest pin and, when several pins are too close together to tell apart, all of them.
  *   globe.flyTo(lon, lat, ms), globe.view, globe.resize(), globe.pinAt(clientX, clientY), globe.stop()
  */
 (function (root, factory) {
@@ -31,6 +37,7 @@
   var RAD = Math.PI / 180, TAU = Math.PI * 2;
   var MAX_TILT = 70;                 /* how far north or south the globe can be tipped, in degrees */
   var TAP_PX = 26;                   /* how close to a pin a tap has to land */
+  var MAX_ZOOM = 8;
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function wrapLon(lon) {
@@ -69,6 +76,35 @@
       if (away <= bestAway) { best = points[i]; bestAway = away; }
     }
     return best;
+  }
+
+  function within(points, lon, lat, maxDeg) {
+    var out = [];
+    for (var i = 0; i < points.length; i++) {
+      var away = angleBetween(lon, lat, points[i].lon, points[i].lat);
+      if (away <= maxDeg) { out.push({ point: points[i], away: away }); }
+    }
+    out.sort(function (a, b) { return a.away - b.away; });
+    return out.map(function (o) { return o.point; });
+  }
+
+  /* Points along the shortest path round the globe from A to B, as flat [lon, lat, lon, lat, ...]. */
+  function arc(lonA, latA, lonB, latB, stepDeg) {
+    function vec(lon, lat) {
+      return [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
+    }
+    var a = vec(lonA, latA), b = vec(lonB, latB);
+    var whole = angleBetween(lonA, latA, lonB, latB) * RAD;
+    var steps = Math.max(1, Math.ceil(whole / ((stepDeg || 3) * RAD)));
+    var out = [lonA, latA];
+    for (var i = 1; i < steps; i++) {
+      var t = i / steps, s = Math.sin(whole);
+      var wa = s < 1e-9 ? 1 - t : Math.sin((1 - t) * whole) / s, wb = s < 1e-9 ? t : Math.sin(t * whole) / s;
+      var x = a[0] * wa + b[0] * wb, y = a[1] * wa + b[1] * wb, z = a[2] * wa + b[2] * wb;
+      out.push(Math.atan2(y, x) / RAD, Math.atan2(z, Math.sqrt(x * x + y * y)) / RAD);
+    }
+    out.push(lonB, latB);
+    return out;
   }
 
   /* ---------- drawing ---------- */
@@ -131,13 +167,13 @@
     return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
   }
 
-  function drawPin(ctx, cx, cy, R, pin, view, time, still) {
+  function drawPin(ctx, cx, cy, R, unit, pin, view, time, still) {
     if (!(pin.glow > 0.01)) { return; }
     var q = project(pin.lon, pin.lat, view);
     if (q.z <= 0.04) { return; }
     var a = pin.glow * Math.min(1, q.z / 0.25);          /* fade as the pin nears the edge of the disc */
     var x = cx + q.x * R, y = cy + q.y * R;
-    var core = Math.max(5, R * 0.026) * (pin.selected ? 1.25 : 1);
+    var core = Math.max(5, unit * 0.026) * (pin.selected ? 1.25 : 1);
     var beat = still ? 0.5 : 0.5 + 0.5 * Math.sin(time * 2.6 + pin.lon);
     var halo = core * (3 + beat * 1.2);
     var rgb = hexToRgb(pin.colour || '#F4B942');
@@ -156,7 +192,7 @@
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(x, y, core * 2.1, 0, TAU); ctx.stroke();
       if (pin.label) {
-        var size = Math.max(12, Math.round(R * 0.055));
+        var size = Math.max(12, Math.round(unit * 0.055));
         ctx.font = '700 ' + size + "px 'Nunito Sans', system-ui, sans-serif";
         var w = ctx.measureText(pin.label).width + 14, h = size + 10;
         var lx = clamp(x - w / 2, 4, cx * 2 - w - 4), ly = y - core * 2.1 - h - 6;
@@ -173,6 +209,28 @@
     ctx.globalAlpha = 1;
   }
 
+  /* A trail: a dotted line along the shortest path from each place to the next. */
+  function drawTrail(ctx, cx, cy, R, unit, trail, view) {
+    if (!(trail.alpha > 0.01) || !trail.points || trail.points.length < 2) { return; }
+    ctx.beginPath();
+    for (var i = 1; i < trail.points.length; i++) {
+      var a = trail.points[i - 1], b = trail.points[i], path = arc(a.lon, a.lat, b.lon, b.lat, 2), pen = false;
+      for (var k = 0; k < path.length; k += 2) {
+        var q = project(path[k], path[k + 1], view);
+        if (q.z <= 0.02) { pen = false; continue; }
+        if (pen) { ctx.lineTo(cx + q.x * R, cy + q.y * R); } else { ctx.moveTo(cx + q.x * R, cy + q.y * R); pen = true; }
+      }
+    }
+    ctx.save();
+    ctx.globalAlpha = trail.alpha;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(2, unit * 0.012);
+    ctx.setLineDash([1, Math.max(6, unit * 0.03)]);
+    ctx.strokeStyle = trail.colour || '#FFFFFF';
+    ctx.stroke();
+    ctx.restore();
+  }
+
   /* ---------- the live globe ---------- */
 
   function create(canvas, options) {
@@ -181,7 +239,8 @@
     var land = options.land || [];
     var still = !!options.reducedMotion;
     var globe = { view: { lon: 0, lat: 20 } };
-    var pins = [], size = 0, dpr = 1, cx = 0, cy = 0, R = 1;
+    var pins = [], trails = [], size = 0, dpr = 1, cx = 0, cy = 0, R = 1, unit = 1, zoom = 1;
+    var touches = {}, pinch = null;
     var drag = null, spin = { lon: 0, lat: 0 }, fly = null, time = 0, last = 0, running = true;
 
     function resize() {
@@ -190,17 +249,18 @@
       size = css;
       canvas.width = canvas.height = Math.round(css * dpr);
       cx = cy = css / 2;
-      R = css * 0.45;
+      unit = css * 0.45;                         /* the radius of the whole globe: pins and labels are sized from it */
+      R = unit * zoom;
     }
 
     function draw() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
-      var g = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.1);     /* the thin glow of the atmosphere */
+      var g = ctx.createRadialGradient(cx, cy, R - unit * 0.04, cx, cy, R + unit * 0.1);     /* the thin glow of the atmosphere */
       g.addColorStop(0, 'rgba(127,200,255,0.45)');
       g.addColorStop(1, 'rgba(127,200,255,0)');
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(cx, cy, R * 1.1, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, R + unit * 0.1, 0, TAU); ctx.fill();
       g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
       g.addColorStop(0, '#2E7AD1');
       g.addColorStop(0.6, '#1F5FAF');
@@ -216,12 +276,13 @@
       g.addColorStop(1, 'rgba(5,12,40,0.5)');
       ctx.fillStyle = g;
       ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+      for (var t = 0; t < trails.length; t++) { drawTrail(ctx, cx, cy, R, unit, trails[t], globe.view); }
       ctx.restore();
       var chosen = null;
       for (var i = 0; i < pins.length; i++) {
-        if (pins[i].selected) { chosen = pins[i]; } else { drawPin(ctx, cx, cy, R, pins[i], globe.view, time, still); }
+        if (pins[i].selected) { chosen = pins[i]; } else { drawPin(ctx, cx, cy, R, unit, pins[i], globe.view, time, still); }
       }
-      if (chosen) { drawPin(ctx, cx, cy, R, chosen, globe.view, time, still); }      /* the chosen pin goes on top */
+      if (chosen) { drawPin(ctx, cx, cy, R, unit, chosen, globe.view, time, still); }      /* the chosen pin goes on top */
     }
 
     function step(dt) {
@@ -255,27 +316,61 @@
       return { x: ev.clientX - box.left, y: ev.clientY - box.top };
     }
 
-    function pinAt(clientX, clientY) {
+    function pinsAt(clientX, clientY) {
       var p = local({ clientX: clientX, clientY: clientY });
       var ux = (p.x - cx) / R, uy = (p.y - cy) / R;
       var place = unproject(ux, uy, globe.view);
-      if (!place) { return null; }
+      if (!place) { return []; }
       /* a tap this many pixels wide covers more of the globe near the edge, where the surface turns away */
       var facing = Math.max(0.3, Math.sqrt(Math.max(0, 1 - ux * ux - uy * uy)));
       var reach = (TAP_PX / R) / RAD / facing;
       var showing = pins.filter(function (pin) { return pin.glow > 0.05 && project(pin.lon, pin.lat, globe.view).z > 0.04; });
-      return nearest(showing, place.lon, place.lat, reach);
+      var hits = within(showing, place.lon, place.lat, reach);
+      if (hits.length < 2) { return hits; }
+      /* one pin clearly under the finger wins; pins about as close as each other are all offered */
+      var first = angleBetween(place.lon, place.lat, hits[0].lon, hits[0].lat);
+      return hits.filter(function (pin, i) {
+        return i === 0 || angleBetween(place.lon, place.lat, pin.lon, pin.lat) - first < reach * 0.4;
+      });
+    }
+    function pinAt(clientX, clientY) { return pinsAt(clientX, clientY)[0] || null; }
+
+    function setZoom(z) {
+      var next = clamp(z, 1, MAX_ZOOM);
+      if (next === zoom) { return; }
+      zoom = next;
+      R = unit * zoom;
+      if (options.onZoom) { options.onZoom(zoom); }
+    }
+    function spread() {
+      var ids = Object.keys(touches);
+      if (ids.length < 2) { return 0; }
+      var a = touches[ids[0]], b = touches[ids[1]];
+      return Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2));
     }
 
     function down(ev) {
       if (ev.button !== undefined && ev.button > 0) { return; }
       var p = local(ev);
-      drag = { x: p.x, y: p.y, startX: p.x, startY: p.y, moved: 0, at: Date.now(), id: ev.pointerId };
+      touches[ev.pointerId === undefined ? 'mouse' : ev.pointerId] = p;
       fly = null; spin.lon = spin.lat = 0;
+      if (Object.keys(touches).length >= 2) {                  /* two fingers: pinch to zoom, not a drag or a tap */
+        pinch = { spread: spread() || 1, zoom: zoom };
+        drag = null;
+        return;
+      }
+      drag = { x: p.x, y: p.y, startX: p.x, startY: p.y, moved: 0, at: Date.now(), id: ev.pointerId };
       if (canvas.setPointerCapture && ev.pointerId !== undefined) { try { canvas.setPointerCapture(ev.pointerId); } catch (err) { /* older browsers */ } }
       canvas.classList.add('is-dragging');
     }
     function move(ev) {
+      var key = ev.pointerId === undefined ? 'mouse' : ev.pointerId;
+      if (touches[key]) { touches[key] = local(ev); }
+      if (pinch) {
+        setZoom(pinch.zoom * spread() / pinch.spread);
+        if (ev.cancelable) { ev.preventDefault(); }
+        return;
+      }
       if (!drag) {
         canvas.style.cursor = pinAt(ev.clientX, ev.clientY) ? 'pointer' : '';
         return;
@@ -292,31 +387,43 @@
       if (ev.cancelable) { ev.preventDefault(); }
     }
     function up(ev) {
+      delete touches[ev.pointerId === undefined ? 'mouse' : ev.pointerId];
+      if (pinch) {
+        if (Object.keys(touches).length < 2) { pinch = null; touches = {}; }
+        return;
+      }
       if (!drag) { return; }
       var wasTap = drag.moved < 8 && Date.now() - drag.at < 600;
       var stale = Date.now() - (drag.moveAt || drag.at) > 120;
       drag = null;
       canvas.classList.remove('is-dragging');
       if (wasTap || stale || still) { spin.lon = spin.lat = 0; }
-      if (wasTap && options.onPick) { options.onPick(pinAt(ev.clientX, ev.clientY)); }
+      if (wasTap && options.onPick) { var hits = pinsAt(ev.clientX, ev.clientY); options.onPick(hits[0] || null, hits); }
     }
     function key(ev) {
+      if (ev.key === '+' || ev.key === '=') { setZoom(zoom * 1.5); ev.preventDefault(); return; }
+      if (ev.key === '-' || ev.key === '_') { setZoom(zoom / 1.5); ev.preventDefault(); return; }
       var by = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[ev.key];
       if (!by) { return; }
       fly = null;
-      globe.view.lon = wrapLon(globe.view.lon + by[0]);
-      globe.view.lat = clamp(globe.view.lat + by[1], -MAX_TILT, MAX_TILT);
+      globe.view.lon = wrapLon(globe.view.lon + by[0] / zoom);
+      globe.view.lat = clamp(globe.view.lat + by[1] / zoom, -MAX_TILT, MAX_TILT);
       ev.preventDefault();
     }
 
     canvas.addEventListener('pointerdown', down);
     canvas.addEventListener('pointermove', move);
     canvas.addEventListener('pointerup', up);
-    canvas.addEventListener('pointercancel', function () { drag = null; canvas.classList.remove('is-dragging'); });
+    canvas.addEventListener('pointercancel', function () { drag = null; pinch = null; touches = {}; canvas.classList.remove('is-dragging'); });
     canvas.addEventListener('keydown', key);
     if (typeof window !== 'undefined') { window.addEventListener('resize', resize); }
 
     globe.setPins = function (list) { pins = list || []; };
+    globe.setTrails = function (list) { trails = list || []; };
+    globe.setZoom = setZoom;
+    globe.zoomBy = function (factor) { setZoom(zoom * factor); };
+    globe.zoom = function () { return zoom; };
+    globe.pinsAt = pinsAt;
     globe.resize = resize;
     globe.pinAt = pinAt;
     globe.draw = draw;
@@ -336,7 +443,7 @@
   }
 
   return {
-    project: project, unproject: unproject, angleBetween: angleBetween, nearest: nearest, wrapLon: wrapLon,
-    create: create, MAX_TILT: MAX_TILT
+    project: project, unproject: unproject, angleBetween: angleBetween, nearest: nearest, within: within, arc: arc,
+    wrapLon: wrapLon, create: create, MAX_TILT: MAX_TILT, MAX_ZOOM: MAX_ZOOM
   };
 }));

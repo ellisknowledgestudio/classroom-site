@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const H = require('../../../history/assets/history-engine.js');
 const PINS = require('../../../history/assets/pins.json');
+const TRAILS = require('../../../history/assets/trails.json');
 
 test('six eras run from 3000 BC to 2000 with no gaps', () => {
   assert.equal(H.ERAS.length, 6);
@@ -89,4 +90,46 @@ test('following "what happened next" never goes back in time or loops', () => {
   const byId = {};
   PINS.forEach((p) => { byId[p.id] = p; });
   PINS.forEach((p) => { if (p.next) assert.ok(byId[p.next].year > p.year, p.id + ' -> ' + p.next); });
+});
+
+test('the live trails file passes every check', () => {
+  assert.deepEqual(H.validateTrails(TRAILS, PINS), []);
+});
+
+test('validateTrails catches missing pins, short trails and pins out of date order', () => {
+  const pins = [{ id: 'a', year: 1771 }, { id: 'b', year: 1776 }];
+  assert.deepEqual(H.validateTrails([{ id: 't', name: 'T', pins: ['a', 'b'] }], pins), []);
+  const has = (trail, text) => assert.ok(H.validateTrails([trail], pins).some((m) => m.indexOf(text) >= 0), text);
+  has({ id: 't', name: 'T', pins: ['a'] }, 'at least two');
+  has({ id: 't', name: 'T', pins: ['a', 'zzz'] }, 'does not exist');
+  has({ id: 't', name: 'T', pins: ['b', 'a'] }, 'earlier than');
+  has({ id: 't', name: '', pins: ['a', 'b'] }, 'name is missing');
+});
+
+test('next follows the trail, then the region, then time', () => {
+  const pins = [
+    { id: 'mill', year: 1771, tags: ['europe'] }, { id: 'usa', year: 1776, tags: ['americas'] },
+    { id: 'paris', year: 1789, tags: ['europe'] }, { id: 'rail', year: 1830, tags: ['europe'] },
+    { id: 'pole', year: 1911, tags: ['antarctica'] }, { id: 'last', year: 1994, tags: ['africa'] }
+  ];
+  const trails = [{ id: 't', name: 'T', pins: ['mill', 'rail'] }];
+  const by = (id) => H.nextFor(pins.filter((p) => p.id === id)[0], pins, trails);
+  assert.equal(by('mill'), 'rail', 'the trail comes first');
+  assert.equal(by('paris'), 'rail', 'then the same region');
+  assert.equal(by('usa'), 'paris', 'then the next pin in time');
+  assert.equal(by('pole'), 'last');
+  assert.equal(by('last'), null);
+});
+
+test('every pin in the live file has the next link the rule gives (run node tools/history/set-next.js)', () => {
+  PINS.forEach((p) => assert.equal(p.next, H.nextFor(p, PINS, TRAILS), p.id));
+});
+
+test('each era that has been written has pins on at least five continents', () => {
+  const regions = {};
+  PINS.forEach((p) => { (regions[p.era] = regions[p.era] || {})[p.tags[0]] = true; });
+  Object.keys(regions).forEach((era) => {
+    const n = PINS.filter((p) => p.era === era).length;
+    if (n >= 10) assert.ok(Object.keys(regions[era]).length >= 5, era + ' covers ' + Object.keys(regions[era]).join(', '));
+  });
 });
