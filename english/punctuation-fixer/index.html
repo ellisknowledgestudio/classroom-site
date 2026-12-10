@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punctuation Fixer: Interactive KS2 Punctuation for Ages 7-12 | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive punctuation game: tap the gaps to add full stops, commas, question marks and exclamation marks, with instant feedback on every mark. Three levels, from end marks to fixing a whole passage. Ages 7-12.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/english/punctuation-fixer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/english/punctuation-fixer/">
+<meta property="og:title" content="Punctuation Fixer: full stops, commas, question and exclamation marks">
+<meta property="og:description" content="Tap the gaps to drop in the right punctuation mark. Instant feedback on every mark, three levels and a teacher mode for the whiteboard.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  [hidden]{display:none !important}
+  :root{--end:#F4B942;--list:#6FB7FF;--fronted:#4CC38A;--clause:#B79CFF;--ok:#4CC38A;--no:#FF6B6B}
+  /* Controls */
+  .pf-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0}
+  .pf-lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8C9BD1;margin-right:2px}
+  .pf-mode{font:800 15px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+  .pf-mode[aria-pressed="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .pf-mode:focus-visible,.pf-gap:focus-visible,.pf-mark:focus-visible,.pf-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .pf-spacer{flex:1}
+  .pf-btn{font:800 15px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+  .pf-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  /* Play area */
+  .pf-panel{background:#16234E;border:1px solid #26356b;border-radius:16px;padding:20px;margin-top:14px}
+  .pf-stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:800;color:#C7D2EE;font-size:14px;align-items:center}
+  .pf-stats b{color:#F4B942;font-family:'Baloo 2',sans-serif;font-size:18px}
+  .pf-prog{height:8px;background:#0A1330;border-radius:99px;margin:10px 0 0;overflow:hidden}
+  .pf-prog i{display:block;height:100%;width:0;background:#F4B942;border-radius:99px;transition:width .3s}
+  .pf-text{font:700 clamp(21px,4vw,30px)/2.1 'Nunito Sans',sans-serif;text-align:center;margin:20px 0 6px;min-height:2.2em}
+  .pf-word{white-space:nowrap}
+  .pf-gap{display:inline-block;vertical-align:baseline;min-width:22px;height:1.35em;margin:0 1px;padding:0 3px;border:0;border-bottom:3px dotted #4b5c96;border-radius:6px;background:transparent;color:#F7F9FC;font:inherit;line-height:1.2;cursor:pointer;transition:background .15s}
+  .pf-gap:hover{background:#1f2f66}
+  .pf-gap.sel{background:#26356b;border-bottom:3px solid #F4B942}
+  .pf-gap.filled{border-bottom-color:transparent;color:var(--ok);min-width:0;padding:0 2px;cursor:default}
+  .pf-gap.shake{animation:pfShake .45s;background:#4a1f2e}
+  @keyframes pfShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .pf-cap{animation:pfCap 1.6s ease-out}
+  @keyframes pfCap{0%,40%{color:#F4B942}100%{color:#F7F9FC}}
+  .teacher .pf-hid{color:#F4B942}
+  .pf-ans{display:none}
+  .teacher .pf-gap:not(.filled) .pf-ans{display:inline;color:var(--c);opacity:.9}
+  .teacher .pf-gap.needs{background:#0F1C3F;border-bottom:3px solid var(--c)}
+  .pf-legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 0}
+  .pf-legend span{font-size:13px;font-weight:800;color:#0F1C3F;background:var(--c);border-radius:999px;padding:2px 10px}
+  .pf-help{text-align:center;color:#8C9BD1;font-size:14px;margin:0}
+  /* Mark tray */
+  .pf-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 0}
+  .pf-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:92px;min-height:76px;background:#0F1C3F;color:#F7F9FC;border:3px solid #F4B942;border-radius:14px;cursor:pointer;font:inherit;padding:6px 10px;transition:transform .15s,background .15s}
+  .pf-mark b{font:800 34px/1 'Baloo 2',sans-serif;color:#F4B942}
+  .pf-mark span{font-size:12px;font-weight:800;color:#C7D2EE}
+  .pf-mark:hover{background:#1b2a5c;transform:translateY(-2px)}
+  .pf-mark:disabled{opacity:.4;cursor:default;transform:none}
+  .pf-feedback{min-height:3.2em;margin:16px 0 0;background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;font-weight:700}
+  .pf-feedback.ok{border-left-color:var(--ok)}
+  .pf-feedback.no{border-left-color:var(--no)}
+  .pf-feedback em{color:#F4B942;font-style:normal}
+  /* Summary */
+  .pf-summary h2{margin-top:0}
+  .pf-miss{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .pf-miss span{font-weight:800;color:#0F1C3F;background:var(--c);border-radius:999px;padding:3px 12px}
+  .pf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  /* Rules */
+  .pf-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+  .pf-card{background:#16234E;border:1px solid #26356b;border-top:4px solid var(--c);border-radius:12px;padding:12px 14px}
+  .pf-card h3{margin:0 0 4px;font-size:18px;color:var(--c)}
+  .pf-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .pf-card .eg{margin-top:6px;color:#F7F9FC;font-weight:700}
+  .ek-pack{display:inline-block;margin-top:6px;font-weight:800}
+  .ek-shop{text-align:center;margin:28px 0 8px}
+  @media (max-width:520px){.pf-mark{min-width:70px;min-height:64px}.pf-mark b{font-size:28px}.pf-gap{min-width:18px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Punctuation Fixer",
+  "url": "https://classroom.ellisknowledgestudio.com/english/punctuation-fixer/",
+  "description": "Tap the gaps to add full stops, commas, question marks and exclamation marks, with instant feedback on every mark.",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive game",
+  "typicalAgeRange": "7-12",
+  "educationalLevel": "KS2",
+  "teaches": "Sentence punctuation: full stops, question marks, exclamation marks, commas in lists, commas after fronted adverbials and subordinate clauses",
+  "keywords": "punctuation, KS2 punctuation, SPaG, full stops, commas, question marks, exclamation marks, fronted adverbials, commas in lists, capital letters",
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "WebSite", "name": "Ellis Knowledge Studio Classroom", "url": "https://classroom.ellisknowledgestudio.com/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/" aria-current="page">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/english/">English</a> › Punctuation Fixer</nav>
+  <h1>Punctuation Fixer</h1>
+  <p class="lead">These sentences have lost their punctuation. Tap a gap, then tap the mark that belongs there. Every mark is checked straight away, so you know exactly why it goes where it does. <span style="white-space:nowrap">Ages 7-12.</span></p>
+
+  <div class="pf-bar" role="group" aria-label="Choose a level">
+    <span class="pf-lbl">Level</span>
+    <button type="button" class="pf-mode" data-mode="1" aria-pressed="true">1 · End marks</button>
+    <button type="button" class="pf-mode" data-mode="2" aria-pressed="false">2 · Commas</button>
+    <button type="button" class="pf-mode" data-mode="3" aria-pressed="false">3 · Fix the passage</button>
+  </div>
+
+  <section class="pf-panel" id="play" aria-labelledby="playTitle">
+    <h2 id="playTitle" style="position:absolute;left:-9999px">Fix the punctuation</h2>
+    <div id="game">
+      <div class="pf-stats" aria-live="polite">
+        <span><span id="itemWord">Sentence</span> <b id="sNum">1</b> of <b id="sTot">10</b></span>
+        <span>Score <b id="sScore">0</b></span>
+        <span>Streak <b id="sStreak">0</b> 🔥</span>
+        <span>Marks left <b id="sLeft">1</b></span>
+        <span class="pf-spacer"></span>
+        <button type="button" class="pf-btn ghost" id="teacherBtn" aria-pressed="false">👩‍🏫 Teacher mode</button>
+      </div>
+      <div class="pf-prog" aria-hidden="true"><i id="prog"></i></div>
+      <div class="pf-text" id="text"></div>
+      <p class="pf-help" id="help">Tap a gap, then tap a mark.</p>
+      <div class="pf-legend" id="legend" hidden>
+        <span style="--c:var(--end)">End of sentence</span><span style="--c:var(--list)">List comma</span>
+        <span style="--c:var(--fronted)">After a fronted adverbial</span><span style="--c:var(--clause)">After a clause</span>
+      </div>
+      <div class="pf-tray" id="tray" role="group" aria-label="Punctuation marks">
+        <button type="button" class="pf-mark" data-mark="."><b>.</b><span>Full stop</span></button>
+        <button type="button" class="pf-mark" data-mark=","><b>,</b><span>Comma</span></button>
+        <button type="button" class="pf-mark" data-mark="?"><b>?</b><span>Question mark</span></button>
+        <button type="button" class="pf-mark" data-mark="!"><b>!</b><span>Exclamation mark</span></button>
+      </div>
+      <div class="pf-feedback" id="feedback" role="status">Tap a gap to start.</div>
+    </div>
+    <div class="pf-summary" id="summary" hidden>
+      <h2>Round complete!</h2>
+      <p id="sumScore"></p>
+      <div id="sumMissWrap"><p>Rules to practise:</p><div class="pf-miss" id="sumMiss"></div></div>
+      <div class="pf-actions">
+        <button type="button" class="pf-btn" id="again">Play again</button>
+        <button type="button" class="pf-btn ghost" id="nextLevel">Try the next level →</button>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:28px">The punctuation rules</h2>
+  <div class="pf-info" id="info"></div>
+
+  <p class="ek-shop">
+    <a class="ek-pack" href="#" id="packLink" target="_blank" rel="noopener" hidden>Get the printable Punctuation Fixer pack →</a><br>
+    <a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a>
+  </p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+
+  var MARK_NAME = { '.': 'a full stop', ',': 'a comma', '?': 'a question mark', '!': 'an exclamation mark' };
+  var RULES = {
+    statement:   { name: 'Statement', c: 'end', ok: 'Full stop: this sentence is a statement.',
+                   hint: 'This sentence tells you something, so it is a statement. Statements end with a full stop.',
+                   info: 'A statement tells you something. It ends with a full stop.', eg: 'The dog barked at the postman.' },
+    question:    { name: 'Question', c: 'end', ok: 'Question mark: this sentence asks something.',
+                   hint: 'This sentence asks something, so it is a question. Questions end with a question mark.',
+                   info: 'A question asks something. It ends with a question mark.', eg: 'Where did you put my scissors?' },
+    exclamation: { name: 'Exclamation', c: 'end', ok: 'Exclamation mark: it starts with What or How and shows strong feeling.',
+                   hint: 'This sentence starts with What or How and shows strong feeling. It is an exclamation, so it ends with an exclamation mark.',
+                   info: 'An exclamation starts with What or How, has a verb, and shows strong feeling. It ends with an exclamation mark.', eg: 'What a mess you have made!' },
+    command:     { name: 'Command', c: 'end', ok: 'Yes: this is a command. A full stop or an exclamation mark both work.',
+                   hint: 'This sentence tells someone to do something: it is a command. End it with a full stop, or an exclamation mark if it is urgent.',
+                   info: 'A command tells someone to do something. It ends with a full stop, or an exclamation mark if it is urgent.', eg: 'Please close the door.' },
+    list:        { name: 'Commas in a list', c: 'list', ok: 'Comma: it separates two items in the list.',
+                   hint: 'This is a list. Put a comma between the items.',
+                   info: 'Put a comma between items in a list. The last two items are joined by "and" or "or", with no comma.', eg: 'a torch, a map, some sandwiches and a drink' },
+    listand:     { name: 'No comma before "and"', c: 'list', hint: 'In a list, the last two items are joined by "and" or "or". No comma goes before "and" here.' },
+    fronted:     { name: 'Fronted adverbials', c: 'fronted', ok: 'Comma: it comes after the fronted adverbial.',
+                   hint: 'The sentence starts with a fronted adverbial that tells you when, where or how. Put a comma after it.',
+                   info: 'A fronted adverbial at the start of a sentence tells you when, where or how. Put a comma after it.', eg: 'Later that day, we went to the park.' },
+    clause:      { name: 'Commas after a clause', c: 'clause', ok: 'Comma: it marks the end of the opening clause.',
+                   hint: 'The sentence starts with a subordinate clause (When..., Because..., If...). Put a comma at the end of it, before the main part of the sentence.',
+                   info: 'When a sentence starts with a subordinate clause (When..., Because..., If...), put a comma at the end of that clause.', eg: 'When the bell rang, everyone lined up.' },
+    none:        { name: 'No mark needed', c: 'end', hint: 'No mark is needed here. Read it aloud: does the sentence end or pause at this point?' }
+  };
+  var END = { statement: 1, question: 1, exclamation: 1, command: 1 };
+  var INFO_ORDER = ['statement', 'question', 'exclamation', 'command', 'list', 'fronted', 'clause'];
+  var ROUND = { 1: 10, 2: 10, 3: 5 };
+
+  var justCapped = -1, bank = [], mode = '1', round = [], idx = 0, score = 0, streak = 0, bestStreak = 0, missed = {}, clean = true, sel = -1, placed = {}, locked = false, teacher = false;
+
+  INFO_ORDER.forEach(function (r) {
+    var d = document.createElement('div');
+    d.className = 'pf-card'; d.style.setProperty('--c', 'var(--' + RULES[r].c + ')');
+    d.innerHTML = '<h3>' + RULES[r].name + '</h3><p>' + RULES[r].info + '</p><p class="eg">' + RULES[r].eg + '</p>';
+    $('info').appendChild(d);
+  });
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function needed(it) { var n = 0; it.gaps.forEach(function (g) { if (g[0]) { n++; } }); return n; }
+  function openGap(it, i) { return it.level !== 1 || i === it.words.length - 1; }
+
+  function buildRound() {
+    var lv = Number(mode), pool = shuffle(bank.filter(function (s) { return s.level === lv; }));
+    if (lv !== 2) { return pool.slice(0, ROUND[lv]); }
+    // level 2: a mix of list, fronted adverbial and clause commas, plus one with no comma at all
+    var kinds = { list: [], fronted: [], clause: [], plain: [] };
+    pool.forEach(function (s) {
+      var rules = s.gaps.map(function (g) { return g[2]; });
+      var k = rules.indexOf('clause') >= 0 ? 'clause' : rules.indexOf('fronted') >= 0 ? 'fronted' : rules.indexOf('list') >= 0 ? 'list' : 'plain';
+      kinds[k].push(s);
+    });
+    var pick = kinds.list.slice(0, 3).concat(kinds.fronted.slice(0, 3), kinds.clause.slice(0, 3), kinds.plain.slice(0, 1));
+    pool.forEach(function (s) { if (pick.length < ROUND[2] && pick.indexOf(s) < 0) { pick.push(s); } });
+    return shuffle(pick);
+  }
+
+  function start(newMode) {
+    if (newMode) { mode = newMode; }
+    var btns = document.querySelectorAll('.pf-mode');
+    for (var i = 0; i < btns.length; i++) { btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === mode ? 'true' : 'false'); }
+    round = buildRound(); idx = 0; score = 0; streak = 0; bestStreak = 0; missed = {};
+    $('sTot').textContent = round.length;
+    $('itemWord').textContent = mode === '3' ? 'Passage' : 'Sentence';
+    document.querySelector('.pf-mark[data-mark=","]').hidden = mode === '1';
+    $('game').hidden = false; $('summary').hidden = true;
+    show();
+    track('punctuation_round_start', { tool: 'punctuation-fixer', mode: mode });
+  }
+
+  function wordText(it, i) {
+    var w = it.words[i];
+    if (it.caps.indexOf(i) >= 0 && !teacher && !(placed[i - 1] && END[it.gaps[i - 1][2]])) { return w.charAt(0).toLowerCase() + w.slice(1); }
+    return w;
+  }
+
+  function render() {
+    var it = round[idx], html = '';
+    it.words.forEach(function (w, i) {
+      var g = it.gaps[i], isCap = it.caps.indexOf(i) >= 0, capNow = isCap && placed[i - 1] && END[it.gaps[i - 1][2]];
+      if (capNow && justCapped !== i) { capNow = false; }
+      var word = '<span class="pf-w' + (capNow ? ' pf-cap' : '') + (isCap && !(placed[i - 1]) ? ' pf-hid' : '') + '">' + esc(wordText(it, i)) + '</span>';
+      var gap = '';
+      if (openGap(it, i)) {
+        var rc = g[0] ? RULES[g[2]].c : 'end';
+        var label = placed[i] ? 'Gap after ' + it.words[i] + ': ' + MARK_NAME[placed[i]] : 'Gap after ' + it.words[i];
+        gap = '<button type="button" class="pf-gap' + (placed[i] ? ' filled' : '') + (sel === i ? ' sel' : '') + (g[0] ? ' needs' : '') + '" data-i="' + i + '" style="--c:var(--' + rc + ')" aria-label="' + esc(label) + '">' +
+          (placed[i] ? esc(placed[i]) : '<span class="pf-ans">' + esc(g[0]) + '</span>') + '</button>';
+      }
+      html += (i ? ' ' : '') + '<span class="pf-word">' + word + gap + '</span>';
+    });
+    $('text').innerHTML = html;
+    var gs = document.querySelectorAll('.pf-gap');
+    for (var k = 0; k < gs.length; k++) { gs[k].addEventListener('click', onGap); }
+    var left = needed(it) - Object.keys(placed).length;
+    $('sLeft').textContent = left;
+  }
+
+  function show() {
+    var it = round[idx];
+    clean = true; placed = {}; locked = false;
+    sel = it.level === 1 ? it.words.length - 1 : -1;
+    $('sNum').textContent = idx + 1; $('sScore').textContent = score; $('sStreak').textContent = streak;
+    $('prog').style.width = (idx / round.length * 100) + '%';
+    render();
+    $('feedback').className = 'pf-feedback';
+    $('feedback').innerHTML = it.level === 1 ? 'How should this sentence end? Tap a mark.' :
+      it.level === 2 ? 'Find the gaps that need a mark. There ' + (needed(it) === 1 ? 'is <em>1 mark</em>' : 'are <em>' + needed(it) + ' marks</em>') + ' to add.' :
+      'Fix the passage: add the <em>' + needed(it) + ' missing marks</em>. Capital letters appear when you end a sentence.';
+    $('help').textContent = it.level === 1 ? 'Tap the mark that ends the sentence.' : 'Tap a gap, then tap a mark. You can also type . , ? or !';
+  }
+
+  function onGap(e) {
+    if (locked) { return; }
+    var i = Number(e.currentTarget.getAttribute('data-i'));
+    if (placed[i]) { return; }
+    sel = i; render();
+    var b = document.querySelector('.pf-gap[data-i="' + i + '"]'); if (b) { b.focus(); }
+  }
+
+  function choose(mark) {
+    if (locked) { return; }
+    var it = round[idx];
+    if (sel < 0) {
+      $('feedback').className = 'pf-feedback'; $('feedback').innerHTML = 'First tap the gap where the mark should go.';
+      return;
+    }
+    var i = sel, g = it.gaps[i], rule = g[2];
+    if (g[1].indexOf(mark) >= 0) {
+      placed[i] = mark; sel = -1;
+      justCapped = END[rule] && it.caps.indexOf(i + 1) >= 0 ? i + 1 : -1;
+      render(); justCapped = -1;
+      $('feedback').className = 'pf-feedback ok';
+      $('feedback').innerHTML = '✅ ' + RULES[rule].ok;
+      if (Object.keys(placed).length === needed(it)) { finishItem(); }
+      return;
+    }
+    if (clean) { streak = 0; }
+    clean = false; missed[rule] = (missed[rule] || 0) + 1;
+    $('sStreak').textContent = 0;
+    var b = document.querySelector('.pf-gap[data-i="' + i + '"]');
+    if (b) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+    $('feedback').className = 'pf-feedback no';
+    $('feedback').innerHTML = '❌ Not ' + MARK_NAME[mark] + ' here. ' + RULES[rule].hint;
+    track('punctuation_wrong_mark', { tool: 'punctuation-fixer', mode: mode, rule: rule });
+  }
+
+  function finishItem() {
+    locked = true;
+    if (clean) { score++; streak++; bestStreak = Math.max(bestStreak, streak); }
+    $('sScore').textContent = score; $('sStreak').textContent = streak; $('sLeft').textContent = 0;
+    $('feedback').innerHTML += clean ? ' <b>All marks right first time!</b>' : ' <b>All fixed.</b>';
+    setTimeout(next, window.EKDemo && window.EKDemo.active ? 1900 : 1600);
+  }
+
+  function next() {
+    idx++;
+    if (idx < round.length) { show(); return; }
+    $('prog').style.width = '100%';
+    $('game').hidden = true; $('summary').hidden = false;
+    var msg = score === round.length ? 'Perfect round! 🌟' : score >= round.length * 0.8 ? 'Great punctuating!' : score >= round.length / 2 ? 'Good effort. Keep practising.' : 'Have a look at the rule cards below and try again.';
+    $('sumScore').innerHTML = 'You fixed <b>' + score + ' out of ' + round.length + '</b> ' + (mode === '3' ? 'passages' : 'sentences') + ' with every mark right first time. Best streak: ' + bestStreak + '. ' + msg;
+    var miss = Object.keys(missed);
+    $('sumMissWrap').hidden = miss.length === 0;
+    $('sumMiss').innerHTML = miss.map(function (r) { return '<span style="--c:var(--' + RULES[r].c + ')">' + RULES[r].name + ' × ' + missed[r] + '</span>'; }).join('');
+    var nextMode = mode === '1' ? '2' : mode === '2' ? '3' : null;
+    $('nextLevel').hidden = !nextMode;
+    $('nextLevel').textContent = 'Try level ' + nextMode + ' →';
+    $('nextLevel').setAttribute('data-next', nextMode || '');
+    track('punctuation_round_complete', { tool: 'punctuation-fixer', mode: mode, score: score, total: round.length });
+  }
+
+  var marks = document.querySelectorAll('.pf-mark');
+  for (var m = 0; m < marks.length; m++) { marks[m].addEventListener('click', function () { choose(this.getAttribute('data-mark')); }); }
+  document.addEventListener('keydown', function (e) {
+    if ($('game').hidden || e.ctrlKey || e.metaKey || e.altKey) { return; }
+    if ('.,?!'.indexOf(e.key) >= 0 && e.key.length === 1) { if (e.key === ',' && mode === '1') { return; } e.preventDefault(); choose(e.key); }
+  });
+
+  // Teacher mode: show every missing mark, coloured by its rule, for the whiteboard
+  $('teacherBtn').addEventListener('click', function () {
+    teacher = !teacher;
+    this.setAttribute('aria-pressed', teacher ? 'true' : 'false');
+    $('play').classList.toggle('teacher', teacher);
+    $('legend').hidden = !teacher;
+    $('help').hidden = teacher;
+    if (!$('game').hidden) { render(); }
+    if (teacher) { track('punctuation_teacher_mode', { tool: 'punctuation-fixer' }); }
+  });
+
+  var modes = document.querySelectorAll('.pf-mode');
+  for (var n = 0; n < modes.length; n++) { modes[n].addEventListener('click', function () { start(this.getAttribute('data-mode')); }); }
+  $('again').addEventListener('click', function () { start(); });
+  $('nextLevel').addEventListener('click', function () { var x = this.getAttribute('data-next'); if (x) { start(x); } });
+
+  fetch('/english/punctuation-fixer/items.json').then(function (r) { return r.json(); }).then(function (d) {
+    bank = d.items;
+    var lv = new URLSearchParams(location.search).get('level');
+    start(lv === '2' || lv === '3' ? lv : '1');
+  }).catch(function () {
+    $('feedback').textContent = 'Sorry, the sentences did not load. Please refresh the page.';
+  });
+
+  // helpers for the demo script and the tests
+  function firstGap(wantRight) {
+    var it = round[idx];
+    for (var i = 0; i < it.gaps.length; i++) {
+      if (!openGap(it, i) || placed[i]) { continue; }
+      if (wantRight ? it.gaps[i][0] : !it.gaps[i][0]) { return i; }
+    }
+    return -1;
+  }
+  window.__pf = {
+    rightGap: function () { var i = firstGap(true); return document.querySelector('.pf-gap[data-i="' + i + '"]'); },
+    rightMark: function () { var it = round[idx], i = sel >= 0 ? sel : firstGap(true); return document.querySelector('.pf-mark[data-mark="' + (it.gaps[i][0] || '.') + '"]'); },
+    wrongMark: function () { var it = round[idx], i = sel >= 0 ? sel : firstGap(true), ok = it.gaps[i][1]; return document.querySelector('.pf-mark:not([hidden])' + ok.split('').map(function (c) { return ':not([data-mark="' + c + '"])'; }).join('')); },
+    item: function () { return round[idx]; },
+    state: function () { return { mode: mode, idx: idx, score: score, streak: streak, round: round.length, sel: sel, placed: Object.keys(placed).length, missed: missed }; },
+    choose: choose,
+    start: start
+  };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+<script>
+EKDemo.define([
+  { at: 2,  click: function () { return window.__pf.wrongMark(); } },
+  { at: 5,  click: function () { return window.__pf.rightMark(); } },
+  { at: 8,  click: function () { return window.__pf.rightMark(); } },
+  { at: 11, click: '.pf-mode[data-mode="2"]' },
+  { at: 13, click: function () { return window.__pf.rightGap(); } },
+  { at: 14.5, click: function () { return window.__pf.rightMark(); } },
+  { at: 16.5, click: function () { return window.__pf.rightGap(); } },
+  { at: 18, click: function () { return window.__pf.rightMark(); } },
+  { at: 20, click: '#teacherBtn' },
+  { at: 24, click: '#teacherBtn' },
+  { at: 25, click: '.pf-mode[data-mode="3"]' },
+  { at: 27, click: function () { return window.__pf.rightGap(); } },
+  { at: 28.5, click: function () { return window.__pf.rightMark(); } },
+  { at: 30.5, click: function () { return window.__pf.rightGap(); } },
+  { at: 32, click: function () { return window.__pf.rightMark(); } },
+  { at: 34, scroll: '#info' },
+  { at: 38, scrollTop: true }
+]);
+</script>
+</body>
+</html>
