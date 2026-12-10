@@ -12,7 +12,8 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
   A test fails if the two drift apart.
 - `history/assets/history-engine.js`: the six eras, the slider-to-year sum, pin brightness, and `validate()`.
 - `history/assets/history-ui.js` and `history.css`: slider, play button, era buttons, pin card, pin list, `?demo`.
-- `history/assets/pins.json`: 6 SAMPLE pins, one per era. James has not fact-checked them yet.
+- `history/assets/pins.json`: the Modern world era has its 12 pins (written 10 December 2026, waiting for James's
+  fact-check). The other five eras still have one SAMPLE pin each.
 - `history/through-time/index.html` (the tool) and `history/index.html` (the hub, one card).
 
 ## Not done yet
@@ -20,8 +21,10 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - The History card on the homepage and the nav pill: add them when the first era of real pins is in
   (the nav reads the homepage cards, so `python3 tools/site_nav.py` picks History up by itself).
 - `sitemap.xml` entries for `/history/` and `/history/through-time/`.
-- About 10 pins per era, 60 in total, spread across every continent. One era a day.
-- "What happened next" by region. The sample pins simply chain forward in time.
+- Pins for the other five eras, working back in time: Revolutions next, then Exploration and empires,
+  Medieval, Classical, Ancient world. About 10 pins per era, spread across every continent. One era a day.
+- "What happened next": a pin points to the next pin in its own region, or, when its region has no later
+  pin yet, to the next pin in time. Re-point the older links as each era is filled in.
 - Trails (Silk Road, Viking voyages, Columbus, Magellan).
 - The six era packs and their links.
 
