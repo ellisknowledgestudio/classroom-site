@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Class Sorter: Interactive KS2 Grammar for Ages 7-11 | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive word class game: drag the highlighted word into the noun, verb, adjective, adverb, pronoun, preposition, conjunction or determiner bin. Three levels, a twist round and a whiteboard teacher mode. Ages 7-11.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/english/word-class-sorter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/english/word-class-sorter/">
+<meta property="og:title" content="Word Class Sorter: nouns, verbs, adjectives and more">
+<meta property="og:description" content="Drag each highlighted word into the right word class bin. Three levels, a twist round where the same word changes class, and a teacher mode for the whiteboard.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  [hidden]{display:none !important}
+  :root{
+    --noun:#6FB7FF;--verb:#FF6B6B;--adjective:#4CC38A;--adverb:#B79CFF;
+    --pronoun:#FF9F5A;--preposition:#5ED6D0;--conjunction:#F7D154;--determiner:#F48FB1;
+  }
+  /* Controls */
+  .wc-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0}
+  .wc-lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8C9BD1;margin-right:2px}
+  .wc-mode{font:800 15px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+  .wc-mode[aria-pressed="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .wc-mode:focus-visible,.wc-bin:focus-visible,.wc-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .wc-spacer{flex:1}
+  .wc-btn{font:800 15px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+  .wc-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  /* Play area */
+  .wc-panel{background:#16234E;border:1px solid #26356b;border-radius:16px;padding:20px;margin-top:14px;position:relative}
+  .wc-stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:800;color:#C7D2EE;font-size:14px}
+  .wc-stats b{color:#F4B942;font-family:'Baloo 2',sans-serif;font-size:18px}
+  .wc-prog{height:8px;background:#0A1330;border-radius:99px;margin:10px 0 0;overflow:hidden}
+  .wc-prog i{display:block;height:100%;width:0;background:#F4B942;border-radius:99px;transition:width .3s}
+  .wc-twistnote{margin:14px 0 0;font-size:14px;color:#F4B942;font-weight:800}
+  .wc-sentence{font:700 clamp(22px,4.4vw,32px)/1.7 'Nunito Sans',sans-serif;text-align:center;margin:22px 0 8px;min-height:2.2em}
+  .wc-w{display:inline-block;padding:0 2px;border-radius:8px}
+  .wc-chip{display:inline-block;position:relative;background:#F4B942;color:#0F1C3F;padding:0 12px;border-radius:12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 #b98516;transition:transform .25s}
+  .wc-chip.dragging{cursor:grabbing;transition:none;z-index:50;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  .wc-chip.bounce{animation:wcShake .45s}
+  @keyframes wcShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+  .wc-chip.done{background:var(--c);box-shadow:none}
+  .wc-help{text-align:center;color:#8C9BD1;font-size:14px;margin:0}
+  /* Teacher mode colours */
+  .teacher .wc-w[data-c]{color:#0F1C3F;background:var(--c);margin:0 1px;padding:0 6px}
+  .teacher .wc-chip{outline:3px solid #fff;outline-offset:2px}
+  .wc-legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 0}
+  .wc-legend span{font-size:13px;font-weight:800;color:#0F1C3F;background:var(--c);border-radius:999px;padding:2px 10px}
+  /* Bins */
+  .wc-bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 0}
+  .wc-bin{position:relative;background:#0F1C3F;border:3px dashed var(--c);border-radius:14px;padding:14px 10px 12px;color:#F7F9FC;cursor:pointer;text-align:center;font:inherit;min-height:84px;transition:transform .15s,background .15s}
+  .wc-bin .nm{display:block;font:800 19px 'Baloo 2',sans-serif;color:var(--c)}
+  .wc-bin .ds{display:block;font-size:12px;color:#C7D2EE;font-weight:700}
+  .wc-bin .ct{position:absolute;top:6px;right:9px;font:800 13px 'Baloo 2',sans-serif;color:var(--c)}
+  .wc-bin.over,.wc-bin:hover{background:#1b2a5c;transform:translateY(-2px)}
+  .wc-bin.right{background:var(--c)}
+  .wc-bin.right .nm,.wc-bin.right .ds,.wc-bin.right .ct{color:#0F1C3F}
+  .wc-feedback{min-height:3.2em;margin:16px 0 0;background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;font-weight:700}
+  .wc-feedback.ok{border-left-color:#4CC38A}
+  .wc-feedback.no{border-left-color:#FF6B6B}
+  .wc-feedback em{color:#F4B942;font-style:normal}
+  /* Summary */
+  .wc-summary h2{margin-top:0}
+  .wc-miss{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .wc-miss span{font-weight:800;color:#0F1C3F;background:var(--c);border-radius:999px;padding:3px 12px}
+  .wc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  /* Info */
+  .wc-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+  .wc-card{background:#16234E;border:1px solid #26356b;border-top:4px solid var(--c);border-radius:12px;padding:12px 14px}
+  .wc-card h3{margin:0 0 4px;font-size:18px;color:var(--c)}
+  .wc-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .ek-pack{display:inline-block;margin-top:6px;font-weight:800}
+  .ek-shop{text-align:center;margin:28px 0 8px}
+  @media (max-width:520px){.wc-bins{grid-template-columns:repeat(2,1fr)}.wc-bin .ds{display:none}.wc-bin{min-height:64px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Word Class Sorter",
+  "url": "https://classroom.ellisknowledgestudio.com/english/word-class-sorter/",
+  "description": "Drag the highlighted word into the correct word class: noun, verb, adjective, adverb, pronoun, preposition, conjunction or determiner.",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive game",
+  "typicalAgeRange": "7-11",
+  "educationalLevel": "KS2",
+  "teaches": "Word classes: nouns, verbs, adjectives, adverbs, pronouns, prepositions, conjunctions and determiners",
+  "keywords": "word classes, parts of speech, KS2 grammar, SPaG, nouns, verbs, adjectives, adverbs, pronouns, prepositions, conjunctions, determiners",
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "WebSite", "name": "Ellis Knowledge Studio Classroom", "url": "https://classroom.ellisknowledgestudio.com/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/" aria-current="page">English</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/english/">English</a> › Word Class Sorter</nav>
+  <h1>Word Class Sorter</h1>
+  <p class="lead">Every word in a sentence has a job. Drag the highlighted word into the bin for its word class, or tap a bin. Watch out: the same word can change class depending on how it is used. <span style="white-space:nowrap">Ages 7-11.</span></p>
+
+  <div class="wc-bar" role="group" aria-label="Choose a level">
+    <span class="wc-lbl">Level</span>
+    <button type="button" class="wc-mode" data-mode="1" aria-pressed="true">1 · Noun, verb, adjective</button>
+    <button type="button" class="wc-mode" data-mode="2" aria-pressed="false">2 · + adverb, pronoun</button>
+    <button type="button" class="wc-mode" data-mode="3" aria-pressed="false">3 · All eight</button>
+    <button type="button" class="wc-mode" data-mode="twist" aria-pressed="false">🔄 Twist round</button>
+  </div>
+
+  <section class="wc-panel" id="play" aria-labelledby="playTitle">
+    <h2 id="playTitle" class="sr" style="position:absolute;left:-9999px">Sort the word</h2>
+    <div id="game">
+      <div class="wc-stats" aria-live="polite">
+        <span>Sentence <b id="sNum">1</b> of <b id="sTot">10</b></span>
+        <span>Score <b id="sScore">0</b></span>
+        <span>Streak <b id="sStreak">0</b> 🔥</span>
+        <span class="wc-spacer"></span>
+        <button type="button" class="wc-btn ghost" id="teacherBtn" aria-pressed="false">👩‍🏫 Teacher mode</button>
+      </div>
+      <div class="wc-prog" aria-hidden="true"><i id="prog"></i></div>
+      <p class="wc-twistnote" id="twistNote" hidden>Twist round: the same word appears twice. Look at what it is doing in each sentence.</p>
+      <div class="wc-sentence" id="sentence" aria-live="polite"></div>
+      <p class="wc-help" id="help">Drag the gold word into a bin below, or tap the bin.</p>
+      <div class="wc-legend" id="legend" hidden></div>
+      <div class="wc-bins" id="bins" role="group" aria-label="Word class bins"></div>
+      <div class="wc-feedback" id="feedback" role="status">Which word class is the gold word?</div>
+    </div>
+    <div class="wc-summary" id="summary" hidden>
+      <h2>Round complete!</h2>
+      <p id="sumScore"></p>
+      <div id="sumMissWrap"><p>Word classes to practise:</p><div class="wc-miss" id="sumMiss"></div></div>
+      <p id="sumNext"></p>
+      <div class="wc-actions">
+        <button type="button" class="wc-btn" id="again">Play again</button>
+        <button type="button" class="wc-btn ghost" id="nextLevel">Try the next level →</button>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:28px">The eight word classes</h2>
+  <div class="wc-info" id="info"></div>
+
+  <p class="ek-shop">
+    <a class="ek-pack" href="#" id="packLink" target="_blank" rel="noopener" hidden>Get the printable Word Class Sorter pack →</a><br>
+    <a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a>
+  </p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+
+  var CLASSES = {
+    noun:        { name: 'Noun',        short: 'a person, place, thing or idea', info: 'Names a person, place, thing or idea: girl, London, table, happiness.',
+                   hint: 'A noun names a person, place, thing or idea. Could you put "the" or "a" in front of #?' },
+    verb:        { name: 'Verb',        short: 'a doing or being word', info: 'A doing or being word: run, think, is, was. It tells you what happens.',
+                   hint: 'A verb is a doing or being word. Is # doing something (or being something) here?' },
+    adjective:   { name: 'Adjective',   short: 'describes a noun', info: 'Describes a noun: a huge wave, the soup was hot.',
+                   hint: 'An adjective describes a noun. Is # telling you what something is like?' },
+    adverb:      { name: 'Adverb',      short: 'tells how, when, where', info: 'Tells you more about a verb: how, when, where or how often. Slowly, yesterday, here, never.',
+                   hint: 'An adverb tells you how, when, where or how often something happens. Does # answer one of those?' },
+    pronoun:     { name: 'Pronoun',     short: 'stands in for a noun', info: 'Takes the place of a noun so you do not repeat it: she, they, it, mine, everyone.',
+                   hint: 'A pronoun stands in for a noun. Is # standing in place of a person or thing?' },
+    preposition: { name: 'Preposition', short: 'shows where or when', info: 'Links a noun to the rest of the sentence, often showing where or when: under, after, between.',
+                   hint: 'A preposition is followed by a noun and shows where or when. Is # followed by a noun here?' },
+    conjunction: { name: 'Conjunction', short: 'joins words or clauses', info: 'Joins words, phrases or clauses: and, but, because, when, although.',
+                   hint: 'A conjunction joins two parts of a sentence. Is # joining two ideas, each with its own verb?' },
+    determiner:  { name: 'Determiner',  short: 'comes before a noun', info: 'Comes before a noun to say which one or how many: the, a, my, every, those, two.',
+                   hint: 'A determiner comes before a noun to say which one or how many. Does # point to a noun right after it?' }
+  };
+  var ORDER = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'determiner'];
+  var LEVEL_CLASSES = { 1: ORDER.slice(0, 3), 2: ORDER.slice(0, 5), 3: ORDER, twist: ORDER };
+  var ROUND = 10;
+
+  var bank = [], mode = '1', round = [], idx = 0, score = 0, streak = 0, bestStreak = 0, missed = {}, firstTry = true, locked = false, teacher = false;
+
+  // Info cards and legend (built once)
+  ORDER.forEach(function (c) {
+    var d = document.createElement('div');
+    d.className = 'wc-card'; d.style.setProperty('--c', 'var(--' + c + ')');
+    d.innerHTML = '<h3>' + CLASSES[c].name + '</h3><p>' + CLASSES[c].info + '</p>';
+    $('info').appendChild(d);
+    var s = document.createElement('span');
+    s.style.setProperty('--c', 'var(--' + c + ')'); s.textContent = CLASSES[c].name;
+    $('legend').appendChild(s);
+  });
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function targetClass(s) { return s.words[s.target][1]; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function buildRound() {
+    if (mode === 'twist') {
+      var groups = {};
+      bank.forEach(function (s) { if (s.twist) { (groups[s.twist] = groups[s.twist] || []).push(s); } });
+      var keys = shuffle(Object.keys(groups)).slice(0, 5), out = [];
+      keys.forEach(function (k) { out = out.concat(groups[k].slice(0, 2)); });
+      return out;
+    }
+    var lv = Number(mode);
+    var current = shuffle(bank.filter(function (s) { return s.level === lv && !s.twist; }));
+    var earlier = shuffle(bank.filter(function (s) { return s.level < lv && !s.twist; }));
+    var nNew = lv === 1 ? ROUND : 7;
+    // one sentence for each word class new at this level first, so none is left out
+    var fresh = lv === 1 ? LEVEL_CLASSES[1] : LEVEL_CLASSES[lv].slice(LEVEL_CLASSES[lv - 1].length);
+    var pick = [];
+    fresh.forEach(function (c) {
+      var s = current.filter(function (x) { return targetClass(x) === c && pick.indexOf(x) < 0; })[0];
+      if (s) { pick.push(s); }
+    });
+    current.forEach(function (s) { if (pick.length < nNew && pick.indexOf(s) < 0) { pick.push(s); } });
+    pick = pick.concat(earlier.slice(0, ROUND - pick.length));
+    return shuffle(pick);
+  }
+
+  function buildBins() {
+    var box = $('bins'); box.innerHTML = '';
+    LEVEL_CLASSES[mode].forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'wc-bin'; b.setAttribute('data-class', c);
+      b.style.setProperty('--c', 'var(--' + c + ')');
+      b.innerHTML = '<span class="nm">' + CLASSES[c].name + '</span><span class="ds">' + CLASSES[c].short + '</span><span class="ct" data-count>0</span>';
+      b.setAttribute('aria-label', CLASSES[c].name + ': ' + CLASSES[c].short);
+      b.addEventListener('click', function () { answer(c, b); });
+      box.appendChild(b);
+    });
+  }
+
+  function start(newMode) {
+    if (newMode) { mode = newMode; }
+    var btns = document.querySelectorAll('.wc-mode');
+    for (var i = 0; i < btns.length; i++) { btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === mode ? 'true' : 'false'); }
+    round = buildRound(); idx = 0; score = 0; streak = 0; bestStreak = 0; missed = {};
+    $('sTot').textContent = round.length;
+    $('twistNote').hidden = mode !== 'twist';
+    $('game').hidden = false; $('summary').hidden = true;
+    buildBins(); show();
+    track('word_class_round_start', { tool: 'word-class-sorter', mode: mode });
+  }
+
+  function show() {
+    var s = round[idx];
+    firstTry = true; locked = false;
+    $('sNum').textContent = idx + 1; $('sScore').textContent = score; $('sStreak').textContent = streak;
+    $('prog').style.width = (idx / round.length * 100) + '%';
+    var html = '';
+    s.words.forEach(function (w, i) {
+      var sp = (i > 0 && w[1] !== 'punct') ? ' ' : '';
+      var cls = w[1] === 'punct' ? '' : ' data-c="' + w[1] + '" style="--c:var(--' + w[1] + ')"';
+      if (i === s.target) {
+        html += sp + '<span class="wc-w wc-chip" id="chip" tabindex="0" role="button" aria-label="The word ' + esc(w[0]) + '. Choose its word class from the bins."' + cls + '>' + esc(w[0]) + '</span>';
+      } else {
+        html += sp + '<span class="wc-w"' + cls + '>' + esc(w[0]) + '</span>';
+      }
+    });
+    $('sentence').innerHTML = html;
+    $('feedback').className = 'wc-feedback';
+    $('feedback').innerHTML = 'Which word class is <em>' + esc(s.words[s.target][0]) + '</em> in this sentence?';
+    var bins = document.querySelectorAll('.wc-bin');
+    for (var j = 0; j < bins.length; j++) { bins[j].classList.remove('right'); }
+    bindDrag($('chip'));
+  }
+
+  function answer(c, bin) {
+    if (locked) { return; }
+    var s = round[idx], right = targetClass(s), word = s.words[s.target][0];
+    var chip = $('chip');
+    chip.style.transform = '';
+    if (c === right) {
+      locked = true;
+      if (firstTry) { score++; streak++; bestStreak = Math.max(bestStreak, streak); }
+      chip.classList.add('done'); chip.style.setProperty('--c', 'var(--' + right + ')');
+      bin.classList.add('right');
+      var ct = bin.querySelector('[data-count]'); ct.textContent = Number(ct.textContent) + 1;
+      $('feedback').className = 'wc-feedback ok';
+      $('feedback').innerHTML = (firstTry ? '✅ Yes! ' : '✅ Got it. ') + '<em>' + esc(word) + '</em> is ' + (/^[aeiou]/i.test(right) ? 'an ' : 'a ') + right + ' here.' +
+        (s.twist ? ' Same word, different job: look at what it is doing.' : '');
+      $('sScore').textContent = score; $('sStreak').textContent = streak;
+      setTimeout(next, window.EKDemo && window.EKDemo.active ? 1800 : 1400);
+    } else {
+      if (firstTry) { missed[right] = (missed[right] || 0) + 1; }
+      firstTry = false; streak = 0; $('sStreak').textContent = 0;
+      chip.classList.remove('bounce'); void chip.offsetWidth; chip.classList.add('bounce');
+      $('feedback').className = 'wc-feedback no';
+      $('feedback').innerHTML = '❌ Not ' + (/^[aeiou]/i.test(c) ? 'an ' : 'a ') + c + '. ' + CLASSES[right].hint.replace('#', '<em>' + esc(word) + '</em>');
+    }
+  }
+
+  function next() {
+    idx++;
+    if (idx < round.length) { show(); return; }
+    $('prog').style.width = '100%';
+    $('game').hidden = true; $('summary').hidden = false;
+    var msg = score === round.length ? 'Perfect round! 🌟' : score >= 8 ? 'Great sorting!' : score >= 5 ? 'Good effort. Keep practising.' : 'Have a look at the word class cards below and try again.';
+    $('sumScore').innerHTML = 'You got <b>' + score + ' out of ' + round.length + '</b> right first time. Best streak: ' + bestStreak + '. ' + msg;
+    var miss = Object.keys(missed);
+    $('sumMissWrap').hidden = miss.length === 0;
+    $('sumMiss').innerHTML = miss.map(function (c) { return '<span style="--c:var(--' + c + ')">' + CLASSES[c].name + ' × ' + missed[c] + '</span>'; }).join('');
+    var nextMode = mode === '1' ? '2' : mode === '2' ? '3' : mode === '3' ? 'twist' : null;
+    $('nextLevel').hidden = !nextMode;
+    $('nextLevel').textContent = nextMode === 'twist' ? 'Try the twist round →' : 'Try level ' + nextMode + ' →';
+    $('nextLevel').setAttribute('data-next', nextMode || '');
+    track('word_class_round_complete', { tool: 'word-class-sorter', mode: mode, score: score, total: round.length });
+  }
+
+  // Drag with pointer events (mouse, touch and pen)
+  function binAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    while (el && el !== document.body) { if (el.classList && el.classList.contains('wc-bin')) { return el; } el = el.parentNode; }
+    return null;
+  }
+  function bindDrag(chip) {
+    var sx, sy, drag = false, over = null;
+    chip.addEventListener('pointerdown', function (e) {
+      if (locked) { return; }
+      sx = e.clientX; sy = e.clientY; drag = true;
+      chip.setPointerCapture(e.pointerId); chip.classList.add('dragging');
+      e.preventDefault();
+    });
+    chip.addEventListener('pointermove', function (e) {
+      if (!drag) { return; }
+      chip.style.transform = 'translate(' + (e.clientX - sx) + 'px,' + (e.clientY - sy) + 'px) scale(1.08)';
+      var b = binAt(e.clientX, e.clientY);
+      if (b !== over) { if (over) { over.classList.remove('over'); } over = b; if (b) { b.classList.add('over'); } }
+    });
+    function end(e) {
+      if (!drag) { return; }
+      drag = false; chip.classList.remove('dragging');
+      if (over) { over.classList.remove('over'); }
+      var b = e.type === 'pointerup' ? binAt(e.clientX, e.clientY) : null;
+      over = null;
+      chip.style.transform = '';
+      if (b) { answer(b.getAttribute('data-class'), b); }
+    }
+    chip.addEventListener('pointerup', end);
+    chip.addEventListener('pointercancel', end);
+    chip.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); var f = document.querySelector('.wc-bin'); if (f) { f.focus(); } }
+    });
+  }
+
+  // Teacher mode: colour the whole sentence by word class for the whiteboard
+  $('teacherBtn').addEventListener('click', function () {
+    teacher = !teacher;
+    this.setAttribute('aria-pressed', teacher ? 'true' : 'false');
+    $('play').classList.toggle('teacher', teacher);
+    $('legend').hidden = !teacher;
+    $('help').hidden = teacher;
+    if (teacher) { track('word_class_teacher_mode', { tool: 'word-class-sorter' }); }
+  });
+
+  var modes = document.querySelectorAll('.wc-mode');
+  for (var m = 0; m < modes.length; m++) { modes[m].addEventListener('click', function () { start(this.getAttribute('data-mode')); }); }
+  $('again').addEventListener('click', function () { start(); });
+  $('nextLevel').addEventListener('click', function () { var n = this.getAttribute('data-next'); if (n) { start(n); } });
+
+  fetch('/english/word-class-sorter/sentences.json').then(function (r) { return r.json(); }).then(function (d) {
+    bank = d.sentences;
+    var lv = new URLSearchParams(location.search).get('level');
+    start(lv === '2' || lv === '3' || lv === 'twist' ? lv : '1');
+  }).catch(function () {
+    $('feedback').textContent = 'Sorry, the sentences did not load. Please refresh the page.';
+  });
+
+  window.__wc = {
+    answer: function (c) { var b = document.querySelector('.wc-bin[data-class="' + c + '"]'); if (b) { answer(c, b); } },
+    rightBin: function () { return document.querySelector('.wc-bin[data-class="' + targetClass(round[idx]) + '"]'); },
+    wrongBin: function () { var r = targetClass(round[idx]); return document.querySelector('.wc-bin:not([data-class="' + r + '"])'); },
+    state: function () { return { mode: mode, idx: idx, score: score, streak: streak, round: round.length }; },
+    start: start
+  };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+<script>
+EKDemo.define([
+  { at: 2,  click: function () { return window.__wc.wrongBin(); } },
+  { at: 5,  click: function () { return window.__wc.rightBin(); } },
+  { at: 8,  click: function () { return window.__wc.rightBin(); } },
+  { at: 11, click: function () { return window.__wc.rightBin(); } },
+  { at: 14, click: '#teacherBtn' },
+  { at: 18, click: '#teacherBtn' },
+  { at: 20, click: '.wc-mode[data-mode="twist"]' },
+  { at: 23, click: function () { return window.__wc.rightBin(); } },
+  { at: 26, click: function () { return window.__wc.rightBin(); } },
+  { at: 29, scroll: '#info' },
+  { at: 33, scrollTop: true }
+]);
+</script>
+</body>
+</html>
