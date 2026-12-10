@@ -1,6 +1,13 @@
 /* Space Explorer body file: the Moon. Schema: see /space/assets/space-engine.js */
 (function () {
   var E = (typeof module !== 'undefined' && module.exports) ? require('../space-engine.js') : SpaceEngine;
+  /* the real outlines of the dark seas: the page must load /space/assets/moon-seas.js before this file */
+  var SEAS = (typeof module !== 'undefined' && module.exports) ? require('../moon-seas.js') : (self.MoonSeas || []);
+  function seas(places) {
+    var ft = { kind: 'land', colour: '#7D7E86', amount: 0.2, places: places };
+    if (SEAS.length) { ft.shapes = SEAS; } else { ft.spots = places; }
+    return ft;
+  }
   E.register({
     id: 'moon',
     name: 'the Moon',
@@ -22,10 +29,11 @@
     look: {
       base: '#C4C3BC', shade: '#4A4A50',
       features: [
-        /* The dark "seas" (maria): names, centres and sizes from the IAU Gazetteer of Planetary Nomenclature.
-           diameterKm is the IAU size. Two seas are long and thin, so they also have a second dimension that is
-           an estimate for drawing only: the Ocean of Storms runs north-south, the Sea of Cold east-west. */
-        { kind: 'land', colour: '#7D7E86', amount: 0.2, spots: [
+        /* The dark "seas" (maria), drawn from their real outlines: USGS Unified Geologic Map of the Moon, 2020,
+           built by tools/space/make-moon-seas.py. Their names, centres and sizes (IAU Gazetteer of Planetary
+           Nomenclature) are kept in "places"; they are only drawn, as ovals, if the outlines failed to load.
+           Two seas are long and thin, so they have a second dimension that is an estimate for drawing only. */
+        seas([
           { name: 'Oceanus Procellarum', lon: -57.4, lat: 18.4, diameterKm: 1500, heightKm: 2568 },
           { name: 'Mare Imbrium', lon: -15.6, lat: 32.8, diameterKm: 1123 },
           { name: 'Mare Serenitatis', lon: 17.5, lat: 28.0, diameterKm: 707 },
@@ -45,7 +53,7 @@
           { name: 'Mare Orientale', lon: -92.8, lat: -19.4, diameterKm: 327 },
           { name: 'Mare Moscoviense', lon: 147.9, lat: 27.3, diameterKm: 277 },
           { name: 'Mare Ingenii', lon: 163.5, lat: -33.7, diameterKm: 318 }
-        ] },
+        ]),
         /* Large named craters at their real positions and sizes. Bright ones have rays; dark ones have lava floors. */
         { kind: 'craters', colour: '#A3A29C', amount: 0.5, spots: [
           { name: 'Tycho', lon: -11.36, lat: -43.31, diameterKm: 85, colour: '#E6E5DE' },

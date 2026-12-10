@@ -66,6 +66,25 @@ test('Earth and its coastlines stay small enough for school connections', () => 
   assert.ok(fs.statSync(path.join(dir, '../../../history/assets/land.js')).size < 200000);
 });
 
+test('the Moon is drawn from the real outlines of its seas', () => {
+  const seas = E.get('moon').look.features.find(f => f.kind === 'land');
+  assert.equal(seas.shapes, require('../../../space/assets/moon-seas.js'));
+  assert.equal(seas.spots, undefined, 'the ovals are only a fallback');
+  const dark = [['Sea of Tranquillity', 31.4, 8.5], ['Sea of Showers', -15.6, 32.8], ['Sea of Crises', 59.1, 17], ['Ocean of Storms', -57.4, 18.4],
+    ['Apollo 11 landing site', 23.47, 0.67], ['Sea of Moscow', 147.9, 27.3]];
+  const bright = [['Tycho', -11.36, -43.31], ['southern highlands', 10, -60], ['far side highlands', -150, 10], ['north pole', 0, 88]];
+  dark.forEach(([name, lon, lat]) => assert.ok(onLand(E.get('moon'), lon, lat), name + ' should be in a sea'));
+  bright.forEach(([name, lon, lat]) => assert.ok(!onLand(E.get('moon'), lon, lat), name + ' should be bright ground'));
+  seas.shapes.forEach(sh => { for (let k = 2; k < sh.points.length; k += 2) { assert.ok(Math.abs(sh.points[k] - sh.points[k - 2]) < 180, 'no outline crosses the 180 degree line'); } });
+  assert.ok(fs.statSync(path.join(dir, '../moon-seas.js')).size < 100000);
+});
+
+test('the page loads the sea outlines before the Moon file', () => {
+  const page = fs.readFileSync(path.join(dir, '../../explorer/index.html'), 'utf8');
+  const at = page.indexOf('<script src="/space/assets/moon-seas.js"></script>');
+  assert.ok(at > 0 && at < page.indexOf('/space/assets/bodies/moon.js'));
+});
+
 test('Earth dive looks down on Britain', () => {
   assert.deepEqual(E.get('earth').descent.lookAt, {lon: -2, lat: 51});
 });
@@ -79,7 +98,7 @@ test('every world with a solid surface is drawn from its real map, and its dive 
 
 test('the Moon has its real seas and craters, and the dive comes down at the Apollo 11 site', () => {
   const m = E.get('moon');
-  const spots = [].concat.apply([], m.look.features.map(f => f.spots || []));
+  const spots = [].concat.apply([], m.look.features.map(f => f.spots || f.places || []));
   const find = n => spots.find(s => s.name === n);
   assert.deepEqual([find('Mare Tranquillitatis').lon, find('Mare Tranquillitatis').lat, find('Mare Tranquillitatis').diameterKm], [31.4, 8.5, 873]);
   assert.deepEqual([find('Tycho').lon, find('Tycho').lat], [-11.36, -43.31]);
