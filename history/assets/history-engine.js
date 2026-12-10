@@ -1,0 +1,136 @@
+/* History Through Time: the timeline rules. No drawing here, so it can be tested with Node.
+ *
+ * Years are whole numbers: 1066 is AD 1066 and -2560 is 2560 BC. There is no year 0.
+ * The slider runs from 0 to SLIDER_MAX and gives every era the same width, so the short modern
+ * eras are as easy to reach as the long ancient ones.
+ *
+ * A pin (history/assets/pins.json) is:
+ *   { id, era, year, lat, lon, place, title, summary, next, tags, date (optional), link (optional) }
+ *   date: how the date is written on the card, e.g. "14 October 1066". Left out, the year is shown.
+ *   next: the id of the "what happened next" pin, or null.
+ *   link: { href, label } to another classroom tool, e.g. the Telephony timeline.
+ *
+ *   HistoryEngine.ERAS, HistoryEngine.SLIDER_MAX, HistoryEngine.ERA_WIDTH
+ *   HistoryEngine.sliderToYear(pos), HistoryEngine.yearToSlider(year)
+ *   HistoryEngine.eraAt(year), HistoryEngine.eraById(id), HistoryEngine.formatYear(year)
+ *   HistoryEngine.strength(pin, pos)   -> 0 (hidden) to 1 (brightest) for the slider position
+ *   HistoryEngine.visiblePins(pins, pos), HistoryEngine.currentPin(pins, pos)
+ *   HistoryEngine.wordCount(text), HistoryEngine.validate(pins) -> list of problems (empty when all is well)
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) { module.exports = factory(); }
+  else { root.HistoryEngine = factory(); }
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var ERAS = [
+    { id: 'ancient',     name: 'Ancient world',           from: -3000, to: -500, colour: '#F4B942' },
+    { id: 'classical',   name: 'Classical',               from: -500,  to: 500,  colour: '#FF8A5B' },
+    { id: 'medieval',    name: 'Medieval',                from: 500,   to: 1450, colour: '#C58CFF' },
+    { id: 'exploration', name: 'Exploration and empires', from: 1450,  to: 1750, colour: '#5BD6C0' },
+    { id: 'revolutions', name: 'Revolutions',             from: 1750,  to: 1900, colour: '#FF6B8B' },
+    { id: 'modern',      name: 'Modern world',            from: 1900,  to: 2000, colour: '#7FC8FF' }
+  ];
+  var ERA_WIDTH = 100;
+  var SLIDER_MAX = ERAS.length * ERA_WIDTH;
+  var SUMMARY_MIN = 60, SUMMARY_MAX = 80;
+  var DIMMEST = 0.5;
+
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function eraIndexAt(year) {
+    for (var i = 0; i < ERAS.length; i++) {
+      if (year >= ERAS[i].from && (year < ERAS[i].to || i === ERAS.length - 1 && year <= ERAS[i].to)) { return i; }
+    }
+    return -1;
+  }
+  function eraAt(year) { var i = eraIndexAt(year); return i < 0 ? null : ERAS[i]; }
+  function eraById(id) {
+    for (var i = 0; i < ERAS.length; i++) { if (ERAS[i].id === id) { return ERAS[i]; } }
+    return null;
+  }
+
+  function sliderToYear(pos) {
+    pos = clamp(pos, 0, SLIDER_MAX);
+    var i = Math.min(ERAS.length - 1, Math.floor(pos / ERA_WIDTH));
+    var era = ERAS[i], part = (pos - i * ERA_WIDTH) / ERA_WIDTH;
+    var year = Math.round(era.from + part * (era.to - era.from));
+    return year === 0 ? 1 : year;
+  }
+  function yearToSlider(year) {
+    year = clamp(year, ERAS[0].from, ERAS[ERAS.length - 1].to);
+    var i = eraIndexAt(year), era = ERAS[i];
+    return i * ERA_WIDTH + (year - era.from) / (era.to - era.from) * ERA_WIDTH;
+  }
+
+  function formatYear(year) {
+    if (year < 0) { return (-year) + ' BC'; }
+    if (year < 1000) { return 'AD ' + year; }
+    return String(year);
+  }
+
+  /* A pin glows while the slider is inside its era: brightest at its own year, dimmer further away. */
+  function strength(pin, pos) {
+    var year = sliderToYear(pos), era = eraAt(year);
+    if (!era || era.id !== pin.era) { return 0; }
+    var away = Math.abs(yearToSlider(pin.year) - pos) / ERA_WIDTH;
+    return 1 - (1 - DIMMEST) * Math.min(1, away);
+  }
+  function visiblePins(pins, pos) {
+    return pins.filter(function (p) { return strength(p, pos) > 0; })
+      .sort(function (a, b) { return a.year - b.year; });
+  }
+  /* The pin closest in time to the slider, among those showing. */
+  function currentPin(pins, pos) {
+    var best = null, bestAway = Infinity;
+    visiblePins(pins, pos).forEach(function (p) {
+      var away = Math.abs(yearToSlider(p.year) - pos);
+      if (away < bestAway) { best = p; bestAway = away; }
+    });
+    return best;
+  }
+
+  function wordCount(text) {
+    var words = String(text || '').trim().split(/\s+/);
+    return words[0] === '' ? 0 : words.length;
+  }
+
+  function validate(pins) {
+    var problems = [], seen = {};
+    if (!Array.isArray(pins)) { return ['pins must be a list']; }
+    pins.forEach(function (p) { if (p && p.id) { seen[p.id] = (seen[p.id] || 0) + 1; } });
+    pins.forEach(function (p, n) {
+      var who = (p && p.id) || ('pin ' + n);
+      function bad(msg) { problems.push(who + ': ' + msg); }
+      if (!p || typeof p !== 'object') { bad('is not an object'); return; }
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id || '')) { bad('id must be lower case words joined by hyphens'); }
+      if (seen[p.id] > 1) { bad('id is used more than once'); }
+      var era = eraById(p.era);
+      if (!era) { bad('unknown era "' + p.era + '"'); }
+      if (!isNum(p.year) || p.year !== Math.round(p.year) || p.year === 0) { bad('year must be a whole number and not 0'); }
+      else if (era && eraAt(p.year) !== era) { bad('year ' + p.year + ' is outside the ' + era.name + ' era'); }
+      if (!isNum(p.lat) || p.lat < -90 || p.lat > 90) { bad('lat must be between -90 and 90'); }
+      if (!isNum(p.lon) || p.lon < -180 || p.lon > 180) { bad('lon must be between -180 and 180'); }
+      ['place', 'title', 'summary'].forEach(function (k) {
+        if (typeof p[k] !== 'string' || !p[k].trim()) { bad(k + ' is missing'); }
+      });
+      var words = wordCount(p.summary);
+      if (words < SUMMARY_MIN || words > SUMMARY_MAX) { bad('summary is ' + words + ' words; it should be ' + SUMMARY_MIN + ' to ' + SUMMARY_MAX); }
+      if (p.next !== null && p.next !== undefined) {
+        if (!seen[p.next]) { bad('next points to "' + p.next + '", which does not exist'); }
+        if (p.next === p.id) { bad('next points to itself'); }
+      }
+      if (!Array.isArray(p.tags)) { bad('tags must be a list'); }
+      if (p.date !== undefined && (typeof p.date !== 'string' || !p.date.trim())) { bad('date, when given, must be text'); }
+      if (p.link !== undefined && (!p.link || typeof p.link.href !== 'string' || typeof p.link.label !== 'string')) { bad('link needs href and label'); }
+    });
+    return problems;
+  }
+
+  return {
+    ERAS: ERAS, ERA_WIDTH: ERA_WIDTH, SLIDER_MAX: SLIDER_MAX, SUMMARY_MIN: SUMMARY_MIN, SUMMARY_MAX: SUMMARY_MAX,
+    eraAt: eraAt, eraById: eraById, sliderToYear: sliderToYear, yearToSlider: yearToSlider, formatYear: formatYear,
+    strength: strength, visiblePins: visiblePins, currentPin: currentPin, wordCount: wordCount, validate: validate
+  };
+}));
