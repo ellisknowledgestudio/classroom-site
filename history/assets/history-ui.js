@@ -80,7 +80,7 @@
     ui.slider.min = '0';
     ui.slider.max = String(H.SLIDER_MAX);
     ui.slider.step = '1';
-    ui.slider.setAttribute('aria-label', 'Timeline: 3000 BC to 2000');
+    ui.slider.setAttribute('aria-label', 'Timeline: ' + H.formatYear(H.ERAS[0].from) + ' to ' + H.LAST_YEAR);
     row.appendChild(ui.play);
     row.appendChild(ui.slider);
     ui.eras = el('div', 'ht-eras');
@@ -149,7 +149,8 @@
     H.trailsOf(trails, pin.id).forEach(function (on) {
       var row = el('p', 'ht-trail');
       row.appendChild(el('strong', '', 'Trail: ' + on.trail.name));
-      row.appendChild(el('span', '', ' Stop ' + (on.index + 1) + ' of ' + on.trail.pins.length + '.'));
+      if (on.trail.pins.length > 1) { row.appendChild(el('span', '', ' Stop ' + (on.index + 1) + ' of ' + on.trail.pins.length + '.')); }
+      else { row.appendChild(el('span', '', ' The dotted line shows the route.')); }
       var before = byId[on.trail.pins[on.index - 1]];
       if (before) {
         var back = el('button', 'ht-back', '← ' + before.title);

@@ -5,10 +5,11 @@ const H = require('../../../history/assets/history-engine.js');
 const PINS = require('../../../history/assets/pins.json');
 const TRAILS = require('../../../history/assets/trails.json');
 
-test('six eras run from 3000 BC to 2000 with no gaps', () => {
+test('six eras run from 3000 BC to the last year with no gaps', () => {
   assert.equal(H.ERAS.length, 6);
   assert.equal(H.ERAS[0].from, -3000);
-  assert.equal(H.ERAS[5].to, 2000);
+  assert.equal(H.ERAS[5].to, H.LAST_YEAR);
+  assert.ok(H.LAST_YEAR >= 2026);
   for (let i = 1; i < H.ERAS.length; i++) assert.equal(H.ERAS[i].from, H.ERAS[i - 1].to);
 });
 
@@ -16,10 +17,10 @@ test('every era gets the same width on the slider', () => {
   assert.equal(H.sliderToYear(0), -3000);
   assert.equal(H.sliderToYear(100), -500);
   assert.equal(H.sliderToYear(250), 975);
-  assert.equal(H.sliderToYear(550), 1950);
-  assert.equal(H.sliderToYear(600), 2000);
+  assert.equal(H.sliderToYear(550), Math.round(1900 + (H.LAST_YEAR - 1900) / 2));
+  assert.equal(H.sliderToYear(600), H.LAST_YEAR);
   assert.equal(H.sliderToYear(-5), -3000);
-  assert.equal(H.sliderToYear(999), 2000);
+  assert.equal(H.sliderToYear(999), H.LAST_YEAR);
 });
 
 test('there is no year 0', () => {
@@ -27,7 +28,7 @@ test('there is no year 0', () => {
 });
 
 test('year to slider and back agree', () => {
-  [-3000, -2560, -500, -221, 1, 499, 1066, 1450, 1492, 1876, 1969, 2000].forEach((y) => {
+  [-3000, -2560, -500, -221, 1, 499, 1066, 1450, 1492, 1876, 1969, 2000, 2021, H.LAST_YEAR].forEach((y) => {
     assert.equal(H.sliderToYear(H.yearToSlider(y)), y, 'year ' + y);
   });
 });
@@ -37,7 +38,8 @@ test('eraAt puts boundary years in the later era, and 2000 in the last', () => {
   assert.equal(H.eraAt(-501).id, 'ancient');
   assert.equal(H.eraAt(1450).id, 'exploration');
   assert.equal(H.eraAt(2000).id, 'modern');
-  assert.equal(H.eraAt(2001), null);
+  assert.equal(H.eraAt(H.LAST_YEAR).id, 'modern');
+  assert.equal(H.eraAt(H.LAST_YEAR + 1), null);
   assert.equal(H.eraAt(-3001), null);
 });
 
@@ -101,6 +103,7 @@ test('validateTrails catches missing pins, short trails and pins out of date ord
   assert.deepEqual(H.validateTrails([{ id: 't', name: 'T', pins: ['a', 'b'] }], pins), []);
   const has = (trail, text) => assert.ok(H.validateTrails([trail], pins).some((m) => m.indexOf(text) >= 0), text);
   has({ id: 't', name: 'T', pins: ['a'] }, 'at least two');
+  assert.deepEqual(H.validateTrails([{ id: 't', name: 'T', pins: ['a'], route: [[0, 0], 'a'] }], [{ id: 'a', year: 1, lon: 1, lat: 1 }]), [], 'one pin and a route is a voyage');
   has({ id: 't', name: 'T', pins: ['a', 'zzz'] }, 'does not exist');
   has({ id: 't', name: 'T', pins: ['b', 'a'] }, 'earlier than');
   has({ id: 't', name: '', pins: ['a', 'b'] }, 'name is missing');

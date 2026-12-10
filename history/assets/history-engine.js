@@ -33,13 +33,15 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  /* The timeline ends at LAST_YEAR. Move it on each January, and add pins for the year just gone. */
+  var LAST_YEAR = 2026;
   var ERAS = [
     { id: 'ancient',     name: 'Ancient world',           from: -3000, to: -500, colour: '#F4B942' },
     { id: 'classical',   name: 'Classical',               from: -500,  to: 500,  colour: '#FF8A5B' },
     { id: 'medieval',    name: 'Medieval',                from: 500,   to: 1450, colour: '#C58CFF' },
     { id: 'exploration', name: 'Exploration and empires', from: 1450,  to: 1750, colour: '#5BD6C0' },
     { id: 'revolutions', name: 'Revolutions',             from: 1750,  to: 1900, colour: '#FF6B8B' },
-    { id: 'modern',      name: 'Modern world',            from: 1900,  to: 2000, colour: '#7FC8FF' }
+    { id: 'modern',      name: 'Modern world',            from: 1900,  to: LAST_YEAR, colour: '#7FC8FF' }
   ];
   var ERA_WIDTH = 100;
   var SLIDER_MAX = ERAS.length * ERA_WIDTH;
@@ -150,7 +152,7 @@
       if (seen[t.id]) { bad('id is used more than once'); }
       seen[t.id] = true;
       if (typeof t.name !== 'string' || !t.name.trim()) { bad('name is missing'); }
-      if (!Array.isArray(t.pins) || t.pins.length < 2) { bad('needs at least two pins'); return; }
+      if (!Array.isArray(t.pins) || t.pins.length < (t.route ? 1 : 2)) { bad('needs at least two pins, or one pin and a route'); return; }
       t.pins.forEach(function (id, i) {
         if (!byId[id]) { bad('pin "' + id + '" does not exist'); return; }
         if (t.pins.indexOf(id) !== i) { bad('pin "' + id + '" is listed twice'); }
@@ -202,7 +204,7 @@
 
   return {
     validateTrails: validateTrails, trailsOf: trailsOf, trailPoints: trailPoints, nextFor: nextFor,
-    ERAS: ERAS, ERA_WIDTH: ERA_WIDTH, SLIDER_MAX: SLIDER_MAX, SUMMARY_MIN: SUMMARY_MIN, SUMMARY_MAX: SUMMARY_MAX,
+    LAST_YEAR: LAST_YEAR, ERAS: ERAS, ERA_WIDTH: ERA_WIDTH, SLIDER_MAX: SLIDER_MAX, SUMMARY_MIN: SUMMARY_MIN, SUMMARY_MAX: SUMMARY_MAX,
     eraAt: eraAt, eraById: eraById, sliderToYear: sliderToYear, yearToSlider: yearToSlider, formatYear: formatYear,
     strength: strength, visiblePins: visiblePins, currentPin: currentPin, wordCount: wordCount, validate: validate
   };
