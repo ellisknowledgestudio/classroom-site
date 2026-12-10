@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentence Builder: Simple, Compound and Complex Sentences for Ages 8-13 | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive sentence game: sort simple, compound and complex sentences, join clauses with and, but, or and so, and build complex sentences with because, when, if and although. Main and subordinate clauses are labelled. Ages 8-13.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/english/sentence-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/english/sentence-builder/">
+<meta property="og:title" content="Sentence Builder: simple, compound and complex sentences">
+<meta property="og:description" content="Join clauses with conjunctions and watch the main and subordinate clauses light up. Three levels and a teacher mode for the whiteboard.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  [hidden]{display:none !important}
+  :root{--main:#6FB7FF;--sub:#4CC38A;--conj:#F4B942;--ok:#4CC38A;--no:#FF6B6B;--simple:#6FB7FF;--compound:#B79CFF;--complex:#4CC38A}
+  .sb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0}
+  .sb-lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8C9BD1;margin-right:2px}
+  .sb-mode{font:800 15px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+  .sb-mode[aria-pressed="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .sb-mode:focus-visible,.sb-opt:focus-visible,.sb-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .sb-spacer{flex:1}
+  .sb-btn{font:800 15px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+  .sb-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .sb-panel{background:#16234E;border:1px solid #26356b;border-radius:16px;padding:20px;margin-top:14px}
+  .sb-stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:800;color:#C7D2EE;font-size:14px;align-items:center}
+  .sb-stats b{color:#F4B942;font-family:'Baloo 2',sans-serif;font-size:18px}
+  .sb-prog{height:8px;background:#0A1330;border-radius:99px;margin:10px 0 0;overflow:hidden}
+  .sb-prog i{display:block;height:100%;width:0;background:#F4B942;border-radius:99px;transition:width .3s}
+  .sb-q{text-align:center;font:800 14px 'Nunito Sans',sans-serif;color:#C7D2EE;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 0}
+  .sb-cards{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:14px 0 0}
+  .sb-card{background:#0F1C3F;border:3px solid var(--k);border-radius:14px;padding:12px 18px;font:700 clamp(18px,3.2vw,24px)/1.35 'Nunito Sans',sans-serif;max-width:360px;text-align:center}
+  .sb-card small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--k);margin-bottom:4px}
+  .sb-plus{font:800 30px 'Baloo 2',sans-serif;color:#F4B942;min-width:58px;min-height:44px;border:3px dashed #F4B942;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:0 10px}
+  .sb-sentence{font:700 clamp(21px,3.8vw,29px)/2.5 'Nunito Sans',sans-serif;text-align:center;margin:18px 0 4px;min-height:1.6em}
+  .sb-seg{border-radius:6px;padding:2px 4px;position:relative}
+  .lab .sb-seg.m{background:rgba(111,183,255,.18);border-bottom:4px solid var(--main)}
+  .lab .sb-seg.s{background:rgba(76,195,138,.18);border-bottom:4px solid var(--sub)}
+  .lab .sb-seg.c,.lab .sb-cj{color:var(--conj)}
+  .sb-tag{position:absolute;left:4px;top:100%;margin-top:2px;font:800 11px/1 'Nunito Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;display:none}
+  .lab .sb-tag{display:block}
+  .sb-seg.m .sb-tag{color:var(--main)} .sb-seg.s .sb-tag{color:var(--sub)}
+  .sb-flip{text-align:center;color:#C7D2EE;font-weight:700;margin:16px 0 0;font-size:17px}
+  .sb-flip b{color:#F7F9FC}
+  .sb-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 0}
+  .sb-opt{font:800 20px 'Baloo 2',sans-serif;min-width:110px;min-height:56px;background:#0F1C3F;color:#F7F9FC;border:3px solid var(--k,#F4B942);border-radius:14px;cursor:pointer;padding:4px 14px;transition:transform .15s,background .15s}
+  .sb-opt span{display:block;font:700 11px 'Nunito Sans',sans-serif;color:#C7D2EE}
+  .sb-opt:hover{background:#1b2a5c;transform:translateY(-2px)}
+  .sb-opt.shake{animation:sbShake .45s;border-color:var(--no)}
+  .sb-opt.right{transition:none;background:var(--ok);border-color:var(--ok);color:#0F1C3F}
+  .sb-opt.right span{color:#0F1C3F}
+  .teacher .sb-opt.good{box-shadow:0 0 0 4px #F7F9FC}
+  @keyframes sbShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+  .sb-feedback{min-height:3.2em;margin:16px 0 0;background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;font-weight:700}
+  .sb-feedback.ok{border-left-color:var(--ok)}
+  .sb-feedback.no{border-left-color:var(--no)}
+  .sb-feedback em{color:#F4B942;font-style:normal}
+  .sb-key{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0 0;font-size:13px;font-weight:800}
+  .sb-key span{display:inline-flex;align-items:center;gap:6px}
+  .sb-key i{display:inline-block;width:22px;height:6px;border-radius:3px;background:var(--k)}
+  .sb-summary h2{margin-top:0}
+  .sb-miss{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .sb-miss span{font-weight:800;color:#0F1C3F;background:#F4B942;border-radius:999px;padding:3px 12px}
+  .sb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .sb-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+  .sb-icard{background:#16234E;border:1px solid #26356b;border-top:4px solid var(--k);border-radius:12px;padding:12px 14px}
+  .sb-icard h3{margin:0 0 4px;font-size:18px;color:var(--k)}
+  .sb-icard p{margin:0;font-size:14px;color:#C7D2EE}
+  .sb-icard .eg{margin-top:6px;color:#F7F9FC;font-weight:700}
+  .ek-pack{display:inline-block;margin-top:6px;font-weight:800}
+  .ek-shop{text-align:center;margin:28px 0 8px}
+  @media (max-width:520px){.sb-opt{min-width:84px;font-size:18px}.sb-card{max-width:100%}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Sentence Builder",
+  "url": "https://classroom.ellisknowledgestudio.com/english/sentence-builder/",
+  "description": "Sort simple, compound and complex sentences, join clauses with coordinating and subordinating conjunctions, and see main and subordinate clauses labelled.",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive game",
+  "typicalAgeRange": "8-13",
+  "educationalLevel": "KS2, KS3",
+  "teaches": "Simple, compound and complex sentences; main and subordinate clauses; coordinating and subordinating conjunctions",
+  "keywords": "simple compound complex sentences, main clause, subordinate clause, conjunctions, FANBOYS, KS2 grammar, KS3 grammar, SPaG",
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "WebSite", "name": "Ellis Knowledge Studio Classroom", "url": "https://classroom.ellisknowledgestudio.com/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/" aria-current="page">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/english/">English</a> › Sentence Builder</nav>
+  <h1>Sentence Builder</h1>
+  <p class="lead">A clause is a group of words with a verb. Join clauses with the right conjunction to build compound and complex sentences, and watch the main and subordinate clauses light up. <span style="white-space:nowrap">Ages 8-13.</span></p>
+
+  <div class="sb-bar" role="group" aria-label="Choose a level">
+    <span class="sb-lbl">Level</span>
+    <button type="button" class="sb-mode" data-mode="1" aria-pressed="true">1 · Sentence types</button>
+    <button type="button" class="sb-mode" data-mode="2" aria-pressed="false">2 · Join with and, but, or, so</button>
+    <button type="button" class="sb-mode" data-mode="3" aria-pressed="false">3 · Build a complex sentence</button>
+  </div>
+
+  <section class="sb-panel" id="play" aria-labelledby="playTitle">
+    <h2 id="playTitle" style="position:absolute;left:-9999px">Build the sentence</h2>
+    <div id="game">
+      <div class="sb-stats" aria-live="polite">
+        <span>Question <b id="sNum">1</b> of <b id="sTot">10</b></span>
+        <span>Score <b id="sScore">0</b></span>
+        <span>Streak <b id="sStreak">0</b> 🔥</span>
+        <span class="sb-spacer"></span>
+        <button type="button" class="sb-btn ghost" id="teacherBtn" aria-pressed="false">👩‍🏫 Teacher mode</button>
+      </div>
+      <div class="sb-prog" aria-hidden="true"><i id="prog"></i></div>
+      <p class="sb-q" id="question"></p>
+      <div class="sb-cards" id="cards"></div>
+      <div class="sb-sentence" id="sentence" aria-live="polite"></div>
+      <p class="sb-flip" id="flip" hidden></p>
+      <div class="sb-key" id="key" hidden>
+        <span style="--k:var(--main)"><i></i>Main clause</span><span style="--k:var(--sub)"><i></i>Subordinate clause</span><span style="--k:var(--conj)"><i></i>Conjunction</span>
+      </div>
+      <div class="sb-opts" id="opts" role="group" aria-label="Answers"></div>
+      <div class="sb-feedback" id="feedback" role="status"></div>
+    </div>
+    <div class="sb-summary" id="summary" hidden>
+      <h2>Round complete!</h2>
+      <p id="sumScore"></p>
+      <div id="sumMissWrap"><p>To practise:</p><div class="sb-miss" id="sumMiss"></div></div>
+      <div class="sb-actions">
+        <button type="button" class="sb-btn" id="again">Play again</button>
+        <button type="button" class="sb-btn ghost" id="nextLevel">Try the next level →</button>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:28px">Clauses and sentences</h2>
+  <div class="sb-info" id="info"></div>
+
+  <p class="ek-shop">
+    <a class="ek-pack" href="#" id="packLink" target="_blank" rel="noopener" hidden>Get the printable Sentence Builder pack →</a><br>
+    <a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a>
+  </p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+
+  var TYPES = {
+    simple:   { name: 'Simple', d: 'one main clause', hint: 'A simple sentence has just one clause: one idea with one main verb. Look for a joining word: is there one?' },
+    compound: { name: 'Compound', d: 'two main clauses joined', hint: 'A compound sentence joins two main clauses with and, but, or or so. Each half makes sense on its own.' },
+    complex:  { name: 'Complex', d: 'main + subordinate clause', hint: 'A complex sentence has a main clause and a subordinate clause starting with a word like because, when, if or although. The subordinate clause does not make sense on its own.' }
+  };
+  var CONJ = {
+    and: 'adds another idea', but: 'shows a contrast', or: 'gives a choice', so: 'shows a result',
+    because: 'gives a reason', when: 'says when', 'if': 'sets a condition', although: 'shows a contrast',
+    until: 'up to a time', before: 'earlier than', after: 'later than', 'while': 'at the same time'
+  };
+  var WRONG = {
+    and: '"and" just adds another idea. Is there a bigger link here: a result, a contrast or a choice?',
+    but: '"but" shows a contrast, something surprising or opposite. Is the second idea a surprise here?',
+    or: '"or" gives a choice between two things. Is this a choice?',
+    so: '"so" shows a result: the second thing happens because of the first. Is that true here?',
+    because: '"because" gives a reason. Is the second idea the reason for the first?',
+    when: '"when" says when something happens. Does that fit here?',
+    'if': '"if" sets a condition: one thing only happens if the other does. Does that fit?',
+    although: '"although" shows a contrast: the main idea happens even though the other is true. Is there a surprise here?',
+    until: '"until" means up to the time when. Does the first thing go on up to the second?',
+    before: '"before" puts the second idea later in time. Which happens first?',
+    after: '"after" puts the second idea earlier in time. Which happens first?',
+    'while': '"while" means at the same time. Do both things happen together?'
+  };
+  var INFO = [
+    { k: 'main', h: 'Clause', p: 'A group of words with a verb in it. Every sentence has at least one.', eg: 'the dog barked' },
+    { k: 'main', h: 'Main clause', p: 'A clause that makes sense on its own as a sentence.', eg: 'We stayed inside.' },
+    { k: 'sub', h: 'Subordinate clause', p: 'A clause that starts with a word like because, when, if or although. It does not make sense on its own.', eg: 'because it was snowing' },
+    { k: 'simple', h: 'Simple sentence', p: 'One main clause.', eg: 'The bus arrived late.' },
+    { k: 'compound', h: 'Compound sentence', p: 'Two main clauses joined by and, but, or or so.', eg: 'The shop was closed so we went home.' },
+    { k: 'complex', h: 'Complex sentence', p: 'A main clause and a subordinate clause. If the subordinate clause comes first, put a comma after it.', eg: 'When the bell rang, everyone lined up.' }
+  ];
+  var ROUND = 10;
+  var bank = [], mode = '1', round = [], idx = 0, score = 0, streak = 0, bestStreak = 0, missed = {}, clean = true, locked = false, teacher = false;
+
+  INFO.forEach(function (c) {
+    var d = document.createElement('div');
+    d.className = 'sb-icard'; d.style.setProperty('--k', 'var(--' + c.k + ')');
+    d.innerHTML = '<h3>' + c.h + '</h3><p>' + c.p + '</p><p class="eg">' + c.eg + '</p>';
+    $('info').appendChild(d);
+  });
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function seg(kind, text, conj) {
+    var t = esc(text);
+    if (conj) { t = t.replace(new RegExp('^' + conj), '<span class="sb-cj">' + esc(conj) + '</span>'); }
+    var tag = kind === 'm' ? '<span class="sb-tag">main clause</span>' : kind === 's' ? '<span class="sb-tag">subordinate clause</span>' : '';
+    return '<span class="sb-seg ' + kind + '">' + t + tag + '</span>';
+  }
+  function segsHtml(segs) {
+    return segs.map(function (s, i) { return (i && s.k !== 'p' ? ' ' : '') + (s.k === 'p' ? esc(s.t) : seg(s.k, s.t, s.conj)); }).join('');
+  }
+  function stripEnd(s) { return /[.?!]$/.test(s) ? s.slice(0, -1) : s; }
+  function endOf(s) { return /[.?!]$/.test(s) ? s.slice(-1) : '.'; }
+  // the joined sentence as clause segments, from the item and the chosen conjunction
+  function joinedSegs(it, c, flipped) {
+    var text = flipped ? it.flipped[c] : it.joined[c];
+    if (it.level === 2) {
+      var a = stripEnd(it.a), rest = stripEnd(text.slice(a.length + c.length + 2));
+      return [{ k: 'm', t: a }, { k: 'c', t: c }, { k: 'm', t: rest }, { k: 'p', t: endOf(it.b) }];
+    }
+    if (!flipped) {
+      var m = stripEnd(it.main), sub = stripEnd(text.slice(m.length + 1));
+      return [{ k: 'm', t: m }, { k: 's', t: sub, conj: c }, { k: 'p', t: endOf(it.main) }];
+    }
+    var cut = text.indexOf(', ');
+    return [{ k: 's', t: text.slice(0, cut), conj: c.charAt(0).toUpperCase() + c.slice(1) }, { k: 'p', t: ',' }, { k: 'm', t: stripEnd(text.slice(cut + 2)) }, { k: 'p', t: endOf(it.main) }];
+  }
+
+  function buildRound() {
+    var lv = Number(mode), pool = shuffle(bank.filter(function (s) { return s.level === lv; }));
+    if (lv !== 1) { return pool.slice(0, ROUND); }
+    var by = { simple: [], compound: [], complex: [] };
+    pool.forEach(function (s) { by[s.type].push(s); });
+    return shuffle(by.simple.slice(0, 3).concat(by.compound.slice(0, 3), by.complex.slice(0, 4)));
+  }
+
+  function start(newMode) {
+    if (newMode) { mode = newMode; }
+    var btns = document.querySelectorAll('.sb-mode');
+    for (var i = 0; i < btns.length; i++) { btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === mode ? 'true' : 'false'); }
+    round = buildRound(); idx = 0; score = 0; streak = 0; bestStreak = 0; missed = {};
+    $('sTot').textContent = round.length;
+    $('game').hidden = false; $('summary').hidden = true;
+    show();
+    track('sentence_round_start', { tool: 'sentence-builder', mode: mode });
+  }
+
+  function addOpt(label, sub, key, good, fn) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'sb-opt' + (good ? ' good' : ''); b.setAttribute('data-opt', key);
+    if (key in TYPES) { b.style.setProperty('--k', 'var(--' + key + ')'); }
+    b.innerHTML = esc(label) + (sub ? '<span>' + esc(sub) + '</span>' : '');
+    b.addEventListener('click', function () { fn(key, b); });
+    $('opts').appendChild(b);
+  }
+
+  function show() {
+    var it = round[idx];
+    clean = true; locked = false;
+    $('sNum').textContent = idx + 1; $('sScore').textContent = score; $('sStreak').textContent = streak;
+    $('prog').style.width = (idx / round.length * 100) + '%';
+    $('opts').innerHTML = ''; $('flip').hidden = true;
+    $('sentence').className = 'sb-sentence' + (teacher ? ' lab' : '');
+    $('feedback').className = 'sb-feedback';
+    if (it.level === 1) {
+      $('question').textContent = 'What type of sentence is this?';
+      $('cards').innerHTML = '';
+      $('sentence').innerHTML = segsHtml(it.segs);
+      $('key').hidden = !teacher;
+      ['simple', 'compound', 'complex'].forEach(function (t) { addOpt(TYPES[t].name, TYPES[t].d, t, t === it.type, answerType); });
+      $('feedback').innerHTML = 'Look for the clauses and any joining word.';
+    } else {
+      var two = it.level === 2;
+      $('question').textContent = two ? 'Join the two main clauses with the best conjunction' : 'Join the main clause and the subordinate idea';
+      var first = two ? it.a : it.main, second = two ? it.b : it.sub;
+      $('cards').innerHTML = '<div class="sb-card" style="--k:var(--main)"><small>Main clause</small>' + esc(first) + '</div>' +
+        '<div class="sb-plus" id="slot">?</div>' +
+        '<div class="sb-card" style="--k:var(' + (two ? '--main' : '--sub') + ')"><small>' + (two ? 'Main clause' : 'Becomes a subordinate clause') + '</small>' + esc(second) + '</div>';
+      $('sentence').innerHTML = '';
+      $('key').hidden = true;
+      (two ? ['and', 'but', 'or', 'so'] : shuffle(['because', 'when', 'if', 'although', 'until', 'before', 'after', 'while'])).forEach(function (c) {
+        addOpt(c, CONJ[c], c, it.ok.indexOf(c) >= 0, answerConj);
+      });
+      $('feedback').innerHTML = two ? 'Which joining word makes the best link: adding, contrast, choice or result?' : 'Which conjunction makes the most sense?';
+    }
+  }
+
+  function wrong(key, b, msg) {
+    if (clean) { streak = 0; $('sStreak').textContent = 0; }
+    clean = false; missed[key] = (missed[key] || 0) + 1;
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    $('feedback').className = 'sb-feedback no';
+    $('feedback').innerHTML = '❌ ' + msg;
+    track('sentence_wrong', { tool: 'sentence-builder', mode: mode, key: key });
+  }
+  function done(msg) {
+    locked = true;
+    if (clean) { score++; streak++; bestStreak = Math.max(bestStreak, streak); }
+    $('sScore').textContent = score; $('sStreak').textContent = streak;
+    $('feedback').className = 'sb-feedback ok';
+    $('feedback').innerHTML = '✅ ' + msg + (clean ? ' <b>Right first time!</b>' : '');
+    setTimeout(next, window.EKDemo && window.EKDemo.active ? 3000 : 3400);
+  }
+
+  function answerType(t, b) {
+    if (locked) { return; }
+    var it = round[idx];
+    if (t !== it.type) { wrong(it.type, b, 'Not ' + TYPES[t].name.toLowerCase() + '. ' + TYPES[it.type].hint); return; }
+    b.classList.add('right');
+    $('sentence').classList.add('lab'); $('key').hidden = false;
+    var cj = it.segs.filter(function (s) { return s.k === 'c'; })[0], sb = it.segs.filter(function (s) { return s.k === 's'; })[0];
+    var msg = it.type === 'simple' ? 'Simple: one main clause.' :
+      it.type === 'compound' ? 'Compound: two main clauses joined by <em>' + esc(cj ? cj.t : '') + '</em>.' :
+      'Complex: a main clause and a subordinate clause starting with <em>' + esc(sb && sb.conj ? sb.conj.toLowerCase() : '') + '</em>.';
+    done(msg);
+  }
+
+  function answerConj(c, b) {
+    if (locked) { return; }
+    var it = round[idx];
+    if (it.ok.indexOf(c) < 0) { wrong(it.level === 2 ? 'compound' : 'complex', b, WRONG[c]); return; }
+    b.classList.add('right');
+    $('slot').textContent = c;
+    $('sentence').className = 'sb-sentence lab';
+    $('sentence').innerHTML = segsHtml(joinedSegs(it, c, false));
+    $('key').hidden = false;
+    var also = it.ok.filter(function (x) { return x !== c; });
+    var msg = '<em>' + c + '</em> ' + CONJ[c] + '. ' + (it.level === 2 ? 'Two main clauses joined: a compound sentence.' : 'A main clause and a subordinate clause: a complex sentence.') +
+      (also.length ? ' (' + also.map(function (x) { return '"' + x + '"'; }).join(' or ') + ' would also work.)' : '');
+    if (it.level === 3) {
+      $('flip').hidden = false;
+      $('flip').innerHTML = 'Flip it: <b>' + esc(it.flipped[c]) + '</b> (subordinate clause first, so add a comma)';
+    }
+    done(msg);
+  }
+
+  var MISS = { simple: 'Simple sentences', compound: 'Compound sentences', complex: 'Complex sentences' };
+  function next() {
+    idx++;
+    if (idx < round.length) { show(); return; }
+    $('prog').style.width = '100%';
+    $('game').hidden = true; $('summary').hidden = false;
+    var msg = score === round.length ? 'Perfect round! 🌟' : score >= 8 ? 'Great sentence building!' : score >= 5 ? 'Good effort. Keep practising.' : 'Have a look at the cards below and try again.';
+    $('sumScore').innerHTML = 'You got <b>' + score + ' out of ' + round.length + '</b> right first time. Best streak: ' + bestStreak + '. ' + msg;
+    var keys = Object.keys(missed);
+    $('sumMissWrap').hidden = keys.length === 0;
+    $('sumMiss').innerHTML = keys.map(function (k) { return '<span>' + MISS[k] + ' × ' + missed[k] + '</span>'; }).join('');
+    var nextMode = mode === '3' ? null : String(Number(mode) + 1);
+    $('nextLevel').hidden = !nextMode;
+    $('nextLevel').textContent = 'Try level ' + nextMode + ' →';
+    $('nextLevel').setAttribute('data-next', nextMode || '');
+    track('sentence_round_complete', { tool: 'sentence-builder', mode: mode, score: score, total: round.length });
+  }
+
+  $('teacherBtn').addEventListener('click', function () {
+    teacher = !teacher;
+    this.setAttribute('aria-pressed', teacher ? 'true' : 'false');
+    $('play').classList.toggle('teacher', teacher);
+    if (!$('game').hidden && round[idx] && round[idx].level === 1 && !locked) { $('sentence').classList.toggle('lab', teacher); $('key').hidden = !teacher; }
+    if (teacher) { track('sentence_teacher_mode', { tool: 'sentence-builder' }); }
+  });
+
+  var modes = document.querySelectorAll('.sb-mode');
+  for (var n = 0; n < modes.length; n++) { modes[n].addEventListener('click', function () { start(this.getAttribute('data-mode')); }); }
+  $('again').addEventListener('click', function () { start(); });
+  $('nextLevel').addEventListener('click', function () { var x = this.getAttribute('data-next'); if (x) { start(x); } });
+
+  fetch('/english/sentence-builder/items.json').then(function (r) { return r.json(); }).then(function (d) {
+    bank = d.items;
+    var lv = new URLSearchParams(location.search).get('level');
+    start(lv === '2' || lv === '3' ? lv : '1');
+  }).catch(function () {
+    $('feedback').textContent = 'Sorry, the sentences did not load. Please refresh the page.';
+  });
+
+  window.__sb = {
+    rightOpt: function () { return document.querySelector('.sb-opt.good'); },
+    wrongOpt: function () { return document.querySelector('.sb-opt:not(.good)'); },
+    item: function () { return round[idx]; },
+    state: function () { return { mode: mode, idx: idx, score: score, streak: streak, round: round.length, locked: locked, missed: missed }; },
+    start: start
+  };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+<script>
+EKDemo.define([
+  { at: 2,  click: function () { return window.__sb.wrongOpt(); } },
+  { at: 5,  click: function () { return window.__sb.rightOpt(); } },
+  { at: 10, click: function () { return window.__sb.rightOpt(); } },
+  { at: 15, click: '.sb-mode[data-mode="2"]' },
+  { at: 17, click: function () { return window.__sb.rightOpt(); } },
+  { at: 22, click: '.sb-mode[data-mode="3"]' },
+  { at: 24, click: function () { return window.__sb.wrongOpt(); } },
+  { at: 27, click: function () { return window.__sb.rightOpt(); } },
+  { at: 32, scroll: '#info' },
+  { at: 36, scrollTop: true }
+]);
+</script>
+</body>
+</html>
