@@ -100,6 +100,41 @@
     }
   }
 
+  /* The real map of the world in orbit, kept as a picture. Painting a detailed map is the slowest part of a
+     frame, and the globe turns slowly, so the map is only painted again once it has turned far enough to move
+     by about a pixel; in between, the saved picture is put down. This keeps slow tablets smooth however fine
+     the outlines are. Returns {canvas, pad, side}, or null where a picture cannot be kept (then the caller
+     paints the map directly, as before). */
+  var layer = null;
+  function mapLayer(ctx, R, body, rot) {
+    if (typeof document === 'undefined' || !ctx.getTransform || !hasMap(body)) { return null; }
+    var m = ctx.getTransform(), scale = m && Math.sqrt(m.a * m.a + m.b * m.b);
+    if (!scale || !isFinite(scale)) { return null; }
+    var pad = 2, side = (R + pad) * 2, px = Math.ceil(side * scale);
+    if (px < 8 || px > 4096) { return null; }
+    if (!layer) {
+      layer = { canvas: document.createElement('canvas') };
+      layer.ctx = layer.canvas.getContext && layer.canvas.getContext('2d');
+    }
+    if (!layer.ctx) { return null; }
+    var fresh = layer.id === body.id && layer.R === R && layer.scale === scale &&
+      Math.abs(rot - layer.rot) * R * scale < 0.75;
+    if (!fresh) {
+      if (layer.canvas.width !== px) { layer.canvas.width = px; layer.canvas.height = px; }
+      layer.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      layer.ctx.clearRect(0, 0, px, px);
+      layer.ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      body.look.features.forEach(function (ft, index) {
+        if (ft.kind !== 'land' && ft.kind !== 'craters') { return; }
+        var real = mappedFor(body, index);
+        if (real.length) { outlines(layer.ctx, R + pad, R + pad, R, real, ft.colour, rot, 0, ft.kind === 'craters'); }
+      });
+      layer.id = body.id; layer.R = R; layer.scale = scale; layer.rot = rot;
+    }
+    layer.pad = pad; layer.side = side;
+    return layer;
+  }
+
   function globe(ctx, cx, cy, R, body, t) {
     var look = body.look, rand, f;
     var rot = t * 0.05;
@@ -139,10 +174,14 @@
 
     /* land and craters, in the order the body file lists them. A feature with real shapes or spots is drawn
        from its map; one without is scattered at random (used as fine texture, or until a map is added). */
+    var kept = mapLayer(ctx, R, body, rot), blitted = false;
     body.look.features.forEach(function (ft, index) {
       if (ft.kind !== 'land' && ft.kind !== 'craters') { return; }
       var real = mappedFor(body, index);
-      if (real.length) {
+      if (real.length && kept) {
+        /* the whole real map is one saved picture: put it down where its first feature comes in the list */
+        if (!blitted) { ctx.drawImage(kept.canvas, cx - R - kept.pad, cy - R - kept.pad, kept.side, kept.side); blitted = true; }
+      } else if (real.length) {
         outlines(ctx, cx, cy, R, real, ft.colour, rot, 0, ft.kind === 'craters');
       } else if (ft.kind === 'land') {
         rand = rng(seedFrom(body.id + 'land' + index));
@@ -192,7 +231,19 @@
   var mappedCache = {};
   function mappedFor(body, index) {
     var key = body.id + ':' + index;
-    if (!mappedCache[key]) { mappedCache[key] = Engine.mappedOutlines(body, body.look.features[index]); }
+    if (!mappedCache[key]) {
+      var real = (body.look.features[index].shapes || []).length;       /* the real outlines come first in the list */
+      mappedCache[key] = Engine.mappedOutlines(body, body.look.features[index]).map(function (o, i) {
+        /* each point as a direction from the centre of the globe, worked out once, so that turning the globe
+           every frame needs no sines or cosines per point: [x, z, y, x, z, y, ...] */
+        var RAD = Math.PI / 180, vec = new Array(o.points.length / 2 * 3);
+        for (var k = 0, j = 0; k < o.points.length; k += 2, j += 3) {
+          var lon = o.points[k] * RAD, lat = o.points[k + 1] * RAD;
+          vec[j] = Math.cos(lat) * Math.sin(lon); vec[j + 1] = Math.cos(lat) * Math.cos(lon); vec[j + 2] = Math.sin(lat);
+        }
+        return { points: o.points, vec: vec, colour: o.colour, real: i < real };
+      });
+    }
     return mappedCache[key];
   }
   function hasMap(body) {
@@ -215,23 +266,40 @@
      A point round the back is slid to the edge of the disc, so an outline that wraps over the horizon
      still closes cleanly along the limb. rot turns the globe; tilt (optional) tips it towards us. */
   function outlines(ctx, cx, cy, R, list, colour, rot, tilt, rim) {
-    var RAD = Math.PI / 180, ct = Math.cos(tilt || 0), st = Math.sin(tilt || 0);
+    var RAD = Math.PI / 180, ct = Math.cos(tilt || 0), st = Math.sin(tilt || 0), cr = Math.cos(rot), sr = Math.sin(rot);
     /* the place exactly behind the globe, as longitude and latitude in degrees */
     var farLat = Math.asin(Math.max(-1, Math.min(1, -st))) / RAD;
     var farLon = ((ct >= 0 ? 180 : 0) - rot / RAD) % 360;
     if (farLon > 180) { farLon -= 360; } else if (farLon < -180) { farLon += 360; }
+    /* Real outlines never overlap, so those of one colour are gathered into a single path and filled together:
+       hundreds of separate fills are what makes a detailed map slow on a tablet. open is the colour of the path
+       being gathered, or null. */
+    var open = null;
+    function flush() { if (open !== null) { ctx.fillStyle = open; ctx.fill(); open = null; } }
     for (var s = 0; s < list.length; s++) {
-      var pts = list[s].points, any = false, prevBack = false, prevAngle = 0;
-      ctx.beginPath();
-      for (var k = 0; k < pts.length; k += 2) {
-        var lon = pts[k] * RAD + rot, lat = pts[k + 1] * RAD;
-        var x = Math.cos(lat) * Math.sin(lon), z0 = Math.cos(lat) * Math.cos(lon);
-        /* tilt the globe so latitude tilt (radians) faces us, then flip y for the screen */
-        var y = -(Math.sin(lat) * ct - z0 * st), z = Math.sin(lat) * st + z0 * ct;
-        var back = z <= 0, angle = Math.atan2(y, x);
-        if (back) { x = Math.cos(angle); y = Math.sin(angle); } else { any = true; }
+      var pts = list[s].points, vec = list[s].vec, k, j, any = false;
+      /* is any of it on the side facing us? If not, leave it out altogether */
+      for (j = 0; j < vec.length && !any; j += 3) {
+        any = vec[j + 2] * st + (vec[j + 1] * cr - vec[j] * sr) * ct > 0;
+      }
+      if (!any) { continue; }
+      var fill = list[s].colour || colour;
+      var wraps = !rim && inShape(pts, farLon, farLat);
+      var alone = rim || wraps || !list[s].real;
+      if (alone || open !== fill) { flush(); ctx.beginPath(); }
+      var prevBack = false, prevAngle = 0, lastX = 0, lastY = 0;
+      for (k = 0, j = 0; k < pts.length; k += 2, j += 3) {
+        /* turn the globe by rot, then tilt it so latitude tilt (radians) faces us, then flip y for the screen */
+        var x = vec[j] * cr + vec[j + 1] * sr, z0 = vec[j + 1] * cr - vec[j] * sr;
+        var y = -(vec[j + 2] * ct - z0 * st), z = vec[j + 2] * st + z0 * ct;
+        var back = z <= 0, angle = 0;
+        if (back) { angle = Math.atan2(y, x); x = Math.cos(angle); y = Math.sin(angle); }
+        var px = cx + x * R, py = cy + y * R;
+        /* a point that lands less than half a pixel from the last one drawn adds nothing we can see: leave it out */
+        if (k > 0 && k < pts.length - 2 && !back && !prevBack && Math.abs(px - lastX) + Math.abs(py - lastY) < 0.5) { continue; }
+        lastX = px; lastY = py;
         if (k === 0) {
-          ctx.moveTo(cx + x * R, cy + y * R);
+          ctx.moveTo(px, py);
         } else if (back && prevBack) {
           /* both ends are round the back: follow the edge of the disc, the short way, not a chord across it */
           var turn = angle - prevAngle;
@@ -239,14 +307,14 @@
           while (turn < -Math.PI) { turn += TAU; }
           ctx.arc(cx, cy, R, prevAngle, prevAngle + turn, turn < 0);
         } else {
-          ctx.lineTo(cx + x * R, cy + y * R);
+          ctx.lineTo(px, py);
         }
         prevBack = back; prevAngle = angle;
       }
-      if (!any) { continue; }
       ctx.closePath();
-      ctx.fillStyle = list[s].colour || colour;
-      if (!rim && inShape(pts, farLon, farLat)) {
+      if (!alone) { open = fill; continue; }
+      ctx.fillStyle = fill;
+      if (wraps) {
         /* This land wraps right round the back of the globe, so its outline runs the whole way round the edge
            of the disc and the path encloses the sea in the middle, not the land. Fill the other side of it.
            (The same fix as drawLand() in /history/assets/globe.js.) */
@@ -262,6 +330,7 @@
         ctx.stroke();
       }
     }
+    flush();
   }
 
   /* Real cloud belts on the globe. The part of the globe we can see that lies north of one latitude is added

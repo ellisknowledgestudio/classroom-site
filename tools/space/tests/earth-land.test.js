@@ -46,3 +46,11 @@ test('land that wraps round the back of the globe does not paint the sea green',
   /* At t = 35 the Americas face us and the spot behind the globe is in the Indian Ocean: nothing wraps. */
   assert.equal(fills(35).filter(f => f.rule === 'evenodd').length, 0);
 });
+
+test('coastlines of one colour are filled together, not one island at a time', () => {
+  /* Hundreds of separate fills are what makes a detailed map slow on a tablet. Over the Americas nothing wraps,
+     so the green land is a few fills (the white ice of Greenland and Antarctica sits between them in the list). */
+  const f = fills(35);
+  assert.ok(f.filter(x => x.style === '#4CAF6A').length <= 4, 'green land in a handful of fills');
+  assert.ok(f.length <= 8, 'got ' + f.length + ' fills');
+});
