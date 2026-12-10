@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source c0bfe98c0a10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramienta gratuita de bases de datos y fundamentos de SQL: tablas, registros, campos, SELECT, WHERE y ORDER BY | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva gratuita de bases de datos y SQL para jóvenes de 14 a 16 años (Ciencias de la Computación). Explora tablas, registros, campos y claves primarias y foráneas, crea consultas reales con SELECT, WHERE y ORDER BY, predice los resultados de las consultas y haz un cuestionario con corrección automática.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/databases-sql/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/databases-sql/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/databases-sql/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/databases-sql/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--navy);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+/* tables */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+table.db{border-collapse:collapse;width:100%;font-size:15px;background:#0B1530;min-width:460px}
+table.db caption{text-align:left;font:800 17px "Baloo 2",sans-serif;color:var(--gold);padding:4px 2px}
+table.db th,table.db td{padding:7px 10px;border:1px solid #2C3B72;text-align:left}
+table.db th{background:#24387A;font-family:"Baloo 2",sans-serif;font-size:15px}
+table.db td.num{text-align:right}
+table.db .hl{background:#3d3412;color:#FFE3A1}
+table.db th.hl{background:#8a6a1c;color:#fff}
+table.db .pk{background:#1d4a3a}
+table.db th.pk{background:#2f7a57}
+table.db .fk{background:#21345f;outline:2px dashed var(--hi);outline-offset:-3px}
+.key{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:middle}
+.key.p{background:var(--good);color:#0B2A1C}.key.f{background:var(--hi);color:#0B1530}
+.sql{background:#0B1530;border:2px solid #2C3B72;border-radius:12px;padding:12px 14px;font:700 17px/1.6 Consolas,"Courier New",monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.sql .k{color:var(--gold)}.sql .s{color:var(--good)}.sql .n{color:var(--lo)}
+.build{display:grid;grid-template-columns:110px 1fr;gap:10px 12px;align-items:center;background:var(--navy);border-radius:14px;padding:14px}
+.build .lab{font:800 17px Consolas,"Courier New",monospace;color:var(--gold)}
+.build select,.build input{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 15px "Nunito Sans",sans-serif}
+.cbs{display:flex;flex-wrap:wrap;gap:6px 14px}
+.cbs label{display:flex;align-items:center;gap:6px;font-weight:700}
+.cbs input{width:18px;height:18px;accent-color:#F4B942}
+.found{font-weight:800;color:var(--gold)}
+@media (max-width:600px){.build{grid-template-columns:1fr}.sql{font-size:15px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/databases-sql/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/databases-sql/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/" aria-current="page">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación e Informática</a> › Bases de datos y SQL</nav>
+  <h1>Bases de datos y fundamentos de SQL 🗄️</h1>
+  <p class="lead">Tu escuela, tu médico y todas las tiendas en línea guardan su información en <b>bases de datos</b>. Aprende las palabras clave (tabla, registro, campo, clave primaria) y luego habla con una base de datos real usando <b>SQL</b>: crea consultas con <b>SELECT</b>, <b>WHERE</b> y <b>ORDER BY</b>, predice qué devolverán y ponte a prueba con el cuestionario. <span style="white-space:nowrap">De 14 a 16 años.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modos de bases de datos y SQL">
+    <button class="tab" role="tab" id="t-tab" aria-controls="p-tab" aria-selected="true" data-p="p-tab">Tablas y claves</button>
+    <button class="tab" role="tab" id="t-qb" aria-controls="p-qb" aria-selected="false" tabindex="-1" data-p="p-qb">Constructor de consultas</button>
+    <button class="tab" role="tab" id="t-pr" aria-controls="p-pr" aria-selected="false" tabindex="-1" data-p="p-pr">Predice el resultado</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+  </div>
+
+  <section class="panel on" id="p-tab" role="tabpanel" aria-labelledby="t-tab">
+    <h2>Tablas, registros, campos y claves</h2>
+    <p class="muted">Una base de datos guarda los datos en <b>tablas</b>. Toca una palabra para ver dónde está en la tabla Students (alumnos).</p>
+    <div class="seg" id="tShow" role="group" aria-label="Resaltar">
+      <button data-h="record" aria-pressed="true">Registro</button><button data-h="field" aria-pressed="false">Campo</button><button data-h="pk" aria-pressed="false">Clave primaria</button><button data-h="fk" aria-pressed="false">Clave foránea</button>
+    </div>
+    <p class="tip" id="tExplain" aria-live="polite" style="margin-top:12px"></p>
+    <div class="tw"><table class="db" id="tStudents"></table></div>
+    <div class="tw"><table class="db" id="tForms" style="min-width:300px"></table></div>
+    <p class="tip"><b>Base de datos relacional:</b> los datos se reparten en tablas enlazadas. Los datos de cada tutor se guardan <b>una sola vez</b> en la tabla Forms (grupos), en lugar de repetirse en el registro de cada alumno. Así se evita la <b>redundancia de datos</b> (repeticiones innecesarias) y los errores que provoca cuando se actualiza una copia y otra no.</p>
+  </section>
+
+  <section class="panel" id="p-qb" role="tabpanel" aria-labelledby="t-qb">
+    <h2>Constructor de consultas</h2>
+    <p class="muted">Una <b>consulta</b> le hace una pregunta a la base de datos. Elige las partes y observa cómo cambian el SQL y los resultados.</p>
+    <div class="build">
+      <span class="lab">SELECT</span>
+      <div class="cbs" id="qbFields"></div>
+      <span class="lab">FROM</span> <span style="font-weight:800">Students</span> <span class="lab">WHERE</span>
+      <div class="row" style="margin:0"><select id="qbWf" aria-label="Campo de WHERE"></select><select id="qbOp" aria-label="Comparación"><option value="=">=</option><option value="&lt;&gt;">&lt;&gt;</option><option value="&gt;">&gt;</option><option value="&lt;">&lt;</option><option value="&gt;=">&gt;=</option><option value="&lt;=">&lt;=</option></select><select id="qbV" aria-label="Valor"></select></div>
+      <span class="lab">ORDER BY</span>
+      <div class="row" style="margin:0"><select id="qbOf" aria-label="Campo de ORDER BY"></select><select id="qbDir" aria-label="Orden"><option value="ASC">ASC (A-Z, 0-9)</option><option value="DESC">DESC (Z-A, 9-0)</option></select></div>
+    </div>
+    <p class="muted" style="margin-bottom:4px">Tu SQL:</p>
+    <div class="sql" id="qbSql" aria-live="polite"></div>
+    <p class="found" id="qbFound"></p>
+    <div class="tw"><table class="db" id="qbRes"></table></div>
+    <p class="tip"><b>Consejos:</b> <b>*</b> significa «todos los campos». Los valores de texto van entre comillas ('10A'); los números, no. <b>&lt;&gt;</b> significa «distinto de». Deja WHERE en «(ninguno)» para obtener todos los registros.</p>
+  </section>
+
+  <section class="panel" id="p-pr" role="tabpanel" aria-labelledby="t-pr">
+    <h2>Predice el resultado</h2>
+    <p class="muted">Lee la consulta, mira la tabla Students y luego elige la respuesta. <span class="score" id="pScore"></span></p>
+    <div class="sql" id="pSql"></div>
+    <p class="q" id="pQ"></p>
+    <div class="choices" id="pChoices"></div>
+    <div class="fb" id="pFb" aria-live="polite"></div>
+    <div class="tw" id="pResW" style="display:none"><table class="db" id="pRes"></table></div>
+    <div class="row"><button class="btn" id="pNext">Otra consulta →</button><button class="btn ghost sm" id="pShowT">Mostrar la tabla Students</button></div>
+    <div class="tw" id="pTabW" style="display:none"><table class="db" id="pTab"></table></div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario de bases de datos y SQL</h2>
+    <p class="muted">10 preguntas. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Siguiente pregunta →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Jugar otra vez</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>¿Quieres saber más?</b> Mira cómo buscan y ordenan las computadoras listas largas con <a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/">Algoritmos de búsqueda y ordenamiento</a>, aprende cómo se guardan los datos en bits y bytes con <a href="https://classroom.ellisknowledgestudio.com/it/data-storage/es/">Almacenamiento de datos</a> y practica variables y condiciones con <a href="https://classroom.ellisknowledgestudio.com/it/coding-basics/es/">Fundamentos de programación</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Ver los paquetes de hojas de trabajo imprimibles en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  var FIELDS=["StudentID","FirstName","Surname","Form","Age","HousePoints"];
+  var NUM={StudentID:1,Age:1,HousePoints:1};
+  var DATA=[
+    [1,"Amira","Khan","10A",15,42],[2,"Ben","Clarke","10B",14,37],[3,"Chloe","Evans","10A",15,51],[4,"Daniel","Okafor","10C",16,28],[5,"Ella","Wright","10B",15,45],
+    [6,"Finn","Murphy","10C",14,33],[7,"Grace","Li","10A",14,50],[8,"Harry","Patel","10B",16,39],[9,"Isla","Brown","10C",15,47],[10,"Jack","Wilson","10A",16,31]];
+  var ROWS=DATA.map(function(d){var o={};for(var i=0;i<FIELDS.length;i++)o[FIELDS[i]]=d[i];return o;});
+  var FORMS=[["10A","Sra. Shah","R12"],["10B","Sr. Jones","R14"],["10C","Sra. Green","R7"]];
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  /* ---------- the mini SQL engine ---------- */
+  function test(v,op,x){
+    if(op==="=")return v===x;if(op==="<>")return v!==x;if(op===">")return v>x;if(op==="<")return v<x;if(op===">=")return v>=x;if(op==="<=")return v<=x;return false;}
+  function run(q){
+    var out=ROWS.filter(function(r){return !q.where||test(r[q.where.f],q.where.op,q.where.v);});
+    if(q.order){var f=q.order.f,d=q.order.dir==="DESC"?-1:1;out=out.slice().sort(function(a,b){return a[f]<b[f]?-d:a[f]>b[f]?d:a.StudentID-b.StudentID;});}
+    var cols=(!q.fields.length||q.fields[0]==="*")?FIELDS:q.fields;
+    return {cols:cols,rows:out};}
+  function lit(f,v){return NUM[f]?String(v):"'"+v+"'";}
+  function sqlText(q){
+    var s="SELECT "+(q.fields[0]==="*"?"*":q.fields.join(", "))+"\nFROM Students";
+    if(q.where)s+="\nWHERE "+q.where.f+" "+q.where.op+" "+lit(q.where.f,q.where.v);
+    if(q.order)s+="\nORDER BY "+q.order.f+" "+q.order.dir;
+    return s+";";}
+  function sqlHtml(q){
+    return esc(sqlText(q)).replace(/\b(SELECT|FROM|WHERE|ORDER BY|ASC|DESC)\b/g,'<span class="k">$1</span>').replace(/'([^']*)'/g,'<span class="s">\'$1\'</span>').replace(/(&[lg]t;|=|&lt;&gt;) (\d+)/g,'$1 <span class="n">$2</span>');}
+  function tableHtml(cols,rows,opts){
+    opts=opts||{};var h=opts.caption?'<caption>'+opts.caption+'</caption>':'';
+    h+='<thead><tr>'+cols.map(function(c){return '<th>'+c+'</th>';}).join("")+'</tr></thead><tbody>';
+    if(!rows.length)h+='<tr><td colspan="'+cols.length+'" class="muted">Ningún registro coincide.<\/td><\/tr>';
+    rows.forEach(function(r){h+='<tr>'+cols.map(function(c){return '<td'+(NUM[c]?' class="num"':'')+'>'+esc(r[c])+'</td>';}).join("")+'</tr>';});
+    return h+'</tbody>';}
+
+  /* ---------- Tables & Keys ---------- */
+  var EXPLAIN={
+    record:"<b>Registro<\/b> = una fila. Contiene todos los datos sobre una cosa, aquí sobre un alumno (Chloe Evans).",
+    field:"<b>Campo<\/b> = una columna. Contiene un dato de cada registro, aquí el apellido (Surname) de cada alumno. Cada campo tiene un <b>tipo de dato<\/b>: Surname es texto (string) y Age (edad) es un entero (integer).",
+    pk:"<b>Clave primaria<\/b> = un campo que es <b>único<\/b> en cada registro, para que cada registro se pueda identificar. Dos alumnos podrían tener el mismo nombre, pero nunca el mismo StudentID.",
+    fk:"<b>Clave foránea<\/b> = un campo que enlaza con la clave primaria de <b>otra tabla<\/b>. Form en Students enlaza con Form en la tabla Forms, así que podemos buscar el tutor y el aula de cada alumno."};
+  function drawKeys(mode){
+    var h='<caption>Tabla: Students<\/caption><thead><tr>';
+    FIELDS.forEach(function(f){var c=(mode==="field"&&f==="Surname")?"hl":(mode==="pk"&&f==="StudentID")?"pk":(mode==="fk"&&f==="Form")?"fk":"";
+      h+='<th'+(c?' class="'+c+'"':'')+'>'+f+(f==="StudentID"?'<span class="key p">PK<\/span>':'')+(f==="Form"?'<span class="key f">FK<\/span>':'')+'</th>';});
+    h+='</tr></thead><tbody>';
+    ROWS.forEach(function(r){h+='<tr>';FIELDS.forEach(function(f){var c=(mode==="record"&&r.StudentID===3)||(mode==="field"&&f==="Surname")?"hl":(mode==="pk"&&f==="StudentID")?"pk":(mode==="fk"&&f==="Form")?"fk":"";
+      if(NUM[f])c=(c?c+" ":"")+"num";h+='<td'+(c?' class="'+c+'"':'')+'>'+r[f]+'</td>';});h+='</tr>';});
+    $("tStudents").innerHTML=h+'</tbody>';
+    var g='<caption>Tabla: Forms<\/caption><thead><tr><th'+(mode==="fk"?' class="pk"':'')+'>Form<span class="key p">PK<\/span><\/th><th>Tutor<\/th><th>Room<\/th><\/tr><\/thead><tbody>';
+    FORMS.forEach(function(r){g+='<tr><td'+(mode==="fk"?' class="pk"':'')+'>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';});
+    $("tForms").innerHTML=g+'</tbody>';
+    $("tExplain").innerHTML=EXPLAIN[mode];}
+  function segInit(id,cb){var bs=$(id).querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){for(var j=0;j<bs.length;j++)bs[j].setAttribute("aria-pressed",bs[j]===this?"true":"false");cb(this);});}
+  segInit("tShow",function(b){drawKeys(b.getAttribute("data-h"));});
+
+  /* ---------- Query Builder ---------- */
+  var qb={fields:["*"]};
+  function distinct(f){var s=[];ROWS.forEach(function(r){if(s.indexOf(r[f])<0)s.push(r[f]);});return s.sort(function(a,b){return a<b?-1:a>b?1:0;});}
+  function buildUI(){
+    var h='<label><input type="checkbox" value="*" checked> * (todos)<\/label>';
+    FIELDS.forEach(function(f){h+='<label><input type="checkbox" value="'+f+'"> '+f+'</label>';});
+    $("qbFields").innerHTML=h;
+    $("qbWf").innerHTML='<option value="">(ninguno)<\/option>'+FIELDS.map(function(f){return '<option>'+f+'</option>';}).join("");
+    $("qbOf").innerHTML='<option value="">(ninguno)<\/option>'+FIELDS.map(function(f){return '<option>'+f+'</option>';}).join("");
+    $("qbWf").value="Form";fillVals();$("qbV").value="10A";$("qbOf").value="HousePoints";$("qbDir").value="DESC";
+    var cbs=$("qbFields").querySelectorAll("input");
+    for(var i=0;i<cbs.length;i++)cbs[i].addEventListener("change",function(){
+      if(this.value==="*"&&this.checked){for(var j=1;j<cbs.length;j++)cbs[j].checked=false;}
+      else if(this.value!=="*"&&this.checked){cbs[0].checked=false;}
+      var any=false;for(var k=1;k<cbs.length;k++)if(cbs[k].checked)any=true;if(!any)cbs[0].checked=true;
+      updateQB();});
+    $("qbWf").addEventListener("change",function(){fillVals();updateQB();});
+    ["qbOp","qbV","qbOf","qbDir"].forEach(function(id){$(id).addEventListener("change",updateQB);});
+    updateQB();}
+  function fillVals(){var f=$("qbWf").value;$("qbV").disabled=$("qbOp").disabled=!f;
+    $("qbV").innerHTML=f?distinct(f).map(function(v){return '<option value="'+esc(v)+'">'+esc(lit(f,v))+'</option>';}).join(""):'<option>-</option>';}
+  function readQB(){
+    var cbs=$("qbFields").querySelectorAll("input"),fs=[];
+    if(cbs[0].checked)fs=["*"];else for(var i=1;i<cbs.length;i++)if(cbs[i].checked)fs.push(cbs[i].value);
+    var q={fields:fs,where:null,order:null},wf=$("qbWf").value,of=$("qbOf").value;
+    if(wf){var v=$("qbV").value;q.where={f:wf,op:$("qbOp").value,v:NUM[wf]?+v:v};}
+    if(of)q.order={f:of,dir:$("qbDir").value};
+    return q;}
+  function updateQB(){var q=readQB(),r=run(q);
+    $("qbSql").innerHTML=sqlHtml(q);
+    $("qbFound").textContent=r.rows.length+(r.rows.length===1?" registro encontrado":" registros encontrados");
+    $("qbRes").innerHTML=tableHtml(r.cols,r.rows,{caption:"Resultados"});}
+
+  /* ---------- Predict the Result ---------- */
+  var OPS=["=","<>",">","<",">=","<="];
+  function randWhere(){var f=pick(["Form","Age","HousePoints","Form","Age","HousePoints"]),op,v;
+    if(f==="Form"){op=pick(["=","<>"]);v=pick(["10A","10B","10C"]);}
+    else if(f==="Age"){op=pick(OPS);v=pick([14,15,16]);}
+    else{op=pick([">","<",">=","<="]);v=pick([30,35,40,42,45,47,50]);}
+    return {f:f,op:op,v:v};}
+  function makeQuestion(){
+    var type=pick(["count","count","first","first","last"]);
+    for(var tries=0;tries<200;tries++){
+      var q={fields:pick([["*"],["FirstName","Surname"],["FirstName","HousePoints"],["Surname","Form"],["FirstName","Age"]]),where:randWhere(),order:null},r,ans,wrong=[],text;
+      if(type==="count"){if(Math.random()<0.4)q.order={f:pick(["Surname","HousePoints"]),dir:pick(["ASC","DESC"])};
+        r=run(q);ans=String(r.rows.length);var c=[];for(var n=0;n<=10;n++)if(n!==r.rows.length)c.push(n);
+        c.sort(function(a,b){return Math.abs(a-r.rows.length)-Math.abs(b-r.rows.length)||Math.random()-0.5;});wrong=c.slice(0,3).map(String);
+        text="¿Cuántos registros devolverá esta consulta?";
+      }else{
+        q.order={f:pick(["Surname","FirstName","HousePoints"]),dir:pick(["ASC","DESC"])};
+        if(q.fields.indexOf("FirstName")<0)q.fields=["FirstName"].concat(q.fields[0]==="*"?[]:q.fields);
+        r=run(q);if(r.rows.length<3)continue;
+        var row=type==="first"?r.rows[0]:r.rows[r.rows.length-1];ans=row.FirstName;
+        var others=r.rows.filter(function(x){return x!==row;}).map(function(x){return x.FirstName;});
+        var outside=ROWS.filter(function(x){return r.rows.indexOf(x)<0;}).map(function(x){return x.FirstName;});
+        wrong=shuffle(others).slice(0,2).concat(shuffle(outside).slice(0,1));
+        if(wrong.length<3)wrong=wrong.concat(shuffle(others).filter(function(x){return wrong.indexOf(x)<0;})).slice(0,3);
+        if(wrong.length<3)continue;
+        text="¿Qué FirstName aparecerá en "+(type==="first"?"la PRIMERA":"la ÚLTIMA")+" fila de los resultados?";}
+      return {q:q,type:type,text:text,ans:ans,choices:shuffle([ans].concat(wrong)),result:r};}
+  }
+  var P={cur:null,right:0,done:0};
+  function newPredict(){var it=makeQuestion();P.cur=it;P.answered=false;
+    $("pSql").innerHTML=sqlHtml(it.q);$("pQ").textContent=it.text;$("pFb").textContent="";$("pFb").className="fb";$("pResW").style.display="none";
+    var box=$("pChoices");box.innerHTML="";it.choices.forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerP(o,b);});box.appendChild(b);});}
+  function answerP(o,btn){if(P.answered)return;P.answered=true;var it=P.cur,bs=$("pChoices").children;
+    for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.ans)bs[i].className="choice ok";}
+    P.done++;if(o===it.ans){P.right++;$("pFb").textContent="✓ ¡Correcto! Estos son los resultados:";$("pFb").className="fb ok";}
+    else{btn.className="choice no";$("pFb").textContent="✗ No exactamente. La respuesta es "+it.ans+". Here are the results:";$("pFb").className="fb no";}
+    $("pRes").innerHTML=tableHtml(it.result.cols,it.result.rows,{caption:it.result.rows.length+" record"+(it.result.rows.length===1?"":"s")});$("pResW").style.display="";
+    $("pScore").textContent="Puntuación: "+P.right+" / "+P.done;}
+  $("pNext").addEventListener("click",newPredict);
+  $("pShowT").addEventListener("click",function(){var w=$("pTabW"),on=w.style.display==="none";w.style.display=on?"":"none";this.textContent=on?"Ocultar la tabla Students":"Mostrar la tabla Students";});
+  $("pTab").innerHTML=tableHtml(FIELDS,ROWS,{caption:"Tabla: Students"});
+
+  /* ---------- QUIZ ---------- */
+  var BANK=[
+    {q:"¿Qué es una base de datos?",a:"Un conjunto organizado de datos en el que se puede buscar",w:["Un programa para dibujar gráficas","Un tipo de memoria de la computadora","Una lista de direcciones de sitios web"],why:"Las bases de datos guardan los datos de forma organizada y estructurada para poder buscarlos, ordenarlos y actualizarlos rápidamente."},
+    {q:"En una tabla de una base de datos, ¿qué es un registro?",a:"Una fila: todos los datos sobre un elemento",w:["Una columna","El nombre de la tabla","Un solo carácter"],why:"Un registro es una fila, por ejemplo todo lo que se guarda sobre un alumno."},
+    {q:"En una tabla de una base de datos, ¿qué es un campo?",a:"Una columna: un dato de cada registro",w:["Una fila","La tabla entera","Una consulta"],why:"Un campo es una columna, como Surname o Age."},
+    {q:"¿Qué hace que un campo sea una buena clave primaria?",a:"Su valor es único en cada registro",w:["Siempre es un campo de texto","Es el primer campo por orden alfabético","Se puede dejar vacío"],why:"Una clave primaria tiene que identificar cada registro de forma única, así que no puede haber dos registros con la misma."},
+    {q:"¿Qué campo es mejor como clave primaria de una tabla de alumnos (Students)?",a:"StudentID",w:["Surname","Age","Form"],why:"Los alumnos pueden compartir apellido, edad y grupo, pero cada uno tiene su propio StudentID único."},
+    {q:"¿Qué es una clave foránea?",a:"Un campo que enlaza con la clave primaria de otra tabla",w:["Un campo que guarda contraseñas","El primer campo de cada tabla","Una clave escrita en otro idioma"],why:"Las claves foráneas crean los enlaces entre las tablas de una base de datos relacional."},
+    {q:"¿Por qué las bases de datos relacionales se dividen en varias tablas enlazadas?",a:"Para reducir la redundancia de datos (datos repetidos)",w:["Para que la base de datos sea más grande","Para que cualquier campo pueda ser la clave primaria","Porque SQL solo puede leer una fila por tabla"],why:"Guardar cada dato una sola vez evita repeticiones y copias que no coinciden cuando se actualizan los datos."},
+    {q:"¿Qué significan las siglas SQL?",a:"Structured Query Language (lenguaje de consulta estructurado)",w:["Simple Question Language","System Quality Logic","Sorted Query List"],why:"SQL es el Structured Query Language (lenguaje de consulta estructurado), que se usa para buscar en bases de datos relacionales y gestionarlas."},
+    {q:"¿Qué devuelve SELECT * FROM Students;?",a:"Todos los campos de todos los registros de Students",w:["Solo el primer registro","Solo la clave primaria","Nada, porque * es un error"],why:"* significa todos los campos y, como no hay cláusula WHERE, se devuelven todos los registros."},
+    {q:"¿Qué palabra clave de SQL elige qué registros se devuelven?",a:"WHERE",w:["SELECT","FROM","ORDER BY"],why:"WHERE fija la condición que tiene que cumplir cada registro para incluirse."},
+    {q:"¿Qué palabra clave de SQL elige qué campos (columnas) se muestran?",a:"SELECT",w:["WHERE","FROM","ORDER BY"],why:"SELECT enumera los campos que se muestran, por ejemplo SELECT FirstName, Age."},
+    {q:"¿Qué hace ORDER BY HousePoints DESC?",a:"Ordena los resultados de más a menos HousePoints",w:["Ordena de menos a más","Borra el campo HousePoints","Muestra solo el primer registro"],why:"DESC significa descendente: el mayor primero. ASC (la opción predeterminada) significa ascendente."},
+    {q:"¿Qué cláusula WHERE encuentra a los alumnos que NO están en el grupo 10B?",a:"WHERE Form <> '10B'",w:["WHERE Form = '10B'","WHERE Form > '10B'","WHERE NOT Form"],why:"<> significa «distinto de»."},
+    {q:"¿Por qué '10A' va entre comillas en WHERE Form = '10A'?",a:"Es un valor de texto (string)",w:["Es un número","Es el nombre de un campo","Las comillas hacen que la consulta vaya más rápido"],why:"Los valores de texto van entre comillas; los números como 15, no."},
+    {q:"WHERE Age >= 15 AND Form = '10A' devuelve los registros en los que…",a:"Las dos condiciones son verdaderas",w:["Alguna de las dos condiciones es verdadera","Ninguna de las dos condiciones es verdadera","Solo se comprueba la primera condición"],why:"AND necesita que las dos condiciones sean verdaderas. OR necesita al menos una."},
+    {q:"¿Qué tipo de dato conviene para un campo que guarda la edad de un alumno en años?",a:"Integer",w:["String","Boolean","Real (float)"],why:"Las edades en años completos son números enteros, así que lo mejor es integer (entero)."},
+    {q:"Con la tabla Students, ¿cuántos registros devuelve SELECT * FROM Students WHERE Form = '10A';?",a:"4",w:["3","5","10"],why:"Amira, Chloe, Grace y Jack están en 10A."},
+    {q:"Con la tabla Students, ¿qué nombre sale primero con SELECT FirstName FROM Students ORDER BY HousePoints DESC;?",a:"Chloe",w:["Grace","Daniel","Isla"],why:"Chloe tiene más puntos (51), así que sale la primera en orden descendente."}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){var it=qList[qi];$("qCount").textContent="Pregunta "+(qi+1)+" de "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ ¡Correcto!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ No exactamente. La respuesta es: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Puntuación: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"¡Maestro de las bases de datos!":qRight>=7?"¡Excelente trabajo!":qRight>=4?"¡Buen esfuerzo!":"¡Sigue practicando!")+" Obtuviste "+qRight+" de "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN);qi=0;qRight=0;$("qScore").textContent="Puntuación: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="p-qb"&&!started.b){started.b=1;buildUI();}
+    if(p==="p-pr"&&!started.p){started.p=1;newPredict();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  drawKeys("record");
+  window.__db={ROWS:ROWS,run:run,sqlText:sqlText,makeQuestion:makeQuestion,BANK:BANK,setTab:setTab,P:P};
+})();
+</script>
+</body>
+</html>
