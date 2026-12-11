@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 9196461c15b6">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramienta gratuita «Cómo funciona la IA» para estudiantes: datos de entrenamiento, patrones y sesgos | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva gratuita «Cómo funciona la IA» para estudiantes de 11 a 16 años. Entrena un clasificador de vecinos más cercanos, mira cómo un filtro de spam aprende puntuaciones de palabras, observa a un minichatbot predecir la siguiente palabra, descubre cómo los datos de entrenamiento sesgados causan errores y haz un cuestionario con corrección automática.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/how-ai-works/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/how-ai-works/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/how-ai-works/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/how-ai-works/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.seg button:focus-visible,textarea:focus-visible,svg:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--navy);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.lbl{font-weight:700;color:var(--muted)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.stat{font-weight:700;color:var(--gold)}
+.chart{width:100%;max-width:560px;display:block;background:var(--navy);border-radius:14px;cursor:crosshair;touch-action:manipulation}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.square{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:4px}
+textarea{width:100%;min-height:70px;background:var(--navy);color:var(--ink);border:2px solid #2C3B72;border-radius:12px;padding:10px;font:16px "Nunito Sans",sans-serif}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.w{border-radius:8px;padding:3px 9px;font-weight:700;background:#24387A}
+.w.sp{background:#5a2330;color:#FFD1D1}.w.ok{background:#1d4a3a;color:#CFF5E2}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.t th,table.t td{padding:6px 10px;text-align:left;border-bottom:1px solid #2C3B72}
+table.t th{color:var(--gold);font-family:"Baloo 2",sans-serif;font-size:16px}
+.sent{font:800 clamp(20px,4.5vw,26px) "Baloo 2",sans-serif;background:var(--navy);border-radius:12px;padding:12px 14px;min-height:56px}
+.opts{display:grid;gap:6px;margin:10px 0;max-width:460px}
+.opt{display:grid;grid-template-columns:90px 1fr 48px;gap:8px;align-items:center;font-weight:700}
+.opt .bar{margin:0}
+.verdict{font:800 22px "Baloo 2",sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/how-ai-works/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/how-ai-works/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/" aria-current="page">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a> › Cómo funciona la IA</nav>
+  <h1>Cómo funciona la IA 🤖</h1>
+  <p class="lead">La inteligencia artificial (IA) no piensa como una persona. La mayoría de la IA moderna usa el <b>aprendizaje automático</b>: encuentra <b>patrones</b> en muchísimos ejemplos llamados <b>datos de entrenamiento</b> y luego usa esos patrones para hacer predicciones sobre cosas nuevas. Entrena un clasificador, mira cómo aprende un filtro de spam, observa a un minichatbot adivinar la siguiente palabra y descubre cómo se cuela el <b>sesgo</b>. <span style="white-space:nowrap">De 11 a 16 años.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modos de Cómo funciona la IA">
+    <button class="tab" role="tab" id="t-knn" aria-controls="p-knn" aria-selected="true" data-p="p-knn">Aprende con ejemplos</button>
+    <button class="tab" role="tab" id="t-spam" aria-controls="p-spam" aria-selected="false" tabindex="-1" data-p="p-spam">Filtro de spam</button>
+    <button class="tab" role="tab" id="t-next" aria-controls="p-next" aria-selected="false" tabindex="-1" data-p="p-next">Siguiente palabra</button>
+    <button class="tab" role="tab" id="t-bias" aria-controls="p-bias" aria-selected="false" tabindex="-1" data-p="p-bias">Sesgo</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+  </div>
+
+  <!-- ============ KNN ============ -->
+  <section class="panel on" id="p-knn" role="tabpanel" aria-labelledby="t-knn">
+    <h2>¿Gato o perro? Aprende con ejemplos 🐱🐶</h2>
+    <p>Cada punto es un animal <b>etiquetado</b> de los datos de entrenamiento, situado según dos <b>características</b>: su peso y la longitud de su hocico. <b>Toca cualquier parte del gráfico</b> para añadir un animal misterioso. La IA busca a sus <b>3 vecinos más cercanos</b> y los deja votar. Esto se llama <b>k vecinos más cercanos</b> (k = 3).</p>
+    <div class="row"><span class="lbl">Ejemplos de entrenamiento:</span><span class="seg" id="kSize"><button aria-pressed="true" data-n="6">6</button><button aria-pressed="false" data-n="20">20</button><button aria-pressed="false" data-n="40">40</button></span></div>
+    <svg class="chart" id="kChart" viewBox="0 0 420 300" role="img" aria-label="Gráfico de dispersión de gatos y perros según su peso y la longitud del hocico. Toca para añadir un animal misterioso." tabindex="0"></svg>
+    <div class="key"><span><i class="dot" style="background:#5AA9FF"></i>Gato (entrenamiento)</span><span><i class="dot" style="background:#FF8FB1"></i>Perro (entrenamiento)</span><span><i class="square" style="background:#F4B942"></i>Animal misterioso</span></div>
+    <div class="fb" id="kFb" aria-live="polite">Toca el gráfico para añadir un animal misterioso.</div>
+    <div class="row"><button class="btn" id="kTest">Prueba la IA con 20 animales nuevos</button></div>
+    <p class="stat" id="kAcc" aria-live="polite"></p>
+    <p class="tip"><b>Datos de entrenamiento y datos de prueba:</b> entrenamos la IA con un conjunto de ejemplos y luego la probamos con animales que <b>nunca ha visto</b>. Prueba con 6, 20 y 40 ejemplos de entrenamiento. Más datos (buenos) suelen dar mejores predicciones. <i>Los datos de los animales son inventados para esta demostración.</i></p>
+  </section>
+
+  <!-- ============ SPAM ============ -->
+  <section class="panel" id="p-spam" role="tabpanel" aria-labelledby="t-spam">
+    <h2>Cómo aprende un filtro de spam 📧</h2>
+    <p>Un filtro de spam sencillo se entrena con mensajes que las personas ya etiquetaron como <b>spam</b> o <b>no spam</b>. Cuenta cuántas veces aparece cada palabra en cada grupo. Las palabras que aparecen más en el spam reciben una <b>puntuación positiva</b> y las que aparecen más en los mensajes normales, una <b>puntuación negativa</b>. La puntuación total de un mensaje nuevo decide: <b>más de 0 = spam</b>.</p>
+    <div class="two">
+      <div><h3>Mensajes de entrenamiento</h3><table class="t" id="sTrain"></table></div>
+      <div><h3>Puntuaciones de palabras que aprendió</h3><table class="t" id="sScores"></table></div>
+    </div>
+    <h3>Pruébalo: escribe un mensaje</h3>
+    <label for="sMsg" class="lbl">Tu mensaje</label>
+    <textarea id="sMsg">Win a free prize now</textarea>
+    <div class="row"><button class="btn ghost" id="sEx1">Ejemplo: reclama tu dinero</button><button class="btn ghost" id="sEx2">Ejemplo: partido después de clase</button></div>
+    <div class="words" id="sWords"></div>
+    <p class="verdict" id="sVerdict" aria-live="polite"></p>
+    <p class="tip"><b>Patrones, no comprensión:</b> el filtro no sabe qué significa "premio". Solo sabe que la palabra apareció mucho en el spam. Los filtros reales usan muchos más mensajes y características, pero la idea es la misma.</p>
+  </section>
+
+  <!-- ============ NEXT WORD ============ -->
+  <section class="panel" id="p-next" role="tabpanel" aria-labelledby="t-next">
+    <h2>Un minichatbot: predice la siguiente palabra 💬</h2>
+    <p>Los chatbots basados en <b>grandes modelos de lenguaje</b> se entrenan con enormes cantidades de texto. Aprenden qué palabra (o parte de una palabra) es probable que venga <b>después</b>. Este modelo diminuto aprendió de solo 10 oraciones en inglés: contó qué palabra seguía a cada palabra.</p>
+    <details class="tip"><summary><b>Ver las 10 oraciones de entrenamiento (en inglés)</b></summary><ol id="nCorpus"></ol></details>
+    <div class="row"><span class="lbl">Empieza con:</span><span class="seg" id="nStart"><button aria-pressed="true" data-w="the">the</button><button aria-pressed="false" data-w="my">my</button><button aria-pressed="false" data-w="a">a</button></span></div>
+    <div class="sent" id="nSent" aria-live="polite"></div>
+    <h3 id="nHead">¿Qué podría venir después?</h3>
+    <div class="opts" id="nOpts"></div>
+    <div class="row"><button class="btn" id="nTop">Añadir la palabra más probable</button><button class="btn ghost" id="nRand">Añadir una elegida al azar (ponderada)</button><button class="btn ghost" id="nReset">Empezar de nuevo</button></div>
+    <p class="tip"><b>Por qué los chatbots pueden equivocarse:</b> eligen palabras que suenan probables, no datos comprobados. Por eso una IA puede escribir con total seguridad algo que no es verdad (a veces se llama <b>alucinación</b>). Comprueba siempre los datos importantes.</p>
+  </section>
+
+  <!-- ============ BIAS ============ -->
+  <section class="panel" id="p-bias" role="tabpanel" aria-labelledby="t-bias">
+    <h2>Sesgo: datos malos, decisiones malas 🍏🍎</h2>
+    <p>Una granja de manzanas entrena una IA para decidir si las manzanas están <b>maduras</b>. Que estén maduras depende en realidad de lo <b>blandas</b> que son, no del color: algunas variedades de manzana son verdes cuando están maduras. Pero mira los datos de entrenamiento que usó la granja…</p>
+    <div class="row"><span class="lbl">Datos de entrenamiento:</span><span class="seg" id="bData"><button aria-pressed="true" data-d="biased">Sesgados: solo manzanas rojas maduras</button><button aria-pressed="false" data-d="fair">Justos: todo tipo de manzanas</button></span></div>
+    <svg class="chart" id="bChart" viewBox="0 0 420 300" role="img" aria-label="Gráfico de manzanas según lo rojas y lo blandas que son, con las manzanas de entrenamiento y el veredicto de la IA sobre las manzanas de prueba."></svg>
+    <div class="key"><span><i class="dot" style="background:#4CC38A"></i>Madura (entrenamiento)</span><span><i class="dot" style="background:#B8C2E0"></i>No madura (entrenamiento)</span><span><i class="square" style="background:#4CC38A"></i>Manzana de prueba: la IA acierta</span><span><i class="square" style="background:#FF6B6B"></i>Manzana de prueba: la IA se equivoca</span></div>
+    <p class="verdict" id="bAcc" aria-live="polite"></p>
+    <p id="bText"></p>
+    <p class="tip"><b>El sesgo en la vida real:</b> si los datos de entrenamiento dejan fuera a algunos grupos de personas, una IA puede funcionar peor con ellos, por ejemplo, el reconocimiento facial o los asistentes de voz que tienen problemas con algunas caras o acentos. Una buena IA necesita datos <b>variados y representativos</b> y personas que revisen sus resultados.</p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario: cómo funciona la IA</h2>
+    <p class="muted">10 preguntas. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Siguiente pregunta →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Jugar de nuevo</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>¿Quieres saber más?</b> Mira cómo las computadoras siguen instrucciones paso a paso en <a href="https://classroom.ellisknowledgestudio.com/it/robot-algorithms/">Algoritmos: programa el robot</a>, compara algoritmos en <a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/">Búsqueda y ordenamiento</a> y descubre cómo las imágenes se convierten en números en <a href="https://classroom.ellisknowledgestudio.com/it/pixels-images/">Píxeles e imágenes</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Explora los paquetes de hojas de trabajo imprimibles en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rint(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  /* seeded random so the demo data is the same every visit */
+  function seeded(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+  function clamp(v,a,b){return v<a?a:v>b?b:v;}
+
+  /* ===== k nearest neighbours (shared by Examples and Bias) ===== */
+  function knn(train,x,y,k,sx,sy){
+    var d=[];for(var i=0;i<train.length;i++){var dx=(train[i].x-x)/sx,dy=(train[i].y-y)/sy;d.push({i:i,d:dx*dx+dy*dy});}
+    d.sort(function(a,b){return a.d-b.d||a.i-b.i;});
+    var near=d.slice(0,k),votes={},best=null;
+    for(var j=0;j<near.length;j++){var lab=train[near[j].i].label;votes[lab]=(votes[lab]||0)+1;}
+    for(var l in votes){if(best===null||votes[l]>votes[best])best=l;}
+    return {label:best,near:near,votes:votes};
+  }
+
+  /* ===== Cats and dogs data ===== */
+  function makeAnimals(seed,n){var r=seeded(seed),out=[];
+    for(var i=0;i<n;i++){var cat=i%2===0,w,s;
+      if(cat){w=clamp(2.5+r()*5.5,2,9);s=clamp(1.5+r()*3.5,1,6);}
+      else{w=clamp(2+Math.pow(r(),1.6)*27,2,29);s=clamp(2+w*0.22+r()*3.5,2,11.5);}
+      out.push({x:Math.round(w*10)/10,y:Math.round(s*10)/10,label:cat?"cat":"dog"});}
+    return out;}
+  var POOL=makeAnimals(7,40),TEST=makeAnimals(57,20);
+  var K={n:6,mystery:null};
+  function kTrain(){return POOL.slice(0,K.n);}
+  var KX={min:0,max:30,l:44,r:410},KY={min:0,max:12,t:12,b:258};
+  function px(v,A){return A.l+(v-A.min)/(A.max-A.min)*(A.r-A.l);}
+  function py(v,A){return A.b-(v-A.min)/(A.max-A.min)*(A.b-A.t);}
+  function axes(svg,A,B,xl,yl,xt,yt){
+    el("line",{x1:A.l,y1:B.b,x2:A.r,y2:B.b,stroke:"#3B4F8F"},svg);el("line",{x1:A.l,y1:B.t,x2:A.l,y2:B.b,stroke:"#3B4F8F"},svg);
+    for(var i=0;i<xt.length;i++){var t=el("text",{x:px(xt[i],A),y:B.b+16,fill:"#B8C2E0","font-size":"11","text-anchor":"middle"},svg);t.textContent=xt[i];}
+    for(var j=0;j<yt.length;j++){var u=el("text",{x:A.l-6,y:py(yt[j],B)+4,fill:"#B8C2E0","font-size":"11","text-anchor":"end"},svg);u.textContent=yt[j];}
+    var a=el("text",{x:(A.l+A.r)/2,y:296,fill:"#F5F7FF","font-size":"12","text-anchor":"middle","font-weight":"700"},svg);a.textContent=xl;
+    var b=el("text",{x:12,y:(B.t+B.b)/2,fill:"#F5F7FF","font-size":"12","text-anchor":"middle","font-weight":"700",transform:"rotate(-90 12 "+((B.t+B.b)/2)+")"},svg);b.textContent=yl;
+  }
+  function drawK(){var svg=$("kChart");while(svg.firstChild)svg.removeChild(svg.firstChild);
+    axes(svg,KX,KY,"Peso (kg)","Longitud del hocico (cm)",[0,5,10,15,20,25,30],[0,3,6,9,12]);
+    var tr=kTrain(),res=null;
+    if(K.mystery){res=knn(tr,K.mystery.x,K.mystery.y,3,30,12);
+      for(var i=0;i<res.near.length;i++){var p=tr[res.near[i].i];el("line",{x1:px(K.mystery.x,KX),y1:py(K.mystery.y,KY),x2:px(p.x,KX),y2:py(p.y,KY),stroke:"#F4B942","stroke-width":"2","stroke-dasharray":"4 3"},svg);}}
+    for(var j=0;j<tr.length;j++){el("circle",{cx:px(tr[j].x,KX),cy:py(tr[j].y,KY),r:6,fill:tr[j].label==="cat"?"#5AA9FF":"#FF8FB1",stroke:"#0F1C3F","stroke-width":"1.5"},svg);}
+    if(K.mystery){el("rect",{x:px(K.mystery.x,KX)-7,y:py(K.mystery.y,KY)-7,width:14,height:14,fill:"#F4B942",stroke:"#fff","stroke-width":"2"},svg);
+      var c=res.votes.cat||0,d=res.votes.dog||0;
+      $("kFb").textContent="Animal misterioso: "+K.mystery.x+" kg, hocico "+K.mystery.y+" cm. Votan los 3 más cercanos: "+c+" gato, "+d+" perro → la IA predice "+(res.label==="cat"?"GATO 🐱":"PERRO 🐶")+".";}
+    return res;}
+  function kClick(evt){var svg=$("kChart"),r=svg.getBoundingClientRect();if(!r.width)return;
+    var sx=(evt.clientX-r.left)/r.width*420,sy=(evt.clientY-r.top)/r.height*300;
+    var x=clamp(KX.min+(sx-KX.l)/(KX.r-KX.l)*(KX.max-KX.min),0,30),y=clamp(KY.min+(KY.b-sy)/(KY.b-KY.t)*(KY.max-KY.min),0,12);
+    setMystery(Math.round(x*10)/10,Math.round(y*10)/10);}
+  function setMystery(x,y){K.mystery={x:x,y:y};return drawK();}
+  function kAccuracy(n){var tr=POOL.slice(0,n),c=0;for(var i=0;i<TEST.length;i++){if(knn(tr,TEST[i].x,TEST[i].y,3,30,12).label===TEST[i].label)c++;}return c;}
+  $("kChart").addEventListener("click",kClick);
+  $("kChart").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){setMystery(rint(20,250)/10,rint(10,110)/10);e.preventDefault();}});
+  $("kTest").addEventListener("click",function(){var c=kAccuracy(K.n);$("kAcc").textContent="Con "+K.n+" ejemplos de entrenamiento, la IA acertó "+c+" de 20 animales de prueba: precisión "+(c*5)+"%.";});
+  var kb=$("kSize").getElementsByTagName("button");
+  for(var kbi=0;kbi<kb.length;kbi++)kb[kbi].addEventListener("click",function(){for(var i=0;i<kb.length;i++)kb[i].setAttribute("aria-pressed",kb[i]===this?"true":"false");K.n=+this.getAttribute("data-n");$("kAcc").textContent="";drawK();});
+
+  /* ===== Spam filter ===== */
+  var STRAIN=[["Gana un premio gratis hoy","spam"],["Reclama tu dinero gratis ya","spam"],["Gana dinero haz clic ya","spam"],["Premio gratis reclama hoy","spam"],["Haz clic y reclama tu premio","spam"],
+    ["¿Vienes al partido al salir de clase?","ok"],["Mi madre dice que la cena es a las seis","ok"],["¿Me puedes mandar la tarea?","ok"],["Nos vemos hoy en el partido","ok"],["Gracias por ayudarme con la tarea","ok"]];
+  var STOP={"a":1,"the":1,"to":1,"you":1,"your":1,"is":1,"at":1,"me":1,"for":1,"are":1,"can":1,"says":1,"see":1};
+  function words(s){return s.toLowerCase().replace(/[^a-z\s]/g," ").split(/\s+/).filter(function(w){return w&&!STOP[w];});}
+  function learnScores(train){var sc={};for(var i=0;i<train.length;i++){var ws=words(train[i][0]);for(var j=0;j<ws.length;j++){sc[ws[j]]=(sc[ws[j]]||0)+(train[i][1]==="spam"?1:-1);}}return sc;}
+  var SCORES=learnScores(STRAIN);
+  function scoreMsg(s){var ws=words(s),t=0,parts=[];for(var i=0;i<ws.length;i++){var v=SCORES[ws[i]]||0;t+=v;parts.push({w:ws[i],v:v});}return {total:t,parts:parts,spam:t>0};}
+  function sign(v){return v>0?"+"+v:""+v;}
+  (function(){var h="<tr><th>Mensaje<\/th><th>Etiqueta<\/th><\/tr>";for(var i=0;i<STRAIN.length;i++)h+="<tr><td>"+STRAIN[i][0]+"</td><td>"+(STRAIN[i][1]==="spam"?"Spam":"No spam")+"</td></tr>";$("sTrain").innerHTML=h;
+    var list=[];for(var w in SCORES)if(SCORES[w]!==0)list.push(w);list.sort(function(a,b){return SCORES[b]-SCORES[a]||(a<b?-1:1);});
+    var g="<tr><th>Palabra<\/th><th>Puntuación<\/th><\/tr>";for(var j=0;j<list.length;j++)g+="<tr><td>"+list[j]+"</td><td>"+sign(SCORES[list[j]])+"</td></tr>";$("sScores").innerHTML=g;})();
+  function updSpam(){var r=scoreMsg($("sMsg").value),box=$("sWords");box.innerHTML="";
+    for(var i=0;i<r.parts.length;i++){var s=document.createElement("span");s.className="w"+(r.parts[i].v>0?" sp":r.parts[i].v<0?" ok":"");s.textContent=r.parts[i].w+" "+sign(r.parts[i].v);box.appendChild(s);}
+    $("sVerdict").textContent=r.parts.length?"Puntuación total "+sign(r.total)+" → "+(r.spam?"SPAM 🚫":"NO ES SPAM ✅"):"Escribe un mensaje para puntuarlo.";
+    $("sVerdict").style.color=r.spam?"#FF6B6B":"#4CC38A";return r;}
+  $("sMsg").addEventListener("input",updSpam);
+  $("sEx1").addEventListener("click",function(){$("sMsg").value="Reclama ya tu premio en dinero";updSpam();});
+  $("sEx2").addEventListener("click",function(){$("sMsg").value="Partido al salir de clase y luego tarea";updSpam();});
+  updSpam();
+
+  /* ===== Next word (bigram model) ===== */
+  var CORPUS=["the cat sat on the mat","the cat ate the fish","the dog sat on the sofa","my dog ate my homework","the dog ran to the park","a cat sat on my bed","my cat ran to the door","the sun is hot","a dog ran to the park","the cat is asleep"];
+  var BIG={};
+  (function(){for(var i=0;i<CORPUS.length;i++){var w=CORPUS[i].split(" ");for(var j=0;j<w.length;j++){var nx=j+1<w.length?w[j+1]:".";BIG[w[j]]=BIG[w[j]]||{};BIG[w[j]][nx]=(BIG[w[j]][nx]||0)+1;}}
+    var h="";for(var k=0;k<CORPUS.length;k++)h+="<li>"+CORPUS[k]+"</li>";$("nCorpus").innerHTML=h;})();
+  function nextOptions(w){var m=BIG[w]||{},list=[],tot=0;for(var k in m){list.push({w:k,c:m[k]});tot+=m[k];}
+    list.sort(function(a,b){return b.c-a.c||(a.w<b.w?-1:1);});for(var i=0;i<list.length;i++)list[i].p=Math.round(list[i].c/tot*100);return {list:list,total:tot};}
+  var N={start:"the",words:["the"]};
+  function drawN(){var last=N.words[N.words.length-1],done=last===".";
+    $("nSent").textContent=N.words.join(" ").replace(" .",".");
+    var box=$("nOpts");box.innerHTML="";
+    if(done||N.words.length>=14){$("nHead").textContent="¡Oración terminada!";$("nTop").disabled=true;$("nRand").disabled=true;return;}
+    $("nTop").disabled=false;$("nRand").disabled=false;
+    var o=nextOptions(last);$("nHead").textContent="Después de “"+last+"”, el texto de entrenamiento tenía:";
+    for(var i=0;i<o.list.length;i++){var row=document.createElement("div");row.className="opt";
+      row.innerHTML="<span>"+(o.list[i].w==="."?"(fin)":o.list[i].w)+"</span><div class=\"bar\"><i style=\"width:"+o.list[i].p+"%\"></i></div><span>"+o.list[i].p+"%</span>";box.appendChild(row);}
+  }
+  function addWord(rand){var o=nextOptions(N.words[N.words.length-1]);if(!o.list.length)return;var w=o.list[0].w;
+    if(rand){var r=Math.random()*o.total,acc=0;for(var i=0;i<o.list.length;i++){acc+=o.list[i].c;if(r<acc){w=o.list[i].w;break;}}}
+    N.words.push(w);drawN();}
+  $("nTop").addEventListener("click",function(){addWord(false);});
+  $("nRand").addEventListener("click",function(){addWord(true);});
+  $("nReset").addEventListener("click",function(){N.words=[N.start];drawN();});
+  var nb=$("nStart").getElementsByTagName("button");
+  for(var nbi=0;nbi<nb.length;nbi++)nb[nbi].addEventListener("click",function(){for(var i=0;i<nb.length;i++)nb[i].setAttribute("aria-pressed",nb[i]===this?"true":"false");N.start=this.getAttribute("data-w");N.words=[N.start];drawN();});
+  drawN();
+
+  /* ===== Bias (apples) ===== */
+  /* x = redness 0-10, y = softness 0-10. Truth: ripe when softness >= 5. */
+  var B_BIASED=[{x:8,y:7,label:"ripe"},{x:9,y:8,label:"ripe"},{x:7.5,y:8.5,label:"ripe"},{x:9,y:6.5,label:"ripe"},{x:8.5,y:9,label:"ripe"},
+    {x:2,y:3,label:"unripe"},{x:1,y:2,label:"unripe"},{x:2.5,y:1.5,label:"unripe"},{x:1.5,y:3.5,label:"unripe"},{x:3,y:2.5,label:"unripe"}];
+  var B_FAIR=B_BIASED.concat([{x:1.5,y:8,label:"ripe"},{x:2.5,y:7,label:"ripe"},{x:1,y:9,label:"ripe"},{x:8.5,y:2,label:"unripe"},{x:7.5,y:3,label:"unripe"},{x:9,y:1,label:"unripe"}]);
+  var B_TEST=[{x:8,y:8},{x:9,y:7},{x:2,y:2},{x:1,y:3},{x:2,y:8},{x:1.5,y:6.5},{x:3,y:9},{x:8,y:2},{x:9,y:3.5},{x:7,y:1.5},{x:5,y:7.5},{x:5,y:2.5}];
+  function truthRipe(a){return a.y>=5?"ripe":"unripe";}
+  var BS={d:"biased"};
+  function biasResults(d){var tr=d==="fair"?B_FAIR:B_BIASED,out=[],c=0;for(var i=0;i<B_TEST.length;i++){var p=knn(tr,B_TEST[i].x,B_TEST[i].y,3,10,10).label,ok=p===truthRipe(B_TEST[i]);if(ok)c++;out.push({x:B_TEST[i].x,y:B_TEST[i].y,pred:p,ok:ok});}return {res:out,right:c,train:tr};}
+  var BX={min:0,max:10,l:44,r:410},BY={min:0,max:10,t:12,b:258};
+  function drawB(){var svg=$("bChart");while(svg.firstChild)svg.removeChild(svg.firstChild);
+    el("rect",{x:BX.l,y:py(10,BY),width:BX.r-BX.l,height:py(5,BY)-py(10,BY),fill:"#1d4a3a",opacity:"0.35"},svg);
+    var lab=el("text",{x:BX.r-6,y:py(10,BY)+16,fill:"#4CC38A","font-size":"12","text-anchor":"end","font-weight":"700"},svg);lab.textContent="Madura de verdad (blanda)";
+    axes(svg,BX,BY,"Rojez (0 = verde, 10 = roja)","Blandura",[0,2,4,6,8,10],[0,2,4,6,8,10]);
+    var r=biasResults(BS.d);
+    for(var i=0;i<r.train.length;i++)el("circle",{cx:px(r.train[i].x,BX),cy:py(r.train[i].y,BY),r:6,fill:r.train[i].label==="ripe"?"#4CC38A":"#B8C2E0",stroke:"#0F1C3F","stroke-width":"1.5"},svg);
+    for(var j=0;j<r.res.length;j++)el("rect",{x:px(r.res[j].x,BX)-7,y:py(r.res[j].y,BY)-7,width:14,height:14,fill:r.res[j].ok?"#4CC38A":"#FF6B6B",stroke:"#fff","stroke-width":"2"},svg);
+    $("bAcc").textContent="La IA acertó "+r.right+" de "+B_TEST.length+" manzanas de prueba";
+    $("bAcc").style.color=r.right===B_TEST.length?"#4CC38A":"#FF6B6B";
+    $("bText").textContent=BS.d==="biased"?"Todas las manzanas maduras de los datos de entrenamiento eran rojas, así que la IA aprendió un patrón equivocado: «rojo significa maduro». Rechaza las manzanas verdes blandas y aprueba las rojas duras. El algoritmo no es injusto a propósito: lo eran los datos.":"Ahora los datos de entrenamiento incluyen manzanas verdes maduras y manzanas rojas sin madurar, así que el color ya no predice si están maduras. La IA tiene que usar la blandura, la característica que de verdad importa.";
+    return r;}
+  var bb=$("bData").getElementsByTagName("button");
+  for(var bbi=0;bbi<bb.length;bbi++)bb[bbi].addEventListener("click",function(){for(var i=0;i<bb.length;i++)bb[i].setAttribute("aria-pressed",bb[i]===this?"true":"false");BS.d=this.getAttribute("data-d");drawB();});
+
+  /* ===== Quiz ===== */
+  var BANK=[
+    {q:"¿Qué son los datos de entrenamiento?",a:"Ejemplos de los que la IA aprende patrones",o:["Las respuestas que da la IA","Los chips de memoria de la computadora","Reglas que un programador escribe a mano"],why:"El aprendizaje automático encuentra patrones en datos de ejemplo, llamados datos de entrenamiento."},
+    {q:"¿Por qué probamos una IA con datos que nunca ha visto?",a:"Para comprobar que funciona con ejemplos nuevos",o:["Para que funcione más rápido","Para darle más memoria","Para que pueda borrar datos antiguos"],why:"Los datos de prueba muestran si la IA aprendió patrones generales en lugar de solo memorizar los ejemplos de entrenamiento."},
+    {q:"En el aprendizaje automático, ¿qué es una etiqueta?",a:"La respuesta correcta asociada a un ejemplo",o:["El nombre del programa","Una pegatina en la computadora","El número de ejemplos"],why:"Los datos etiquetados dicen qué es cada ejemplo (por ejemplo, gato o perro), para que la IA pueda aprender de ellos."},
+    {q:"Una característica es…",a:"Una propiedad medible que se usa para hacer una predicción",o:["Un botón nuevo en una aplicación","La respuesta final","Un tipo de virus informático"],why:"Las características, como el peso o la longitud del hocico, son los datos de entrada que usa la IA."},
+    {q:"¿Qué hace el método de k vecinos más cercanos para clasificar algo nuevo?",a:"Deja votar a los k ejemplos más parecidos",o:["Elige una etiqueta al azar","Le pregunta a una persona cada vez","Usa el primer ejemplo de la lista"],why:"Busca los k ejemplos de entrenamiento más cercanos y se queda con la etiqueta de la mayoría."},
+    {q:"Una IA entrenada solo con fotos de manzanas rojas puede…",a:"Equivocarse con las manzanas verdes",o:["Funcionar perfectamente con todas las manzanas","Negarse a encenderse","Volverse más precisa con las manzanas verdes"],why:"Si los datos de entrenamiento no son representativos, la IA puede aprender un patrón equivocado. Eso es el sesgo."},
+    {q:"El sesgo en un sistema de IA suele venir de…",a:"Datos de entrenamiento poco representativos",o:["El brillo de la pantalla","Escribir demasiado rápido","El color de la computadora"],why:"Si algunos grupos o casos faltan o están poco representados en los datos, la IA funciona peor con ellos."},
+    {q:"¿Cómo escriben texto los chatbots basados en grandes modelos de lenguaje?",a:"Predicen las siguientes palabras más probables",o:["Buscan cada respuesta en una enciclopedia","Copian un sitio web","Una persona escribe cada respuesta"],why:"Los modelos de lenguaje generan texto palabra por palabra (o fragmento a fragmento) prediciendo lo que es probable que venga después."},
+    {q:"Una IA escribe con seguridad una respuesta falsa. A esto se le suele llamar…",a:"Una alucinación",o:["Un cortafuegos","Un error de compilación","Una copia de seguridad"],why:"Como un chatbot predice texto probable en lugar de comprobar datos, puede inventarse cosas."},
+    {q:"¿Cuál es el mejor ejemplo de aprendizaje automático?",a:"Un filtro que aprende palabras de spam a partir de correos etiquetados",o:["Una calculadora que suma dos números","Un interruptor de luz","Un procesador de textos que guarda un archivo"],why:"Aprende de ejemplos en lugar de seguir reglas fijas escritas por un programador."},
+    {q:"Un filtro de spam le da una puntuación alta a la palabra “premio” porque…",a:"Apareció a menudo en los mensajes de spam de entrenamiento",o:["Sabe que los premios son falsos","Es una palabra larga","Lo dice un diccionario"],why:"El filtro no entiende nada: solo cuenta qué palabras aparecieron en el spam y en los mensajes normales."},
+    {q:"En general, darle a una IA más datos de entrenamiento de buena calidad…",a:"Mejora sus predicciones",o:["Siempre la empeora","No cambia nada","Hace que deje de funcionar"],why:"Los ejemplos más variados y precisos ayudan a la IA a aprender patrones que funcionan con datos nuevos."},
+    {q:"Una IA a la que le va genial con sus datos de entrenamiento pero mal con datos nuevos ha…",a:"Memorizado en lugar de generalizado",o:["Tenido muy poca electricidad","Aprendido a la perfección","Tenido un teclado defectuoso"],why:"Esto se llama sobreajuste: aprendió los ejemplos de entrenamiento, no el patrón general."},
+    {q:"¿Qué deberías hacer con la respuesta de un chatbot de IA a una pregunta importante?",a:"Comprobarla con una fuente fiable",o:["Confiar en ella por completo","Compartirla de inmediato","Ignorar todas las respuestas"],why:"La IA puede equivocarse o estar sesgada, así que hay que comprobar los datos importantes."},
+    {q:"El aprendizaje supervisado usa…",a:"Ejemplos etiquetados",o:["Ningún dato","Solo números al azar","Una persona que controla cada paso en directo"],why:"En el aprendizaje supervisado, cada ejemplo de entrenamiento viene con la respuesta correcta (etiqueta)."},
+    {q:"Una IA de reconocimiento de imágenes ve una foto como…",a:"Números para el color de cada píxel",o:["Palabras escritas por la cámara","Una lista de nombres de archivo","Ondas de sonido"],why:"Las imágenes se guardan como valores de píxeles, y la IA busca patrones en esos números."}
+  ];
+  function uniq(arr){var o=[],s={};for(var i=0;i<arr.length;i++){if(!s[arr[i]]){s[arr[i]]=1;o.push(arr[i]);}}return o;}
+  function genAcc(){var n=pick([20,25,40,50]),step=100/n,c;do{c=rint(Math.ceil(n*0.5),n-1);}while((c*100)%n!==0);
+    var pct=c*100/n,cands=uniq([pct+"%",(100-pct)+"%",c+"%",(pct+10>100?pct-15:pct+10)+"%",(pct-5)+"%"]);
+    var a=pct+"%",o=cands.filter(function(x){return x!==a;}).slice(0,3);
+    return {q:"Una IA se probó con "+n+" imágenes nuevas y acertó con "+c+" de ellas. ¿Cuál es su precisión?",a:a,o:o,why:c+" ÷ "+n+" × 100 = "+pct+"%.",t:"acc",n:n,c:c};}
+  function genVote(){var k=pick([3,5]),v=[],cats=0;for(var i=0;i<k;i++){var l=Math.random()<0.5?"cat":"dog";if(l==="cat")cats++;v.push(l);}
+    var a=cats*2>k?"Gato":"Perro";
+    return {q:"Con k = "+k+", los vecinos más cercanos de un animal misterioso son: "+v.join(", ")+". What does the AI predict?",a:a,o:[a==="Gato"?"Perro":"Gato","No puede decidir","Necesita a una persona"],why:"Gana la mayoría: "+cats+" 🐱 voto"+(cats===1?"":"s")+", "+(k-cats)+" 🐶 voto"+(k-cats===1?"":"s")+".",t:"vote",votes:v};}
+  function genSpam(){var pos=[["gana",3],["gratis",2],["premio",3],["dinero",2],["reclama",3]],neg=[["tarea",-2],["partido",-2],["madre",-1],["cena",-1],["gracias",-1]];
+    var chosen=shuffle(pos).slice(0,rint(1,2)).concat(shuffle(neg).slice(0,rint(1,2)));chosen=shuffle(chosen);
+    var tot=0,parts=[],msg=[];for(var i=0;i<chosen.length;i++){tot+=chosen[i][1];parts.push(chosen[i][0]+" "+sign(chosen[i][1]));msg.push(chosen[i][0]);}
+    function lab(t){return "Puntuación "+sign(t)+": "+(t>0?"spam":"no es spam");}
+    var a=lab(tot),c=uniq([lab(-tot),lab(tot+2),lab(tot-2),lab(tot+1),lab(tot-1)]).filter(function(x){return x!==a;});
+    if(tot===0)c=c.filter(function(x){return x!==lab(0);});
+    return {q:"Puntuaciones de las palabras: "+parts.join(", ")+". Spam if the total is above 0. Message: “"+msg.join(" ")+"”",a:a,o:shuffle(c).slice(0,3),why:"Suma las puntuaciones: "+chosen.map(function(x){return sign(x[1]);}).join(" ")+" = "+sign(tot)+".",t:"spam",scores:chosen.map(function(x){return x[1];})};}
+  function genNext(){var tot=pick([10,20]),words=shuffle(["cat","dog","sun","bus","park","ball"]).slice(0,3),a1,a2,a3;
+    do{a1=rint(1,tot-2);a2=rint(1,tot-a1-1);a3=tot-a1-a2;}while(a3<1||a1===a2||a2===a3||a1===a3);
+    var cnt=[a1,a2,a3],ask=rint(0,2),p=cnt[ask]*100/tot;
+    var a=p+"%",c=uniq([cnt[ask]+"%",(100-p)+"%",Math.round(100/3)+"%",(p+10)+"%",(p>10?p-10:p+20)+"%"]).filter(function(x){return x!==a;});
+    return {q:"Después de “the”, el texto de entrenamiento tenía: "+words[0]+" "+a1+" veces, "+words[1]+" "+a2+" veces, "+words[2]+" "+a3+" veces. ¿Qué probabilidad le da el modelo a “"+words[ask]+"”?",a:a,o:c.slice(0,3),why:cnt[ask]+" de "+tot+" = "+p+"%.",t:"next",counts:cnt,ask:ask};}
+  var GENS=[genAcc,genVote,genSpam,genNext];
+  var QN=10,qList,qi,qRight;
+  function makeQuiz(){var g=[];for(var i=0;i<GENS.length;i++)g.push(GENS[i]());return shuffle(shuffle(BANK).slice(0,QN-g.length).concat(g));}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Pregunta "+(qi+1)+" de "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;
+    var box=$("qChoices");box.innerHTML="";var opts=shuffle([it.a].concat(it.o));
+    for(var i=0;i<opts.length;i++){var b=document.createElement("button");b.className="choice";b.textContent=opts[i];b.addEventListener("click",(function(o,bt){return function(){answer(o,bt);};})(opts[i],b));box.appendChild(b);}
+    $("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";}
+  function answer(o,btn){var it=qList[qi],bs=$("qChoices").children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ ¡Correcto!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ No exactamente. La respuesta es: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Puntuación: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"¡Perfecto! Eres un experto en IA.":qRight>=7?"¡Muy buen trabajo!":qRight>=4?"¡Buen intento!":"¡Sigue explorando las pestañas e inténtalo de nuevo!")+" Obtuviste "+qRight+" de "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  function startQuiz(){qList=makeQuiz();qi=0;qRight=0;$("qScore").textContent="Puntuación: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ===== Tabs ===== */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");if(p==="p-bias"&&!started.b){started.b=1;drawB();}if(p==="quiz"&&!started.q){started.q=1;startQuiz();}}
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  drawK();
+  window.__ai={knn:knn,POOL:POOL,TEST:TEST,kAccuracy:kAccuracy,setMystery:setMystery,SCORES:SCORES,scoreMsg:scoreMsg,BIG:BIG,nextOptions:nextOptions,biasResults:biasResults,BANK:BANK,GENS:GENS,makeQuiz:makeQuiz,setTab:setTab,cur:function(){return qList[qi];}};
+})();
+</script>
+</body>
+</html>
