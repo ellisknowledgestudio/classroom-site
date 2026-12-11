@@ -79,7 +79,12 @@
     },
     /* The Galileo probe went in at 6.5 degrees north, 4.4 degrees west (NASA). */
     descent: { startKm: 180, endKm: 0, endLabel: 'the depth where the Galileo probe\'s radio went silent in 1995, about 180 km down. There is no solid ground on Jupiter', lookAt: { lon: -4.4, lat: 6.5 } },
+    /* Where it is on any date, for the map. NASA/JPL, Keplerian elements for approximate positions of the planets, Table 1 (1800 to 2050): each figure is [value at J2000, change per century] */
+    orbit: { epochJd: 2451545.0,
+      aAu: [5.20288700, -0.00011607], e: [0.04838624, -0.00013253], incDeg: [1.30439695, -0.00183714],
+      meanLongDeg: [34.39644051, 3034.74612775], periLongDeg: [14.72847983, 0.21252668], nodeLongDeg: [100.47390909, 0.20469106] },
     sources: [
+      'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html',
       'https://science.nasa.gov/jupiter/facts/',
       'https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe',

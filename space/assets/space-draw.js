@@ -10,6 +10,8 @@
  *   SpaceDraw.orbit(ctx, w, h, body, tSeconds)       the body from orbit, slowly turning
  *   SpaceDraw.zip(ctx, w, h, progress, still)        the jump between bodies (progress 0..1)
  *   SpaceDraw.descent(ctx, w, h, body, altitudeKm)   falling through the atmosphere to the end point
+ *   SpaceDraw.map(ctx, w, h, view)                   the map: every world where it is on view.jd, seen from above
+ *   SpaceDraw.scaleBar(kmPerPx, maxPx)               a round length (1, 2 or 5 followed by noughts) for the map's scale bar
  *
  * Needs SpaceEngine (for descent readings). No template literals, no libraries.
  */
@@ -100,6 +102,41 @@
     }
   }
 
+  /* The real map of the world in orbit, kept as a picture. Painting a detailed map is the slowest part of a
+     frame, and the globe turns slowly, so the map is only painted again once it has turned far enough to move
+     by about a pixel; in between, the saved picture is put down. This keeps slow tablets smooth however fine
+     the outlines are. Returns {canvas, pad, side}, or null where a picture cannot be kept (then the caller
+     paints the map directly, as before). */
+  var layer = null;
+  function mapLayer(ctx, R, body, rot) {
+    if (typeof document === 'undefined' || !ctx.getTransform || !hasMap(body)) { return null; }
+    var m = ctx.getTransform(), scale = m && Math.sqrt(m.a * m.a + m.b * m.b);
+    if (!scale || !isFinite(scale)) { return null; }
+    var pad = 2, side = (R + pad) * 2, px = Math.ceil(side * scale);
+    if (px < 8 || px > 4096) { return null; }
+    if (!layer) {
+      layer = { canvas: document.createElement('canvas') };
+      layer.ctx = layer.canvas.getContext && layer.canvas.getContext('2d');
+    }
+    if (!layer.ctx) { return null; }
+    var fresh = layer.id === body.id && layer.R === R && layer.scale === scale &&
+      Math.abs(rot - layer.rot) * R * scale < 0.75;
+    if (!fresh) {
+      if (layer.canvas.width !== px) { layer.canvas.width = px; layer.canvas.height = px; }
+      layer.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      layer.ctx.clearRect(0, 0, px, px);
+      layer.ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      body.look.features.forEach(function (ft, index) {
+        if (ft.kind !== 'land' && ft.kind !== 'craters') { return; }
+        var real = mappedFor(body, index);
+        if (real.length) { outlines(layer.ctx, R + pad, R + pad, R, real, ft.colour, rot, 0, ft.kind === 'craters'); }
+      });
+      layer.id = body.id; layer.R = R; layer.scale = scale; layer.rot = rot;
+    }
+    layer.pad = pad; layer.side = side;
+    return layer;
+  }
+
   function globe(ctx, cx, cy, R, body, t) {
     var look = body.look, rand, f;
     var rot = t * 0.05;
@@ -139,10 +176,14 @@
 
     /* land and craters, in the order the body file lists them. A feature with real shapes or spots is drawn
        from its map; one without is scattered at random (used as fine texture, or until a map is added). */
+    var kept = mapLayer(ctx, R, body, rot), blitted = false;
     body.look.features.forEach(function (ft, index) {
       if (ft.kind !== 'land' && ft.kind !== 'craters') { return; }
       var real = mappedFor(body, index);
-      if (real.length) {
+      if (real.length && kept) {
+        /* the whole real map is one saved picture: put it down where its first feature comes in the list */
+        if (!blitted) { ctx.drawImage(kept.canvas, cx - R - kept.pad, cy - R - kept.pad, kept.side, kept.side); blitted = true; }
+      } else if (real.length) {
         outlines(ctx, cx, cy, R, real, ft.colour, rot, 0, ft.kind === 'craters');
       } else if (ft.kind === 'land') {
         rand = rng(seedFrom(body.id + 'land' + index));
@@ -192,7 +233,25 @@
   var mappedCache = {};
   function mappedFor(body, index) {
     var key = body.id + ':' + index;
-    if (!mappedCache[key]) { mappedCache[key] = Engine.mappedOutlines(body, body.look.features[index]); }
+    if (!mappedCache[key]) {
+      var real = (body.look.features[index].shapes || []).length;       /* the real outlines come first in the list */
+      mappedCache[key] = Engine.mappedOutlines(body, body.look.features[index]).map(function (o, i) {
+        /* each point as a direction from the centre of the globe, worked out once, so that turning the globe
+           every frame needs no sines or cosines per point: [x, z, y, x, z, y, ...] */
+        var RAD = Math.PI / 180, vec = new Array(o.points.length / 2 * 3);
+        for (var k = 0, j = 0; k < o.points.length; k += 2, j += 3) {
+          var lon = o.points[k] * RAD, lat = o.points[k + 1] * RAD;
+          vec[j] = Math.cos(lat) * Math.sin(lon); vec[j + 1] = Math.cos(lat) * Math.cos(lon); vec[j + 2] = Math.sin(lat);
+        }
+        return { points: o.points, vec: vec, colour: o.colour, real: i < real, at: i };
+      });
+      /* real outlines never overlap, so their order does not matter: put those of one colour side by side,
+         so that outlines() can fill each colour as a single path */
+      mappedCache[key].sort(function (a, b) {
+        if (a.real && b.real && a.colour !== b.colour) { return String(a.colour) < String(b.colour) ? -1 : 1; }
+        return a.at - b.at;
+      });
+    }
     return mappedCache[key];
   }
   function hasMap(body) {
@@ -215,23 +274,40 @@
      A point round the back is slid to the edge of the disc, so an outline that wraps over the horizon
      still closes cleanly along the limb. rot turns the globe; tilt (optional) tips it towards us. */
   function outlines(ctx, cx, cy, R, list, colour, rot, tilt, rim) {
-    var RAD = Math.PI / 180, ct = Math.cos(tilt || 0), st = Math.sin(tilt || 0);
+    var RAD = Math.PI / 180, ct = Math.cos(tilt || 0), st = Math.sin(tilt || 0), cr = Math.cos(rot), sr = Math.sin(rot);
     /* the place exactly behind the globe, as longitude and latitude in degrees */
     var farLat = Math.asin(Math.max(-1, Math.min(1, -st))) / RAD;
     var farLon = ((ct >= 0 ? 180 : 0) - rot / RAD) % 360;
     if (farLon > 180) { farLon -= 360; } else if (farLon < -180) { farLon += 360; }
+    /* Real outlines never overlap, so those of one colour are gathered into a single path and filled together:
+       hundreds of separate fills are what makes a detailed map slow on a tablet. open is the colour of the path
+       being gathered, or null. */
+    var open = null;
+    function flush() { if (open !== null) { ctx.fillStyle = open; ctx.fill(); open = null; } }
     for (var s = 0; s < list.length; s++) {
-      var pts = list[s].points, any = false, prevBack = false, prevAngle = 0;
-      ctx.beginPath();
-      for (var k = 0; k < pts.length; k += 2) {
-        var lon = pts[k] * RAD + rot, lat = pts[k + 1] * RAD;
-        var x = Math.cos(lat) * Math.sin(lon), z0 = Math.cos(lat) * Math.cos(lon);
-        /* tilt the globe so latitude tilt (radians) faces us, then flip y for the screen */
-        var y = -(Math.sin(lat) * ct - z0 * st), z = Math.sin(lat) * st + z0 * ct;
-        var back = z <= 0, angle = Math.atan2(y, x);
-        if (back) { x = Math.cos(angle); y = Math.sin(angle); } else { any = true; }
+      var pts = list[s].points, vec = list[s].vec, k, j, any = false;
+      /* is any of it on the side facing us? If not, leave it out altogether */
+      for (j = 0; j < vec.length && !any; j += 3) {
+        any = vec[j + 2] * st + (vec[j + 1] * cr - vec[j] * sr) * ct > 0;
+      }
+      if (!any) { continue; }
+      var fill = list[s].colour || colour;
+      var wraps = !rim && inShape(pts, farLon, farLat);
+      var alone = rim || wraps || !list[s].real;
+      if (alone || open !== fill) { flush(); ctx.beginPath(); }
+      var prevBack = false, prevAngle = 0, lastX = 0, lastY = 0;
+      for (k = 0, j = 0; k < pts.length; k += 2, j += 3) {
+        /* turn the globe by rot, then tilt it so latitude tilt (radians) faces us, then flip y for the screen */
+        var x = vec[j] * cr + vec[j + 1] * sr, z0 = vec[j + 1] * cr - vec[j] * sr;
+        var y = -(vec[j + 2] * ct - z0 * st), z = vec[j + 2] * st + z0 * ct;
+        var back = z <= 0, angle = 0;
+        if (back) { angle = Math.atan2(y, x); x = Math.cos(angle); y = Math.sin(angle); }
+        var px = cx + x * R, py = cy + y * R;
+        /* a point that lands less than half a pixel from the last one drawn adds nothing we can see: leave it out */
+        if (k > 0 && k < pts.length - 2 && !back && !prevBack && Math.abs(px - lastX) + Math.abs(py - lastY) < 0.5) { continue; }
+        lastX = px; lastY = py;
         if (k === 0) {
-          ctx.moveTo(cx + x * R, cy + y * R);
+          ctx.moveTo(px, py);
         } else if (back && prevBack) {
           /* both ends are round the back: follow the edge of the disc, the short way, not a chord across it */
           var turn = angle - prevAngle;
@@ -239,14 +315,14 @@
           while (turn < -Math.PI) { turn += TAU; }
           ctx.arc(cx, cy, R, prevAngle, prevAngle + turn, turn < 0);
         } else {
-          ctx.lineTo(cx + x * R, cy + y * R);
+          ctx.lineTo(px, py);
         }
         prevBack = back; prevAngle = angle;
       }
-      if (!any) { continue; }
       ctx.closePath();
-      ctx.fillStyle = list[s].colour || colour;
-      if (!rim && inShape(pts, farLon, farLat)) {
+      if (!alone) { open = fill; continue; }
+      ctx.fillStyle = fill;
+      if (wraps) {
         /* This land wraps right round the back of the globe, so its outline runs the whole way round the edge
            of the disc and the path encloses the sea in the middle, not the land. Fill the other side of it.
            (The same fix as drawLand() in /history/assets/globe.js.) */
@@ -262,6 +338,7 @@
         ctx.stroke();
       }
     }
+    flush();
   }
 
   /* Real cloud belts on the globe. The part of the globe we can see that lies north of one latitude is added
@@ -503,11 +580,199 @@
     }
   }
 
+  /* ---------- the map ---------- */
+  /* A round number of km (1, 2 or 5 followed by noughts) whose bar is as long as possible without passing maxPx. */
+  function scaleBar(kmPerPx, maxPx) {
+    if (!(kmPerPx > 0) || !(maxPx > 0)) { return { km: 0, px: 0 }; }
+    var most = kmPerPx * maxPx, pow = Math.pow(10, Math.floor(Math.log(most) / Math.LN10));
+    var km = most >= 5 * pow ? 5 * pow : (most >= 2 * pow ? 2 * pow : pow);
+    return { km: km, px: km / kmPerPx };
+  }
+
+  /* The solar system from above its north side, with every world where it really is on view.jd.
+       view = { jd, cxKm, cyKm,      the day, and the point (km from the Sun) at the middle of the window
+                radiusKm,            how far the view reaches from the middle to the nearest edge
+                hereId, pickId,      where the ship is, and the world chosen (or null)
+                dateText, kmText }   the caption, and a function that writes a distance in km
+     Discs are true size once that is big enough to see; smaller ones are drawn as a dot.
+     Returns the worlds drawn as [{id, x, y, r}] so the page can tell which one was tapped. */
+  function map(ctx, w, h, view) {
+    var hits = [], bodies = Engine.all(), jd = view.jd, i;
+    var half = Math.min(w, h) / 2 * 0.86, scale = half / view.radiusKm;
+    function sx(x) { return w / 2 + (x - view.cxKm) * scale; }
+    function sy(y) { return h / 2 - (y - view.cyKm) * scale; }
+    function onScreen(x, y, pad) { return x > -pad && x < w + pad && y > -pad && y < h + pad; }
+
+    space(ctx, w, h);
+    stars(ctx, w, h, 0, 0.55);
+    ctx.save();
+    ctx.lineJoin = 'round';
+
+    var pos = {};
+    bodies.forEach(function (b) { pos[b.id] = Engine.positionKm(b.id, jd); });
+
+    /* --- orbits --- */
+    bodies.forEach(function (b) {
+      var p = pos[b.id], path = p && b.orbit ? Engine.orbitPathKm(b.id, jd, 180) : null;
+      if (!path) { return; }
+      var par = b.parent === null ? { x: 0, y: 0 } : pos[b.parent];
+      var size = (b.parent === null ? b.orbit.aAu[0] * Engine.AU_KM : b.orbitKm) * scale;
+      if (size < (b.parent === null ? 3 : 8)) { return; }
+      var marked = b.id === view.hereId || b.id === view.pickId;
+      ctx.strokeStyle = b.parent === null ? 'rgba(199,210,238,' + (marked ? 0.6 : 0.3) + ')' : 'rgba(244,185,66,' + (marked ? 0.75 : 0.4) + ')';
+      ctx.lineWidth = marked ? 1.6 : 1;
+      ctx.beginPath();
+      if (size > Math.max(w, h) * 30) {
+        /* zoomed in so far that the orbit is almost a straight line: draw the stretch through the body itself */
+        var before = b.parent === null ? Engine.positionKm(b.id, jd - 0.02) : null;
+        if (!before) { return; }
+        var dx = p.x - before.x, dy = p.y - before.y, len = Math.sqrt(dx * dx + dy * dy) || 1, reach = (w + h) / scale;
+        ctx.moveTo(sx(p.x - dx / len * reach), sy(p.y - dy / len * reach));
+        ctx.lineTo(sx(p.x + dx / len * reach), sy(p.y + dy / len * reach));
+      } else {
+        for (i = 0; i < path.length; i += 2) {
+          var px = sx(par.x + path[i]), py = sy(par.y + path[i + 1]);
+          if (i) { ctx.lineTo(px, py); } else { ctx.moveTo(px, py); }
+        }
+        ctx.closePath();
+      }
+      ctx.stroke();
+    });
+
+    /* --- which worlds are drawn: a moon only once its orbit is wide enough to see --- */
+    var shown = [];
+    bodies.forEach(function (b) {
+      var p = pos[b.id];
+      if (!p) { return; }
+      if (b.parent !== null && b.orbitKm * scale < 8) { return; }
+      var across = b.facts.diameter.value, real = isFinite(across) && across > 0 ? across / 2 * scale : 0;
+      var least = b.type === 'star' ? 6 : (b.parent === null ? 4 : 3);
+      var x = sx(p.x), y = sy(p.y), r = Math.max(least, real);
+      if (!onScreen(x, y, r)) { return; }
+      shown.push({ b: b, x: x, y: y, r: r });
+    });
+    shown.sort(function (a, c) { return c.r - a.r; });   /* big discs first, so a moon is never hidden behind its planet */
+
+    /* --- the route from the ship to the chosen world --- */
+    var here = pos[view.hereId], pick = view.pickId ? pos[view.pickId] : null;
+    if (here && pick && view.pickId !== view.hereId) {
+      ctx.strokeStyle = '#F4B942'; ctx.lineWidth = 2; ctx.setLineDash([7, 6]);
+      ctx.beginPath(); ctx.moveTo(sx(here.x), sy(here.y)); ctx.lineTo(sx(pick.x), sy(pick.y)); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    /* --- the worlds --- */
+    var sunAt = { x: sx(0), y: sy(0) };
+    shown.forEach(function (s) {
+      var b = s.b;
+      if (b.type === 'star') {
+        var glowR = Math.max(s.r * 2.6, 26);
+        var g = ctx.createRadialGradient(s.x, s.y, s.r * 0.5, s.x, s.y, glowR);
+        g.addColorStop(0, 'rgba(255,214,120,0.55)'); g.addColorStop(1, 'rgba(255,214,120,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, glowR, 0, TAU); ctx.fill();
+        ctx.fillStyle = b.look.base;
+      } else if (s.r > 7) {
+        /* lit on the side that faces the Sun */
+        var ax = sunAt.x - s.x, ay = sunAt.y - s.y, al = Math.sqrt(ax * ax + ay * ay) || 1;
+        var lg = ctx.createLinearGradient(s.x + ax / al * s.r, s.y + ay / al * s.r, s.x - ax / al * s.r, s.y - ay / al * s.r);
+        lg.addColorStop(0, b.look.base); lg.addColorStop(0.55, b.look.base); lg.addColorStop(1, b.look.shade);
+        ctx.fillStyle = lg;
+      } else {
+        ctx.fillStyle = b.look.base;
+      }
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1; ctx.stroke();
+      if (b.id === view.pickId) {
+        ctx.strokeStyle = '#F4B942'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r + 6, 0, TAU); ctx.stroke();
+      }
+      hits.push({ id: b.id, x: s.x, y: s.y, r: s.r });
+    });
+
+    /* --- the ship --- */
+    /* at a moon too close to its planet to be drawn at this zoom, the ship is shown at the planet */
+    var hereShown = view.hereId, hb = Engine.get(view.hereId);
+    function isShown(id) { return shown.some(function (s) { return s.b.id === id; }); }
+    if (hb && !isShown(hereShown) && hb.parent !== null && isShown(hb.parent)) { hereShown = hb.parent; }
+    var ship = null;
+    shown.forEach(function (s) { if (s.b.id === hereShown) { ship = s; } });
+    if (ship) {
+      var tx = ship.x, ty = ship.y - ship.r - 5;
+      ctx.fillStyle = '#F4B942'; ctx.strokeStyle = '#0F1C3F'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - 7, ty - 13); ctx.lineTo(tx + 7, ty - 13); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    /* --- names: the ship's world and the chosen one first; a name that would sit on another is left off --- */
+    ctx.font = "700 13px 'Nunito Sans', sans-serif";
+    ctx.textBaseline = 'middle';
+    var boxes = [];
+    function rank(s) { return s.b.id === view.pickId ? 0 : (s.b.id === hereShown ? 1 : (s.b.parent === null ? 2 : 3)); }
+    shown.slice().sort(function (a, c) { return rank(a) - rank(c); }).forEach(function (s) {
+      var text = s.b.name.charAt(0).toUpperCase() + s.b.name.slice(1);
+      if (s.b.id === hereShown) { text += ' (you are here)'; }
+      var tw = ctx.measureText(text).width, gap = s.r + (s.b.id === view.pickId ? 11 : 6);
+      var spots = [[s.x + gap, s.y], [s.x - gap - tw, s.y], [s.x - tw / 2, s.y + gap + 8], [s.x - tw / 2, s.y - gap - (s.b.id === hereShown ? 24 : 8)]];
+      for (var k = 0; k < spots.length; k++) {
+        var bx = spots[k][0], by = spots[k][1] - 9;
+        if (bx < 4 || bx + tw > w - 4 || by < 4 || by + 18 > h - 4) { continue; }
+        var clash = boxes.some(function (o) { return bx < o.x + o.w && bx + tw > o.x && by < o.y + 18 && by + 18 > o.y; });
+        if (clash && rank(s) > 1) { continue; }
+        if (clash) { continue; }
+        boxes.push({ x: bx - 3, y: by, w: tw + 6 });
+        ctx.fillStyle = 'rgba(2,4,12,0.6)';
+        ctx.fillRect(bx - 3, by, tw + 6, 18);
+        ctx.fillStyle = rank(s) < 2 ? '#F4B942' : '#F7F9FC';
+        ctx.fillText(text, bx, spots[k][1]);
+        break;
+      }
+    });
+
+    /* --- which way the Sun is, when it is off the edge --- */
+    if (!onScreen(sunAt.x, sunAt.y, 0)) {
+      var ux = sunAt.x - w / 2, uy = sunAt.y - h / 2, ul = Math.sqrt(ux * ux + uy * uy) || 1;
+      ux /= ul; uy /= ul;
+      var edge = Math.min((w / 2 - 22) / Math.abs(ux || 1e-9), (h / 2 - 22) / Math.abs(uy || 1e-9));
+      var ex = w / 2 + ux * edge, ey = h / 2 + uy * edge;
+      ctx.fillStyle = '#FFD678';
+      ctx.beginPath();
+      ctx.moveTo(ex + ux * 9, ey + uy * 9); ctx.lineTo(ex - uy * 6, ey + ux * 6); ctx.lineTo(ex + uy * 6, ey - ux * 6);
+      ctx.closePath(); ctx.fill();
+      var st = 'To the Sun', sw = ctx.measureText(st).width;
+      var lx = Math.max(6, Math.min(w - sw - 6, ex - ux * 16 - sw / 2)), ly = Math.max(52, Math.min(h - 76, ey - uy * 18));
+      ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(lx - 3, ly - 9, sw + 6, 18);
+      ctx.fillStyle = '#FFD678'; ctx.fillText(st, lx, ly);
+    }
+
+    /* --- scale bar and caption --- */
+    var bar = scaleBar(1 / scale, Math.min(150, w * 0.32));
+    var dw = view.dateText ? ctx.measureText(view.dateText).width : 0;
+    if (bar.km > 0) {
+      var barText = view.kmText ? view.kmText(bar.km) : String(bar.km) + ' km';
+      /* on a narrow screen the caption needs the whole bottom line, so the scale bar sits above it */
+      var crowded = dw > 0 && w - dw - 20 < 14 + Math.max(bar.px, ctx.measureText(barText).width) + 12;
+      var x0 = 14, y0 = h - (crowded ? 42 : 16);
+      ctx.strokeStyle = '#F7F9FC'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0 - 5); ctx.lineTo(x0, y0); ctx.lineTo(x0 + bar.px, y0); ctx.lineTo(x0 + bar.px, y0 - 5);
+      ctx.stroke();
+      ctx.fillStyle = '#F7F9FC'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(barText, x0, y0 - 9);
+    }
+    if (view.dateText) {
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(w - dw - 20, h - 31, dw + 12, 22);
+      ctx.fillStyle = '#C7D2EE'; ctx.fillText(view.dateText, w - dw - 14, h - 15);
+    }
+    ctx.restore();
+    return hits;
+  }
+
   function mixHex(hexA, hexB, t) {
     var a = rgb(hexA), b = rgb(hexB);
     function two(n) { var s = Math.round(n).toString(16); return s.length < 2 ? '0' + s : s; }
     return '#' + two(a[0] + (b[0] - a[0]) * t) + two(a[1] + (b[1] - a[1]) * t) + two(a[2] + (b[2] - a[2]) * t);
   }
 
-  return { orbit: orbit, zip: zip, descent: descent };
+  return { orbit: orbit, zip: zip, descent: descent, map: map, scaleBar: scaleBar };
 }));
