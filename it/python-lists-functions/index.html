@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Python Step 2: Lists and Functions Tool: Indexes, append, pop, def and return | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive Python lists and functions tool for ages 13-16 (KS3 and GCSE Computer Science). Change a real Python list with append, insert, pop and remove, use positive and negative indexes, feed values into a function machine with a step-by-step trace, predict what code prints and take an auto-marked quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/python-lists-functions/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+h3{font-size:19px;color:var(--gold)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn.op{background:#24387A;color:var(--ink);font:700 15px Consolas,"Courier New",monospace;padding:8px 12px}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px;word-break:break-word}
+.choice.mono{font:700 16px Consolas,"Courier New",monospace}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.code{background:#0B1530;border:2px solid #2C3B72;border-radius:12px;padding:12px 14px;font:700 16px/1.6 Consolas,"Courier New",monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word;margin:10px 0}
+.code .k{color:var(--gold)}
+.out{background:#06101F;border-radius:12px;padding:10px 14px;font:700 15px/1.6 Consolas,"Courier New",monospace;min-height:48px;white-space:pre-wrap;word-break:break-word;color:var(--good)}
+.out .err{color:var(--bad)}
+.out .cmd{color:var(--muted)}
+input.in,select.in{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 15px "Nunito Sans",sans-serif}
+input.in{width:130px}
+input.in.sm{width:70px}
+label.lab{font-weight:700;color:var(--muted);font-size:14px}
+/* list boxes */
+.listview{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;min-height:92px;align-items:flex-start}
+.cell{display:flex;flex-direction:column;align-items:center;min-width:64px}
+.cell .ix{font:700 13px Consolas,monospace;color:var(--gold)}
+.cell .nx{font:700 13px Consolas,monospace;color:var(--lo)}
+.cell .v{background:#24387A;border:2px solid #3B4F8F;border-radius:10px;padding:8px 10px;font:700 16px Consolas,"Courier New",monospace;min-width:64px;text-align:center}
+.cell.hl .v{background:#8a6a1c;border-color:var(--gold)}
+.cell.new .v{border-color:var(--good)}
+.empty{color:var(--muted);font-style:italic;padding:20px 0}
+.repr{font:700 16px Consolas,"Courier New",monospace;color:var(--ink);word-break:break-word}
+.goal{background:var(--navy);border:2px dashed var(--gold);border-radius:12px;padding:10px 14px;margin:10px 0}
+.goal .repr{color:var(--gold)}
+/* function machine */
+.machine{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trace{list-style:none;padding:0;margin:8px 0}
+.trace li{background:var(--navy);border-left:4px solid var(--hi);border-radius:8px;padding:6px 10px;margin:6px 0;font:700 15px Consolas,"Courier New",monospace;word-break:break-word}
+.trace li.ret{border-left-color:var(--good)}
+.trace li.pr{border-left-color:var(--gold)}
+.big{font:800 22px "Baloo 2",sans-serif;color:var(--gold)}
+@media (max-width:700px){.machine{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.code{font-size:15px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/" aria-current="page">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a> › Python Step 2: Lists and Functions</nav>
+  <h1>Python Step 2: Lists and Functions 🐍</h1>
+  <p class="lead">Once you know variables, <b>if</b> and loops, the next big ideas in Python are <b>lists</b> (lots of values in one variable) and <b>functions</b> (named blocks of code you can reuse). Change a real list, feed values into a function machine, predict what programs print and test yourself with the quiz. <span style="white-space:nowrap">Ages 13-16.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Python lists and functions modes">
+    <button class="tab" role="tab" id="t-list" aria-controls="p-list" aria-selected="true" data-p="p-list">Lists Lab</button>
+    <button class="tab" role="tab" id="t-fn" aria-controls="p-fn" aria-selected="false" tabindex="-1" data-p="p-fn">Function Machine</button>
+    <button class="tab" role="tab" id="t-pr" aria-controls="p-pr" aria-selected="false" tabindex="-1" data-p="p-pr">Predict the Output</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-list" role="tabpanel" aria-labelledby="t-list">
+    <h2>Lists Lab</h2>
+    <p class="muted">A <b>list</b> stores several values, in order, in one variable. Each item has an <b>index</b>: Python counts from <b style="color:var(--gold)">0</b> at the front, and <b style="color:var(--lo)">-1</b> is the last item. Use the buttons to run real list code on <code>items</code>.</p>
+    <div class="listview" id="lView" aria-live="polite"></div>
+    <p class="muted" style="margin:0">Python shows it as: <span class="repr" id="lRepr"></span> &nbsp;·&nbsp; <code>len(items)</code> = <b id="lLen"></b></p>
+    <div class="row">
+      <label class="lab" for="lVal">Value</label><input class="in" id="lVal" value="date" maxlength="12">
+      <label class="lab" for="lIdx">Index</label><input class="in sm" id="lIdx" type="number" value="1" min="-10" max="10">
+    </div>
+    <div class="row">
+      <button class="btn op" data-op="append">append(value)</button>
+      <button class="btn op" data-op="insert">insert(index, value)</button>
+      <button class="btn op" data-op="remove">remove(value)</button>
+      <button class="btn op" data-op="pop">pop()</button>
+      <button class="btn op" data-op="popi">pop(index)</button>
+      <button class="btn op" data-op="get">items[index]</button>
+      <button class="btn op" data-op="sort">sort()</button>
+      <button class="btn op" data-op="reverse">reverse()</button>
+    </div>
+    <p class="muted" style="margin-bottom:4px">Python shell:</p>
+    <div class="out" id="lOut" aria-live="polite"></div>
+    <h3 style="margin-top:16px">Challenges</h3>
+    <div class="row"><select class="in" id="cSel" aria-label="Choose a challenge"></select><button class="btn sm" id="cGo">Start challenge</button><button class="btn ghost sm" id="lReset">Reset list</button></div>
+    <div class="goal" id="cBox" style="display:none"><b>Goal:</b> make <code>items</code> equal <span class="repr" id="cTarget"></span><br><span class="muted" id="cHint"></span><div class="fb" id="cFb" aria-live="polite"></div></div>
+    <p class="tip"><b>Remember:</b> <code>append</code> adds to the end, <code>insert</code> adds at an index, <code>pop()</code> removes and returns the last item, <code>remove</code> deletes the first matching value. Asking for an index that does not exist gives an <b>IndexError</b>.</p>
+  </section>
+
+  <section class="panel" id="p-fn" role="tabpanel" aria-labelledby="t-fn">
+    <h2>Function Machine</h2>
+    <p class="muted">A <b>function</b> is defined once with <code>def</code> and can be <b>called</b> as often as you like. Values go in through <b>parameters</b>, and <code>return</code> sends a result back. Pick a function, type the <b>arguments</b> and run it.</p>
+    <div class="row"><label class="lab" for="fSel">Function</label><select class="in" id="fSel"></select></div>
+    <div class="machine">
+      <div>
+        <div class="code" id="fCode"></div>
+        <div class="row" id="fInputs"></div>
+        <div class="row"><button class="btn" id="fRun">Run it ▶</button></div>
+        <div class="code" id="fCall"></div>
+      </div>
+      <div>
+        <h3>Step by step</h3>
+        <ol class="trace" id="fTrace" aria-live="polite"></ol>
+        <p id="fResult"></p>
+        <p class="tip" id="fNote"></p>
+      </div>
+    </div>
+    <p class="tip"><b>Key words:</b> <b>parameter</b> = the name in the brackets of <code>def</code>. <b>Argument</b> = the actual value passed in when you call it. Variables made inside a function are <b>local</b>: they only exist while it runs. A subroutine that returns a value is a <b>function</b>; one that just does a job is often called a <b>procedure</b>.</p>
+  </section>
+
+  <section class="panel" id="p-pr" role="tabpanel" aria-labelledby="t-pr">
+    <h2>Predict the Output</h2>
+    <p class="muted">Read the Python program and decide exactly what it prints. Trace it line by line in your head (or on paper). <span class="score" id="pScore"></span></p>
+    <div class="code" id="pCode"></div>
+    <p class="q">What does this program print?</p>
+    <div class="choices" id="pChoices"></div>
+    <div class="fb" id="pFb" aria-live="polite"></div>
+    <p class="why" id="pWhy"></p>
+    <div class="row"><button class="btn" id="pNext">New program →</button></div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Lists and Functions Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="code" id="qCode" style="display:none"></div><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Next question →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Play again</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Want to know more?</b> Start with variables, conditions and loops in <a href="https://classroom.ellisknowledgestudio.com/it/coding-basics/">Coding Basics</a>, use lists in real algorithms with <a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/">Searching and Sorting Algorithms</a>, and try Boolean conditions with <a href="https://classroom.ellisknowledgestudio.com/it/logic-gates/">Logic Gates</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function repr(v){if(typeof v==="number")return String(v);if(typeof v==="boolean")return v?"True":"False";if(v===null)return "None";if(Object.prototype.toString.call(v)==="[object Array]")return "["+v.map(repr).join(", ")+"]";return "'"+v+"'";}
+  function str(v){return typeof v==="string"?v:repr(v);}
+  var KW=/\b(def|return|for|in|if|else|print|while|and|or|not|None|True|False)\b/g;
+  function codeHtml(c){return esc(c).replace(KW,"<span class=\"k\">$1</span>");}
+  function distinct(n,lo,hi){var out=[];while(out.length<n){var x=rnd(lo,hi);if(out.indexOf(x)<0)out.push(x);}return out;}
+  function sample(a,n){return shuffle(a).slice(0,n);}
+
+  /* ---------- LISTS LAB ---------- */
+  var MAXLEN=10,items=["apple","banana","cherry"],hl=-1,fresh=-1,chal=null,moves=0;
+  function parseVal(s){s=String(s).replace(/['"\\]/g,"").replace(/^\s+|\s+$/g,"");if(/^-?\d{1,6}$/.test(s))return parseInt(s,10);return s.slice(0,12);}
+  function drawList(){
+    var v=$("lView"),h="",n=items.length;
+    if(!n)h="<div class=\"empty\">[ ] the list is empty</div>";
+    for(var i=0;i<n;i++)h+="<div class=\"cell"+(i===hl?" hl":"")+(i===fresh?" new":"")+"\"><span class=\"ix\">"+i+"</span><span class=\"v\">"+esc(repr(items[i]))+"</span><span class=\"nx\">"+(i-n)+"</span></div>";
+    v.innerHTML=h;$("lRepr").textContent=repr(items);$("lLen").textContent=n;}
+  function log(cmd,res,err){var o=$("lOut");var line="<span class=\"cmd\">&gt;&gt;&gt; "+esc(cmd)+"</span>"+(res!==undefined&&res!==null?"\n"+(err?"<span class=\"err\">"+esc(res)+"</span>":esc(res)):"");
+    o.innerHTML=line+(o.innerHTML?"\n"+o.innerHTML:"");var parts=o.innerHTML.split("\n");if(parts.length>12)o.innerHTML=parts.slice(0,12).join("\n");}
+  function pyIndex(i,n){return i<0?i+n:i;}
+  /* doOp returns {cmd, res, err} and changes items like Python would */
+  function doOp(op,val,idx){
+    var n=items.length,cmd,res=null,err=false,j;
+    hl=-1;fresh=-1;
+    if(op==="append"){cmd="items.append("+repr(val)+")";if(n>=MAXLEN)return {cmd:cmd,res:"This lab holds up to "+MAXLEN+" items.",err:true};items.push(val);fresh=items.length-1;}
+    else if(op==="insert"){cmd="items.insert("+idx+", "+repr(val)+")";if(n>=MAXLEN)return {cmd:cmd,res:"This lab holds up to "+MAXLEN+" items.",err:true};
+      j=idx<0?idx+n:idx;if(j<0)j=0;if(j>n)j=n;items.splice(j,0,val);fresh=j;}
+    else if(op==="remove"){cmd="items.remove("+repr(val)+")";j=items.indexOf(val);if(j<0){res="ValueError: list.remove(x): x not in list";err=true;}else items.splice(j,1);}
+    else if(op==="pop"){cmd="items.pop()";if(!n){res="IndexError: pop from empty list";err=true;}else res=repr(items.pop());}
+    else if(op==="popi"){cmd="items.pop("+idx+")";if(!n){res="IndexError: pop from empty list";err=true;}else{j=pyIndex(idx,n);if(j<0||j>=n){res="IndexError: pop index out of range";err=true;}else res=repr(items.splice(j,1)[0]);}}
+    else if(op==="get"){cmd="items["+idx+"]";j=pyIndex(idx,n);if(j<0||j>=n){res="IndexError: list index out of range";err=true;}else{res=repr(items[j]);hl=j;}}
+    else if(op==="sort"){cmd="items.sort()";var hasN=false,hasS=false;for(j=0;j<n;j++){if(typeof items[j]==="number")hasN=true;else hasS=true;}
+      if(hasN&&hasS){res="TypeError: '<' not supported between numbers and text";err=true;}
+      else items.sort(function(a,b){return a<b?-1:a>b?1:0;});}
+    else if(op==="reverse"){cmd="items.reverse()";items.reverse();}
+    return {cmd:cmd,res:res,err:err};}
+  function same(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true;}
+  var CHAL=[
+    {name:"1. Add to the end",start:["apple","banana","cherry"],target:["apple","banana","cherry","date"],hint:"Hint: append adds a new item at the end.",best:1},
+    {name:"2. Push in at the front",start:["apple","banana","cherry"],target:["kiwi","apple","banana","cherry"],hint:"Hint: insert at index 0.",best:1},
+    {name:"3. Take one out",start:["apple","banana","cherry"],target:["apple","cherry"],hint:"Hint: remove a value, or pop at its index.",best:1},
+    {name:"4. Smallest first",start:[5,3,9,1],target:[1,3,5,9],hint:"Hint: one method puts numbers in ascending order.",best:1},
+    {name:"5. Biggest first",start:[5,3,9,1],target:[9,5,3,1],hint:"Hint: two methods, one after the other.",best:2},
+    {name:"6. Swap a colour",start:["red","green","blue"],target:["red","blue","yellow"],hint:"Hint: take green out, then add yellow.",best:2}];
+  function runOp(op){
+    var val=parseVal($("lVal").value),idx=parseInt($("lIdx").value,10);if(isNaN(idx))idx=0;
+    if((op==="append"||op==="insert"||op==="remove")&&val===""){log("(type a value first)","Type something in the Value box.",true);return;}
+    var r=doOp(op,val,idx);log(r.cmd,r.res,r.err);drawList();
+    if(chal&&!r.err&&op!=="get"){moves++;if(same(items,chal.target)){$("cFb").className="fb ok";$("cFb").textContent="✓ Challenge complete in "+moves+" move"+(moves===1?"":"s")+(moves<=chal.best?". Perfect!":". Can you do it in "+chal.best+"?");chal=null;}}}
+  var opBtns=document.querySelectorAll("[data-op]");
+  for(var oi=0;oi<opBtns.length;oi++)opBtns[oi].addEventListener("click",function(){runOp(this.getAttribute("data-op"));});
+  CHAL.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.name;$("cSel").appendChild(o);});
+  function startChal(i){var c=CHAL[i];chal=c;moves=0;items=c.start.slice();hl=-1;fresh=-1;drawList();$("cBox").style.display="";$("cTarget").textContent=repr(c.target);$("cHint").textContent=c.hint;$("cFb").textContent="";$("cFb").className="fb";$("lOut").innerHTML="";log("items = "+repr(items));}
+  $("cGo").addEventListener("click",function(){startChal(parseInt($("cSel").value,10));});
+  $("lReset").addEventListener("click",function(){chal=null;items=["apple","banana","cherry"];hl=-1;fresh=-1;$("cBox").style.display="none";$("lOut").innerHTML="";log("items = "+repr(items));drawList();});
+  log("items = "+repr(items));drawList();
+
+  /* ---------- FUNCTION MACHINE ---------- */
+  function parseInt1(s){s=String(s).replace(/\s/g,"");if(!/^-?\d{1,4}$/.test(s))return null;return parseInt(s,10);}
+  function parseList(s){var p=String(s).split(",");var out=[];for(var i=0;i<p.length;i++){var x=parseInt1(p[i]);if(x===null)return null;out.push(x);}return out.length&&out.length<=10?out:null;}
+  function parseName(s){s=String(s).replace(/[^A-Za-z \-]/g,"").replace(/^\s+|\s+$/g,"").slice(0,20);return s?s:null;}
+  var FUNCS=[
+    {id:"double",label:"double(n)",code:"def double(n):\n    return n * 2",params:[{n:"n",t:"int",d:"4"}],
+      run:function(a){var n=a[0];return {tr:[["n = "+n],["n * 2 = "+n+" * 2 = "+(n*2)],["return "+(n*2),"ret"]],ret:n*2,printed:null};},
+      note:"One parameter, one return value. double(4) can be used anywhere a number can, e.g. double(4) + 1."},
+    {id:"area",label:"area(width, height)",code:"def area(width, height):\n    return width * height",params:[{n:"width",t:"int",d:"6"},{n:"height",t:"int",d:"3"}],
+      run:function(a){return {tr:[["width = "+a[0]+", height = "+a[1]],["width * height = "+(a[0]*a[1])],["return "+(a[0]*a[1]),"ret"]],ret:a[0]*a[1],printed:null};},
+      note:"Arguments are matched to parameters in order: the first argument goes into width, the second into height."},
+    {id:"greet",label:"greet(name)",code:"def greet(name):\n    message = \"Hello, \" + name + \"!\"\n    return message",params:[{n:"name",t:"str",d:"Sam"}],
+      run:function(a){var m="Hello, "+a[0]+"!";return {tr:[["name = '"+a[0]+"'"],["message = '"+m+"'"],["return '"+m+"'","ret"]],ret:m,printed:null};},
+      note:"message is a local variable: it only exists inside greet. Trying to print(message) outside the function gives a NameError."},
+    {id:"total",label:"total(numbers)",code:"def total(numbers):\n    result = 0\n    for n in numbers:\n        result = result + n\n    return result",params:[{n:"numbers",t:"list",d:"3, 8, 2, 5"}],
+      run:function(a){var L=a[0],r=0,tr=[["numbers = "+repr(L)],["result = 0"]];for(var i=0;i<L.length;i++){tr.push(["n = "+L[i]+": result = "+r+" + "+L[i]+" = "+(r+L[i])]);r+=L[i];}tr.push(["return "+r,"ret"]);return {tr:tr,ret:r,printed:null};},
+      note:"A for loop visits every item in the list in order. Python also has a built-in sum() that does the same job."},
+    {id:"biggest",label:"biggest(numbers)",code:"def biggest(numbers):\n    best = numbers[0]\n    for n in numbers:\n        if n > best:\n            best = n\n    return best",params:[{n:"numbers",t:"list",d:"7, 12, 4, 15, 9"}],
+      run:function(a){var L=a[0],b=L[0],tr=[["numbers = "+repr(L)],["best = numbers[0] = "+b]];for(var i=0;i<L.length;i++){if(L[i]>b){tr.push(["n = "+L[i]+": "+L[i]+" > "+b+" is True, so best = "+L[i]]);b=L[i];}else tr.push(["n = "+L[i]+": "+L[i]+" > "+b+" is False"]);}tr.push(["return "+b,"ret"]);return {tr:tr,ret:b,printed:null};},
+      note:"This is the find-the-maximum algorithm. Start with the first item, then keep the bigger one each time. Python's max() does the same."},
+    {id:"stars",label:"stars(n)",code:"def stars(n):\n    print(\"*\" * n)",params:[{n:"n",t:"int",d:"5"}],
+      run:function(a){var n=Math.max(0,Math.min(a[0],40)),s=new Array(n+1).join("*");return {tr:[["n = "+a[0]],["print(\"*\" * "+a[0]+") shows "+(s||"an empty line"),"pr"],["no return line, so it returns None","ret"]],ret:null,printed:s};},
+      note:"stars prints but does not return anything, so result is None. A subroutine like this, which just does a job, is often called a procedure."}];
+  var curF=FUNCS[0];
+  FUNCS.forEach(function(f,i){var o=document.createElement("option");o.value=i;o.textContent=f.label;$("fSel").appendChild(o);});
+  function showF(){var f=curF;$("fCode").innerHTML=codeHtml(f.code);var box=$("fInputs");box.innerHTML="";
+    f.params.forEach(function(p,i){var l=document.createElement("label");l.className="lab";l.setAttribute("for","fIn"+i);l.textContent=p.n+(p.t==="list"?" (numbers, commas)":p.t==="str"?" (a name)":"");var inp=document.createElement("input");inp.className="in";inp.id="fIn"+i;inp.value=p.d;if(p.t==="list")inp.style.width="180px";box.appendChild(l);box.appendChild(inp);});
+    $("fTrace").innerHTML="";$("fResult").innerHTML="";$("fCall").innerHTML="";$("fNote").textContent=f.note;}
+  function runF(){var f=curF,args=[],bad=null;
+    for(var i=0;i<f.params.length;i++){var p=f.params[i],raw=$("fIn"+i).value,v=p.t==="int"?parseInt1(raw):p.t==="list"?parseList(raw):parseName(raw);
+      if(v===null){bad=p.t==="int"?"Type a whole number for "+p.n+".":p.t==="list"?"Type 1 to 10 whole numbers separated by commas.":"Type a name using letters.";break;}
+      if(p.t==="int"&&f.id==="stars"&&(v<0||v>40)){bad="Choose n from 0 to 40.";break;}
+      args.push(v);}
+    if(bad){$("fResult").innerHTML="<span class=\"fb no\">"+esc(bad)+"</span>";return null;}
+    var argText=args.map(function(a){return repr(a);}).join(", ");
+    $("fCall").innerHTML=codeHtml("result = "+f.id+"("+argText+")\nprint(result)");
+    var r=f.run(args),h="";r.tr.forEach(function(t){h+="<li"+(t[1]?" class=\""+t[1]+"\"":"")+">"+esc(t[0])+"</li>";});$("fTrace").innerHTML=h;
+    var out=(r.printed!==null?r.printed+"\n":"")+str(r.ret===null?null:r.ret);
+    $("fResult").innerHTML="Returned: <span class=\"big\">"+esc(r.ret===null?"None":repr(r.ret))+"</span><br><span class=\"muted\">The program prints:</span><div class=\"out\">"+esc(out)+"</div>";
+    return {ret:r.ret,out:out};}
+  $("fSel").addEventListener("change",function(){curF=FUNCS[parseInt(this.value,10)];showF();});
+  $("fRun").addEventListener("click",runF);
+  showF();
+
+  /* ---------- PREDICT THE OUTPUT (generated programs) ---------- */
+  var FRUIT=["apple","banana","cherry","grape","kiwi","lemon","mango","pear","plum","melon"];
+  var NAMES=["Sam","Aisha","Leo","Maya","Omar","Zoe","Kai","Ruby"];
+  function opts(ans,cands){var out=[];for(var i=0;i<cands.length;i++){var c=String(cands[i]);if(c!==ans&&out.indexOf(c)<0)out.push(c);}return out.slice(0,3);}
+  var GENS={
+    index:function(){var L=distinct(5,2,40),i=pick([0,1,2,3,4,-1,-2]),j=i<0?i+5:i,ans=String(L[j]);
+      var c=[L[(j+1)%5],L[(j+4)%5],L[(j+2)%5],L[(j+3)%5]];
+      return {code:"nums = "+repr(L)+"\nprint(nums["+i+"])",ans:ans,wrong:opts(ans,c),why:i<0?"Negative indexes count from the end: nums[-1] is the last item, so nums["+i+"] is "+ans+".":"Indexes start at 0, so nums["+i+"] is item number "+(i+1)+": "+ans+"."};},
+    len:function(){var k=rnd(3,5),L=sample(FRUIT,k+2),start=L.slice(0,k),a=L[k],b=L[k+1],second=pick(["append","pop"]),n=k+1+(second==="append"?1:-1),ans=String(n);
+      var code="items = "+repr(start)+"\nitems.append("+repr(a)+")\n"+(second==="append"?"items.append("+repr(b)+")":"items.pop()")+"\nprint(len(items))";
+      return {code:code,ans:ans,wrong:opts(ans,[n+1,n-1,k,n+2,k+3]),why:"Start with "+k+" items, append adds 1"+(second==="append"?", the second append adds 1 more":", then pop() removes 1")+", so len(items) is "+n+"."};},
+    pop:function(){var L=sample(FRUIT,4),useI=Math.random()<0.5,i=useI?pick([0,1,2,-2]):null,j=useI?(i<0?i+4:i):3,ans=L[j];
+      var code="items = "+repr(L)+"\nx = items.pop("+(useI?i:"")+")\nprint(x)";
+      var c=[L[(j+1)%4],L[(j+3)%4],L[(j+2)%4]];
+      return {code:code,ans:ans,wrong:opts(ans,c),why:useI?"pop("+i+") removes and returns the item at index "+i+", which is "+ans+".":"pop() with no index removes and returns the LAST item: "+ans+".",mono:false};},
+    insert:function(){var L=sample(FRUIT,4),w=L.pop(),i=rnd(0,2),a=L.slice();a.splice(i,0,w);var ans=repr(a);
+      var b=L.slice();b.splice(i+1,0,w);var c=L.slice();c.push(w);var d=L.slice();d[i]=w;var e=L.slice();e.unshift(w);
+      return {code:"items = "+repr(L)+"\nitems.insert("+i+", "+repr(w)+")\nprint(items)",ans:ans,wrong:opts(ans,[repr(b),repr(d),repr(c),repr(e)]),why:"insert("+i+", "+repr(w)+") puts "+repr(w)+" at index "+i+" and moves the rest along. Nothing is replaced.",mono:true};},
+    remove:function(){var L=sample(FRUIT,4),i=rnd(0,3),v=L[i],a=L.slice();a.splice(i,1);var ans=repr(a);
+      var c=[repr(L)];for(var k=0;k<4;k++)if(k!==i){var b=L.slice();b.splice(k,1);c.push(repr(b));}
+      return {code:"items = "+repr(L)+"\nitems.remove("+repr(v)+")\nprint(items)",ans:ans,wrong:opts(ans,shuffle(c.slice(1)).concat([c[0]])),why:"remove("+repr(v)+") deletes that value from the list. The other items keep their order.",mono:true};},
+    sort:function(){var L=distinct(5,1,50),k=rnd(0,2),rev=Math.random()<0.5,s=L.slice().sort(function(a,b){return a-b;});if(rev)s.reverse();var ans=String(s[k]);
+      var c=[L[k],s[4-k],s[k+1],s[(k+2)%5],L[(k+1)%5]].concat(s);
+      return {code:"nums = "+repr(L)+"\nnums.sort()\n"+(rev?"nums.reverse()\n":"")+"print(nums["+k+"])",ans:ans,wrong:opts(ans,c),why:"After sort()"+(rev?" and reverse()":"")+" the list is "+repr(s)+", so nums["+k+"] is "+ans+"."};},
+    total:function(){var L=distinct(4,1,15),s=L[0]+L[1]+L[2]+L[3],ans=String(s);
+      return {code:"nums = "+repr(L)+"\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)",ans:ans,wrong:opts(ans,[s-L[3],L[3],s+L[0],s-L[0],s+1,4]),why:"The loop adds every item: "+L.join(" + ")+" = "+s+"."};},
+    count:function(){var L=distinct(6,1,20),k=L[rnd(1,4)],cnt=0,ge=0;for(var i=0;i<6;i++){if(L[i]>k)cnt++;if(L[i]>=k)ge++;}var ans=String(cnt);
+      return {code:"nums = "+repr(L)+"\ncount = 0\nfor n in nums:\n    if n > "+k+":\n        count = count + 1\nprint(count)",ans:ans,wrong:opts(ans,[ge,6-cnt,cnt+1,cnt-1>=0?cnt-1:cnt+2,6,cnt+2]),why:"Count the items strictly greater than "+k+" ("+k+" itself does not count): "+cnt+"."};},
+    double:function(){var a=rnd(3,12),b=rnd(1,9),r=a*2+b,ans=String(r);
+      return {code:"def double(n):\n    return n * 2\n\nprint(double("+a+") + "+b+")",ans:ans,wrong:opts(ans,[a*2,(a+b)*2,a+b,a*2+b+1]),why:"double("+a+") returns "+(a*2)+", then + "+b+" makes "+r+"."};},
+    area:function(){var a=rnd(2,9),b=rnd(2,9);while(b===a)b=rnd(2,9);var r=a*b,ans=String(r);
+      return {code:"def area(width, height):\n    return width * height\n\nprint(area("+a+", "+b+"))",ans:ans,wrong:opts(ans,[a+b,2*(a+b),a*a,b*b,r+1]),why:"width = "+a+" and height = "+b+", so the function returns "+a+" * "+b+" = "+r+"."};},
+    greet:function(){var nm=pick(NAMES),g=pick(["Hi","Hello","Welcome"]),ans=g+" "+nm+"!";
+      return {code:"def greet(name):\n    return \""+g+" \" + name\n\nmsg = greet(\""+nm+"\")\nprint(msg + \"!\")",ans:ans,wrong:opts(ans,[g+" name!",g+" "+nm,"greet "+nm+"!",g+"name!"]),why:"greet returns \""+g+" "+nm+"\", which is stored in msg, then \"!\" is joined on the end.",mono:true};},
+    printret:function(){var a=rnd(2,9),m=pick([2,3,10]),v=a*m,ans=v+" then None";
+      return {code:"def show(n):\n    print(n * "+m+")\n\nresult = show("+a+")\nprint(result)",ans:ans,wrong:opts(ans,[v+" then "+v,"None then "+v,v+" only","None only"]),why:"show prints "+v+" but has no return, so it returns None, and print(result) shows None."};},
+    biggest:function(){var L,b;do{L=distinct(5,1,40);b=Math.max.apply(null,L);}while(L[0]===b||L[4]===b||L[0]===Math.min.apply(null,L)||L[4]===Math.min.apply(null,L));var ans=String(b);
+      return {code:"def biggest(lst):\n    best = lst[0]\n    for n in lst:\n        if n > best:\n            best = n\n    return best\n\nprint(biggest("+repr(L)+"))",ans:ans,wrong:opts(ans,[L[0],L[4],Math.min.apply(null,L)]),why:"best keeps the largest value seen so far, so the function returns the maximum: "+b+"."};}
+  };
+  var GEN_TYPES=[];for(var g in GENS)if(GENS.hasOwnProperty(g))GEN_TYPES.push(g);
+  function makePredict(type){type=type||pick(GEN_TYPES);var it=GENS[type]();it.type=type;it.choices=shuffle([it.ans].concat(it.wrong));return it;}
+  var P={cur:null,right:0,done:0,last:""};
+  function fillChoices(box,it,onPick){box.innerHTML="";it.choices.forEach(function(o){var b=document.createElement("button");b.className="choice"+(it.mono||o.charAt(0)==="["?" mono":"");b.textContent=o;b.addEventListener("click",function(){onPick(o,b);});box.appendChild(b);});}
+  function newPredict(){var it;do{it=makePredict();}while(it.type===P.last);P.last=it.type;P.cur=it;P.answered=false;
+    $("pCode").innerHTML=codeHtml(it.code);$("pFb").textContent="";$("pFb").className="fb";$("pWhy").textContent="";fillChoices($("pChoices"),it,answerP);}
+  function answerP(o,btn){if(P.answered)return;P.answered=true;var it=P.cur,bs=$("pChoices").children;
+    for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.ans)bs[i].className+=" ok";}
+    P.done++;if(o===it.ans){P.right++;$("pFb").textContent="✓ Correct!";$("pFb").className="fb ok";}
+    else{btn.className+=" no";$("pFb").textContent="✗ Not quite. It prints: "+it.ans;$("pFb").className="fb no";}
+    $("pWhy").textContent=it.why;$("pScore").textContent="Score: "+P.right+" / "+P.done;}
+  $("pNext").addEventListener("click",newPredict);
+
+  /* ---------- QUIZ ---------- */
+  var BANK=[
+    {q:"What is the index of the FIRST item in a Python list?",a:"0",w:["1","-1","It depends on the list"],why:"Python counts from 0, so the first item is items[0]."},
+    {q:"Which index always gives the LAST item of a list?",a:"-1",w:["0","1","len(items)"],why:"Negative indexes count back from the end; -1 is the last item. items[len(items)] would be an IndexError."},
+    {q:"What does items.append(\"owl\") do?",a:"Adds \"owl\" to the end of the list",w:["Adds \"owl\" to the front","Replaces the last item with \"owl\"","Removes \"owl\" from the list"],why:"append always adds the new item at the end."},
+    {q:"What does items.pop() do when no index is given?",a:"Removes and returns the last item",w:["Removes the first item","Deletes the whole list","Returns the last item but keeps it"],why:"pop() with no index takes the last item out and hands it back."},
+    {q:"A list has 4 items. What happens with print(items[4])?",a:"An IndexError",w:["It prints the last item","It prints None","It prints 4"],why:"The indexes are 0 to 3, so index 4 does not exist."},
+    {q:"What does len(items) give you?",a:"The number of items in the list",w:["The biggest item","The index of the last item","The total of the items"],why:"len counts the items. The last index is always len(items) - 1."},
+    {q:"Which keyword starts the definition of a function in Python?",a:"def",w:["function","func","sub"],why:"Functions are defined with def name(parameters):"},
+    {q:"In def area(width, height):, what are width and height?",a:"Parameters",w:["Arguments","Return values","Global variables"],why:"Names in the brackets of the definition are parameters; the values passed in when calling are arguments."},
+    {q:"In the call area(6, 3), what are 6 and 3?",a:"Arguments",w:["Parameters","Indexes","Local variables"],why:"Arguments are the actual values passed into a function when it is called."},
+    {q:"What does the return keyword do?",a:"Sends a value back to where the function was called",w:["Prints a value on the screen","Restarts the function","Asks the user for input"],why:"return ends the function and hands a value back, which can be stored or used."},
+    {q:"A variable created inside a function is called…",a:"A local variable",w:["A global variable","A parameter","A constant"],why:"Local variables only exist while the function runs."},
+    {q:"What does a function return if it has no return statement?",a:"None",w:["0","An empty string","The last printed value"],why:"Python functions without return give back None."},
+    {q:"Which is a good reason to use functions?",a:"Code can be reused without copying it",w:["Programs always run faster","Variables never need names","Lists stop needing indexes"],why:"Functions avoid repeated code and break big problems into smaller parts (decomposition)."},
+    {q:"In GCSE terms, what is the difference between a function and a procedure?",a:"A function returns a value; a procedure does not",w:["A procedure returns a value; a function does not","Functions cannot have parameters","There is no difference in any language"],why:"Both are subroutines. Functions return a value; procedures just carry out a task."},
+    {q:"What does items.remove(\"cat\") do?",a:"Deletes the first \"cat\" in the list",w:["Deletes every item","Deletes the item at index \"cat\"","Deletes every \"cat\" in the list"],why:"remove deletes the first matching value and gives a ValueError if it is not there."},
+    {q:"Which line puts \"ant\" at the front of the list?",a:"items.insert(0, \"ant\")",w:["items.append(\"ant\")","items.insert(1, \"ant\")","items[1] = \"ant\""],why:"insert(0, value) puts the value at index 0 and shifts everything else along.",mono:true}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" of "+QN;$("qBar").style.width=(qi/QN*100)+"%";
+    $("qText").textContent=it.code?"What does this program print?":it.q;if(it.code){$("qCode").innerHTML=codeHtml(it.code);$("qCode").style.display="";}else $("qCode").style.display="none";
+    $("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    fillChoices($("qChoices"),it,answerQ);}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.ans)bs[i].className+=" ok";}
+    if(o===it.ans){qRight++;$("qFb").textContent="✓ Correct!";$("qFb").className="fb ok";}else{btn.className+=" no";$("qFb").textContent="✗ Not quite. The answer is: "+it.ans;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Python pro!":qRight>=7?"Brilliant work!":qRight>=4?"Good effort!":"Keep practising!")+" You scored "+qRight+" out of "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  function makeQuiz(){var con=shuffle(BANK).slice(0,6).map(function(b){return {q:b.q,ans:b.a,choices:shuffle([b.a].concat(b.w)),why:b.why,mono:b.mono};});
+    var types=shuffle(GEN_TYPES).slice(0,4);var gen=types.map(function(t){return makePredict(t);});
+    return shuffle(con.concat(gen));}
+  function startQuiz(){qList=makeQuiz();qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="p-pr"&&!started.p){started.p=1;newPredict();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  window.__py={makePredict:makePredict,GEN_TYPES:GEN_TYPES,BANK:BANK,makeQuiz:makeQuiz,doOp:doOp,getItems:function(){return items;},setItems:function(a){items=a.slice();},FUNCS:FUNCS,runF:runF,setTab:setTab,startChal:startChal,runOp:runOp,repr:repr,qState:function(){return {qi:qi,qRight:qRight,list:qList};}};
+})();
+</script>
+</body>
+</html>
