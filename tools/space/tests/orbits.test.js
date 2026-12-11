@@ -43,7 +43,9 @@ const HELD_OUT = {
   phobos: [[2461405.5, 7.129852590974487E+03, 4.936484934255182E+03, -3.175157297445319E+03],
            [2463285.5, 4.374159917044654E+03, 8.042758216818792E+03, -1.868780133922056E+03]],
   deimos: [[2461405.5, -2.144924885912826E+04, -3.010124311381196E+01, 9.489278376890854E+03],
-           [2463285.5, -9.637677251294223E+03, -2.112559598306270E+04, 3.333026330560171E+03]]
+           [2463285.5, -9.637677251294223E+03, -2.112559598306270E+04, 3.333026330560171E+03]],
+  io:     [[2461405.5, -2.067629507514973E+05, -3.667161166100069E+05, -1.627069573778508E+04],
+           [2463285.5, -2.160714951715446E+05, 3.629651663421297E+05, 9.708332458026955E+03]]
 };
 
 test('every live world except the Sun has an orbit, with a JPL source for it', () => {
@@ -183,7 +185,7 @@ test('julianDay turns a clock time into a Julian day', () => {
 
 test('destinations lists every other world, each planet followed by its moons', () => {
   loadAll();
-  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter']);
+  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io']);
   assert.equal(E.destinations('phobos').indexOf('phobos'), -1);
-  assert.equal(E.destinations('phobos').length, 9);
+  assert.equal(E.destinations('phobos').length, 10);
 });
