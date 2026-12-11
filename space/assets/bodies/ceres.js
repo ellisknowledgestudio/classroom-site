@@ -69,7 +69,16 @@
     },
     /* Nothing has landed on Ceres. The dive comes down over Cerealia Facula (IAU: 19.70 N, 239.60 E) in Occator Crater. */
     descent: { startKm: 100, endKm: 0, endLabel: 'Cerealia Facula, the brightest spot on Ceres, inside Occator Crater', lookAt: { lon: -120.4, lat: 19.7 } },
+    /* Where it is on any date, for the map. JPL Horizons osculating elements for 1 Ceres on 11 December 2026
+       (JD 2461385.5, ecliptic of J2000): A 4.138666810888259E+08 km, EC, IN, OM 80.24781422, W 73.08797368,
+       MA 314.27037568, N 2.479064081340312E-06 degrees a second. meanLongDeg is MA + W + OM, periLongDeg is
+       W + OM, and the mean longitude's change per century is N. The orbit itself is held still, which
+       keeps Ceres within about a degree for some years; refresh these figures from Horizons every few years. */
+    orbit: { epochJd: 2461385.5,
+      aAu: [2.76652789, 0], e: [0.07987281, 0], incDeg: [10.58641626, 0],
+      meanLongDeg: [107.60616358, 7823.33127], periLongDeg: [153.33578790, 0], nodeLongDeg: [80.24781422, 0] },
     sources: [
+      'https://ssd.jpl.nasa.gov/horizons/',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html',
       'https://science.nasa.gov/dwarf-planets/ceres/facts/',
       'https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/ceres_facts.html',

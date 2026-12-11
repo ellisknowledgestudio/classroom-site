@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apostrophe Trainer: Interactive KS2 and KS3 Apostrophes for Ages 8-14 | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive apostrophe game: choose the right spelling, then say why. Contractions, singular and plural possession (dog's or dogs'), and the its/it's, your/you're and whose/who's traps. Ages 8-14.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/english/apostrophe-trainer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/english/apostrophe-trainer/">
+<meta property="og:title" content="Apostrophe Trainer: contraction or possession?">
+<meta property="og:description" content="Pick the right spelling, then say why the apostrophe is there. One owner or many? Its or it's? Instant feedback and a teacher mode for the whiteboard.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  [hidden]{display:none !important}
+  :root{--c:#6FB7FF;--s:#4CC38A;--p:#B79CFF;--n:#FF9F5A;--ok:#4CC38A;--no:#FF6B6B}
+  .ap-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0}
+  .ap-lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8C9BD1;margin-right:2px}
+  .ap-mode{font:800 15px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+  .ap-mode[aria-pressed="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .ap-mode:focus-visible,.ap-opt:focus-visible,.ap-why:focus-visible,.ap-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .ap-spacer{flex:1}
+  .ap-btn{font:800 15px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+  .ap-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .ap-panel{background:#16234E;border:1px solid #26356b;border-radius:16px;padding:20px;margin-top:14px}
+  .ap-stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:800;color:#C7D2EE;font-size:14px;align-items:center}
+  .ap-stats b{color:#F4B942;font-family:'Baloo 2',sans-serif;font-size:18px}
+  .ap-prog{height:8px;background:#0A1330;border-radius:99px;margin:10px 0 0;overflow:hidden}
+  .ap-prog i{display:block;height:100%;width:0;background:#F4B942;border-radius:99px;transition:width .3s}
+  .ap-sentence{font:700 clamp(22px,4.2vw,32px)/1.6 'Nunito Sans',sans-serif;text-align:center;margin:22px 0 2px}
+  .ap-slot{display:inline-block;min-width:4.2em;border-bottom:4px dashed #F4B942;color:#F4B942;padding:0 6px}
+  .ap-slot.done{border-bottom:4px solid var(--ok);color:#F7F9FC;background:#1f3a35;border-radius:8px 8px 0 0}
+  .ap-clue{text-align:center;color:#8C9BD1;font-weight:800;font-size:15px;min-height:1.4em;margin:0}
+  .ap-step{text-align:center;font:800 14px 'Nunito Sans',sans-serif;color:#C7D2EE;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 0}
+  .ap-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0 0}
+  .ap-opt{font:800 26px 'Nunito Sans',sans-serif;min-width:130px;min-height:64px;background:#0F1C3F;color:#F7F9FC;border:3px solid #F4B942;border-radius:14px;cursor:pointer;padding:6px 16px;transition:transform .15s,background .15s}
+  .ap-opt:hover{background:#1b2a5c;transform:translateY(-2px)}
+  .ap-opt.shake,.ap-why.shake{animation:apShake .45s;border-color:var(--no)}
+  .ap-opt.right{background:var(--ok);border-color:var(--ok);color:#0F1C3F}
+  @keyframes apShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+  .ap-whys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 0}
+  .ap-why{background:#0F1C3F;color:#F7F9FC;border:3px solid var(--k);border-radius:14px;cursor:pointer;padding:10px 8px;font:inherit;min-height:76px;transition:transform .15s,background .15s}
+  .ap-why b{display:block;font:800 17px 'Baloo 2',sans-serif;color:var(--k)}
+  .ap-why span{display:block;font-size:12px;font-weight:700;color:#C7D2EE}
+  .ap-why:hover{background:#1b2a5c;transform:translateY(-2px)}
+  .ap-why.right{background:var(--k)}
+  .ap-why.right b,.ap-why.right span{color:#0F1C3F}
+  .ap-feedback{min-height:3.2em;margin:16px 0 0;background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;font-weight:700}
+  .ap-feedback.ok{border-left-color:var(--ok)}
+  .ap-feedback.no{border-left-color:var(--no)}
+  .ap-feedback b{color:#F4B942}
+  .ap-teach{display:none;margin:12px auto 0;max-width:640px;background:#0F1C3F;border:2px dashed #F4B942;border-radius:12px;padding:10px 14px;text-align:center;font-weight:700}
+  .teacher .ap-teach{display:block}
+  .ap-teach b{color:#F4B942}
+  .ap-summary h2{margin-top:0}
+  .ap-miss{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .ap-miss span{font-weight:800;color:#0F1C3F;background:var(--k);border-radius:999px;padding:3px 12px}
+  .ap-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .ap-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+  .ap-card{background:#16234E;border:1px solid #26356b;border-top:4px solid var(--k);border-radius:12px;padding:12px 14px}
+  .ap-card h3{margin:0 0 4px;font-size:18px;color:var(--k)}
+  .ap-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .ap-card .eg{margin-top:6px;color:#F7F9FC;font-weight:700}
+  .ek-pack{display:inline-block;margin-top:6px;font-weight:800}
+  .ek-shop{text-align:center;margin:28px 0 8px}
+  @media (max-width:600px){.ap-whys{grid-template-columns:repeat(2,1fr)}.ap-opt{min-width:96px;font-size:22px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Apostrophe Trainer",
+  "url": "https://classroom.ellisknowledgestudio.com/english/apostrophe-trainer/",
+  "description": "Choose the right spelling, then say why the apostrophe is there: missing letters, one owner, more than one owner, or no apostrophe at all.",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive game",
+  "typicalAgeRange": "8-14",
+  "educationalLevel": "KS2, KS3",
+  "teaches": "Apostrophes for contraction and possession, singular and plural possession, its and it's, your and you're, whose and who's",
+  "keywords": "apostrophes, KS2 apostrophes, contractions, possessive apostrophe, its or it's, plural possession, SPaG, KS3 punctuation",
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "WebSite", "name": "Ellis Knowledge Studio Classroom", "url": "https://classroom.ellisknowledgestudio.com/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/" aria-current="page">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/english/">English</a> › Apostrophe Trainer</nav>
+  <h1>Apostrophe Trainer</h1>
+  <p class="lead">An apostrophe has two jobs: showing that letters are missing, and showing that something belongs to someone. Pick the right spelling for the gap, then say why. Watch out for the traps! <span style="white-space:nowrap">Ages 8-14.</span></p>
+
+  <div class="ap-bar" role="group" aria-label="Choose a level">
+    <span class="ap-lbl">Level</span>
+    <button type="button" class="ap-mode" data-mode="1" aria-pressed="true">1 · Missing letters</button>
+    <button type="button" class="ap-mode" data-mode="2" aria-pressed="false">2 · One owner or many?</button>
+    <button type="button" class="ap-mode" data-mode="3" aria-pressed="false">3 · Traps</button>
+  </div>
+
+  <section class="ap-panel" id="play" aria-labelledby="playTitle">
+    <h2 id="playTitle" style="position:absolute;left:-9999px">Choose the right spelling</h2>
+    <div id="game">
+      <div class="ap-stats" aria-live="polite">
+        <span>Question <b id="sNum">1</b> of <b id="sTot">10</b></span>
+        <span>Score <b id="sScore">0</b></span>
+        <span>Streak <b id="sStreak">0</b> 🔥</span>
+        <span class="ap-spacer"></span>
+        <button type="button" class="ap-btn ghost" id="teacherBtn" aria-pressed="false">👩‍🏫 Teacher mode</button>
+      </div>
+      <div class="ap-prog" aria-hidden="true"><i id="prog"></i></div>
+      <div class="ap-sentence" id="sentence" aria-live="polite"></div>
+      <p class="ap-clue" id="clue"></p>
+      <div class="ap-teach" id="teach"></div>
+      <p class="ap-step" id="step1">Step 1 · Which spelling fits?</p>
+      <div class="ap-opts" id="opts" role="group" aria-label="Spellings"></div>
+      <p class="ap-step" id="step2" hidden>Step 2 · Why?</p>
+      <div class="ap-whys" id="whys" role="group" aria-label="Why" hidden>
+        <button type="button" class="ap-why" data-why="c" style="--k:var(--c)"><b>✂️ Letters missing</b><span>two words made shorter</span></button>
+        <button type="button" class="ap-why" data-why="s" style="--k:var(--s)"><b>👤 One owner</b><span>it belongs to one</span></button>
+        <button type="button" class="ap-why" data-why="p" style="--k:var(--p)"><b>👥 More than one owner</b><span>it belongs to many</span></button>
+        <button type="button" class="ap-why" data-why="n" style="--k:var(--n)"><b>🚫 No apostrophe</b><span>nothing missing or owned</span></button>
+      </div>
+      <div class="ap-feedback" id="feedback" role="status">Choose the spelling that fits the gap.</div>
+    </div>
+    <div class="ap-summary" id="summary" hidden>
+      <h2>Round complete!</h2>
+      <p id="sumScore"></p>
+      <div id="sumMissWrap"><p>Rules to practise:</p><div class="ap-miss" id="sumMiss"></div></div>
+      <div class="ap-actions">
+        <button type="button" class="ap-btn" id="again">Play again</button>
+        <button type="button" class="ap-btn ghost" id="nextLevel">Try the next level →</button>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:28px">The apostrophe rules</h2>
+  <div class="ap-info" id="info"></div>
+
+  <p class="ek-shop">
+    <a class="ek-pack" href="#" id="packLink" target="_blank" rel="noopener" hidden>Get the printable Apostrophe Trainer pack →</a><br>
+    <a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a>
+  </p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+
+  var WHY = {
+    c: { name: 'Letters missing', k: 'c', nudge: 'Can you split the word into two words? Then letters are missing.' },
+    s: { name: 'One owner', k: 's', nudge: 'Something belongs to someone here. How many owners are there?' },
+    p: { name: 'More than one owner', k: 'p', nudge: 'Something belongs to someone here. How many owners are there?' },
+    n: { name: 'No apostrophe', k: 'n', nudge: 'Are any letters missing? Does anything belong, shown with an apostrophe? If not, there is no apostrophe.' }
+  };
+  var TEST = { its: 'it is', your: 'you are', whose: 'who is', their: 'they are' };
+  function hint(it) {
+    if (it.why === 'c') { return 'Read the sentence with <b>' + it.arg + '</b> in the gap. Now put the apostrophe exactly where the letters are missing.'; }
+    if (it.why === 's') { return 'How many owners are there? With one owner, add an apostrophe and then s.'; }
+    if (it.why === 'p') { return 'How many owners are there? With more than one owner, the apostrophe goes after the s. If the plural does not end in s (children, men), add an apostrophe and then s.'; }
+    if (it.arg === 'plural') { return 'Does anything belong to it, or are any letters missing? If not, you do not need an apostrophe.'; }
+    return 'Try reading the gap as <b>' + TEST[it.arg] + '</b>. If that does not make sense, there is no apostrophe.';
+  }
+  var INFO = [
+    { k: 'c', h: 'Missing letters', p: 'When two words are squashed together, the apostrophe goes exactly where the letters are missing.', eg: 'do not → don\'t · I am → I\'m · will not → won\'t' },
+    { k: 's', h: 'One owner', p: 'To show something belongs to one person or thing, add an apostrophe and then s.', eg: 'the dog\'s bone · Tom\'s coat' },
+    { k: 'p', h: 'More than one owner', p: 'If the plural ends in s, put the apostrophe after the s. If it does not, add an apostrophe and then s.', eg: 'the dogs\' kennels · the children\'s playground' },
+    { k: 'n', h: 'Plurals: no apostrophe', p: 'A word that just means more than one never needs an apostrophe.', eg: 'apples for sale (not apple\'s)' },
+    { k: 'n', h: 'The trap words', p: 'its, your, whose and their show belonging with no apostrophe. it\'s, you\'re, who\'s and they\'re are short for it is, you are, who is and they are.', eg: 'The dog wagged its tail. It\'s raining.' }
+  ];
+  var ROUND = 10;
+  var bank = [], mode = '1', round = [], idx = 0, score = 0, streak = 0, bestStreak = 0, missed = {}, clean = true, step = 1, locked = false, teacher = false;
+
+  INFO.forEach(function (c) {
+    var d = document.createElement('div');
+    d.className = 'ap-card'; d.style.setProperty('--k', 'var(--' + c.k + ')');
+    d.innerHTML = '<h3>' + c.h + '</h3><p>' + c.p + '</p><p class="eg">' + c.eg + '</p>';
+    $('info').appendChild(d);
+  });
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function buildRound() {
+    var lv = Number(mode), pool = shuffle(bank.filter(function (s) { return s.level === lv; }));
+    if (lv === 1) { return pool.slice(0, ROUND); }
+    // levels 2 and 3: make sure every kind of answer turns up
+    var pick = [];
+    ['c', 's', 'p', 'n'].forEach(function (w) { var s = pool.filter(function (x) { return x.why === w && pick.indexOf(x) < 0; })[0]; if (s) { pick.push(s); } });
+    pool.forEach(function (s) { if (pick.length < ROUND && pick.indexOf(s) < 0) { pick.push(s); } });
+    return shuffle(pick);
+  }
+
+  function start(newMode) {
+    if (newMode) { mode = newMode; }
+    var btns = document.querySelectorAll('.ap-mode');
+    for (var i = 0; i < btns.length; i++) { btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === mode ? 'true' : 'false'); }
+    round = buildRound(); idx = 0; score = 0; streak = 0; bestStreak = 0; missed = {};
+    $('sTot').textContent = round.length;
+    $('game').hidden = false; $('summary').hidden = true;
+    show();
+    track('apostrophe_round_start', { tool: 'apostrophe-trainer', mode: mode });
+  }
+
+  function sentenceHtml(it, filled) {
+    var parts = it.sentence.split('___');
+    var slot = filled ? '<span class="ap-slot done">' + esc(it.answer) + '</span>' : '<span class="ap-slot">?</span>';
+    return esc(parts[0]) + slot + esc(parts[1]);
+  }
+
+  function show() {
+    var it = round[idx];
+    clean = true; step = 1; locked = false;
+    $('sNum').textContent = idx + 1; $('sScore').textContent = score; $('sStreak').textContent = streak;
+    $('prog').style.width = (idx / round.length * 100) + '%';
+    $('sentence').innerHTML = sentenceHtml(it, false);
+    $('clue').textContent = it.clue ? '(' + it.clue + ')' : '';
+    $('teach').innerHTML = 'Answer: <b>' + esc(it.answer) + '</b> · ' + WHY[it.why].name + '<br>' + it.explain;
+    var opts = shuffle([it.answer].concat(it.wrong)), box = $('opts');
+    box.innerHTML = '';
+    opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ap-opt'; b.textContent = o; b.setAttribute('data-opt', o);
+      b.addEventListener('click', function () { pick(o, b); });
+      box.appendChild(b);
+    });
+    $('step1').hidden = false; $('opts').hidden = false;
+    $('step2').hidden = true; $('whys').hidden = true;
+    var ws = document.querySelectorAll('.ap-why');
+    for (var i = 0; i < ws.length; i++) { ws[i].classList.remove('right', 'shake'); }
+    $('feedback').className = 'ap-feedback';
+    $('feedback').innerHTML = 'Choose the spelling that fits the gap.';
+  }
+
+  function miss(it) {
+    var key = it.why !== 'n' ? it.why : it.arg === 'plural' ? 'plural' : 'trap';
+    if (clean) { streak = 0; $('sStreak').textContent = 0; }
+    clean = false; missed[key] = (missed[key] || 0) + 1;
+  }
+  function shake(b) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+
+  function pick(o, b) {
+    if (locked || step !== 1) { return; }
+    var it = round[idx];
+    if (o === it.answer) {
+      b.classList.add('right');
+      $('sentence').innerHTML = sentenceHtml(it, true);
+      step = 2;
+      $('step2').hidden = false; $('whys').hidden = false;
+      $('feedback').className = 'ap-feedback ok';
+      $('feedback').innerHTML = '✅ <b>' + esc(it.answer) + '</b> is right. Now: why is it spelt like that?';
+      return;
+    }
+    miss(it); shake(b);
+    $('feedback').className = 'ap-feedback no';
+    $('feedback').innerHTML = '❌ Not <b>' + esc(o) + '</b>. ' + hint(it);
+    track('apostrophe_wrong', { tool: 'apostrophe-trainer', mode: mode, step: 1, why: it.why });
+  }
+
+  function why(w, b) {
+    if (locked || step !== 2) { return; }
+    var it = round[idx];
+    if (w === it.why) {
+      locked = true; b.classList.add('right');
+      if (clean) { score++; streak++; bestStreak = Math.max(bestStreak, streak); }
+      $('sScore').textContent = score; $('sStreak').textContent = streak;
+      $('feedback').className = 'ap-feedback ok';
+      $('feedback').innerHTML = '✅ ' + it.explain + (clean ? ' <b>Both steps right first time!</b>' : '');
+      setTimeout(next, window.EKDemo && window.EKDemo.active ? 2400 : 2600);
+      return;
+    }
+    miss(it); shake(b);
+    $('feedback').className = 'ap-feedback no';
+    $('feedback').innerHTML = '❌ Not "' + WHY[w].name.toLowerCase() + '". ' + WHY[it.why].nudge;
+    track('apostrophe_wrong', { tool: 'apostrophe-trainer', mode: mode, step: 2, why: it.why });
+  }
+
+  var NAMES = { c: ['Missing letters', 'c'], s: ['One owner', 's'], p: ['More than one owner', 'p'], plural: ['Plurals: no apostrophe', 'n'], trap: ['Its, your, whose, their', 'n'] };
+  function next() {
+    idx++;
+    if (idx < round.length) { show(); return; }
+    $('prog').style.width = '100%';
+    $('game').hidden = true; $('summary').hidden = false;
+    var msg = score === round.length ? 'Perfect round! 🌟' : score >= 8 ? 'Great work!' : score >= 5 ? 'Good effort. Keep practising.' : 'Have a look at the rule cards below and try again.';
+    $('sumScore').innerHTML = 'You got <b>' + score + ' out of ' + round.length + '</b> with both steps right first time. Best streak: ' + bestStreak + '. ' + msg;
+    var keys = Object.keys(missed);
+    $('sumMissWrap').hidden = keys.length === 0;
+    $('sumMiss').innerHTML = keys.map(function (k) { return '<span style="--k:var(--' + NAMES[k][1] + ')">' + NAMES[k][0] + ' × ' + missed[k] + '</span>'; }).join('');
+    var nextMode = mode === '1' ? '2' : mode === '2' ? '3' : null;
+    $('nextLevel').hidden = !nextMode;
+    $('nextLevel').textContent = 'Try level ' + nextMode + ' →';
+    $('nextLevel').setAttribute('data-next', nextMode || '');
+    track('apostrophe_round_complete', { tool: 'apostrophe-trainer', mode: mode, score: score, total: round.length });
+  }
+
+  var ws = document.querySelectorAll('.ap-why');
+  for (var i = 0; i < ws.length; i++) { ws[i].addEventListener('click', function () { why(this.getAttribute('data-why'), this); }); }
+
+  $('teacherBtn').addEventListener('click', function () {
+    teacher = !teacher;
+    this.setAttribute('aria-pressed', teacher ? 'true' : 'false');
+    $('play').classList.toggle('teacher', teacher);
+    if (teacher) { track('apostrophe_teacher_mode', { tool: 'apostrophe-trainer' }); }
+  });
+
+  var modes = document.querySelectorAll('.ap-mode');
+  for (var m = 0; m < modes.length; m++) { modes[m].addEventListener('click', function () { start(this.getAttribute('data-mode')); }); }
+  $('again').addEventListener('click', function () { start(); });
+  $('nextLevel').addEventListener('click', function () { var x = this.getAttribute('data-next'); if (x) { start(x); } });
+
+  fetch('/english/apostrophe-trainer/items.json').then(function (r) { return r.json(); }).then(function (d) {
+    bank = d.items;
+    var lv = new URLSearchParams(location.search).get('level');
+    start(lv === '2' || lv === '3' ? lv : '1');
+  }).catch(function () {
+    $('feedback').textContent = 'Sorry, the questions did not load. Please refresh the page.';
+  });
+
+  // helpers for the demo script and the tests
+  window.__ap = {
+    rightOpt: function () { return document.querySelector('.ap-opt[data-opt="' + round[idx].answer.replace(/"/g, '\\"') + '"]'); },
+    wrongOpt: function () { return document.querySelector('.ap-opt:not([data-opt="' + round[idx].answer.replace(/"/g, '\\"') + '"])'); },
+    rightWhy: function () { return document.querySelector('.ap-why[data-why="' + round[idx].why + '"]'); },
+    wrongWhy: function () { return document.querySelector('.ap-why:not([data-why="' + round[idx].why + '"])'); },
+    item: function () { return round[idx]; },
+    state: function () { return { mode: mode, idx: idx, score: score, streak: streak, round: round.length, step: step, missed: missed }; },
+    start: start
+  };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+<script>
+EKDemo.define([
+  { at: 2,  click: function () { return window.__ap.wrongOpt(); } },
+  { at: 5,  click: function () { return window.__ap.rightOpt(); } },
+  { at: 7,  click: function () { return window.__ap.rightWhy(); } },
+  { at: 11, click: '.ap-mode[data-mode="2"]' },
+  { at: 13, click: function () { return window.__ap.rightOpt(); } },
+  { at: 15, click: function () { return window.__ap.wrongWhy(); } },
+  { at: 17.5, click: function () { return window.__ap.rightWhy(); } },
+  { at: 21, click: '.ap-mode[data-mode="3"]' },
+  { at: 22.5, click: '#teacherBtn' },
+  { at: 26, click: '#teacherBtn' },
+  { at: 27, click: function () { return window.__ap.rightOpt(); } },
+  { at: 29, click: function () { return window.__ap.rightWhy(); } },
+  { at: 33, scroll: '#info' },
+  { at: 37, scrollTop: true }
+]);
+</script>
+</body>
+</html>

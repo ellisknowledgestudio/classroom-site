@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speech Marks Studio: Interactive KS2 Inverted Commas for Ages 8-12 | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive speech marks game: place the inverted commas, the comma and the capital letter in each line of dialogue, with instant feedback on every mark. Split speech and new speaker, new line too. Ages 8-12.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/english/speech-marks-studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/english/speech-marks-studio/">
+<meta property="og:title" content="Speech Marks Studio: punctuate dialogue step by step">
+<meta property="og:description" content="Place the inverted commas, the comma and the capital in each line of dialogue. Every mark is checked straight away, with the reason it goes there.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  [hidden]{display:none !important}
+  :root{--ok:#4CC38A;--no:#FF6B6B;--sp:#6FB7FF;--cm:#B79CFF;--cap:#FF9F5A;--nl:#4CC38A}
+  .sm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0}
+  .sm-lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8C9BD1;margin-right:2px}
+  .sm-mode{font:800 15px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+  .sm-mode[aria-pressed="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .sm-mode:focus-visible,.sm-gap:focus-visible,.sm-mark:focus-visible,.sm-btn:focus-visible,.sm-wb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .sm-spacer{flex:1}
+  .sm-btn{font:800 15px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+  .sm-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .sm-panel{background:#16234E;border:1px solid #26356b;border-radius:16px;padding:20px;margin-top:14px}
+  .sm-stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:800;color:#C7D2EE;font-size:14px;align-items:center}
+  .sm-stats b{color:#F4B942;font-family:'Baloo 2',sans-serif;font-size:18px}
+  .sm-prog{height:8px;background:#0A1330;border-radius:99px;margin:10px 0 0;overflow:hidden}
+  .sm-prog i{display:block;height:100%;width:0;background:#F4B942;border-radius:99px;transition:width .3s}
+  .sm-text{font:700 clamp(20px,3.8vw,29px)/2.1 'Nunito Sans',sans-serif;margin:20px 0 6px;min-height:2.2em;text-align:center}
+  .sm-text.dialogue{text-align:left}
+  .sm-unit{white-space:nowrap}
+  .sm-w,.sm-wb{font:inherit;color:#F7F9FC}
+  .sm-wb{background:transparent;border:0;border-radius:6px;padding:0 1px;cursor:pointer}
+  .sm-wb:hover{background:#1f2f66}
+  .sm-wb.capped{color:var(--cap)}
+  .sm-wb.shake,.sm-gap.shake{animation:smShake .45s;background:#4a1f2e}
+  .sm-gap{display:inline-block;vertical-align:baseline;min-width:20px;height:1.35em;margin:0 1px;padding:0 3px;border:0;border-bottom:3px dotted #4b5c96;border-radius:6px;background:transparent;color:var(--ok);font:inherit;line-height:1.2;cursor:pointer}
+  .sm-gap:hover{background:#1f2f66}
+  .sm-gap.sel{background:#26356b;border-bottom:3px solid #F4B942}
+  .sm-gap.settled{min-width:0;padding:0 1px}
+  .sm-gap.done{border-bottom-color:transparent;cursor:default;min-width:0;padding:0 1px}
+  .sm-gap .given,.sm-text>.given{color:#F7F9FC}
+  .sm-gap.done .given{color:var(--ok)}
+  .sm-text.dialogue .sm-gap:not(.done) .given{color:#F7F9FC}
+  .sm-gap .ans{display:none}
+  .teacher .sm-gap .ans{display:inline;color:#F4B942;opacity:.85}
+  .teacher .sm-wb.need{color:var(--cap)}
+  @keyframes smShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .sm-help{text-align:center;color:#8C9BD1;font-size:14px;margin:0}
+  .sm-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 0}
+  .sm-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;min-height:76px;background:#0F1C3F;color:#F7F9FC;border:3px solid #F4B942;border-radius:14px;cursor:pointer;font:inherit;padding:6px 10px;transition:transform .15s,background .15s}
+  .sm-mark b{font:800 34px/1 'Baloo 2',sans-serif;color:#F4B942}
+  .sm-mark span{font-size:12px;font-weight:800;color:#C7D2EE}
+  .sm-mark:hover{background:#1b2a5c;transform:translateY(-2px)}
+  .sm-feedback{min-height:3.2em;margin:16px 0 0;background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;font-weight:700}
+  .sm-feedback.ok{border-left-color:var(--ok)}
+  .sm-feedback.no{border-left-color:var(--no)}
+  .sm-feedback em{color:#F4B942;font-style:normal}
+  .sm-summary h2{margin-top:0}
+  .sm-miss{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .sm-miss span{font-weight:800;color:#0F1C3F;background:#F4B942;border-radius:999px;padding:3px 12px}
+  .sm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .sm-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+  .sm-card{background:#16234E;border:1px solid #26356b;border-top:4px solid var(--k);border-radius:12px;padding:12px 14px}
+  .sm-card h3{margin:0 0 4px;font-size:18px;color:var(--k)}
+  .sm-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .sm-card .eg{margin-top:6px;color:#F7F9FC;font-weight:700}
+  .ek-pack{display:inline-block;margin-top:6px;font-weight:800}
+  .ek-shop{text-align:center;margin:28px 0 8px}
+  @media (max-width:520px){.sm-mark{min-width:64px;min-height:64px}.sm-mark b{font-size:28px}.sm-gap{min-width:16px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Speech Marks Studio",
+  "url": "https://classroom.ellisknowledgestudio.com/english/speech-marks-studio/",
+  "description": "Punctuate dialogue step by step: inverted commas, the comma or end mark inside them, the capital letter, split speech, and a new line for each new speaker.",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive game",
+  "typicalAgeRange": "8-12",
+  "educationalLevel": "KS2",
+  "teaches": "Punctuating direct speech with inverted commas, reporting clauses, split speech and new speaker new line",
+  "keywords": "speech marks, inverted commas, direct speech, dialogue punctuation, KS2 punctuation, SPaG, reporting clause, new speaker new line",
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "WebSite", "name": "Ellis Knowledge Studio Classroom", "url": "https://classroom.ellisknowledgestudio.com/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/" aria-current="page">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/english/">English</a> › Speech Marks Studio</nav>
+  <h1>Speech Marks Studio</h1>
+  <p class="lead">Someone is talking, but the punctuation has gone. Tap a gap and add the marks in order: the speech marks (inverted commas), the comma or end mark inside them, and the full stop at the end. Tap a word to give it a capital letter. <span style="white-space:nowrap">Ages 8-12.</span></p>
+
+  <div class="sm-bar" role="group" aria-label="Choose a level">
+    <span class="sm-lbl">Level</span>
+    <button type="button" class="sm-mode" data-mode="1" aria-pressed="true">1 · Speech first</button>
+    <button type="button" class="sm-mode" data-mode="2" aria-pressed="false">2 · Speaker first</button>
+    <button type="button" class="sm-mode" data-mode="3" aria-pressed="false">3 · Split speech</button>
+    <button type="button" class="sm-mode" data-mode="4" aria-pressed="false">4 · New speaker, new line</button>
+  </div>
+
+  <section class="sm-panel" id="play" aria-labelledby="playTitle">
+    <h2 id="playTitle" style="position:absolute;left:-9999px">Punctuate the speech</h2>
+    <div id="game">
+      <div class="sm-stats" aria-live="polite">
+        <span><span id="itemWord">Line</span> <b id="sNum">1</b> of <b id="sTot">8</b></span>
+        <span>Score <b id="sScore">0</b></span>
+        <span>Streak <b id="sStreak">0</b> 🔥</span>
+        <span>Left to do <b id="sLeft">0</b></span>
+        <span class="sm-spacer"></span>
+        <button type="button" class="sm-btn ghost" id="teacherBtn" aria-pressed="false">👩‍🏫 Teacher mode</button>
+      </div>
+      <div class="sm-prog" aria-hidden="true"><i id="prog"></i></div>
+      <div class="sm-text" id="text"></div>
+      <p class="sm-help" id="help">Tap a gap, then tap the marks in order.</p>
+      <div class="sm-tray" id="tray" role="group" aria-label="Punctuation marks">
+        <button type="button" class="sm-mark" data-mark="“"><b>“</b><span>Open speech</span></button>
+        <button type="button" class="sm-mark" data-mark="”"><b>”</b><span>Close speech</span></button>
+        <button type="button" class="sm-mark" data-mark=","><b>,</b><span>Comma</span></button>
+        <button type="button" class="sm-mark" data-mark="."><b>.</b><span>Full stop</span></button>
+        <button type="button" class="sm-mark" data-mark="?"><b>?</b><span>Question mark</span></button>
+        <button type="button" class="sm-mark" data-mark="!"><b>!</b><span>Exclamation mark</span></button>
+        <button type="button" class="sm-mark" data-mark="¶" hidden><b>↵</b><span>New line</span></button>
+      </div>
+      <div class="sm-feedback" id="feedback" role="status">Tap a gap to start.</div>
+    </div>
+    <div class="sm-summary" id="summary" hidden>
+      <h2>Round complete!</h2>
+      <p id="sumScore"></p>
+      <div id="sumMissWrap"><p>Rules to practise:</p><div class="sm-miss" id="sumMiss"></div></div>
+      <div class="sm-actions">
+        <button type="button" class="sm-btn" id="again">Play again</button>
+        <button type="button" class="sm-btn ghost" id="nextLevel">Try the next level →</button>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:28px">The speech rules</h2>
+  <div class="sm-info" id="info"></div>
+
+  <p class="ek-shop">
+    <a class="ek-pack" href="#" id="packLink" target="_blank" rel="noopener" hidden>Get the printable Speech Marks Studio pack →</a><br>
+    <a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a>
+  </p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+
+  var NAME = { '“': 'opening speech marks', '”': 'closing speech marks', ',': 'a comma', '.': 'a full stop', '?': 'a question mark', '!': 'an exclamation mark', '¶': 'a new line' };
+  var RULES = {
+    open:        { name: 'Opening speech marks', ok: 'Speech marks open before the first spoken word.', hint: 'Open the speech marks just before the first word that is spoken.' },
+    close:       { name: 'Closing speech marks', ok: 'Speech marks closed after the spoken words.', hint: 'Close the speech marks straight after the punctuation at the end of the spoken words.' },
+    speechcomma: { name: 'Comma inside the speech', ok: 'Comma inside the speech marks, because the reporting clause comes next.', hint: 'The reporting clause (like "said Tom") comes next, so the spoken words end with a comma, inside the speech marks.' },
+    reportcomma: { name: 'Comma after the reporting clause', ok: 'Comma after the reporting clause, before the speech begins.', hint: 'The reporting clause comes before the speech, so put a comma after it, before the speech marks open.' },
+    innercomma:  { name: 'Comma inside what is said', ok: 'That comma is part of what is said.', hint: 'This comma is part of what is said, so it goes inside the speech marks.' },
+    speechend:   { name: 'Full stop inside the speech', ok: 'Full stop inside the speech marks: the speech ends the sentence.', hint: 'The spoken words end the whole sentence, so put a full stop inside the speech marks.' },
+    narrend:     { name: 'Full stop at the end', ok: 'Full stop to end the sentence.', hint: 'The sentence ends here, so finish it with a full stop.' },
+    speechq:     { name: 'Question mark inside the speech', ok: 'Question mark inside the speech marks.', hint: 'The spoken words ask a question, so a question mark goes inside the speech marks, not a comma.' },
+    speechx:     { name: 'Exclamation mark inside the speech', ok: 'Exclamation mark inside the speech marks.', hint: 'The spoken words show strong feeling, so an exclamation mark goes inside the speech marks, not a comma.' },
+    newline:     { name: 'New speaker, new line', ok: 'New speaker, new line.', hint: 'A different person starts speaking here, so start a new line.' },
+    capital:     { name: 'Capital at the start of speech', ok: 'Capital letter: the first spoken word always starts with a capital.' },
+    samespeaker: { name: 'New speaker, new line' },
+    nocap:       { name: 'Capital at the start of speech' }
+  };
+  var INFO = [
+    { k: 'sp', h: 'Speech marks', p: 'Put speech marks (inverted commas) around the words that are actually spoken.', eg: '“I\'m hungry,” said Tom.' },
+    { k: 'sp', h: 'Punctuation inside', p: 'The comma, full stop, question mark or exclamation mark at the end of the speech goes inside the speech marks.', eg: '“Where are my shoes?” asked Ella.' },
+    { k: 'cm', h: 'Speech first', p: 'If the reporting clause comes after the speech, end the speech with a comma (or ? or !) instead of a full stop.', eg: '“The bus is late,” grumbled Dad.' },
+    { k: 'cm', h: 'Speaker first', p: 'If the reporting clause comes first, put a comma after it. The speech starts with a capital letter.', eg: 'Mum asked, “Where are my keys?”' },
+    { k: 'cap', h: 'Split speech', p: 'When "said Dad" splits one spoken sentence, the second part carries on in small letters.', eg: '“Come on,” said Dad, “we\'re late.”' },
+    { k: 'nl', h: 'New speaker, new line', p: 'Every time a different person starts speaking, start a new line.', eg: '“Are you ready?” asked Mum.<br>“Nearly,” said Tom.' }
+  ];
+  var ROUND = { 1: 8, 2: 8, 3: 8, 4: 4 };
+  var bank = [], mode = '1', round = [], idx = 0, score = 0, streak = 0, bestStreak = 0, missed = {}, clean = true, sel = -1, placed = [], capped = {}, locked = false, teacher = false;
+
+  INFO.forEach(function (c) {
+    var d = document.createElement('div');
+    d.className = 'sm-card'; d.style.setProperty('--k', 'var(--' + c.k + ')');
+    d.innerHTML = '<h3>' + c.h + '</h3><p>' + c.p + '</p><p class="eg">' + c.eg + '</p>';
+    $('info').appendChild(d);
+  });
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function lv4() { return mode === '4'; }
+  // what the pupil has to place in gap i (level 4: only the new lines)
+  function need(it, i) { var g = it.gaps[i]; return lv4() ? g.replace(/[^¶]/g, '') : g; }
+  function openGap(it, i) { return lv4() ? /[.?!]/.test(it.gaps[i]) : true; }
+  function left() {
+    var it = round[idx], n = 0;
+    it.gaps.forEach(function (g, i) { n += need(it, i).length - placed[i]; });
+    it.caps.forEach(function (i) { if (!capped[i]) { n++; } });
+    return n;
+  }
+  function wordsTappable(it) { return it.level === 2 || it.level === 3; }
+
+  function start(newMode) {
+    if (newMode) { mode = newMode; }
+    var btns = document.querySelectorAll('.sm-mode');
+    for (var i = 0; i < btns.length; i++) { btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === mode ? 'true' : 'false'); }
+    round = shuffle(bank.filter(function (s) { return String(s.level) === mode; })).slice(0, ROUND[mode]);
+    idx = 0; score = 0; streak = 0; bestStreak = 0; missed = {};
+    $('sTot').textContent = round.length;
+    $('itemWord').textContent = lv4() ? 'Conversation' : 'Line';
+    var marks = document.querySelectorAll('.sm-mark');
+    for (var m = 0; m < marks.length; m++) { marks[m].hidden = lv4() !== (marks[m].getAttribute('data-mark') === '¶'); }
+    $('game').hidden = false; $('summary').hidden = true;
+    show();
+    track('speech_round_start', { tool: 'speech-marks-studio', mode: mode });
+  }
+
+  function split(g) { var k = g.indexOf('“'); return k < 0 ? [g, ''] : [g.slice(0, k), g.slice(k)]; }
+
+  function render() {
+    var it = round[idx], html = '', n = it.words.length;
+    $('text').classList.toggle('dialogue', lv4());
+    for (var i = 0; i <= n; i++) {
+      var g = it.gaps[i], nd = need(it, i), tap = openGap(it, i);
+      var done = nd.length > 0 && placed[i] >= nd.length;
+      // level 4 marks are all given, and a finished gap is known, so both are laid out properly;
+      // an unfinished gap sits between spaces so its spacing gives nothing away
+      var settled = lv4() || done || (!tap && g);
+      var body, cls = 'sm-gap' + (done ? ' done' : '') + (sel === i ? ' sel' : '');
+      if (settled) {
+        var flat = g.replace(/¶/g, ''), pr = split(flat), nlTotal = (g.match(/¶/g) || []).length;
+        var broken = nlTotal && placed[i] >= nlTotal, mid = '', tail = '';
+        if (broken) { tail = '<br><span class="given">' + esc(pr[1]) + '</span>'; }
+        else if (nlTotal) { mid = '<span class="ans">↵</span>' + (pr[0] && pr[1] ? ' ' : ''); }
+        else if (pr[0] && pr[1]) { mid = ' '; }
+        body = '<span class="given">' + esc(pr[0]) + '</span>' + mid + (broken ? '' : '<span class="given">' + esc(pr[1]) + '</span>');
+        var before = i === 0 || pr[0] ? '' : ' ', after = pr[1] || i === n ? '' : ' ';
+        html += before + (tap ? '<button type="button" class="' + cls + ' settled" data-i="' + i + '" aria-label="Gap ' + (i + 1) + '">' + body + '</button>' : body) + tail + after;
+      } else if (tap) {
+        body = esc(g.slice(0, placed[i])) + '<span class="ans">' + esc(g.slice(placed[i])) + '</span>';
+        html += (i ? ' ' : '') + '<button type="button" class="' + cls + '" data-i="' + i + '" aria-label="Gap ' + (i + 1) + '">' + body + '</button>' + (i < n ? ' ' : '');
+      } else {
+        html += i && i < n ? ' ' : '';
+      }
+      if (i < n) {
+        var w = it.words[i], isCap = it.caps.indexOf(i) >= 0;
+        var shown = isCap && !capped[i] && !teacher ? w.charAt(0).toLowerCase() + w.slice(1) : w;
+        html += wordsTappable(it) ? '<button type="button" class="sm-wb' + (capped[i] ? ' capped' : '') + (isCap ? ' need' : '') + '" data-w="' + i + '">' + esc(shown) + '</button>'
+                                  : '<span class="sm-w">' + esc(shown) + '</span>';
+      }
+    }
+    $('text').innerHTML = html;
+    var gs = document.querySelectorAll('.sm-gap');
+    for (var x = 0; x < gs.length; x++) { gs[x].addEventListener('click', onGap); }
+    var ws = document.querySelectorAll('.sm-wb');
+    for (var y = 0; y < ws.length; y++) { ws[y].addEventListener('click', onWord); }
+    $('sLeft').textContent = left();
+  }
+
+  function show() {
+    var it = round[idx];
+    clean = true; sel = -1; locked = false; capped = {};
+    placed = it.gaps.map(function () { return 0; });
+    $('sNum').textContent = idx + 1; $('sScore').textContent = score; $('sStreak').textContent = streak;
+    $('prog').style.width = (idx / round.length * 100) + '%';
+    render();
+    $('feedback').className = 'sm-feedback';
+    $('feedback').innerHTML = lv4() ? 'This conversation is all on one line. Tap each gap where a <em>new speaker</em> starts, then tap ↵ New line.' :
+      'Add <em>' + left() + '</em> marks' + (it.caps.length ? ' and capital letters' : '') + '. Tap a gap, then tap the marks in order.';
+    $('help').textContent = lv4() ? 'Tap a gap after a sentence ends, then tap ↵ New line.' : (wordsTappable(it) ? 'Tap a gap, then tap the marks in order. Tap a word to give it a capital letter.' : 'Tap a gap, then tap the marks in order.');
+  }
+
+  function shake(el) { if (!el) { return; } el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  function wrong(rule, msg, el) {
+    if (clean) { streak = 0; $('sStreak').textContent = 0; }
+    clean = false; missed[rule] = (missed[rule] || 0) + 1;
+    shake(el);
+    $('feedback').className = 'sm-feedback no';
+    $('feedback').innerHTML = '❌ ' + msg;
+    track('speech_wrong', { tool: 'speech-marks-studio', mode: mode, rule: rule });
+  }
+  function right(msg) {
+    $('feedback').className = 'sm-feedback ok';
+    $('feedback').innerHTML = '✅ ' + msg;
+    if (left() === 0) { finish(); }
+  }
+
+  function onGap(e) {
+    if (locked) { return; }
+    sel = Number(e.currentTarget.getAttribute('data-i'));
+    render();
+    var b = document.querySelector('.sm-gap[data-i="' + sel + '"]'); if (b) { b.focus(); }
+  }
+
+  function onWord(e) {
+    if (locked) { return; }
+    var i = Number(e.currentTarget.getAttribute('data-w')), it = round[idx];
+    if (it.caps.indexOf(i) >= 0) {
+      if (capped[i]) { return; }
+      capped[i] = true; render(); right(RULES.capital.ok); return;
+    }
+    var w = it.words[i];
+    if (w.charAt(0) === w.charAt(0).toUpperCase()) {
+      $('feedback').className = 'sm-feedback'; $('feedback').innerHTML = '<em>' + esc(w) + '</em> already has its capital letter.'; return;
+    }
+    var el = document.querySelector('.sm-wb[data-w="' + i + '"]');
+    if (it.cont.indexOf(i) >= 0) {
+      wrong('nocap', 'No capital here. The speech was split by the reporting clause, but it is still the same spoken sentence, so it carries on in small letters.', el);
+    } else {
+      wrong('nocap', 'No capital needed for <em>' + esc(w) + '</em>. A capital goes on the first word that is spoken (and on names and I).', el);
+    }
+  }
+
+  function choose(mark) {
+    if (locked) { return; }
+    var it = round[idx];
+    if (sel < 0) { $('feedback').className = 'sm-feedback'; $('feedback').innerHTML = 'First tap the gap where the mark should go.'; return; }
+    var i = sel, el = document.querySelector('.sm-gap[data-i="' + i + '"]');
+    var nd = need(it, i), p = placed[i];
+    if (lv4()) {
+      if (nd.length > p) { placed[i]++; sel = -1; render(); right(RULES.newline.ok); }
+      else { wrong('samespeaker', 'No new line here. The same person is still talking, or the story carries on. Start a new line only when a different person starts speaking.', el); }
+      return;
+    }
+    if (p >= nd.length) {
+      wrong(nd.length ? it.rules[i][nd.length - 1] : 'none', nd.length ? 'This gap is finished: no more marks are needed here.' : 'No mark is needed between these two words.', el);
+      if (!nd.length) { delete missed.none; missed.extra = (missed.extra || 0) + 1; }
+      return;
+    }
+    var exp = nd.charAt(p), rule = it.rules[i][p];
+    if (mark === exp) {
+      placed[i]++;
+      if (placed[i] >= nd.length) { sel = -1; }
+      render(); right(RULES[rule].ok);
+      return;
+    }
+    var later = nd.slice(p + 1).indexOf(mark) >= 0;
+    wrong(rule, (later ? 'Right mark, but not yet. ' : 'Not ' + NAME[mark] + ' here. ') + RULES[rule].hint, el);
+  }
+
+  function finish() {
+    locked = true;
+    if (clean) { score++; streak++; bestStreak = Math.max(bestStreak, streak); }
+    $('sScore').textContent = score; $('sStreak').textContent = streak;
+    $('feedback').innerHTML += clean ? ' <b>All right first time!</b>' : ' <b>All fixed.</b>';
+    setTimeout(next, window.EKDemo && window.EKDemo.active ? 2000 : 1800);
+  }
+
+  var MISS_NAME = { extra: 'No mark between words' };
+  function next() {
+    idx++;
+    if (idx < round.length) { show(); return; }
+    $('prog').style.width = '100%';
+    $('game').hidden = true; $('summary').hidden = false;
+    var msg = score === round.length ? 'Perfect round! 🌟' : score >= round.length * 0.75 ? 'Great punctuating!' : score >= round.length / 2 ? 'Good effort. Keep practising.' : 'Have a look at the rule cards below and try again.';
+    $('sumScore').innerHTML = 'You punctuated <b>' + score + ' out of ' + round.length + '</b> ' + (lv4() ? 'conversations' : 'lines') + ' with everything right first time. Best streak: ' + bestStreak + '. ' + msg;
+    var keys = Object.keys(missed);
+    $('sumMissWrap').hidden = keys.length === 0;
+    $('sumMiss').innerHTML = keys.map(function (k) { return '<span>' + (RULES[k] ? RULES[k].name : MISS_NAME[k] || k) + ' × ' + missed[k] + '</span>'; }).join('');
+    var nextMode = mode === '4' ? null : String(Number(mode) + 1);
+    $('nextLevel').hidden = !nextMode;
+    $('nextLevel').textContent = 'Try level ' + nextMode + ' →';
+    $('nextLevel').setAttribute('data-next', nextMode || '');
+    track('speech_round_complete', { tool: 'speech-marks-studio', mode: mode, score: score, total: round.length });
+  }
+
+  var marks = document.querySelectorAll('.sm-mark');
+  for (var m = 0; m < marks.length; m++) { marks[m].addEventListener('click', function () { choose(this.getAttribute('data-mark')); }); }
+  document.addEventListener('keydown', function (e) {
+    if ($('game').hidden || e.ctrlKey || e.metaKey || e.altKey) { return; }
+    if (!lv4() && ',.?!'.indexOf(e.key) >= 0 && e.key.length === 1) { e.preventDefault(); choose(e.key); }
+    if (lv4() && e.key === 'Enter' && sel >= 0) { e.preventDefault(); choose('¶'); }
+  });
+
+  $('teacherBtn').addEventListener('click', function () {
+    teacher = !teacher;
+    this.setAttribute('aria-pressed', teacher ? 'true' : 'false');
+    $('play').classList.toggle('teacher', teacher);
+    $('help').hidden = teacher;
+    if (!$('game').hidden) { render(); }
+    if (teacher) { track('speech_teacher_mode', { tool: 'speech-marks-studio' }); }
+  });
+
+  var modes = document.querySelectorAll('.sm-mode');
+  for (var n = 0; n < modes.length; n++) { modes[n].addEventListener('click', function () { start(this.getAttribute('data-mode')); }); }
+  $('again').addEventListener('click', function () { start(); });
+  $('nextLevel').addEventListener('click', function () { var x = this.getAttribute('data-next'); if (x) { start(x); } });
+
+  fetch('/english/speech-marks-studio/items.json').then(function (r) { return r.json(); }).then(function (d) {
+    bank = d.items;
+    var lv = new URLSearchParams(location.search).get('level');
+    start(['2', '3', '4'].indexOf(lv) >= 0 ? lv : '1');
+  }).catch(function () {
+    $('feedback').textContent = 'Sorry, the lines did not load. Please refresh the page.';
+  });
+
+  // helpers for the demo script and the tests
+  function nextGap() { var it = round[idx]; for (var i = 0; i <= it.words.length; i++) { if (openGap(it, i) && placed[i] < need(it, i).length) { return i; } } return -1; }
+  window.__sm = {
+    nextGap: function () { var i = sel >= 0 && placed[sel] < need(round[idx], sel).length ? sel : nextGap(); return document.querySelector('.sm-gap[data-i="' + i + '"]'); },
+    nextMark: function () { var it = round[idx], i = sel >= 0 ? sel : nextGap(); if (i < 0) { return null; } var c = need(it, i).charAt(placed[i]); return document.querySelector('.sm-mark[data-mark="' + c + '"]'); },
+    wrongMark: function () { var it = round[idx], i = sel >= 0 ? sel : nextGap(); var c = need(it, i).charAt(placed[i]); return document.querySelector('.sm-mark:not([hidden]):not([data-mark="' + c + '"])'); },
+    capWord: function () { var it = round[idx]; for (var k = 0; k < it.caps.length; k++) { if (!capped[it.caps[k]]) { return document.querySelector('.sm-wb[data-w="' + it.caps[k] + '"]'); } } return null; },
+    item: function () { return round[idx]; },
+    state: function () { return { mode: mode, idx: idx, score: score, streak: streak, round: round.length, sel: sel, left: left(), missed: missed }; },
+    choose: choose, start: start
+  };
+})();
+</script>
+<script src="/electricity/assets/demo.js"></script>
+<script>
+EKDemo.define([
+  { at: 2,   click: function () { return window.__sm.nextGap(); } },
+  { at: 3.5, click: function () { return window.__sm.nextMark(); } },
+  { at: 5,   click: function () { return window.__sm.nextGap(); } },
+  { at: 6.5, click: function () { return window.__sm.wrongMark(); } },
+  { at: 8.5, click: function () { return window.__sm.nextMark(); } },
+  { at: 10,  click: function () { return window.__sm.nextMark(); } },
+  { at: 11.5, click: function () { return window.__sm.nextGap(); } },
+  { at: 13,  click: function () { return window.__sm.nextMark(); } },
+  { at: 16,  click: '.sm-mode[data-mode="2"]' },
+  { at: 17.5, click: '#teacherBtn' },
+  { at: 21,  click: '#teacherBtn' },
+  { at: 22,  click: function () { return window.__sm.capWord(); } },
+  { at: 24,  click: '.sm-mode[data-mode="4"]' },
+  { at: 25.5, click: function () { return window.__sm.nextGap(); } },
+  { at: 27,  click: function () { return window.__sm.nextMark(); } },
+  { at: 28.5, click: function () { return window.__sm.nextGap(); } },
+  { at: 30,  click: function () { return window.__sm.nextMark(); } },
+  { at: 33,  scroll: '#info' },
+  { at: 37,  scrollTop: true }
+]);
+</script>
+</body>
+</html>
