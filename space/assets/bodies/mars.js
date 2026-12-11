@@ -142,7 +142,12 @@
     /* Jezero crater centre from the IAU list (18.41 N, 282.38 W = 77.62 E). NASA's landing press kit puts
        Perseverance's landing site in Jezero at "about 18 degrees north latitude, 77 degrees longitude". */
     descent: { startKm: 100, endKm: 0, endLabel: 'Jezero Crater, where the Perseverance rover landed in 2021', lookAt: { lon: 77.62, lat: 18.41 } },
+    /* Where it is on any date, for the map. NASA/JPL, Keplerian elements for approximate positions of the planets, Table 1 (1800 to 2050): each figure is [value at J2000, change per century] */
+    orbit: { epochJd: 2451545.0,
+      aAu: [1.52371034, 0.00001847], e: [0.09339410, 0.00007882], incDeg: [1.84969142, -0.00813131],
+      meanLongDeg: [-4.55343205, 19140.30268499], periLongDeg: [-23.94362959, 0.44441088], nodeLongDeg: [49.55953891, -0.29257343] },
     sources: [
+      'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/',
       'https://science.nasa.gov/mars/facts/',

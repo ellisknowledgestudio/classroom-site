@@ -43,7 +43,12 @@
     },
     /* The dive comes down over Voltaire, the larger of the two named craters (IAU centre 22 N, 3.5 W). Nothing has landed on Deimos. */
     descent: { startKm: 100, endKm: 0, endLabel: 'Voltaire, the largest named crater on Deimos', lookAt: { lon: -3.5, lat: 22 } },
+    /* Where it is on any date, for the map. The pole of the orbit is JPL's (mean orbital elements table);
+       angleDeg and degPerDay are fitted to JPL Horizons positions by tools/space/make-moon-orbits.js. */
+    orbit: { epochJd: 2461385.5, angleDeg: 153.51, degPerDay: 285.161810, poleRaDeg: 316.6, poleDecDeg: 53.5 },
     sources: [
+      'https://ssd.jpl.nasa.gov/horizons/',
+      'https://ssd.jpl.nasa.gov/sats/elem/',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html',
       'https://science.nasa.gov/mars/moons/deimos/',
       'https://science.nasa.gov/mars/moons/facts/',

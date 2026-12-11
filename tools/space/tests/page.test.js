@@ -65,6 +65,7 @@ test('a moon whose planet failed to load is not a valid starting point', () => {
   const E = require('../../../space/assets/space-engine.js');
   const orphan = JSON.parse(JSON.stringify(E.get('earth')));
   orphan.id = 'phobos'; orphan.type = 'moon'; orphan.parent = 'mars'; orphan.sunDistanceKm = null; orphan.orbitKm = 9376;
+  delete orphan.orbit;  /* Earth's orbit figures are a planet's; a moon's are a different shape */
   assert.equal(E.register(orphan), true);
   assert.equal(UI.startBodyId('?body=phobos'), 'earth');
 });

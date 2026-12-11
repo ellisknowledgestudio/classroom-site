@@ -10,6 +10,8 @@
  *   SpaceDraw.orbit(ctx, w, h, body, tSeconds)       the body from orbit, slowly turning
  *   SpaceDraw.zip(ctx, w, h, progress, still)        the jump between bodies (progress 0..1)
  *   SpaceDraw.descent(ctx, w, h, body, altitudeKm)   falling through the atmosphere to the end point
+ *   SpaceDraw.map(ctx, w, h, view)                   the map: every world where it is on view.jd, seen from above
+ *   SpaceDraw.scaleBar(kmPerPx, maxPx)               a round length (1, 2 or 5 followed by noughts) for the map's scale bar
  *
  * Needs SpaceEngine (for descent readings). No template literals, no libraries.
  */
@@ -578,11 +580,199 @@
     }
   }
 
+  /* ---------- the map ---------- */
+  /* A round number of km (1, 2 or 5 followed by noughts) whose bar is as long as possible without passing maxPx. */
+  function scaleBar(kmPerPx, maxPx) {
+    if (!(kmPerPx > 0) || !(maxPx > 0)) { return { km: 0, px: 0 }; }
+    var most = kmPerPx * maxPx, pow = Math.pow(10, Math.floor(Math.log(most) / Math.LN10));
+    var km = most >= 5 * pow ? 5 * pow : (most >= 2 * pow ? 2 * pow : pow);
+    return { km: km, px: km / kmPerPx };
+  }
+
+  /* The solar system from above its north side, with every world where it really is on view.jd.
+       view = { jd, cxKm, cyKm,      the day, and the point (km from the Sun) at the middle of the window
+                radiusKm,            how far the view reaches from the middle to the nearest edge
+                hereId, pickId,      where the ship is, and the world chosen (or null)
+                dateText, kmText }   the caption, and a function that writes a distance in km
+     Discs are true size once that is big enough to see; smaller ones are drawn as a dot.
+     Returns the worlds drawn as [{id, x, y, r}] so the page can tell which one was tapped. */
+  function map(ctx, w, h, view) {
+    var hits = [], bodies = Engine.all(), jd = view.jd, i;
+    var half = Math.min(w, h) / 2 * 0.86, scale = half / view.radiusKm;
+    function sx(x) { return w / 2 + (x - view.cxKm) * scale; }
+    function sy(y) { return h / 2 - (y - view.cyKm) * scale; }
+    function onScreen(x, y, pad) { return x > -pad && x < w + pad && y > -pad && y < h + pad; }
+
+    space(ctx, w, h);
+    stars(ctx, w, h, 0, 0.55);
+    ctx.save();
+    ctx.lineJoin = 'round';
+
+    var pos = {};
+    bodies.forEach(function (b) { pos[b.id] = Engine.positionKm(b.id, jd); });
+
+    /* --- orbits --- */
+    bodies.forEach(function (b) {
+      var p = pos[b.id], path = p && b.orbit ? Engine.orbitPathKm(b.id, jd, 180) : null;
+      if (!path) { return; }
+      var par = b.parent === null ? { x: 0, y: 0 } : pos[b.parent];
+      var size = (b.parent === null ? b.orbit.aAu[0] * Engine.AU_KM : b.orbitKm) * scale;
+      if (size < (b.parent === null ? 3 : 8)) { return; }
+      var marked = b.id === view.hereId || b.id === view.pickId;
+      ctx.strokeStyle = b.parent === null ? 'rgba(199,210,238,' + (marked ? 0.6 : 0.3) + ')' : 'rgba(244,185,66,' + (marked ? 0.75 : 0.4) + ')';
+      ctx.lineWidth = marked ? 1.6 : 1;
+      ctx.beginPath();
+      if (size > Math.max(w, h) * 30) {
+        /* zoomed in so far that the orbit is almost a straight line: draw the stretch through the body itself */
+        var before = b.parent === null ? Engine.positionKm(b.id, jd - 0.02) : null;
+        if (!before) { return; }
+        var dx = p.x - before.x, dy = p.y - before.y, len = Math.sqrt(dx * dx + dy * dy) || 1, reach = (w + h) / scale;
+        ctx.moveTo(sx(p.x - dx / len * reach), sy(p.y - dy / len * reach));
+        ctx.lineTo(sx(p.x + dx / len * reach), sy(p.y + dy / len * reach));
+      } else {
+        for (i = 0; i < path.length; i += 2) {
+          var px = sx(par.x + path[i]), py = sy(par.y + path[i + 1]);
+          if (i) { ctx.lineTo(px, py); } else { ctx.moveTo(px, py); }
+        }
+        ctx.closePath();
+      }
+      ctx.stroke();
+    });
+
+    /* --- which worlds are drawn: a moon only once its orbit is wide enough to see --- */
+    var shown = [];
+    bodies.forEach(function (b) {
+      var p = pos[b.id];
+      if (!p) { return; }
+      if (b.parent !== null && b.orbitKm * scale < 8) { return; }
+      var across = b.facts.diameter.value, real = isFinite(across) && across > 0 ? across / 2 * scale : 0;
+      var least = b.type === 'star' ? 6 : (b.parent === null ? 4 : 3);
+      var x = sx(p.x), y = sy(p.y), r = Math.max(least, real);
+      if (!onScreen(x, y, r)) { return; }
+      shown.push({ b: b, x: x, y: y, r: r });
+    });
+    shown.sort(function (a, c) { return c.r - a.r; });   /* big discs first, so a moon is never hidden behind its planet */
+
+    /* --- the route from the ship to the chosen world --- */
+    var here = pos[view.hereId], pick = view.pickId ? pos[view.pickId] : null;
+    if (here && pick && view.pickId !== view.hereId) {
+      ctx.strokeStyle = '#F4B942'; ctx.lineWidth = 2; ctx.setLineDash([7, 6]);
+      ctx.beginPath(); ctx.moveTo(sx(here.x), sy(here.y)); ctx.lineTo(sx(pick.x), sy(pick.y)); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    /* --- the worlds --- */
+    var sunAt = { x: sx(0), y: sy(0) };
+    shown.forEach(function (s) {
+      var b = s.b;
+      if (b.type === 'star') {
+        var glowR = Math.max(s.r * 2.6, 26);
+        var g = ctx.createRadialGradient(s.x, s.y, s.r * 0.5, s.x, s.y, glowR);
+        g.addColorStop(0, 'rgba(255,214,120,0.55)'); g.addColorStop(1, 'rgba(255,214,120,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, glowR, 0, TAU); ctx.fill();
+        ctx.fillStyle = b.look.base;
+      } else if (s.r > 7) {
+        /* lit on the side that faces the Sun */
+        var ax = sunAt.x - s.x, ay = sunAt.y - s.y, al = Math.sqrt(ax * ax + ay * ay) || 1;
+        var lg = ctx.createLinearGradient(s.x + ax / al * s.r, s.y + ay / al * s.r, s.x - ax / al * s.r, s.y - ay / al * s.r);
+        lg.addColorStop(0, b.look.base); lg.addColorStop(0.55, b.look.base); lg.addColorStop(1, b.look.shade);
+        ctx.fillStyle = lg;
+      } else {
+        ctx.fillStyle = b.look.base;
+      }
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1; ctx.stroke();
+      if (b.id === view.pickId) {
+        ctx.strokeStyle = '#F4B942'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r + 6, 0, TAU); ctx.stroke();
+      }
+      hits.push({ id: b.id, x: s.x, y: s.y, r: s.r });
+    });
+
+    /* --- the ship --- */
+    /* at a moon too close to its planet to be drawn at this zoom, the ship is shown at the planet */
+    var hereShown = view.hereId, hb = Engine.get(view.hereId);
+    function isShown(id) { return shown.some(function (s) { return s.b.id === id; }); }
+    if (hb && !isShown(hereShown) && hb.parent !== null && isShown(hb.parent)) { hereShown = hb.parent; }
+    var ship = null;
+    shown.forEach(function (s) { if (s.b.id === hereShown) { ship = s; } });
+    if (ship) {
+      var tx = ship.x, ty = ship.y - ship.r - 5;
+      ctx.fillStyle = '#F4B942'; ctx.strokeStyle = '#0F1C3F'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - 7, ty - 13); ctx.lineTo(tx + 7, ty - 13); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    }
+
+    /* --- names: the ship's world and the chosen one first; a name that would sit on another is left off --- */
+    ctx.font = "700 13px 'Nunito Sans', sans-serif";
+    ctx.textBaseline = 'middle';
+    var boxes = [];
+    function rank(s) { return s.b.id === view.pickId ? 0 : (s.b.id === hereShown ? 1 : (s.b.parent === null ? 2 : 3)); }
+    shown.slice().sort(function (a, c) { return rank(a) - rank(c); }).forEach(function (s) {
+      var text = s.b.name.charAt(0).toUpperCase() + s.b.name.slice(1);
+      if (s.b.id === hereShown) { text += ' (you are here)'; }
+      var tw = ctx.measureText(text).width, gap = s.r + (s.b.id === view.pickId ? 11 : 6);
+      var spots = [[s.x + gap, s.y], [s.x - gap - tw, s.y], [s.x - tw / 2, s.y + gap + 8], [s.x - tw / 2, s.y - gap - (s.b.id === hereShown ? 24 : 8)]];
+      for (var k = 0; k < spots.length; k++) {
+        var bx = spots[k][0], by = spots[k][1] - 9;
+        if (bx < 4 || bx + tw > w - 4 || by < 4 || by + 18 > h - 4) { continue; }
+        var clash = boxes.some(function (o) { return bx < o.x + o.w && bx + tw > o.x && by < o.y + 18 && by + 18 > o.y; });
+        if (clash && rank(s) > 1) { continue; }
+        if (clash) { continue; }
+        boxes.push({ x: bx - 3, y: by, w: tw + 6 });
+        ctx.fillStyle = 'rgba(2,4,12,0.6)';
+        ctx.fillRect(bx - 3, by, tw + 6, 18);
+        ctx.fillStyle = rank(s) < 2 ? '#F4B942' : '#F7F9FC';
+        ctx.fillText(text, bx, spots[k][1]);
+        break;
+      }
+    });
+
+    /* --- which way the Sun is, when it is off the edge --- */
+    if (!onScreen(sunAt.x, sunAt.y, 0)) {
+      var ux = sunAt.x - w / 2, uy = sunAt.y - h / 2, ul = Math.sqrt(ux * ux + uy * uy) || 1;
+      ux /= ul; uy /= ul;
+      var edge = Math.min((w / 2 - 22) / Math.abs(ux || 1e-9), (h / 2 - 22) / Math.abs(uy || 1e-9));
+      var ex = w / 2 + ux * edge, ey = h / 2 + uy * edge;
+      ctx.fillStyle = '#FFD678';
+      ctx.beginPath();
+      ctx.moveTo(ex + ux * 9, ey + uy * 9); ctx.lineTo(ex - uy * 6, ey + ux * 6); ctx.lineTo(ex + uy * 6, ey - ux * 6);
+      ctx.closePath(); ctx.fill();
+      var st = 'To the Sun', sw = ctx.measureText(st).width;
+      var lx = Math.max(6, Math.min(w - sw - 6, ex - ux * 16 - sw / 2)), ly = Math.max(52, Math.min(h - 76, ey - uy * 18));
+      ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(lx - 3, ly - 9, sw + 6, 18);
+      ctx.fillStyle = '#FFD678'; ctx.fillText(st, lx, ly);
+    }
+
+    /* --- scale bar and caption --- */
+    var bar = scaleBar(1 / scale, Math.min(150, w * 0.32));
+    var dw = view.dateText ? ctx.measureText(view.dateText).width : 0;
+    if (bar.km > 0) {
+      var barText = view.kmText ? view.kmText(bar.km) : String(bar.km) + ' km';
+      /* on a narrow screen the caption needs the whole bottom line, so the scale bar sits above it */
+      var crowded = dw > 0 && w - dw - 20 < 14 + Math.max(bar.px, ctx.measureText(barText).width) + 12;
+      var x0 = 14, y0 = h - (crowded ? 42 : 16);
+      ctx.strokeStyle = '#F7F9FC'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0 - 5); ctx.lineTo(x0, y0); ctx.lineTo(x0 + bar.px, y0); ctx.lineTo(x0 + bar.px, y0 - 5);
+      ctx.stroke();
+      ctx.fillStyle = '#F7F9FC'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(barText, x0, y0 - 9);
+    }
+    if (view.dateText) {
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(w - dw - 20, h - 31, dw + 12, 22);
+      ctx.fillStyle = '#C7D2EE'; ctx.fillText(view.dateText, w - dw - 14, h - 15);
+    }
+    ctx.restore();
+    return hits;
+  }
+
   function mixHex(hexA, hexB, t) {
     var a = rgb(hexA), b = rgb(hexB);
     function two(n) { var s = Math.round(n).toString(16); return s.length < 2 ? '0' + s : s; }
     return '#' + two(a[0] + (b[0] - a[0]) * t) + two(a[1] + (b[1] - a[1]) * t) + two(a[2] + (b[2] - a[2]) * t);
   }
 
-  return { orbit: orbit, zip: zip, descent: descent };
+  return { orbit: orbit, zip: zip, descent: descent, map: map, scaleBar: scaleBar };
 }));

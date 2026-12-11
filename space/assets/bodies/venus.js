@@ -91,7 +91,12 @@
       ]
     },
     descent: { startKm: 100, endKm: 0, endLabel: 'the surface beside Maxwell Montes, the highest mountain on Venus', lookAt: { lon: 3.3, lat: 65.2 } },
+    /* Where it is on any date, for the map. NASA/JPL, Keplerian elements for approximate positions of the planets, Table 1 (1800 to 2050): each figure is [value at J2000, change per century] */
+    orbit: { epochJd: 2451545.0,
+      aAu: [0.72333566, 0.00000390], e: [0.00677672, -0.00004107], incDeg: [3.39467605, -0.00078890],
+      meanLongDeg: [181.97909950, 58517.81538729], periLongDeg: [131.60246718, 0.00268329], nodeLongDeg: [76.67984255, -0.27769418] },
     sources: [
+      'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/ves.html',

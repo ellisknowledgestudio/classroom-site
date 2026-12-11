@@ -67,7 +67,12 @@
     },
     /* The dive comes down over Stickney, the most prominent feature (IAU centre 1 N, 49 W). Nothing has landed on Phobos. */
     descent: { startKm: 100, endKm: 0, endLabel: 'Stickney, the giant crater on Phobos', lookAt: { lon: -49, lat: 1 } },
+    /* Where it is on any date, for the map. The pole of the orbit is JPL's (mean orbital elements table);
+       angleDeg and degPerDay are fitted to JPL Horizons positions by tools/space/make-moon-orbits.js. */
+    orbit: { epochJd: 2461385.5, angleDeg: 51.94, degPerDay: 1128.844279, poleRaDeg: 317.7, poleDecDeg: 52.9 },
     sources: [
+      'https://ssd.jpl.nasa.gov/horizons/',
+      'https://ssd.jpl.nasa.gov/sats/elem/',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html',
       'https://science.nasa.gov/mars/moons/phobos/',
       'https://science.nasa.gov/mars/moons/facts/',
