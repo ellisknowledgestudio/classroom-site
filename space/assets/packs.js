@@ -40,8 +40,12 @@
       tpt: 'https://www.teacherspayteachers.com/Product/Mars-Fact-File-Map-Worksheets-Quiz-Planets-Space-Science-Ages-7-14-A4-18612006'
     },
     phobos: {
-      tes: null,
+      tes: 'https://www.tes.com/teaching-resource/phobos-fact-file-and-worksheets-space-13720968',
       tpt: 'https://www.teacherspayteachers.com/Product/Phobos-Moon-of-Mars-Worksheets-Fact-File-Map-and-Quiz-Space-Science-A4-18698650'
+    },
+    deimos: {
+      tes: 'https://www.tes.com/teaching-resource/deimos-fact-file-and-worksheets-space-13725121',
+      tpt: null
     }
   };
   if (typeof module === 'object' && module.exports) { module.exports = PACKS; }
