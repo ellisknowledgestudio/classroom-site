@@ -1,0 +1,191 @@
+/* Where each world is on a given day: the engine's sums, and every body file's figures checked against
+   positions from JPL Horizons (https://ssd.jpl.nasa.gov/horizons/) that were NOT used to work the figures out. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '../../..');
+const E = require('../../../space/assets/space-engine.js');
+const dir = path.join(root, 'space/assets/bodies');
+
+function loadAll() {
+  E.reset();
+  fs.readdirSync(dir).filter(f => f.endsWith('.js')).forEach(f => {
+    const p = path.join(dir, f);
+    delete require.cache[require.resolve(p)];
+    require(p);
+  });
+}
+const DEG = 180 / Math.PI;
+const lon = p => Math.atan2(p.y, p.x) * DEG;
+const turn = d => { d = ((d % 360) + 360) % 360; return d > 180 ? d - 360 : d; };
+const len = p => Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z);
+
+/* JPL Horizons, geometric positions, ecliptic of J2000.0, km. Planets and Ceres from the Sun's centre. */
+const SUN_CENTRED = {
+  mercury: [[2461485.5, -1.952533385976798E+07, -6.689313920969587E+07, -3.676040525719747E+06],
+            [2463285.5, 3.131770317799459E+07, 3.507790729441495E+07, -5.014077161192894E+03]],
+  venus:   [[2461485.5, -2.915072770681988E+06, -1.086901175365935E+08, -1.325561564157404E+06],
+            [2463285.5, 4.291457627417928E+06, -1.086713862607727E+08, -1.742215343958840E+06]],
+  earth:   [[2461485.5, -1.489800119353040E+08, 5.979489858849293E+05, 9.436501368265599E+02],
+            [2463285.5, -1.324025296069193E+08, 6.607956575760812E+07, -3.475601337153465E+03]],
+  mars:    [[2461485.5, -2.383234176022986E+08, 7.194290981901488E+07, 7.350866137375820E+06],
+            [2463285.5, 1.728499007988549E+08, 1.296589765664602E+08, -1.519110593672231E+06]],
+  ceres:   [[2461485.5, -2.152443419989545E+08, 3.144139019798586E+08, 4.959862834652954E+07],
+            [2463285.5, -3.389512459033035E+08, 1.610342607012596E+08, 6.754276222474299E+07]],
+  jupiter: [[2461485.5, -6.536278146350691E+08, 4.639346615983577E+08, 1.269690846213579E+07],
+            [2463285.5, 1.926441407216513E+08, -7.522266841367245E+08, -1.183050808210135E+06]]
+};
+/* Moons from their planet's centre. These two dates are the ones tools/space/make-moon-orbits.js leaves out of its fit. */
+const HELD_OUT = {
+  moon:   [[2461405.5, -3.776074476100033E+05, -7.623625342419378E+04, -2.682294154924273E+04],
+           [2463285.5, -1.852677492264983E+05, 3.596564128395045E+05, -3.446827822889021E+04]],
+  phobos: [[2461405.5, 7.129852590974487E+03, 4.936484934255182E+03, -3.175157297445319E+03],
+           [2463285.5, 4.374159917044654E+03, 8.042758216818792E+03, -1.868780133922056E+03]],
+  deimos: [[2461405.5, -2.144924885912826E+04, -3.010124311381196E+01, 9.489278376890854E+03],
+           [2463285.5, -9.637677251294223E+03, -2.112559598306270E+04, 3.333026330560171E+03]],
+  io:     [[2461405.5, -2.067629507514973E+05, -3.667161166100069E+05, -1.627069573778508E+04],
+           [2463285.5, -2.160714951715446E+05, 3.629651663421297E+05, 9.708332458026955E+03]]
+};
+
+test('every live world except the Sun has an orbit, with a JPL source for it', () => {
+  loadAll();
+  E.all().forEach(b => {
+    if (b.id === 'sun') { assert.equal(b.orbit, undefined); return; }
+    assert.ok(b.orbit, b.id + ' has no orbit, so it cannot be put on the map');
+    assert.ok(b.sources.some(u => u.indexOf('https://ssd.jpl.nasa.gov/') === 0), b.id + ' needs its ssd.jpl.nasa.gov source');
+  });
+});
+
+test('every world with an orbit is checked against JPL Horizons below', () => {
+  loadAll();
+  E.all().filter(b => b.orbit).forEach(b => {
+    assert.ok(SUN_CENTRED[b.id] || HELD_OUT[b.id], b.id + ': add Horizons positions for it to this test');
+  });
+});
+
+test('planets and Ceres are within half a degree and 1% of JPL Horizons', () => {
+  loadAll();
+  Object.keys(SUN_CENTRED).forEach(id => {
+    SUN_CENTRED[id].forEach(r => {
+      const mine = E.positionKm(id, r[0]), real = { x: r[1], y: r[2], z: r[3] };
+      assert.ok(Math.abs(turn(lon(mine) - lon(real))) < 0.5, id + ' is ' + turn(lon(mine) - lon(real)).toFixed(2) + ' degrees out at JD ' + r[0]);
+      assert.ok(Math.abs(len(mine) / len(real) - 1) < 0.01, id + ' distance from the Sun at JD ' + r[0]);
+    });
+  });
+});
+
+test('moons are within 3 degrees of JPL Horizons on dates the fit never saw', () => {
+  loadAll();
+  Object.keys(HELD_OUT).forEach(id => {
+    HELD_OUT[id].forEach(r => {
+      const mine = E.offsetKm(id, r[0]), real = { x: r[1], y: r[2], z: r[3] };
+      const out = turn(lon(mine) - lon(real));
+      assert.ok(Math.abs(out) < 3, id + ' is ' + out.toFixed(2) + ' degrees out at JD ' + r[0]);
+      assert.ok(Math.abs(len(mine) / len(real) - 1) < 0.08, id + ' distance from its planet at JD ' + r[0]);
+    });
+  });
+});
+
+test('a moon is placed relative to its planet, and distance today is a straight line', () => {
+  loadAll();
+  const jd = 2461485.5;
+  const mars = E.positionKm('mars', jd), ph = E.positionKm('phobos', jd), off = E.offsetKm('phobos', jd);
+  assert.ok(Math.abs(ph.x - mars.x - off.x) < 1e-6);
+  assert.ok(Math.abs(len(off) - 9378) < 1);
+  assert.deepEqual(E.offsetKm('sun', jd), { x: 0, y: 0, z: 0 });
+  /* Earth to Mars that day from Horizons: 115.1 million km */
+  const real = Math.sqrt(Math.pow(-2.383234176022986E+08 + 1.489800119353040E+08, 2) + Math.pow(7.194290981901488E+07 - 5.979489858849293E+05, 2) + Math.pow(7.350866137375820E+06 - 9.436501368265599E+02, 2));
+  assert.ok(Math.abs(E.distanceTodayKm('earth', 'mars', jd) / real - 1) < 0.005);
+  assert.equal(E.distanceTodayKm('earth', 'earth', jd), 0);
+  /* two worlds are never closer than the gap between their orbits allows, give or take the stretch of the orbits */
+  assert.ok(E.distanceTodayKm('mercury', 'jupiter', jd) > E.distanceKm('mercury', 'jupiter') * 0.9);
+});
+
+test('a moon going round in ten days is opposite its start after five', () => {
+  loadAll();
+  const b = JSON.parse(JSON.stringify(E.get('phobos')));
+  b.id = 'testmoon'; b.orbit = { epochJd: 2461000.5, angleDeg: 40, degPerDay: 36, poleRaDeg: null, poleDecDeg: null };
+  assert.equal(E.register(b), true);
+  const a = E.offsetKm('testmoon', 2461000.5), c = E.offsetKm('testmoon', 2461005.5);
+  assert.ok(Math.abs(lon(a) - 40) < 1e-9);
+  assert.ok(Math.abs(a.x + c.x) < 1e-6 && Math.abs(a.y + c.y) < 1e-6);
+  const path2 = E.orbitPathKm('testmoon', 2461000.5, 36);
+  assert.equal(path2.length, 72);
+  assert.ok(Math.abs(Math.sqrt(path2[10] * path2[10] + path2[11] * path2[11]) - b.orbitKm) < 1e-6);
+});
+
+test('Earth comes back to the same place after one year', () => {
+  loadAll();
+  const a = E.positionKm('earth', 2461385.5), b = E.positionKm('earth', 2461385.5 + 365.256363);
+  assert.ok(len({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }) < 0.001 * E.AU_KM);
+  assert.ok(len(a) > 0.98 * E.AU_KM && len(a) < 1.02 * E.AU_KM);
+});
+
+test('a malformed orbit is rejected and the other worlds still load', () => {
+  loadAll();
+  const count = E.all().length;
+  const bad = [
+    { epochJd: 2451545 },
+    { epochJd: 2451545, aAu: [1], e: [0, 0], incDeg: [0, 0], meanLongDeg: [0, 0], periLongDeg: [0, 0], nodeLongDeg: [0, 0] },
+    { epochJd: 'today', aAu: [1, 0], e: [0, 0], incDeg: [0, 0], meanLongDeg: [0, 0], periLongDeg: [0, 0], nodeLongDeg: [0, 0] },
+    { epochJd: 2451545, aAu: [1, 0], e: [1.2, 0], incDeg: [0, 0], meanLongDeg: [0, 0], periLongDeg: [0, 0], nodeLongDeg: [0, 0] },
+    'round the Sun'
+  ];
+  bad.forEach((o, i) => {
+    const b = JSON.parse(JSON.stringify(E.get('earth')));
+    b.id = 'bad' + i; b.orbit = o;
+    assert.ok(E.validate(b).some(p => p.indexOf('orbit') === 0), 'planet orbit ' + i);
+  });
+  [
+    { epochJd: 2461385.5, angleDeg: 1, degPerDay: 0, poleRaDeg: null, poleDecDeg: null },
+    { epochJd: 2461385.5, angleDeg: 1, degPerDay: 5, poleRaDeg: 10, poleDecDeg: null },
+    { epochJd: 2461385.5, angleDeg: 1, degPerDay: 5, poleRaDeg: null, poleDecDeg: null, e: 0.1 },
+    E.get('earth').orbit
+  ].forEach((o, i) => {
+    const b = JSON.parse(JSON.stringify(E.get('phobos')));
+    b.id = 'badmoon' + i; b.orbit = o;
+    assert.ok(E.validate(b).some(p => p.indexOf('orbit') === 0), 'moon orbit ' + i);
+    assert.equal(E.register(b), false);
+  });
+  assert.equal(E.all().length, count);
+});
+
+test('a world with no orbit has no position, and its distance today is not a number', () => {
+  loadAll();
+  const b = JSON.parse(JSON.stringify(E.get('mars')));
+  b.id = 'nowhere'; delete b.orbit;
+  assert.equal(E.register(b), true);
+  const m = JSON.parse(JSON.stringify(E.get('phobos')));
+  m.id = 'nowhere-moon'; m.parent = 'nowhere';
+  assert.equal(E.register(m), true);
+  assert.equal(E.positionKm('nowhere', 2461385.5), null);
+  assert.equal(E.positionKm('nowhere-moon', 2461385.5), null);   /* its planet has no place, so nor does it */
+  assert.equal(E.orbitPathKm('nowhere', 2461385.5, 48), null);
+  assert.ok(isNaN(E.distanceTodayKm('earth', 'nowhere', 2461385.5)));
+  assert.ok(isNaN(E.distanceTodayKm('earth', 'pluto', 2461385.5)));
+  assert.equal(E.positionKm('earth', NaN), null);
+});
+
+test('a clock set far in the past or future still gives real numbers', () => {
+  loadAll();
+  [Date.UTC(1700, 0, 1), Date.UTC(2200, 0, 1), 0, -1e13, 1e14].forEach(ms => {
+    const jd = E.julianDay(ms);
+    E.all().forEach(b => {
+      const p = E.positionKm(b.id, jd);
+      assert.ok(p && isFinite(p.x) && isFinite(p.y) && isFinite(p.z), b.id + ' at ' + ms);
+    });
+  });
+});
+
+test('julianDay turns a clock time into a Julian day', () => {
+  /* 1 January 2000, 12:00 TT is JD 2451545.0; clock time was 64.184 s behind TT then, 69.184 s now */
+  assert.ok(Math.abs(E.julianDay(Date.UTC(2000, 0, 1, 12, 0, 0)) - (2451545.0 + 69.184 / 86400)) < 1e-9);
+});
+
+test('destinations lists every other world, each planet followed by its moons', () => {
+  loadAll();
+  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io']);
+  assert.equal(E.destinations('phobos').indexOf('phobos'), -1);
+  assert.equal(E.destinations('phobos').length, 10);
+});

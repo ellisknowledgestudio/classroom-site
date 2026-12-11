@@ -55,7 +55,12 @@
       ]
     },
     descent: { startKm: 700, endKm: 0, endLabel: 'Surface', lookAt: { lon: -2, lat: 51 } },
+    /* Where it is on any date, for the map. NASA/JPL, Keplerian elements for approximate positions of the planets, Table 1 (1800 to 2050): each figure is [value at J2000, change per century]. This is the "EM Bary" row: the balance point of Earth and the Moon, at most about 4,700 km from Earth's centre */
+    orbit: { epochJd: 2451545.0,
+      aAu: [1.00000261, 0.00000562], e: [0.01671123, -0.00004392], incDeg: [-0.00001531, -0.01294668],
+      meanLongDeg: [100.46457166, 35999.37244981], periLongDeg: [102.93768193, 0.32327364], nodeLongDeg: [0, 0] },
     sources: [
+      'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html',
       'https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/',
       'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/earth-atmosphere-equation-metric/',

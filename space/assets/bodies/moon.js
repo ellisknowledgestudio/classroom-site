@@ -87,7 +87,16 @@
       layers: []
     },
     descent: { startKm: 100, endKm: 0, endLabel: 'the Sea of Tranquillity, where Apollo 11 landed', lookAt: { lon: 23.47, lat: 0.67 } },
+    /* Where it is on any date, for the map. The Moon's orbit is stretched and is tipped only 5 degrees from the
+       plane of the planets, so it is treated as lying flat in that plane (poles null). e, and the closest
+       point (perigee: 318.15 + 125.08 degrees at J2000, creeping round with periods Pw 5.997 and Pnode 18.600
+       years) are JPL's mean elements; angleDeg and degPerDay are fitted to JPL Horizons positions by
+       tools/space/make-moon-orbits.js. The Sun's pull makes the real Moon wander up to about 2 degrees from this. */
+    orbit: { epochJd: 2461385.5, angleDeg: 279.58, degPerDay: 13.176228, poleRaDeg: null, poleDecDeg: null,
+      e: 0.0554, periDeg: 99.09, periDegPerDay: 0.111363 },
     sources: [
+      'https://ssd.jpl.nasa.gov/horizons/',
+      'https://ssd.jpl.nasa.gov/sats/elem/',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html',
       'https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_10a_Summary.htm',
       'https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html',

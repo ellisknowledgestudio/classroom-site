@@ -135,7 +135,12 @@
     },
     /* The dive comes down over Loki Patera (IAU centre 12.97 N, 308.8 W). Nothing has landed on Io. */
     descent: { startKm: 100, endKm: 0, endLabel: 'Loki Patera, a giant volcanic crater on Io about 228 km wide', lookAt: { lon: 51.2, lat: 12.97 } },
+    /* Where it is on any date, for the map. The pole of the orbit is JPL's (mean orbital elements table);
+       angleDeg and degPerDay are fitted to JPL Horizons positions by tools/space/make-moon-orbits.js. */
+    orbit: { epochJd: 2461385.5, angleDeg: 153.23, degPerDay: 203.488736, poleRaDeg: 268.1, poleDecDeg: 64.5 },
     sources: [
+      'https://ssd.jpl.nasa.gov/horizons/',
+      'https://ssd.jpl.nasa.gov/sats/elem/',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/galileanfact_table.html',
       'https://science.nasa.gov/jupiter/jupiter-moons/io/facts',
       'https://en.wikipedia.org/wiki/List_of_regions_on_Io',
