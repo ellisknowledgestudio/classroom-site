@@ -62,8 +62,36 @@
  *     },
  *     descent: {startKm: 700, endKm: 0, endLabel: 'Surface'},
  *       // optional: lookAt: {lon: -2, lat: 51}  the spot the dive comes down over, for a body whose land has shapes
- *     sources: ['https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html']  // at least one nasa.gov page
+ *     sources: ['https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'],  // at least one nasa.gov page
+ *     orbit: {...}               // optional: where the body is on any date, for the map (see WHERE A BODY IS NOW)
  *   }
+ *
+ * ===========================================================================
+ * WHERE A BODY IS NOW (the map)
+ * ===========================================================================
+ * A body is drawn on the map, and gets a real "distance today", only if its file has an orbit.
+ * No orbit means it is left off the map: it is never put at a guessed place.
+ *
+ * The Sun, a planet or a dwarf planet (parent null). Each figure is [value at the epoch, change per
+ * Julian century], in the J2000 ecliptic frame, exactly as in Table 1 of
+ * https://ssd.jpl.nasa.gov/planets/approx_pos.html (Earth uses the "EM Bary" row):
+ *   orbit: { epochJd: 2451545.0,
+ *            aAu: [1.00000261, 0.00000562], e: [0.01671123, -0.00004392], incDeg: [-0.00001531, -0.01294668],
+ *            meanLongDeg: [100.46457166, 35999.37244981], periLongDeg: [102.93768193, 0.32327364],
+ *            nodeLongDeg: [0, 0] }
+ * The Sun has no orbit: it is the centre of the map.
+ *
+ * A moon (parent set) goes round its planet in a circle of radius orbitKm, at a steady rate:
+ *   orbit: { epochJd: 2461385.5,     // the date the angle is for (a Julian day)
+ *            angleDeg: 123.4,        // where it is on that date, measured round the orbit from the point where
+ *                                    // the orbit climbs through the plane of the planets (the ecliptic)
+ *            degPerDay: 1128.8,      // how fast it goes round
+ *            poleRaDeg: 317.7, poleDecDeg: 52.9 }   // which way the orbit is tipped (its north pole on the sky);
+ *                                    // both null means the orbit lies flat in the ecliptic, and the angle is
+ *                                    // then measured from the March equinox
+ * A moon on a stretched orbit may add  e: 0.0554, periDeg: 83.2, periDegPerDay: 0.1114  (how stretched, where
+ * its closest point is on the epoch date, and how fast that point creeps round).
+ * tools/space/make-moon-orbits.js works out angleDeg and degPerDay from JPL Horizons positions.
  *
  * RULE: every number a visitor sees comes from a body file, and every number in
  * a body file comes from a page listed in its sources. No figure? Use null.
@@ -83,7 +111,14 @@
  *   SpaceEngine.descentReadout(body, km)  -> readings for the dials at that altitude
  *   SpaceEngine.mappedOutlines(body, feature) -> a feature's shapes and spots as outlines to draw
  *   SpaceEngine.beltAt(body, latitude)    -> the named cloud belt at that latitude, or null
- *   SpaceEngine.SPEEDS, SpaceEngine.C_KMH
+ *   SpaceEngine.julianDay(ms)             -> the Julian day for a JavaScript time in milliseconds
+ *   SpaceEngine.offsetKm(id, jd)          -> {x, y, z} km from its parent (the Sun for a planet), or null
+ *   SpaceEngine.positionKm(id, jd)        -> {x, y, z} km from the Sun, or null when there is no orbit
+ *   SpaceEngine.orbitPathKm(id, jd, n)    -> the orbit as n points [x, y, x, y, ...] km from its parent, or null
+ *   SpaceEngine.distanceTodayKm(a, b, jd) -> straight-line km between the two on that day (NaN if unknown)
+ *   SpaceEngine.destinations(fromId)      -> every other body: planets nearest the Sun first, each followed by its moons
+ *   SpaceEngine.SPEEDS, SpaceEngine.C_KMH, SpaceEngine.AU_KM
+ *   x points at the March equinox, y is a quarter-turn on in the direction the planets travel, z is north.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) { module.exports = factory(); }
@@ -202,6 +237,141 @@
     return out;
   }
 
+  /* ---------- where a body is on a given day ---------- */
+
+  var AU_KM = 149597870.7;
+  var OBLIQUITY_DEG = 23.43928;   /* tilt of Earth's equator to the ecliptic (JPL approx_pos page) */
+  var RAD = Math.PI / 180;
+  var PLANET_KEYS = ['aAu', 'e', 'incDeg', 'meanLongDeg', 'periLongDeg', 'nodeLongDeg'];
+
+  function pairOk(v) { return Array.isArray(v) && v.length === 2 && isNum(v[0]) && isNum(v[1]); }
+
+  function orbitOk(b) {
+    var o = b.orbit;
+    if (!isObj(o) || !isNum(o.epochJd)) { return false; }
+    if (b.parent === null) {
+      return PLANET_KEYS.every(function (k) { return pairOk(o[k]); }) &&
+        o.aAu[0] > 0 && o.e[0] >= 0 && o.e[0] < 1;
+    }
+    var flat = o.poleRaDeg === null && o.poleDecDeg === null;
+    if (!isNum(o.angleDeg) || !isNum(o.degPerDay) || o.degPerDay === 0) { return false; }
+    if (!flat && !(isNum(o.poleRaDeg) && isNum(o.poleDecDeg) && Math.abs(o.poleDecDeg) <= 90)) { return false; }
+    if (o.e !== undefined && !(isNum(o.e) && o.e >= 0 && o.e < 1 && isNum(o.periDeg) && isNum(o.periDegPerDay))) { return false; }
+    return true;
+  }
+
+  /* Milliseconds since 1970 (Date.now()) to a Julian day. The 69.184 seconds turn clock time into the steady
+     time the orbit figures use; Phobos moves almost a degree in that time. */
+  function julianDay(ms) { return (ms + 69184) / 86400000 + 2440587.5; }
+
+  /* Kepler's equation: the angle E (radians) for mean anomaly M (radians) and eccentricity e. */
+  function kepler(M, e) {
+    M = Math.atan2(Math.sin(M), Math.cos(M));
+    var E = M + e * Math.sin(M), i, d;
+    for (i = 0; i < 12; i++) {
+      d = (M - (E - e * Math.sin(E))) / (1 - e * Math.cos(E));
+      E += d;
+      if (Math.abs(d) < 1e-10) { break; }
+    }
+    return E;
+  }
+
+  /* A planet's elements on a day. With atMeanAnomaly set (radians) the body is put at that point of the same
+     orbit instead, which is how the orbit's outline is traced. */
+  function planetPoint(o, jd, atMeanAnomaly) {
+    var T = (jd - o.epochJd) / 36525;
+    function at(k) { return o[k][0] + o[k][1] * T; }
+    var a = at('aAu') * AU_KM, e = Math.max(0, Math.min(0.99, at('e')));
+    var inc = at('incDeg') * RAD, node = at('nodeLongDeg') * RAD, peri = at('periLongDeg') * RAD;
+    var w = peri - node;
+    var M = atMeanAnomaly === undefined ? (at('meanLongDeg') * RAD - peri) : atMeanAnomaly;
+    var E = kepler(M, e);
+    var xp = a * (Math.cos(E) - e), yp = a * Math.sqrt(1 - e * e) * Math.sin(E);
+    var cw = Math.cos(w), sw = Math.sin(w), cn = Math.cos(node), sn = Math.sin(node), ci = Math.cos(inc), si = Math.sin(inc);
+    return {
+      x: (cw * cn - sw * sn * ci) * xp + (-sw * cn - cw * sn * ci) * yp,
+      y: (cw * sn + sw * cn * ci) * xp + (-sw * sn + cw * cn * ci) * yp,
+      z: (sw * si) * xp + (cw * si) * yp
+    };
+  }
+
+  /* The two directions that span a moon's orbit plane, in ecliptic coordinates: e1 points at the place where
+     the orbit climbs through the ecliptic, e2 is a quarter-turn on in the direction the moon travels. */
+  function moonPlane(o) {
+    if (o.poleRaDeg === null) { return { e1: [1, 0, 0], e2: [0, 1, 0] }; }
+    var ra = o.poleRaDeg * RAD, dec = o.poleDecDeg * RAD, ob = OBLIQUITY_DEG * RAD;
+    var qx = Math.cos(dec) * Math.cos(ra), qy = Math.cos(dec) * Math.sin(ra), qz = Math.sin(dec);
+    /* equator of J2000 to ecliptic of J2000 */
+    var px = qx, py = qy * Math.cos(ob) + qz * Math.sin(ob), pz = -qy * Math.sin(ob) + qz * Math.cos(ob);
+    var len = Math.sqrt(px * px + py * py);
+    if (len < 1e-9) { return { e1: [1, 0, 0], e2: [0, pz < 0 ? -1 : 1, 0] }; }
+    var e1 = [-py / len, px / len, 0];                       /* z-axis cross pole */
+    var e2 = [py * e1[2] - pz * e1[1], pz * e1[0] - px * e1[2], px * e1[1] - py * e1[0]];   /* pole cross e1 */
+    return { e1: e1, e2: e2 };
+  }
+
+  /* A moon on a day; with atAngleDeg set it is put at that angle round the same orbit (to trace the outline). */
+  function moonPoint(b, jd, atAngleDeg) {
+    var o = b.orbit, days = jd - o.epochJd, pl = moonPlane(o);
+    var u = (atAngleDeg === undefined ? o.angleDeg + o.degPerDay * days : atAngleDeg) * RAD, r = b.orbitKm;
+    if (o.e !== undefined) {
+      var peri = (o.periDeg + o.periDegPerDay * days) * RAD;
+      var E = kepler(u - peri, o.e);
+      u = peri + 2 * Math.atan2(Math.sqrt(1 + o.e) * Math.sin(E / 2), Math.sqrt(1 - o.e) * Math.cos(E / 2));
+      r = b.orbitKm * (1 - o.e * Math.cos(E));
+    }
+    var c = r * Math.cos(u), s = r * Math.sin(u);
+    return { x: c * pl.e1[0] + s * pl.e2[0], y: c * pl.e1[1] + s * pl.e2[1], z: c * pl.e1[2] + s * pl.e2[2] };
+  }
+
+  function offsetKm(id, jd) {
+    var b = get(id);
+    if (!b || !isNum(jd)) { return null; }
+    if (b.type === 'star' && b.parent === null && b.sunDistanceKm === 0) { return { x: 0, y: 0, z: 0 }; }
+    if (!b.orbit) { return null; }
+    return b.parent === null ? planetPoint(b.orbit, jd) : moonPoint(b, jd);
+  }
+
+  function positionKm(id, jd) {
+    var b = get(id), off = offsetKm(id, jd), seen = 0;
+    while (b && off && b.parent !== null && seen++ < 5) {
+      var up = offsetKm(b.parent, jd);
+      if (!up) { return null; }
+      off = { x: off.x + up.x, y: off.y + up.y, z: off.z + up.z };
+      b = get(b.parent);
+    }
+    return (b && off) ? off : null;
+  }
+
+  function orbitPathKm(id, jd, n) {
+    var b = get(id), out = [], i, pt;
+    if (!b || !b.orbit || !isNum(jd)) { return null; }
+    n = Math.max(8, Math.round(n) || 96);
+    for (i = 0; i < n; i++) {
+      pt = b.parent === null ? planetPoint(b.orbit, jd, i / n * Math.PI * 2) : moonPoint(b, jd, i / n * 360);
+      out.push(pt.x, pt.y);
+    }
+    return out;
+  }
+
+  function distanceTodayKm(idA, idB, jd) {
+    var a = positionKm(idA, jd), b = positionKm(idB, jd);
+    if (!a || !b) { return NaN; }
+    var dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+    return Math.sqrt(dx * dx + dy * dy + dz * dz);
+  }
+
+  /* Everywhere you can fly to from a body: the Sun and planets nearest the Sun first, each followed by its moons.
+     A moon whose planet is not loaded is left out, as it has no place on the route. */
+  function destinations(fromId) {
+    var out = [];
+    route().forEach(function (id) {
+      out.push(id);
+      neighbours(id).moons.forEach(function (m) { out.push(m); });
+    });
+    return out.filter(function (id) { return id !== fromId; });
+  }
+
   function sortedLayers(body) {
     return body.atmosphere.layers.slice().sort(function (a, b) { return a.bottomKm - b.bottomKm; });
   }
@@ -282,6 +452,12 @@
     } else if (b.descent.lookAt !== undefined && !(isObj(b.descent.lookAt) && isNum(b.descent.lookAt.lon) &&
         isNum(b.descent.lookAt.lat) && Math.abs(b.descent.lookAt.lon) <= 180 && Math.abs(b.descent.lookAt.lat) <= 90)) {
       p.push('descent.lookAt must be {lon, lat}');
+    }
+
+    if (b.orbit !== undefined && !orbitOk(b)) {
+      p.push(b.parent === null
+        ? 'orbit must be {epochJd, aAu, e, incDeg, meanLongDeg, periLongDeg, nodeLongDeg}, each figure a [value, change per century] pair'
+        : 'orbit must be {epochJd, angleDeg, degPerDay, poleRaDeg, poleDecDeg} (both poles numbers, or both null)');
     }
 
     if (!Array.isArray(b.sources) || !b.sources.some(nasaUrl)) {
@@ -424,6 +600,15 @@
     descentReadout: descentReadout,
     C_KMH: C_KMH,
     SPEEDS: SPEEDS,
+    AU_KM: AU_KM,
+    OBLIQUITY_DEG: OBLIQUITY_DEG,
+    julianDay: julianDay,
+    offsetKm: offsetKm,
+    positionKm: positionKm,
+    orbitPathKm: orbitPathKm,
+    distanceTodayKm: distanceTodayKm,
+    destinations: destinations,
+    moonPlane: moonPlane,
     validate: validate,
     register: register,
     get: get,
