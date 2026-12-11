@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Boolean Logic and Truth Tables Tool | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive Boolean logic tool for ages 14-16 (GCSE Computer Science). Try AND, OR, NOT and XOR gates, type any expression to build its truth table step by step, switch exam notations, fill in truth tables, match tables to expressions and take an auto-marked quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/boolean-logic/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.bit:focus-visible,.nt:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.3;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.ov{text-decoration:overline;text-decoration-thickness:2px}
+.ntbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.nt{background:var(--navy2);color:var(--ink);border:2px solid #2C3B72;border-radius:10px;padding:6px 12px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.nt[aria-pressed="true"]{border-color:var(--gold);background:var(--gold);color:var(--navy)}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.warn{border-left:5px solid var(--bad)}
+.msg.okk{border-left:5px solid var(--good)}
+.tw{overflow-x:auto;margin:10px 0}
+table.tt{border-collapse:collapse;margin:0 auto;background:var(--navy);border-radius:12px;overflow:hidden}
+table.tt th,table.tt td{border:1px solid #2C3B72;padding:6px 12px;text-align:center}
+table.tt th{font-size:14px;color:var(--muted);font-weight:700;white-space:nowrap}
+table.tt th.in,table.tt td.in{color:var(--ink);background:#16234E}
+table.tt th.out{color:var(--navy);background:var(--gold)}
+table.tt td{font:800 18px Consolas,"Courier New",monospace}
+table.tt td.out{color:var(--gold)}
+table.tt td.wk{color:var(--muted)}
+table.tt td.r{background:#1d4a3a}table.tt td.x{background:#4a1d27}
+.bit{min-width:44px;height:40px;border-radius:10px;border:2px solid #3B4F8F;background:#0B1530;color:var(--ink);font:800 20px Consolas,"Courier New",monospace;cursor:pointer}
+.bit[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+input.ex{flex:1 1 260px;background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:9px 12px;font:700 18px Consolas,"Courier New",monospace;min-width:0}
+.chip{background:var(--navy);color:var(--ink);border:1px solid #3B4F8F;border-radius:999px;padding:4px 10px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.gate{background:var(--navy);border-radius:14px;padding:12px;text-align:center}
+.gate h3{margin:0;color:var(--gold)}
+.gate .o{font:800 36px Consolas,"Courier New",monospace}
+.gate .o.on{color:var(--good)}.gate .o.off{color:var(--muted)}
+.gate p{margin:4px 0;font-size:14px;color:var(--muted)}
+.gate svg{display:block;margin:4px auto}
+.bigx{font:800 22px "Baloo 2",sans-serif;text-align:center;margin:6px 0}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}table.tt th,table.tt td{padding:5px 7px}table.tt td{font-size:16px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/" aria-current="page">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a> › Boolean Logic and Truth Tables</nav>
+  <h1>Boolean Logic and Truth Tables 🔀</h1>
+  <p class="lead">Every decision a computer makes comes down to <b>1</b> (true) and <b>0</b> (false). Try the four logic gates, type any Boolean expression to build its <b>truth table</b> step by step, fill in tables yourself, match tables to expressions, then test yourself with the quiz. <span style="white-space:nowrap">Ages 14-16.</span></p>
+
+  <div class="ntbar" role="group" aria-label="Notation">
+    <b>Notation:</b>
+    <button class="nt" data-nt="words" aria-pressed="true">AND OR NOT</button>
+    <button class="nt" data-nt="symbols" aria-pressed="false">∧ ∨ ¬</button>
+    <button class="nt" data-nt="maths" aria-pressed="false">A·B &nbsp;A+B &nbsp;<span class="ov">A</span></button>
+    <span class="muted" style="font-size:14px">Exam boards write logic differently: pick the one your course uses.</span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Boolean logic modes">
+    <button class="tab" role="tab" id="t-g" aria-controls="p-g" aria-selected="true" data-p="p-g">The Four Gates</button>
+    <button class="tab" role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1" data-p="p-lab">Expression Lab</button>
+    <button class="tab" role="tab" id="t-fill" aria-controls="p-fill" aria-selected="false" tabindex="-1" data-p="p-fill">Fill the Table</button>
+    <button class="tab" role="tab" id="t-wh" aria-controls="p-wh" aria-selected="false" tabindex="-1" data-p="p-wh">Which Expression?</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-g" role="tabpanel" aria-labelledby="t-g">
+    <h2>Switch the inputs</h2>
+    <p class="muted">Tap A and B to switch them between 0 and 1 and watch what each gate outputs.</p>
+    <div class="row" style="justify-content:center"><b>A</b> <button class="bit" id="gA" aria-pressed="false" aria-label="Input A">0</button> &nbsp; <b>B</b> <button class="bit" id="gB" aria-pressed="false" aria-label="Input B">0</button></div>
+    <div class="gates" id="gates"></div>
+    <p class="tip"><b>Remember:</b> AND needs <b>both</b>, OR needs <b>at least one</b>, XOR needs <b>exactly one</b> (the inputs are different), and NOT <b>flips</b> its single input.</p>
+  </section>
+
+  <section class="panel" id="p-lab" role="tabpanel" aria-labelledby="t-lab">
+    <h2>Build a truth table</h2>
+    <p class="muted">Type an expression using inputs A, B, C and D with AND, OR, NOT, XOR and brackets. Symbols work too: <span style="font-family:Consolas,monospace">. + ¬ ! ∧ ∨ ⊕ ^ &amp; |</span></p>
+    <div class="row"><label for="exIn" class="muted">Expression</label><input class="ex" id="exIn" value="(A AND B) OR NOT C" autocomplete="off" spellcheck="false"><button class="btn" id="exGo">Build table</button></div>
+    <div class="row" id="chips"></div>
+    <div class="row"><label><input type="checkbox" id="exWork" checked> Show working columns</label></div>
+    <div class="msg" id="exMsg" aria-live="polite"></div>
+    <div class="tw"><table class="tt" id="exT"></table></div>
+    <p class="tip"><b>Order of operations:</b> brackets first, then NOT, then AND, then XOR, then OR, a bit like BIDMAS in maths. With n inputs a truth table has <b>2ⁿ rows</b>: 2 inputs → 4 rows, 3 inputs → 8 rows.</p>
+  </section>
+
+  <section class="panel" id="p-fill" role="tabpanel" aria-labelledby="t-fill">
+    <h2>Fill the table</h2>
+    <p class="muted">Tap each output cell to set it to 0 or 1, then check your answers.</p>
+    <p class="bigx">Q = <span id="fEx"></span></p>
+    <div class="tw"><table class="tt" id="fT"></table></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="fCheck">Check</button><button class="btn ghost sm" id="fShow">Show answer</button><button class="btn ghost sm" id="fNew">New expression</button></div>
+    <div class="msg" id="fMsg" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="p-wh" role="tabpanel" aria-labelledby="t-wh">
+    <h2>Which expression made this table?</h2>
+    <p class="muted">Look at the output column Q and choose the expression that produces it.</p>
+    <div class="tw"><table class="tt" id="wT"></table></div>
+    <div class="choices" id="wChoices"></div>
+    <div class="msg" id="wMsg" aria-live="polite"></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="wNew">Next table →</button></div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Boolean Logic Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="tw" id="qTable"></div><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Next question →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Play again</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Want to know more?</b> See the gates as circuits in <a href="https://classroom.ellisknowledgestudio.com/it/logic-gates/">Logic Gates</a>, count in 1s and 0s with <a href="https://classroom.ellisknowledgestudio.com/it/binary/">Binary Numbers</a>, add with carries in <a href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/">Binary Arithmetic</a> and use AND and OR in real searches with <a href="https://classroom.ellisknowledgestudio.com/it/databases-sql/">Databases and SQL</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+  /* ---------- PARSER ---------- */
+  var PREC={or:1,xor:2,and:3,not:4,v:5,c:5};
+  function isL(c){return c>="A"&&c<="Z";}
+  function tokenize(s){
+    var t=[],i=0,u=String(s).toUpperCase();
+    while(i<u.length){
+      var c=u.charAt(i);
+      if(c===" "||c==="\t"||c==="\n"||c===" "){i++;continue;}
+      if(isL(c)){var j=i;while(j<u.length&&isL(u.charAt(j)))j++;var w=u.slice(i,j);
+        if(w==="AND"||w==="OR"||w==="NOT"||w==="XOR"){t.push({k:w.toLowerCase()});i=j;continue;}
+        if(w.length===1){if("ABCD".indexOf(w)<0)throw new Error("Use the letters A, B, C and D for inputs (you typed "+w+").");t.push({k:"v",v:w});i=j;continue;}
+        throw new Error("I don't recognise \""+w+"\". Put spaces between inputs and words, like A AND B.");}
+      if("∧&.·*".indexOf(c)>=0){t.push({k:"and"});i++;continue;}
+      if("∨|+".indexOf(c)>=0){t.push({k:"or"});i++;continue;}
+      if("⊕^".indexOf(c)>=0){t.push({k:"xor"});i++;continue;}
+      if("¬!~".indexOf(c)>=0){t.push({k:"not"});i++;continue;}
+      if(c==="("||c===")"){t.push({k:c});i++;continue;}
+      if(c==="0"||c==="1"){t.push({k:"c",v:+c});i++;continue;}
+      throw new Error("I don't understand the symbol \""+s.charAt(i)+"\".");
+    }
+    return t;
+  }
+  function parse(s){
+    var t=tokenize(s),p=0;
+    if(!t.length)throw new Error("Type an expression first, for example A AND B.");
+    function peek(){return t[p]?t[p].k:null;}
+    function bin(next,op){return function(){var l=next();while(peek()===op){p++;l={op:op,a:l,b:next()};}return l;};}
+    function pNot(){if(peek()==="not"){p++;return {op:"not",a:pNot()};}return atom();}
+    var pAnd=bin(pNot,"and"),pXor=bin(pAnd,"xor"),pOr=bin(pXor,"or");
+    function atom(){var k=peek();
+      if(k==="v"||k==="c"){p++;return {op:k,v:t[p-1].v};}
+      if(k==="("){p++;var e=pOr();if(peek()!==")")throw new Error("A bracket is missing: every ( needs a ).");p++;return e;}
+      if(k===null)throw new Error("The expression ends too soon. Is an input missing after the last operator?");
+      if(k===")")throw new Error("There is a ) with nothing inside it or nothing to close.");
+      throw new Error("Two operators are next to each other, or an operator is missing an input.");}
+    var e=pOr();
+    if(p<t.length){if(peek()===")")throw new Error("There is an extra ) with no matching (.");throw new Error("Something is missing between two inputs. Did you forget AND, OR or XOR?");}
+    return e;
+  }
+  function ev(n,env){switch(n.op){case "v":return env[n.v];case "c":return n.v;case "not":return 1-ev(n.a,env);case "and":return ev(n.a,env)&ev(n.b,env);case "or":return ev(n.a,env)|ev(n.b,env);default:return ev(n.a,env)^ev(n.b,env);}}
+  function varsOf(n,o){if(n.op==="v")o[n.v]=1;if(n.a)varsOf(n.a,o);if(n.b)varsOf(n.b,o);return o;}
+  function varList(n){var o=varsOf(n,{}),r=[];"ABCD".split("").forEach(function(l){if(o[l])r.push(l);});return r;}
+  function rows(vs){var r=[],N=1<<vs.length;for(var i=0;i<N;i++){var env={};for(var j=0;j<vs.length;j++)env[vs[j]]=(i>>(vs.length-1-j))&1;r.push(env);}return r;}
+  function column(n,vs){return rows(vs).map(function(env){return ev(n,env);});}
+  var SYM={words:{and:" AND ",or:" OR ",xor:" XOR ",not:"NOT "},symbols:{and:" ∧ ",or:" ∨ ",xor:" ⊕ ",not:"¬"},maths:{and:" · ",or:" + ",xor:" ⊕ "}};
+  function str(n,nt){
+    if(n.op==="v")return n.v;
+    if(n.op==="c")return String(n.v);
+    if(n.op==="not"){
+      if(nt==="maths")return '<span class="ov">'+str(n.a,nt)+'</span>';
+      var inner=str(n.a,nt);
+      if(n.a.op!=="v"&&n.a.op!=="c"&&n.a.op!=="not")inner="("+inner+")";
+      return SYM[nt].not+inner;}
+    var P=PREC[n.op];
+    function side(c){var s=str(c,nt);if(PREC[c.op]<P||(nt!=="maths"&&c.op!==n.op&&PREC[c.op]<4))s="("+s+")";return s;}
+    return side(n.a)+SYM[nt][n.op]+side(n.b);
+  }
+  function steps(n,out,seen){if(n.op==="v"||n.op==="c")return out;if(n.a)steps(n.a,out,seen);if(n.b)steps(n.b,out,seen);var k=str(n,"words");if(!seen[k]){seen[k]=1;out.push(n);}return out;}
+  function clone(n){var c={op:n.op};if(n.v!==undefined)c.v=n.v;if(n.a)c.a=clone(n.a);if(n.b)c.b=clone(n.b);return c;}
+  function nodes(n,o){o.push(n);if(n.a)nodes(n.a,o);if(n.b)nodes(n.b,o);return o;}
+  function mutate(e){
+    var c=clone(e),ns=nodes(c,[]),t=ns[rnd(0,ns.length-1)];
+    if(t.op==="and"||t.op==="or"||t.op==="xor"){var others=["and","or","xor"].filter(function(o){return o!==t.op;});t.op=others[rnd(0,1)];}
+    else if(t.op==="not"){var a=t.a;delete t.a;delete t.b;delete t.v;t.op=a.op;if(a.v!==undefined)t.v=a.v;if(a.a)t.a=a.a;if(a.b)t.b=a.b;}
+    else{var cp={op:t.op,v:t.v};delete t.v;t.op="not";t.a=cp;}
+    return c;
+  }
+  function randExpr(vs,d){
+    if(d<=0||Math.random()<0.25){var v={op:"v",v:vs[rnd(0,vs.length-1)]};return Math.random()<0.3?{op:"not",a:v}:v;}
+    var ops=["and","or","and","or","xor"],n={op:ops[rnd(0,4)],a:randExpr(vs,d-1),b:randExpr(vs,d-1)};
+    return Math.random()<0.15?{op:"not",a:n}:n;
+  }
+  function goodRand(vs){for(var k=0;k<300;k++){var e=randExpr(vs,2);if(varList(e).length!==vs.length)continue;var c=column(e,vs).join("");if(c.indexOf("1")<0||c.indexOf("0")<0)continue;if(str(e,"words").length>34)continue;return e;}return null;}
+  function distractors(e,vs,k){
+    var seen={},out=[],tries=0,words={};seen[column(e,vs).join("")]=1;
+    while(out.length<k&&tries<400){tries++;var d=tries<200?mutate(e):(goodRand(vs)||mutate(e));
+      var w=str(d,"words"),c=column(d,vs).join("");if(seen[c]||words[w]||varList(d).length>vs.length)continue;
+      var ok=true,dv=varList(d);for(var i=0;i<dv.length;i++)if(vs.indexOf(dv[i])<0)ok=false;if(!ok)continue;
+      seen[c]=1;words[w]=1;out.push(d);}
+    if(out.length<k)throw new Error("no distractors");
+    return out;
+  }
+  var CUR2=["A AND B","A OR B","A XOR B","NOT (A AND B)","NOT (A OR B)","A AND NOT B","NOT A OR B","NOT A AND NOT B","NOT (A XOR B)","(A OR B) AND NOT (A AND B)","NOT A AND B","A OR NOT B"];
+  var CUR3=["(A AND B) OR C","A AND (B OR C)","(A OR B) AND NOT C","NOT A AND (B OR C)","(A XOR B) AND C","A OR (B AND NOT C)","(A AND B) OR (NOT A AND C)","(A OR B) AND (B OR C)","NOT (A OR B) OR C","(A AND NOT B) OR (B AND C)","A XOR (B OR C)","NOT (A AND B AND C)","(A AND B) OR NOT C","NOT A OR (B AND C)"];
+  var POOL2=CUR2.map(parse),POOL3=CUR3.map(parse);
+  function pick(a){return a[rnd(0,a.length-1)];}
+  function pickExpr(three){if(Math.random()<0.25){var g=goodRand(three?["A","B","C"]:["A","B"]);if(g)return g;}return clone(pick(three?POOL3:POOL2));}
+
+  /* ---------- NOTATION ---------- */
+  var NT="words";
+  function E(n){return str(n,NT);}
+  function render(pieces){return pieces.map(function(p){return typeof p==="string"?esc(p):(p.expr?E(p.expr):(p.html||""));}).join("");}
+  function envText(env,vs){return vs.map(function(v){return v+" = "+env[v];}).join(", ");}
+  function tableHtml(vs,cols,outCells,outHead){
+    var R=rows(vs),h="<thead><tr>";vs.forEach(function(v){h+='<th class="in" scope="col">'+v+"</th>";});
+    cols.forEach(function(c){h+='<th scope="col">'+E(c.n)+"</th>";});
+    h+='<th class="out" scope="col">'+outHead+"</th></tr></thead><tbody>";
+    R.forEach(function(env,i){h+="<tr>";vs.forEach(function(v){h+='<td class="in">'+env[v]+"</td>";});
+      cols.forEach(function(c){h+='<td class="wk">'+ev(c.n,env)+"</td>";});h+=outCells(env,i)+"</tr>";});
+    return h+"</tbody>";
+  }
+
+  /* ---------- GATES ---------- */
+  var G={a:0,b:0};
+  function gateSvg(kind){
+    var body;
+    if(kind==="and")body='<path d="M30 8 H52 A22 22 0 0 1 52 52 H30 Z"/>';
+    else if(kind==="or"||kind==="xor")body='<path d="M28 8 Q44 8 58 18 Q70 26 76 30 Q70 34 58 42 Q44 52 28 52 Q40 30 28 8 Z"/>'+(kind==="xor"?'<path d="M22 8 Q34 30 22 52" fill="none"/>':"");
+    else body='<path d="M30 10 L66 30 L30 50 Z"/><circle cx="71" cy="30" r="5"/>';
+    var ins=kind==="not"?'<line x1="4" y1="30" x2="30" y2="30"/>':'<line x1="4" y1="20" x2="34" y2="20"/><line x1="4" y1="40" x2="34" y2="40"/>';
+    return '<svg width="110" height="60" viewBox="0 0 110 60" aria-hidden="true" stroke="#F5F7FF" stroke-width="3" fill="#1A2A55">'+ins+body+'<line x1="'+(kind==="not"?76:74)+'" y1="30" x2="106" y2="30"/></svg>';
+  }
+  function drawGates(){
+    var a=G.a,b=G.b,A={op:"v",v:"A"},B={op:"v",v:"B"};
+    var list=[["AND","and",a&b,{op:"and",a:A,b:B},"1 only if both inputs are 1"],["OR","or",a|b,{op:"or",a:A,b:B},"1 if at least one input is 1"],["XOR","xor",a^b,{op:"xor",a:A,b:B},"1 if the inputs are different"],["NOT","not",1-a,{op:"not",a:A},"flips A (B is not used)"]];
+    var h="";list.forEach(function(g){h+='<div class="gate"><h3>'+g[0]+"</h3>"+gateSvg(g[1])+'<p>Q = '+E(g[3])+'</p><div class="o '+(g[2]?"on":"off")+'" aria-label="'+g[0]+' output '+g[2]+'">'+g[2]+"</div><p>"+g[4]+"</p></div>";});
+    $("gates").innerHTML=h;
+    $("gA").textContent=a;$("gA").setAttribute("aria-pressed",a?"true":"false");$("gB").textContent=b;$("gB").setAttribute("aria-pressed",b?"true":"false");
+  }
+  $("gA").addEventListener("click",function(){G.a=1-G.a;drawGates();});
+  $("gB").addEventListener("click",function(){G.b=1-G.b;drawGates();});
+
+  /* ---------- LAB ---------- */
+  var LAB={e:null};
+  var CHIPS=["A AND B","NOT (A OR B)","A XOR B","(A AND B) OR NOT C","NOT A AND (B OR C)","(A OR B) AND (C OR D)"];
+  $("chips").innerHTML=CHIPS.map(function(c,i){return '<button class="chip" data-i="'+i+'">'+esc(c)+"</button>";}).join("");
+  Array.prototype.forEach.call($("chips").children,function(b){b.addEventListener("click",function(){$("exIn").value=CHIPS[+this.getAttribute("data-i")];build();});});
+  function build(){
+    var m=$("exMsg");
+    try{LAB.e=parse($("exIn").value);}catch(err){LAB.e=null;m.className="msg warn";m.textContent="⚠ "+err.message;$("exT").innerHTML="";return;}
+    drawLab();
+  }
+  function drawLab(){
+    if(!LAB.e)return;var e=LAB.e,vs=varList(e),st=steps(e,[],{}),cols=[];
+    if($("exWork").checked)for(var i=0;i<st.length-1;i++)cols.push({n:st[i]});
+    var col=column(e,vs),ones=0;col.forEach(function(x){ones+=x;});
+    $("exT").innerHTML=tableHtml(vs,cols,function(env){return '<td class="out">'+ev(e,env)+"</td>";},"Q = "+E(e));
+    var m=$("exMsg");m.className="msg okk";
+    m.innerHTML="Q = "+E(e)+" · "+vs.length+" input"+(vs.length===1?"":"s")+" → "+col.length+" row"+(col.length===1?"":"s")+". Q is 1 in "+ones+" of "+col.length+" rows."+(vs.length===0?" (No inputs, so the answer never changes.)":"");
+  }
+  $("exGo").addEventListener("click",build);
+  $("exIn").addEventListener("keydown",function(e){if(e.key==="Enter")build();});
+  $("exWork").addEventListener("change",drawLab);
+
+  /* ---------- FILL ---------- */
+  var F={e:null,vs:[],u:[],shown:false};
+  function newFill(){var three=Math.random()<0.6;F.e=clone(pick(three?POOL3:POOL2));F.vs=varList(F.e);F.u=column(F.e,F.vs).map(function(){return null;});F.marks=null;F.shown=false;$("fMsg").className="msg";$("fMsg").textContent="Work out Q for each row. Tip: do the brackets first.";drawFill();}
+  function drawFill(){
+    $("fEx").innerHTML=E(F.e);var col=column(F.e,F.vs);
+    $("fT").innerHTML=tableHtml(F.vs,[],function(env,i){var v=F.shown?col[i]:F.u[i],cls=F.marks?(F.marks[i]?" r":" x"):"";
+      return '<td class="out'+cls+'"><button class="bit" data-i="'+i+'" aria-label="Output for row '+(i+1)+'"'+(F.shown?" disabled":"")+">"+(v===null?"?":v)+"</button></td>";},"Q");
+    Array.prototype.forEach.call($("fT").querySelectorAll("button.bit"),function(b){b.addEventListener("click",function(){var i=+this.getAttribute("data-i");F.u[i]=F.u[i]===null?0:1-F.u[i];F.marks=null;drawFill();});});
+  }
+  $("fCheck").addEventListener("click",function(){var col=column(F.e,F.vs),right=0,blank=0;F.marks=col.map(function(v,i){if(F.u[i]===null)blank++;var ok=F.u[i]===v;if(ok)right++;return ok;});drawFill();
+    var m=$("fMsg");if(right===col.length){m.className="msg okk";m.textContent="✓ Perfect! All "+col.length+" rows are correct.";}
+    else{m.className="msg warn";m.textContent=right+" of "+col.length+" rows correct"+(blank?" ("+blank+" still blank)":"")+". Red rows need another look.";}});
+  $("fShow").addEventListener("click",function(){F.shown=true;F.marks=null;drawFill();$("fMsg").className="msg";$("fMsg").innerHTML="Here is the full answer. Switch on working columns in the Expression Lab to see each step for "+E(F.e)+".";});
+  $("fNew").addEventListener("click",newFill);
+
+  /* ---------- WHICH ---------- */
+  var W={};
+  function newWhich(){
+    for(var k=0;k<50;k++){try{var three=Math.random()<0.6,e=pickExpr(three),vs=three?["A","B","C"]:["A","B"];if(varList(e).length!==vs.length)continue;W={e:e,vs:vs,opts:shuffle([e].concat(distractors(e,vs,3))),done:false};break;}catch(err){}}
+    drawWhich();$("wMsg").className="msg";$("wMsg").textContent="Tip: look for the rows where Q is 1 and test each expression on them.";
+  }
+  function drawWhich(){
+    $("wT").innerHTML=tableHtml(W.vs,[],function(env){return '<td class="out">'+ev(W.e,env)+"</td>";},"Q");
+    var box=$("wChoices");box.innerHTML="";
+    W.opts.forEach(function(o){var b=document.createElement("button");b.className="choice";b.innerHTML=E(o);b.setAttribute("data-ok",o===W.e?"1":"0");
+      b.addEventListener("click",function(){if(W.done)return;W.done=true;var bs=box.children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].getAttribute("data-ok")==="1")bs[i].className="choice ok";}
+        var m=$("wMsg");if(o===W.e){m.className="msg okk";m.innerHTML="✓ Correct! "+E(W.e)+" gives the output column "+column(W.e,W.vs).join("")+".";}
+        else{b.className="choice no";m.className="msg warn";m.innerHTML="✗ "+E(o)+" gives "+column(o,W.vs).join("")+", but Q is "+column(W.e,W.vs).join("")+". The answer is "+E(W.e)+".";}});
+      box.appendChild(b);});
+  }
+  $("wNew").addEventListener("click",newWhich);
+
+  /* ---------- QUIZ ---------- */
+  function uniqNums(ans,c,lo,hi){var out=[],seen={};seen[ans]=1;for(var i=0;i<c.length&&out.length<3;i++){var x=c[i];if(x>=lo&&x<=hi&&!seen[x]){seen[x]=1;out.push(String(x));}}for(x=lo;out.length<3&&x<=hi;x++)if(!seen[x]){seen[x]=1;out.push(String(x));}return out;}
+  var GEN={
+    evaluate:function(){var three=Math.random()<0.7,e=pickExpr(three),vs=varList(e),env=pick(rows(vs)),v=ev(e,env),st=steps(e,[],{}),why=["Work it out: "];
+      st.forEach(function(s,i){why.push({expr:s});why.push(" = "+ev(s,env)+(i<st.length-1?"; ":"."));});
+      return {q:["If "+envText(env,vs)+", what is the output of ",{expr:e},"?"],a:String(v),w:[String(1-v)],why:why,meta:{kind:"evaluate",e:str(e,"words"),env:env}};},
+    count:function(){var three=Math.random()<0.6,e=pickExpr(three),vs=varList(e),col=column(e,vs),k=0;col.forEach(function(x){k+=x;});var N=col.length;
+      return {q:["How many rows of the truth table for ",{expr:e}," have an output of 1?"],a:String(k),w:uniqNums(k,shuffle([k+1,k-1,N-k,k+2,k-2]),0,N),why:["The output column is "+col.join("")+", which has "+k+" ones out of "+N+" rows."],meta:{kind:"count",e:str(e,"words")}};},
+    match:function(){var three=Math.random()<0.5,e=pickExpr(three),vs=three?["A","B","C"]:["A","B"];if(varList(e).length!==vs.length)throw new Error("vars");var ds=distractors(e,vs,3),col=column(e,vs);
+      return {q:["Which expression gives the output column Q in this truth table?"],table:{vs:vs,col:col},a:{expr:e},w:ds.map(function(d){return {expr:d};}),why:[{expr:e}," gives "+col.join("")+" for the rows in order."],meta:{kind:"match",e:str(e,"words"),vs:vs,col:col.join(""),opts:ds.map(function(d){return str(d,"words");})}};},
+    inputs:function(){var e=pickExpr(true),vs=varList(e);if(vs.length<2)throw new Error("vars");var R=rows(vs),one=[],zero=[];R.forEach(function(env){(ev(e,env)?one:zero).push(env);});if(!one.length||zero.length<3)throw new Error("rows");
+      var a=pick(one),ws=shuffle(zero).slice(0,3);
+      return {q:["Which inputs make ",{expr:e}," output 1?"],a:envText(a,vs),w:ws.map(function(z){return envText(z,vs);}),why:["With "+envText(a,vs)+", ",{expr:e}," = 1. The other choices all give 0."],meta:{kind:"inputs",e:str(e,"words"),a:a,ws:ws}};},
+    rowsQ:function(){var n=rnd(2,5),N=Math.pow(2,n);
+      return {q:["A truth table has "+n+" inputs. How many rows does it need?"],a:String(N),w:uniqNums(N,[2*n,n*n,2*N,N-1,n+1,N/2],1,99),why:["Each input can be 0 or 1, so there are 2^"+n+" = "+N+" combinations."],meta:{kind:"rows",n:n}};},
+    gate:function(){var ops=["and","or","xor"],op=pick(ops),A={op:"v",v:"A"},B={op:"v",v:"B"},e={op:op,a:A,b:B},col=column(e,["A","B"]),names={and:"AND",or:"OR",xor:"XOR"};
+      return {q:["Which gate gives this truth table?"],table:{vs:["A","B"],col:col},a:names[op],w:ops.filter(function(o){return o!==op;}).map(function(o){return names[o];}).concat(["NOT"]),why:[names[op]+" gives "+col.join("")+" for inputs 00, 01, 10, 11."],meta:{kind:"gate",op:op,col:col.join("")}};}
+  };
+  var GKEYS=["evaluate","count","match","inputs","rowsQ","gate"];
+  function genQuestion(type){var q=null,tries=0;while(!q&&tries<200){tries++;try{q=GEN[type]();}catch(e){q=null;}}q.type=type;return q;}
+  var BANK=[
+    {q:["An AND gate has inputs A and B. When is its output 1?"],a:"Only when A and B are both 1",w:["When either input is 1","When the inputs are different","When both inputs are 0"],why:["AND needs both inputs to be 1."]},
+    {q:["When is the output of an OR gate 1?"],a:"When at least one input is 1",w:["Only when both inputs are 1","Only when exactly one input is 1","Only when both inputs are 0"],why:["OR gives 1 if A is 1, or B is 1, or both."]},
+    {q:["When is the output of an XOR gate 1?"],a:"When the two inputs are different",w:["When the two inputs are the same","Only when both inputs are 1","When at least one input is 0"],why:["XOR means exclusive OR: one or the other, but not both."]},
+    {q:["What does a NOT gate do?"],a:"It flips its input: 0 becomes 1 and 1 becomes 0",w:["It outputs 1 only when both inputs are 1","It always outputs 0","It copies its input to the output"],why:["NOT has one input and inverts it."]},
+    {q:["With no brackets, which part of A OR B AND C is worked out first?"],a:"B AND C",w:["A OR B","Whichever is on the left","Neither: it is not allowed"],why:["AND is done before OR, like × before + in maths, so it means A OR (B AND C)."]},
+    {q:["In NOT A AND B, what does the NOT apply to?"],a:"Just A, so it means (NOT A) AND B",w:["A AND B, so it means NOT (A AND B)","Just B","Nothing: NOT must come last"],why:["NOT is done first and only applies to the input straight after it, unless there are brackets."]},
+    {q:["Which expression always gives the same output as NOT (A AND B)?"],a:"NOT A OR NOT B",w:["NOT A AND NOT B","A OR B","NOT A AND B"],why:["NOT (A AND B) is 0 only when both are 1, and so is NOT A OR NOT B (De Morgan's law)."]},
+    {q:["What is a truth table?"],a:"A table showing the output for every combination of inputs",w:["A list of true facts about a computer","A table of the binary numbers 0 to 9","A diagram of the wires in a CPU"],why:["It lists every possible input combination and the output for each."]},
+    {q:["An alarm sounds when it is set (S) AND either the door (D) OR the window (W) opens. Which expression is right?"],a:"S AND (D OR W)",w:["(S AND D) OR W","S OR D OR W","S AND D AND W"],why:["The brackets make sure the alarm must be set whichever of D or W opens."]},
+    {q:["In Boolean logic, what does a value of 1 stand for?"],a:"TRUE (on)",w:["FALSE (off)","Unknown","An error"],why:["1 means true or on, 0 means false or off."]}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,4)));qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function rc(c){return typeof c==="string"?esc(c):E(c.expr);}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" of "+QN;$("qBar").style.width=(qi/QN*100)+"%";
+    $("qText").innerHTML=render(it.q);$("qFb").textContent="";$("qFb").className="fb";$("qWhy").innerHTML="";$("qNext").style.display="none";
+    $("qTable").innerHTML=it.table?'<table class="tt">'+tableHtml(it.table.vs,[],function(env,i){return '<td class="out">'+it.table.col[i]+"</td>";},"Q")+"</table>":"";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.innerHTML=rc(o);b._c=o;b.setAttribute("data-ok",o===it.a?"1":"0");b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].getAttribute("data-ok")==="1")bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Correct!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").innerHTML="✗ Not quite. The answer is: "+rc(it.a);$("qFb").className="fb no";}
+    $("qWhy").innerHTML=render(it.why);$("qScore").textContent="Score: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Logic legend!":qRight>=7?"Brilliant work!":qRight>=4?"Good effort!":"Keep practising!")+" You scored "+qRight+" out of "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+  function rerenderQuiz(){if(!qList.length||$("qBox").style.display==="none")return;var it=qList[qi];$("qText").innerHTML=render(it.q);
+    if(it.table)$("qTable").innerHTML='<table class="tt">'+tableHtml(it.table.vs,[],function(env,i){return '<td class="out">'+it.table.col[i]+"</td>";},"Q")+"</table>";
+    Array.prototype.forEach.call($("qChoices").children,function(b){b.innerHTML=rc(b._c);});
+    if($("qNext").style.display!=="none"){$("qWhy").innerHTML=render(it.why);if($("qFb").className==="fb no")$("qFb").innerHTML="✗ Not quite. The answer is: "+rc(it.a);}}
+
+  /* ---------- NOTATION SWITCH ---------- */
+  var nts=document.querySelectorAll(".nt");
+  Array.prototype.forEach.call(nts,function(b){b.addEventListener("click",function(){NT=this.getAttribute("data-nt");Array.prototype.forEach.call(nts,function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    drawGates();drawLab();if(F.e)drawFill();if(W.e){var done=W.done;drawWhich();if(done){W.done=false;}$("wMsg").className="msg";$("wMsg").textContent="Notation changed. Pick the expression that matches Q.";}rerenderQuiz();});});
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="p-fill"&&!started.f){started.f=1;newFill();}
+    if(p==="p-wh"&&!started.w){started.w=1;newWhich();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  drawGates();build();
+  window.__bl={GEN:GEN,GKEYS:GKEYS,genQuestion:genQuestion,BANK:BANK,parse:parse,ev:ev,str:str,column:column,varList:varList,rows:rows,setTab:setTab,F:F,W:W,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
