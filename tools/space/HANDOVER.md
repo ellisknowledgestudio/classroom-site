@@ -1,6 +1,7 @@
 # Space Explorer: status and how to add a body
 
 Design: `tools/space/DESIGN.md`. Engine plan: `tools/space/plans/2026-11-26-space-explorer-engine.md`.
+Map and direct travel (11 December 2026): design `tools/space/plans/2026-12-11-map-direct-travel-design.md`, plan `tools/space/plans/2026-12-11-map-direct-travel.md`.
 Everything under `tools/` is kept out of the live site by the deploy workflow.
 
 ## Live
@@ -60,12 +61,27 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
 1. Look up its figures on NASA: the planetary fact sheet at `https://nssdc.gsfc.nasa.gov/planetary/factsheet/` first, then `science.nasa.gov`.
 2. Create `space/assets/bodies/<id>.js`, copying `earth.js` (has air) or `moon.js` (no air). The schema is documented at the top of `space/assets/space-engine.js`.
 3. Add its `<script src="/space/assets/bodies/<id>.js"></script>` line to `space/explorer/index.html`, with the other bodies and before `space-draw.js`.
-4. Run `node --test tools/space/tests/*.test.js`. Every test must pass.
-5. Open `/space/explorer/?body=<id>` in a browser and check orbit, the zip from its neighbour, the dive and the fact file.
-6. Update the Space Explorer card text in `space/index.html` if it names the worlds.
-7. Move the body from "Next" to "Live" in this file, commit, and open a pull request for James to merge.
+4. Give it an `orbit`, so that it appears on the map where it really is (see "The map" below). A body with no `orbit` is left off the map, and a test fails.
+5. Run `node --test tools/space/tests/*.test.js`. Every test must pass.
+6. Open `/space/explorer/?body=<id>` in a browser and check orbit, the zip from its neighbour, the dive and the fact file. Then open `/space/explorer/?body=<id>&map=1` and check it is on the map (a moon: choose it in the list and the map zooms in on its planet).
+7. Update the Space Explorer card text in `space/index.html` if it names the worlds.
+8. Move the body from "Next" to "Live" in this file, commit, and open a pull request for James to merge.
 
 No engine, drawing or UI code changes are needed to add a body. If one seems needed, stop and say so in the pull request.
+
+## The map: where each world is today
+
+"Open the map" shows every world where it really is on today's date, seen from above the Sun's north pole. It zooms from the whole solar system down to one planet's moons, and any world can be chosen (on the map or in the list under it) and flown to in one hop. `/space/explorer/?map=1` opens straight on the map.
+
+- A body is on the map only if its file has an `orbit`. The schema is at the top of `space/assets/space-engine.js` under "WHERE A BODY IS NOW". No map, drawing or page code changes when a body is added.
+- **A planet**: copy its two rows from Table 1 of `https://ssd.jpl.nasa.gov/planets/approx_pos.html` (each figure becomes `[value, change per century]`, `epochJd: 2451545.0`) and add that page to `sources`. Saturn, Uranus and Neptune are in that table.
+- **A moon**: follow the steps at the top of `tools/space/make-moon-orbits.js`. It fits the moon's angle and speed to positions from JPL Horizons and prints the `orbit` line. Io, Europa, Ganymede and Callisto are already worked out there: run it and copy their lines. Add `https://ssd.jpl.nasa.gov/horizons/` and `https://ssd.jpl.nasa.gov/sats/elem/` to `sources`.
+- **A dwarf planet or other small body** (Pluto, as Ceres): Horizons osculating elements, turned into the planet form as the comment in `ceres.js` shows. Pluto's elements are also on the approx_pos page.
+- Horizons cannot be reached from the shell. Fetch it as a web page (one request at a time; it is rate-limited).
+- Add two Horizons positions for the new body to `SUN_CENTRED` or `HELD_OUT` in `tools/space/tests/orbits.test.js`; a test fails until you do. Planets must come within half a degree, moons within 3 degrees.
+- **Distances.** The neighbour buttons are unchanged: an average for a moon and its own planet, otherwise the distance between the orbits. These match the printed packs. A trip chosen on the map shows "Distance today" (the straight line between the two worlds now) with the journey time worked from it, and the distance between their orbits beside it. A moon and its own planet always show the average.
+- How good the positions are: planets within about a tenth of a degree until 2050 (JPL's own figure); Phobos, Deimos and the big moons of Jupiter within about a degree; the Moon within about 2 degrees (the Sun's pull makes it wander); Ceres within about a degree for a few years, so refresh its figures from Horizons every few years.
+- Regions (asteroid belt, Kuiper belt and so on) are not on the map yet; draw them as shaded rings when the region type is built.
 
 ## Printable pack links
 
@@ -81,6 +97,7 @@ Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box u
 - No images and no libraries. A body's appearance comes only from its `look`.
 - **Earth's coastlines are shared with the History globe.** `earth.js` has no outlines of its own: it reads `/history/assets/land.js` (Natural Earth 1:50m, built by `tools/history/make-land.py`), which the page loads just before it. Land that wraps right round the back of the globe is filled by the even-odd rule in `outlines()`; without that the sea is painted green.
 - **The Moon's seas are real outlines.** `space/assets/moon-seas.js` is built by `python3 tools/space/make-moon-seas.py path/to/GeoUnits` from the USGS Unified Geologic Map of the Moon (2020, public domain): its lava units merged into one dark layer. The page loads it just before `moon.js`. The named seas stay in the file as `places` and are drawn as ovals only if the outlines fail to load. USGS publishes the same kind of map for Mars, Mercury, Io, Europa, Ganymede and others (astrogeology.usgs.gov), so other worlds can follow this pattern.
+- **Keeping detailed maps fast on tablets (in `space-draw.js`).** In orbit the real map is painted into a saved picture (`mapLayer()`) and only repainted once the globe has turned by about a pixel. `outlines()` works out each point's direction once (no sines or cosines per frame), leaves out points closer than half a pixel, and fills real outlines of one colour as a single path. Real outlines (`shapes`) on one feature must therefore not overlap each other. The dive still paints its map every frame.
 - **Every body with a solid surface is drawn from its real map.** This is enforced by a test. Give its features real `shapes` (outlines as longitude, latitude pairs) or real `spots` (`{name, lon, lat, diameterKm}` for seas, craters, volcanoes, basins), taken from the IAU Gazetteer of Planetary Nomenclature (planetarynames.wr.usgs.gov) or NASA. Earth uses `shapes` from Natural Earth, shared with the History globe (see above); the Moon uses `spots` for its seas and 21 named craters. A feature with neither is scattered at random and should only be used as fine texture (small unnamed craters).
 - Every solid body also needs `descent.lookAt` (longitude, latitude): a real, named place the dive comes down over, preferably a landing site. The dive draws the same map on the ground. Name the place in `descent.endLabel`.
 - A long, thin spot can take `heightKm` (north-south size) as well as `diameterKm` (east-west). If a second dimension is your own estimate, say so in a comment, as `moon.js` does.

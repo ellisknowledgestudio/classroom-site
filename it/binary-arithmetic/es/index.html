@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 533d4041ad7c">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramienta gratuita de aritmética binaria y complemento a dos | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva gratuita de aritmética binaria para jóvenes de 14 a 16 años (Ciencias de la Computación). Suma números binarios de 8 bits con acarreos, detecta el desbordamiento, prueba desplazamientos binarios a la izquierda y a la derecha, explora los números negativos en complemento a dos, resta sumando y haz un cuestionario con corrección automática.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.bit:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.q .mono,.choice.mono{font-family:Consolas,"Courier New",monospace}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+/* bit grids */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+table.bits{border-collapse:separate;border-spacing:4px;margin:0 auto;font-family:Consolas,"Courier New",monospace}
+table.bits th{font:700 13px "Nunito Sans",sans-serif;color:var(--muted);padding:2px 4px;text-align:center;white-space:nowrap}
+table.bits th.lab{text-align:right;color:var(--ink);font-size:14px;padding-right:8px}
+table.bits td{text-align:center;padding:0}
+.bit{width:38px;height:42px;border-radius:10px;border:2px solid #2C3B72;background:#0B1530;color:#6E7DB0;font:800 22px Consolas,"Courier New",monospace;cursor:pointer;padding:0}
+.bit[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.cell{display:inline-block;width:38px;height:42px;line-height:38px;border-radius:10px;border:2px solid #2C3B72;background:#0B1530;font:800 22px Consolas,"Courier New",monospace;color:var(--ink)}
+.cell.carry{height:28px;line-height:24px;font-size:15px;border-style:dashed;color:var(--hi)}
+.cell.res{border-color:var(--good)}
+.cell.lost{border-color:var(--bad);color:var(--bad);background:#3a1620}
+.cell.cur{outline:3px solid var(--gold);outline-offset:1px}
+.cell.blank{color:transparent}
+tr.sumline td{border-top:3px solid var(--muted);padding-top:4px}
+.den{font:800 20px "Baloo 2",sans-serif;color:var(--gold);white-space:nowrap;padding-left:8px}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.warn{border-left:5px solid var(--bad)}
+.msg.okk{border-left:5px solid var(--good)}
+.steps{margin:8px 0 0;padding-left:22px}
+.steps li{margin:4px 0}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+input.num{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 16px "Nunito Sans",sans-serif;width:110px}
+@media (max-width:480px){.panel{padding:14px 10px}.bit,.cell{width:25px;height:34px;font-size:16px;line-height:30px;border-radius:7px}.cell.carry{height:24px;line-height:20px;font-size:12px}table.bits{border-spacing:2px}table.bits th{font-size:10px;padding:1px}table.bits th.lab{font-size:12px;padding-right:3px}.den{font-size:15px;padding-left:4px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/" aria-current="page">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación e Informática</a> › Aritmética binaria y complemento a dos</nav>
+  <h1>Aritmética binaria y complemento a dos ➕</h1>
+  <p class="lead">Las computadoras hacen todas sus cuentas en <b>binario</b>. Suma dos números de 8 bits columna por columna con acarreos y detecta el <b>desbordamiento</b>, multiplica y divide con <b>desplazamientos binarios</b>, guarda números negativos usando el <b>complemento a dos</b>, resta sumando y luego ponte a prueba con el cuestionario. <span style="white-space:nowrap">De 14 a 16 años.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modos de aritmética binaria">
+    <button class="tab" role="tab" id="t-add" aria-controls="p-add" aria-selected="true" data-p="p-add">Suma binaria</button>
+    <button class="tab" role="tab" id="t-sh" aria-controls="p-sh" aria-selected="false" tabindex="-1" data-p="p-sh">Desplazamientos binarios</button>
+    <button class="tab" role="tab" id="t-tc" aria-controls="p-tc" aria-selected="false" tabindex="-1" data-p="p-tc">Complemento a dos</button>
+    <button class="tab" role="tab" id="t-sub" aria-controls="p-sub" aria-selected="false" tabindex="-1" data-p="p-sub">Restar sumando</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+  </div>
+
+  <section class="panel on" id="p-add" role="tabpanel" aria-labelledby="t-add">
+    <h2>Suma dos números de 8 bits</h2>
+    <p class="muted">Toca los bits de A y B para cambiarlos y luego avanza por la suma de derecha a izquierda. Las cuatro reglas: <span class="mono">0+0=0</span>, <span class="mono">0+1=1</span>, <span class="mono">1+1=10</span> (escribe 0 y llevas 1), <span class="mono">1+1+1=11</span> (escribe 1 y llevas 1).</p>
+    <div class="tw"><table class="bits" id="addT"></table></div>
+    <div class="row"><button class="btn" id="aStep">Siguiente columna →</button><button class="btn ghost sm" id="aAll">Mostrar todo</button><button class="btn ghost sm" id="aRand">Números al azar</button><button class="btn ghost sm" id="aOver">Prueba un desbordamiento</button></div>
+    <div class="msg" id="aMsg" aria-live="polite"></div>
+    <p class="tip"><b>Desbordamiento:</b> 8 bits solo pueden guardar de 0 a 255. Si el resultado es mayor, el último acarreo no tiene dónde ir, así que el resultado guardado es incorrecto. Eso es un <b>error de desbordamiento</b>.</p>
+  </section>
+
+  <section class="panel" id="p-sh" role="tabpanel" aria-labelledby="t-sh">
+    <h2>Desplazamientos binarios</h2>
+    <p class="muted">Un <b>desplazamiento lógico</b> mueve todos los bits a la izquierda o a la derecha. Los huecos se rellenan con ceros y los bits que salen por el extremo se pierden. Toca los bits para poner tu propio número.</p>
+    <div class="tw"><table class="bits" id="shT"></table></div>
+    <div class="row"><button class="btn" id="shL">⬅ Desplazar a la izquierda</button><button class="btn" id="shR">Desplazar a la derecha ➡</button><button class="btn ghost sm" id="shReset">Reiniciar</button><button class="btn ghost sm" id="shRand">Número al azar</button></div>
+    <div class="msg" id="shMsg" aria-live="polite"></div>
+    <p class="tip"><b>Regla práctica:</b> cada desplazamiento a la izquierda multiplica por 2 y cada desplazamiento a la derecha divide entre 2 (el resto se pierde). Un desplazamiento de 3 posiciones multiplica o divide por 2³ = 8. Si un 1 se cae por el extremo izquierdo, el resultado se desborda y es incorrecto.</p>
+  </section>
+
+  <section class="panel" id="p-tc" role="tabpanel" aria-labelledby="t-tc">
+    <h2>Complemento a dos: números negativos</h2>
+    <p class="muted">En complemento a dos de 8 bits, el bit de más a la izquierda vale <b>−128</b> en lugar de 128. Toca los bits para ver el valor, o escribe un número de −128 a 127 para ver cómo convertirlo.</p>
+    <div class="tw"><table class="bits" id="tcT"></table></div>
+    <div class="row"><label for="tcIn"><b>Convierte un número decimal:</b></label><input class="num" id="tcIn" type="number" min="-128" max="127" value="-37"><button class="btn" id="tcGo">Convertir</button></div>
+    <div class="msg" id="tcMsg" aria-live="polite"></div>
+    <p class="tip"><b>Método:</b> escribe el número positivo en binario de 8 bits, <b>invierte todos los bits</b> (0↔1) y luego <b>suma 1</b>. Si el bit de más a la izquierda es 1, el número es negativo. El rango va de −128 a 127.</p>
+  </section>
+
+  <section class="panel" id="p-sub" role="tabpanel" aria-labelledby="t-sub">
+    <h2>Restar sumando</h2>
+    <p class="muted">Las computadoras calculan <b>A − B</b> como <b>A + (−B)</b>, así que el mismo circuito sumador hace los dos trabajos. Elige dos números del 0 al 127.</p>
+    <div class="row"><label for="sA"><b>A</b></label><input class="num" id="sA" type="number" min="0" max="127" value="45"><label for="sB"><b>B</b></label><input class="num" id="sB" type="number" min="0" max="127" value="18"><button class="btn" id="sGo">Calcular</button><button class="btn ghost sm" id="sRand">Al azar</button></div>
+    <ol class="steps" id="sSteps"></ol>
+    <div class="tw"><table class="bits" id="subT"></table></div>
+    <div class="msg okk" id="sMsg" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario de aritmética binaria</h2>
+    <p class="muted">10 preguntas. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Siguiente pregunta →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Jugar otra vez</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>¿Quieres saber más?</b> Empieza contando con unos y ceros en <a href="https://classroom.ellisknowledgestudio.com/it/binary/es/">Números binarios</a>, acorta el binario largo con el <a href="https://classroom.ellisknowledgestudio.com/it/hexadecimal/">hexadecimal</a>, mira cómo se suman los bits y los bytes en <a href="https://classroom.ellisknowledgestudio.com/it/data-storage/es/">Almacenamiento de datos</a> y construye un sumador con <a href="https://classroom.ellisknowledgestudio.com/it/logic-gates/">Puertas lógicas</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Ver los paquetes de hojas de trabajo imprimibles en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  var PV=[128,64,32,16,8,4,2,1];
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function bin8(n){var s=(n&255).toString(2);while(s.length<8)s="0"+s;return s;}
+  function fmt(n){var s=bin8(n);return s.slice(0,4)+" "+s.slice(4);}
+  function tc(n){n=n&255;return n>=128?n-256:n;}
+  function toTc(v){return v<0?v+256:v;}
+  function addBin(a,b){var c=0,sum=0,carries=[];for(var i=0;i<8;i++){var x=(a>>i)&1,y=(b>>i)&1,t=x+y+c;carries.push(c);sum|=(t&1)<<i;c=t>>1;}return {sum:sum,carryOut:c,carries:carries};}
+  function bitButtons(row,val,onFlip,labelPrefix,place){var h="";for(var i=0;i<8;i++){var on=(val>>(7-i))&1;h+='<td><button class="bit" data-row="'+row+'" data-i="'+i+'" aria-pressed="'+(on?"true":"false")+'" aria-label="'+labelPrefix+' bit de valor '+place[i]+'">'+on+'</button></td>';}return h;}
+  function wireBits(table,fn){var bs=table.querySelectorAll(".bit");for(var i=0;i<bs.length;i++){bs[i].addEventListener("click",function(){fn(this.getAttribute("data-row"),+this.getAttribute("data-i"));});}}
+  function headRow(labels,first,extra){var h="<tr><th></th>"+(extra?"<th>"+extra+"</th>":"");for(var i=0;i<8;i++)h+="<th>"+labels[i]+"</th>";return h+"<th></th></tr>";}
+
+  /* ---------- ADDITION ---------- */
+  var A={a:45,b:22,step:0};
+  function drawAdd(){
+    var r=addBin(A.a,A.b),k=A.step,full=k>=8,h=headRow(PV,"","");
+    h=h.replace("<tr><th></th>","<tr><th></th><th>out</th>");
+    h+='<tr><th class="lab">Acarreo<\/th><td><\/td>';
+    for(var i=0;i<8;i++){var col=7-i,cv=r.carries[col],vis=col>=1&&col<=k&&cv;h+='<td><span class="cell carry'+(vis?"":" blank")+'">'+cv+'</span></td>';}
+    h+='<td></td></tr>';
+    h+='<tr><th class="lab">A</th><td></td>'+bitButtons("a",A.a,null,"A",PV)+'<td class="den">'+A.a+'</td></tr>';
+    h+='<tr><th class="lab">+ B</th><td></td>'+bitButtons("b",A.b,null,"B",PV)+'<td class="den">'+A.b+'</td></tr>';
+    h+='<tr class="sumline"><th class="lab">Suma<\/th><td><span class="cell '+(full&&r.carryOut?"lost":"blank")+'">'+r.carryOut+'</span></td>';
+    for(i=0;i<8;i++){col=7-i;var done=col<k;h+='<td><span class="cell res'+(done?"":" blank")+(col===k-1&&!full?" cur":"")+'">'+((r.sum>>col)&1)+'</span></td>';}
+    h+='<td class="den">'+(full?(r.sum):"")+'</td></tr>';
+    $("addT").innerHTML=h;wireBits($("addT"),function(row,i){var m=1<<(7-i);if(row==="a")A.a^=m;else A.b^=m;A.step=0;drawAdd();});
+    var msg=$("aMsg");
+    if(k===0){msg.className="msg";msg.textContent="A = "+A.a+" y B = "+A.b+". Press Next column to add from the right.";$("aStep").disabled=false;}
+    else if(!full){var c=k-1,x=(A.a>>c)&1,y=(A.b>>c)&1,ci=r.carries[c],t=x+y+ci,co=t>>1;msg.className="msg";
+      msg.textContent="Columna de valor "+PV[7-c]+": "+x+" + "+y+(ci?" + 1 que llevas":"")+" = "+t.toString(2)+" en binario, así que escribe "+(t&1)+(co?" y llevas 1 a la siguiente columna.":" y no llevas nada.");$("aStep").disabled=false;}
+    else{$("aStep").disabled=true;
+      if(r.carryOut){msg.className="msg warn";msg.textContent="⚠ ¡Desbordamiento! "+A.a+" + "+A.b+" = "+(A.a+A.b)+", que es más que 255. El 9.º bit se pierde, así que el resultado de 8 bits "+fmt(r.sum)+" muestra "+r.sum+" en su lugar.";}
+      else{msg.className="msg okk";msg.textContent="✓ "+fmt(A.a)+" + "+fmt(A.b)+" = "+fmt(r.sum)+". Check in denary: "+A.a+" + "+A.b+" = "+r.sum+". No overflow.";}}
+  }
+  $("aStep").addEventListener("click",function(){if(A.step<8){A.step++;drawAdd();}});
+  $("aAll").addEventListener("click",function(){A.step=8;drawAdd();});
+  $("aRand").addEventListener("click",function(){A.a=rnd(1,200);A.b=rnd(1,255-A.a);A.step=0;drawAdd();});
+  $("aOver").addEventListener("click",function(){A.a=rnd(130,250);A.b=rnd(256-A.a,255);A.step=0;drawAdd();});
+
+  /* ---------- SHIFTS ---------- */
+  var S={start:13,v:13,lost:0,moves:[]};
+  function drawSh(){
+    var h=headRow(PV,"",""),i;
+    h+='<tr><th class="lab">Bits<\/th>'+bitButtons("s",S.v,null,"Desplazamiento",PV)+'<td class="den">'+S.v+'</td></tr>';
+    $("shT").innerHTML=h;wireBits($("shT"),function(row,i){S.v^=1<<(7-i);S.start=S.v;S.moves=[];S.lost=0;drawSh();});
+    var m=$("shMsg");
+    if(!S.moves.length){m.className="msg";m.textContent="Inicio: "+fmt(S.v)+" = "+S.v+". Try a shift.";return;}
+    var L=0,R=0;for(i=0;i<S.moves.length;i++){if(S.moves[i]==="L")L++;else R++;}
+    var last=S.moves[S.moves.length-1],txt=(last==="L"?"Desplazamiento a la izquierda: ":"Desplazamiento a la derecha: ")+fmt(S.v)+" = "+S.v+". ";
+    if(S.lost){m.className="msg warn";txt+="⚠ Un 1 se ha salido por el extremo, así que el resultado ya no es exacto"+(last==="L"?" (desbordamiento).":" (el resto se pierde).");}
+    else if(R===0){m.className="msg okk";txt+="Es decir, "+S.start+" × "+Math.pow(2,L)+" = "+S.v+".";}
+    else if(L===0){m.className="msg okk";txt+="Es decir, "+S.start+" ÷ "+Math.pow(2,R)+" = "+S.v+".";}
+    else{m.className="msg";txt+="Desplazamientos mixtos desde "+S.start+".";}
+    m.textContent=txt;
+  }
+  $("shL").addEventListener("click",function(){if(S.v&128)S.lost=1;S.v=(S.v<<1)&255;S.moves.push("L");drawSh();});
+  $("shR").addEventListener("click",function(){if(S.v&1)S.lost=1;S.v=S.v>>1;S.moves.push("R");drawSh();});
+  $("shReset").addEventListener("click",function(){S.v=S.start;S.moves=[];S.lost=0;drawSh();});
+  $("shRand").addEventListener("click",function(){S.v=S.start=rnd(1,40)*2;S.moves=[];S.lost=0;drawSh();});
+
+  /* ---------- TWO'S COMPLEMENT ---------- */
+  var TCPV=[-128,64,32,16,8,4,2,1],T={v:toTc(-37)};
+  function drawTc(){
+    var h=headRow(TCPV,"","");
+    h+='<tr><th class="lab">Bits<\/th>'+bitButtons("t",T.v,null,"Complemento a dos",TCPV)+'<td class="den">'+tc(T.v)+'</td></tr>';
+    $("tcT").innerHTML=h;wireBits($("tcT"),function(row,i){T.v^=1<<(7-i);drawTc();explainBits();});
+  }
+  function explainBits(){var parts=[],i;for(i=0;i<8;i++)if((T.v>>(7-i))&1)parts.push(TCPV[i]);
+    $("tcMsg").className="msg";$("tcMsg").textContent=fmt(T.v)+" = "+(parts.length?parts.join(" + ").replace("-128","−128"):"0")+" = "+tc(T.v)+(tc(T.v)<0?" (negativo, porque el bit de más a la izquierda es 1).":" (positivo, porque el bit de más a la izquierda es 0).");}
+  function convertTc(){
+    var n=parseInt($("tcIn").value,10),m=$("tcMsg");
+    if(isNaN(n)||n<-128||n>127){m.className="msg warn";m.textContent="Elige un número entero de −128 a 127.";return;}
+    T.v=toTc(n);drawTc();
+    if(n>=0){m.className="msg okk";m.textContent=n+" es positivo, así que es binario normal: "+fmt(n)+" (bit de más a la izquierda 0).";return;}
+    var p=-n;m.className="msg okk";
+    if(p===128){m.textContent="−128 es un caso especial: 1000 0000 (solo el bit de −128). +128 no cabe en complemento a dos de 8 bits.";return;}
+    m.innerHTML="1. Escribe +"+p+" en binario: <span class=\"mono\">"+fmt(p)+"<\/span><br>2. Invierte todos los bits: <span class=\"mono\">"+fmt(~p&255)+"<\/span><br>3. Suma 1: <span class=\"mono\">"+fmt(T.v)+"</span> = "+n+" ✓";
+  }
+  $("tcGo").addEventListener("click",convertTc);
+  $("tcIn").addEventListener("keydown",function(e){if(e.key==="Enter")convertTc();});
+
+  /* ---------- SUBTRACT ---------- */
+  function doSub(){
+    var a=parseInt($("sA").value,10),b=parseInt($("sB").value,10);
+    if(isNaN(a)||isNaN(b)||a<0||a>127||b<0||b>127){$("sSteps").innerHTML="";$("subT").innerHTML="";$("sMsg").className="msg warn";$("sMsg").textContent="Elige números enteros del 0 al 127.";return;}
+    var nb=toTc(-b),r=addBin(a,nb),res=tc(r.sum);
+    $("sSteps").innerHTML="<li>B = "+b+" = <span class=\"mono\">"+fmt(b)+"<\/span><\/li><li>Invierte los bits: <span class=\"mono\">"+fmt(~b&255)+"<\/span>, suma 1: <span class=\"mono\">"+fmt(nb)+"</span> = −"+b+"<\/li><li>Ahora suma A + (−B) y no tengas en cuenta ningún acarreo que salga del 8.º bit.<\/li>";
+    var h=headRow(PV,"","");h=h.replace("<tr><th></th>","<tr><th></th><th>out</th>");
+    h+='<tr><th class="lab">Acarreo<\/th><td><\/td>';for(var i=0;i<8;i++){var cv=r.carries[7-i];h+='<td><span class="cell carry'+(cv?"":" blank")+'">'+cv+'</span></td>';}h+="<td></td></tr>";
+    function plain(v){var s="";for(var i=0;i<8;i++)s+='<td><span class="cell">'+((v>>(7-i))&1)+'</span></td>';return s;}
+    h+='<tr><th class="lab">A</th><td></td>'+plain(a)+'<td class="den">'+a+'</td></tr>';
+    h+='<tr><th class="lab">+ (−B)</th><td></td>'+plain(nb)+'<td class="den">−'+b+'</td></tr>';
+    h+='<tr class="sumline"><th class="lab">Resultado<\/th><td><span class="cell '+(r.carryOut?"lost":"blank")+'">'+r.carryOut+'</span></td>'+plain(r.sum).replace(/class="cell"/g,'class="cell res"')+'<td class="den">'+res+'</td></tr>';
+    $("subT").innerHTML=h;
+    $("sMsg").className="msg okk";$("sMsg").textContent=a+" − "+b+" = "+res+". In binary: "+fmt(a)+" + "+fmt(nb)+" = "+fmt(r.sum)+(r.carryOut?" (el acarreo que sale no se tiene en cuenta).":".")+(res<0?" El bit de más a la izquierda es 1, así que el resultado es negativo.":"");
+  }
+  $("sGo").addEventListener("click",doSub);
+  $("sRand").addEventListener("click",function(){$("sA").value=rnd(0,127);$("sB").value=rnd(0,127);doSub();});
+
+  /* ---------- QUIZ ---------- */
+  function opts(ans,cands){var out=[ans],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<4;i++){var c=cands[i];if(c!==undefined&&c!==null&&!seen[c]){seen[c]=1;out.push(c);}}return out.length===4?out:null;}
+  function flips(v,keep){var c=[],i;var order=shuffle([0,1,2,3,4,5,6,7]);for(i=0;i<8;i++){var f=(v^(1<<order[i]))&255;if(!keep||keep(f))c.push(f);}return c;}
+  var GEN={
+    add:function(){var a=rnd(10,180),b=rnd(10,255-a),s=a+b,c=flips(s).map(fmt);c.unshift(fmt(a|b),fmt(a^b));var o=opts(fmt(s),c);
+      return {q:"¿Cuánto es "+fmt(a)+" + "+fmt(b)+" en binario de 8 bits?",a:fmt(s),w:o.slice(1),mono:1,why:a+" + "+b+" = "+s+" = "+fmt(s)+"."};},
+    addDen:function(){var a=rnd(10,180),b=rnd(10,255-a),s=a+b;var o=opts(String(s),[String(s+1),String(s-1),String(s^(1<<rnd(1,5))),String(a+b+2),String(s-2)]);
+      return {q:"¿Cuánto es "+fmt(a)+" + "+fmt(b)+" como número decimal?",a:String(s),w:o.slice(1),why:fmt(a)+" = "+a+" y "+fmt(b)+" = "+b+", así que la suma es "+s+"."};},
+    overflow:function(){var good=[],i;var oa=rnd(130,250),ob=rnd(256-oa,255);while(good.length<3){var x=rnd(10,200),y=rnd(5,255-x);var p=x+" + "+y;if(good.indexOf(p)<0)good.push(p);}
+      return {q:"¿Cuál de estas sumas provoca un desbordamiento en un registro de 8 bits (sin signo)?",a:oa+" + "+ob,w:good,why:oa+" + "+ob+" = "+(oa+ob)+", que es más que 255, el mayor valor de 8 bits."};},
+    left:function(){var n=rnd(1,2),v=rnd(1,(255>>n)),r=(v<<n)&255;var o=opts(fmt(r),[fmt(v>>n),fmt((v<<(n+1))&255),fmt(r^1),fmt(r^(1<<7)),fmt((v<<(n===1?2:1))&255)]);
+      return {q:"¿Cuánto es "+fmt(v)+" tras un desplazamiento lógico a la izquierda de "+n+" bit"+(n>1?"s":"")+"?",a:fmt(r),w:o.slice(1),mono:1,why:"Cada desplazamiento a la izquierda multiplica por 2: "+v+" × "+Math.pow(2,n)+" = "+r+" = "+fmt(r)+"."};},
+    right:function(){var n=rnd(1,3),v=rnd(16,255),r=v>>n;var o=opts(String(r),[String(v<<n),String(r+1),String(Math.max(0,r-1)),String(v>>(n+1)),String(v>>(n===1?2:1))]);
+      return {q:"El número sin signo "+fmt(v)+" ("+v+") se desplaza a la derecha "+n+" bit"+(n>1?"s":"")+". ¿Qué valor decimal queda?",a:String(r),w:o.slice(1),why:"Un desplazamiento a la derecha de "+n+" divide entre "+Math.pow(2,n)+" y pierde el resto: "+v+" ÷ "+Math.pow(2,n)+" → "+r+"."};},
+    tcToDen:function(){var v=rnd(129,254),d=tc(v);var o=opts(String(d),[String(v),String(d+1),String(d-1),String(-(v&127)),String(-(v-128)+1)]);
+      return {q:"¿Qué valor decimal representa el número en complemento a dos de 8 bits "+fmt(v)+" ?",a:String(d),w:o.slice(1),why:"−128 + "+(v-128)+" = "+d+"."};},
+    denToTc:function(){var d=-rnd(2,127),v=toTc(d),p=-d;var o=opts(fmt(v),[fmt(p|128),fmt(~p&255),fmt(p),fmt((v+1)&255),fmt((v-1)&255)]);
+      return {q:"¿Cuál es "+d+" en complemento a dos de 8 bits?",a:fmt(v),w:o.slice(1),mono:1,why:"+"+p+" = "+fmt(p)+"; invierte los bits → "+fmt(~p&255)+"; suma 1 → "+fmt(v)+"."};}
+  };
+  var GKEYS=["add","addDen","overflow","left","right","tcToDen","denToTc"];
+  function genQuestion(type){var q=null;while(!q){try{q=GEN[type]();}catch(e){q=null;}}q.type=type;return q;}
+  var BANK=[
+    {q:"¿Cuánto es 1 + 1 en binario?",a:"10 (escribe 0 y llevas 1)",w:["2","11 (escribe 1 y llevas 1)","01 (escribe 1 y llevas 0)"],why:"1 + 1 = 2, y 2 en binario es 10."},
+    {q:"¿Cuánto es 1 + 1 + 1 en binario?",a:"11 (escribe 1 y llevas 1)",w:["10 (escribe 0 y llevas 1)","3","100 (escribe 0 y llevas 2)"],why:"1 + 1 + 1 = 3, y 3 en binario es 11."},
+    {q:"¿Qué es un error de desbordamiento?",a:"El resultado es demasiado grande para caber en los bits disponibles",w:["La computadora se queda sin espacio de almacenamiento","Se divide un número entre cero","Un número binario tiene demasiados ceros"],why:"Un registro de 8 bits solo puede guardar de 0 a 255, así que un resultado mayor se desborda y el bit extra se pierde."},
+    {q:"¿Cuál es el mayor número que puede guardar un registro de 8 bits sin signo?",a:"255",w:["256","128","127"],why:"1111 1111 = 128+64+32+16+8+4+2+1 = 255."},
+    {q:"¿Qué le hace un desplazamiento lógico a la izquierda de 1 posición a un número binario sin signo?",a:"Lo multiplica por 2",w:["Lo divide entre 2","Le suma 1","Lo multiplica por 10"],why:"Cada bit pasa a una columna que vale el doble."},
+    {q:"¿Qué le hace un desplazamiento lógico a la derecha de 2 posiciones a un número binario sin signo?",a:"Lo divide entre 4 y pierde el resto",w:["Lo multiplica por 4","Lo divide entre 2","Le resta 2"],why:"Dos desplazamientos a la derecha dividen entre 2 × 2 = 4. Los bits que se caen por la derecha se pierden."},
+    {q:"¿Cuál es el rango de un número en complemento a dos de 8 bits?",a:"De −128 a 127",w:["De 0 a 255","De −127 a 127","De −255 a 255"],why:"El bit de más a la izquierda vale −128 y los demás bits suman como máximo 127."},
+    {q:"En complemento a dos de 8 bits, ¿cuánto vale el bit de más a la izquierda (el más significativo)?",a:"−128",w:["128","−1","256"],why:"Dar al bit más significativo (MSB) un valor posicional negativo es lo que permite al complemento a dos guardar números negativos."},
+    {q:"¿Cómo se obtiene el complemento a dos (el negativo) de un número binario?",a:"Se invierten todos los bits y luego se suma 1",w:["Solo se invierten todos los bits","Se suma 1 y luego se invierte solo el bit de más a la izquierda","Se invierte el orden de los bits"],why:"Por ejemplo, +5 = 0000 0101 → invertir → 1111 1010 → sumar 1 → 1111 1011 = −5."},
+    {q:"¿Cómo sabes que un número en complemento a dos de 8 bits es negativo?",a:"Su bit de más a la izquierda es 1",w:["Su bit de más a la derecha es 1","Tiene más unos que ceros","Termina en 0"],why:"Solo los números negativos tienen activado el bit de −128."},
+    {q:"¿Por qué las computadoras restan sumando el complemento a dos?",a:"El mismo circuito sumador puede hacer sumas y restas",w:["Restar es imposible en binario","Hace que el resultado sea más preciso","Evita que haya desbordamientos"],why:"A − B = A + (−B), así que no hace falta un circuito restador aparte."},
+    {q:"¿Cuánto es −1 en complemento a dos de 8 bits?",a:"1111 1111",w:["1000 0001","0000 0001","1111 1110"],why:"−128 + 127 = −1, así que los ocho bits son 1."}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).slice(0,6).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,4)));qi=0;qRight=0;$("qScore").textContent="Puntuación: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Pregunta "+(qi+1)+" de "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice"+(it.mono?" mono":"");b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok"+(it.mono?" mono":"");}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ ¡Correcto!";$("qFb").className="fb ok";}else{btn.className="choice no"+(it.mono?" mono":"");$("qFb").textContent="✗ No exactamente. La respuesta es: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Puntuación: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"¡Campeón del binario!":qRight>=7?"¡Excelente trabajo!":qRight>=4?"¡Buen esfuerzo!":"¡Sigue practicando!")+" Obtuviste "+qRight+" de "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="p-sub"&&!started.s){started.s=1;doSub();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  drawAdd();drawSh();drawTc();explainBits();
+  window.__ba={GEN:GEN,GKEYS:GKEYS,genQuestion:genQuestion,BANK:BANK,addBin:addBin,tc:tc,toTc:toTc,fmt:fmt,setTab:setTab,A:A,S:S,T:T,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>

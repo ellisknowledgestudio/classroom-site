@@ -113,7 +113,12 @@
     },
     /* MESSENGER's impact point, from NASA: 54.4398 N, 210.1205 E (which is 149.88 W) */
     descent: { startKm: 100, endKm: 0, endLabel: 'the spot where the MESSENGER spacecraft crashed in 2015', lookAt: { lon: -149.88, lat: 54.44 } },
+    /* Where it is on any date, for the map. NASA/JPL, Keplerian elements for approximate positions of the planets, Table 1 (1800 to 2050): each figure is [value at J2000, change per century] */
+    orbit: { epochJd: 2451545.0,
+      aAu: [0.38709927, 0.00000037], e: [0.20563593, 0.00001906], incDeg: [7.00497902, -0.00594749],
+      meanLongDeg: [252.25032350, 149472.67411175], periLongDeg: [77.45779628, 0.16047689], nodeLongDeg: [48.33076593, -0.12534081] },
     sources: [
+      'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html',
       'https://science.nasa.gov/mercury/facts/',
