@@ -4,7 +4,8 @@
  *
  * The cockpit: one screen with five states.
  *   orbit    the body fills the window; route buttons offer the next stops
- *   zip      a few seconds of streaking stars while the dials show the real distance and journey time
+ *   zip      the journey: still stars, the world ahead growing and captions for what the ship passes,
+ *            while the dials show the real distance and journey time
  *   descent  falling through the atmosphere, dials changing as you go
  *   facts    orbit, with the fact file open
  *   map      every world where it is today; choose any of them and fly straight there
@@ -19,7 +20,8 @@
 }(typeof self !== 'undefined' ? self : this, function (Engine, Draw) {
   'use strict';
 
-  var ZIP_SECONDS = 4;
+  var CAPTION_SHOWS = 0.18;       /* how much of a journey one caption stays up for */
+  var CAPTION_HOLDS = 0.08;       /* the least of a journey a caption gets before the next may replace it */
   var DESCENT_SECONDS = 20;
   var MAP_SECONDS = 1.4;          /* how long the map takes to zoom from one view to another */
   var DASH = '—';
@@ -141,6 +143,56 @@
   function hasSunward(body) { return body.parent === null && body.type !== 'star'; }
   function distanceLabel(kind) { return kind === 'average' ? 'Average distance' : 'Distance between their orbits'; }
   function cap(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
+
+  /* ---------- the journey's words and light (tested in tools/space/tests/journey-ui.test.js) ---------- */
+  function eventText(e) {
+    var b = Engine.get(e.id);
+    return e.kind === 'belt' ? 'the asteroid belt' : 'the orbit of ' + (b ? b.name : e.id);
+  }
+  /* When each caption is on screen, as [{from, to, event}] in fractions of the journey. Three rules keep
+     the words readable when crossings come close together: a crossing of the same orbit straight after
+     itself is said once; a caption gets a moment before the next may take its place, and stays up until
+     the next one if the gap between them would only be a blink; and a caption that could not start in
+     time to be read before arrival is left out. */
+  function captionTimes(events) {
+    var out = [], start = -1, i;
+    for (i = 0; i < events.length; i++) {
+      var last = out.length ? out[out.length - 1].event : null;
+      if (last && last.id === events[i].id && last.kind === events[i].kind) { continue; }
+      start = Math.max(events[i].at, start + CAPTION_HOLDS);
+      if (start > 1 - CAPTION_HOLDS) { break; }
+      out.push({ from: start, to: Math.min(1, start + CAPTION_SHOWS), event: events[i] });
+    }
+    for (i = 0; i < out.length - 1; i++) {
+      if (out[i + 1].from - out[i].to < CAPTION_HOLDS) { out[i].to = out[i + 1].from; }
+    }
+    if (out.length && 1 - out[out.length - 1].to < CAPTION_HOLDS) { out[out.length - 1].to = 1.01; }
+    return out;
+  }
+  /* The one caption to show a fraction "progress" of the way along, or null. */
+  function journeyCaption(events, progress) {
+    var times = captionTimes(events), shown = null;
+    for (var i = 0; i < times.length; i++) {
+      if (progress >= times[i].from && progress < times[i].to) { shown = times[i].event; }
+    }
+    if (!shown) { return null; }
+    return shown.kind === 'belt' ? 'The asteroid belt. It is almost entirely empty space.' : 'Crossing ' + eventText(shown);
+  }
+  /* Sunlight on the hull: 1 at Earth's distance or nearer, falling with the square of the distance. */
+  function journeyLight(sunKm) {
+    var earth = Engine.get('earth');
+    if (!earth || !(sunKm > 0)) { return 1; }
+    var k = earth.sunDistanceKm / sunKm;
+    return Math.min(1, k * k);
+  }
+  /* What the trip crosses, as a sentence for the spoken status line ('' when it crosses nothing). */
+  function journeySummary(events) {
+    var names = [];
+    events.forEach(function (e) { var t = eventText(e); if (names.indexOf(t) < 0) { names.push(t); } });
+    if (!names.length) { return ''; }
+    var last = names.pop();
+    return ' On the way you cross ' + (names.length ? names.join(', ') + ' and ' : '') + last + '.';
+  }
   function temp(v) { return (v === null || v === undefined) ? DASH : Math.round(v) + ' °C'; }
   function pressure(v) {
     if (v === null || v === undefined) { return DASH; }
@@ -385,7 +437,7 @@
       var hadLabel = hadFocus && doc.activeElement.firstChild ? doc.activeElement.firstChild.textContent : null;
       clear(elRoute);
       if (state.mode === 'zip') {
-        elRoute.appendChild(el('p', 'sx-note', 'Zipping to ' + Engine.get(state.zipTo).name + '. Move the speed slider to see how long the real journey would take.'));
+        elRoute.appendChild(el('p', 'sx-note', 'Flying to ' + Engine.get(state.zipTo).name + '. The stars stay still because they are so far away. Move the speed slider to see how long the real journey would take.'));
       } else if (state.mode === 'map') {
         var m = state.map, pk = m.pick ? Engine.get(m.pick) : null;
         if (!pk) {
@@ -536,12 +588,22 @@
       state.zipTo = id;
       state.zipKm = Engine.distanceKm(state.bodyId, id);
       state.zipKind = Engine.distanceKind(state.bodyId, id);
+      state.zipFrom = state.bodyId;
+      state.zipJd = direct ? today() : NaN;
+      state.zipSeconds = Engine.journeySeconds(isNaN(state.zipToday) ? state.zipKm : state.zipToday);
+      state.zipEvents = Engine.journeyEvents(state.bodyId, id, state.zipJd);
       state.zipStart = now();
       state.mode = 'zip';
       state.wantFocus = !!direct;   /* the Fly button is about to go, so hand the keyboard on when we arrive */
-      renderAll('Zipping to ' + Engine.get(id).name + '. ' +
+      renderAll('Flying to ' + Engine.get(id).name + '. ' +
         (isNaN(state.zipToday) ? distanceLabel(state.zipKind) + ': ' + km(state.zipKm) + '. Journey time at this speed: ' + journey(state.zipKm) + '.'
-                               : 'Distance today: ' + km(state.zipToday) + '. Journey time at this speed: ' + journey(state.zipToday) + '.'));
+                               : 'Distance today: ' + km(state.zipToday) + '. Journey time at this speed: ' + journey(state.zipToday) + '.') +
+        journeySummary(state.zipEvents));
+    }
+    /* true when the trip heads towards the Sun (but not to it), so the Sun is in the window */
+    function sunAhead(fromId, toId) {
+      var a = Engine.journeySunKm(fromId, toId, NaN, 0), b = Engine.journeySunKm(fromId, toId, NaN, 1);
+      return b > 0 && b < a;
     }
     function arrive() {
       state.bodyId = state.zipTo; state.zipTo = null; state.mode = 'orbit';
@@ -611,8 +673,15 @@
       fit();
       var t = now(), b = body();
       if (state.mode === 'zip') {
-        var p = (t - state.zipStart) / ZIP_SECONDS;
-        Draw.zip(ctx, size.w, size.h, p, reduce);
+        var p = (t - state.zipStart) / state.zipSeconds;
+        var sunKm = Engine.journeySunKm(state.zipFrom, state.zipTo, state.zipJd, p);
+        var words = journeyCaption(state.zipEvents, p), sun = Engine.get('sun');
+        Draw.journey(ctx, size.w, size.h, {
+          progress: p, still: reduce, from: Engine.get(state.zipFrom), to: Engine.get(state.zipTo),
+          sunKm: sunKm, sunInView: sunAhead(state.zipFrom, state.zipTo),
+          sunDiameterKm: sun ? sun.facts.diameter.value : 0,
+          t: reduce ? 0 : t, light: journeyLight(sunKm), caption: words, rocks: words !== null && words.indexOf('asteroid belt') >= 0
+        });
         if (p >= 1) { arrive(); }
       } else if (state.mode === 'descent') {
         if (!reduce) { state.altitude = altitudeAt(b, (t - state.fallStart) / DESCENT_SECONDS); }
@@ -647,6 +716,7 @@
     hasSunward: hasSunward,
     distanceLabel: distanceLabel,
     mapLevels: mapLevels, mapFit: mapFit, mapLevelFor: mapLevelFor, mapTween: mapTween, mapHit: mapHit,
+    journeyCaption: journeyCaption, journeyLight: journeyLight, journeySummary: journeySummary,
     km: km, kmh: kmh, temp: temp, pressure: pressure
   };
 }));
