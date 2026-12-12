@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 613a83b5ea7d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo funciona internet: herramienta gratuita para niños sobre paquetes, direcciones IP y seguridad en línea | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva gratuita sobre internet para niños de 9 a 13 años. Envía un mensaje en paquetes a través de routers, descubre cómo el DNS y las direcciones IP encuentran un sitio web, prueba la seguridad de una contraseña, detecta peligros en línea y haz un cuestionario que se corrige solo.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/es/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,input:focus-visible,.seg button:focus-visible,.step:focus-visible,.site:focus-visible,.rt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.mono{font-family:"DejaVu Sans Mono",Consolas,monospace}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+input[type=text],input[type=password]{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:12px;padding:10px 14px;font:700 18px "DejaVu Sans Mono",Consolas,monospace;width:100%;max-width:420px}
+label.chk{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}
+/* network */
+.netwrap{overflow-x:auto;border-radius:14px}
+.net{width:100%;min-width:560px;height:auto;display:block;background:var(--navy);border-radius:14px;touch-action:manipulation}
+.net .edge{stroke:#2C3B72;stroke-width:4}
+.net .edge.dead{stroke:#4a1d27;stroke-dasharray:6 6}
+.net .rt{cursor:pointer}
+.net .rt circle{fill:#22356B;stroke:var(--hi);stroke-width:3}
+.net .rt.dead circle{fill:#4a1d27;stroke:var(--bad)}
+.net .rt text{fill:var(--ink);font:800 13px "Nunito Sans",sans-serif;text-anchor:middle;pointer-events:none}
+.net .rt .x{fill:var(--bad);font-size:26px;display:none}
+.net .rt.dead .x{display:block}
+.net .end rect{fill:#22356B;stroke:var(--gold);stroke-width:3}
+.net .end text{fill:var(--ink);font:800 13px "Nunito Sans",sans-serif;text-anchor:middle}
+.net .end .ip{fill:var(--muted);font:700 11px "DejaVu Sans Mono",Consolas,monospace}
+.net .pk circle{stroke:#fff;stroke-width:2}
+.net .pk text{fill:var(--navy);font:800 13px "Nunito Sans",sans-serif;text-anchor:middle;dominant-baseline:central}
+.pkts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pkt{background:var(--navy);border:2px solid #2C3B72;border-radius:12px;padding:6px 10px;min-width:96px;font-size:13px}
+.pkt .h{color:var(--muted);font-size:11px;font-family:"DejaVu Sans Mono",Consolas,monospace}
+.pkt .d{font:800 18px "DejaVu Sans Mono",Consolas,monospace;white-space:pre;color:var(--gold)}
+.pkt.got{border-color:var(--good)}
+.pkt.lost{border-color:var(--bad);opacity:.7}
+.pkt.wait .d{color:#44558C}
+.log{background:var(--navy);border-radius:12px;padding:8px 14px;min-height:40px;font-size:14px;color:var(--muted)}
+.log b{color:var(--ink)}
+.out{font:800 clamp(20px,5vw,28px) "DejaVu Sans Mono",Consolas,monospace;color:var(--good);min-height:40px;word-break:break-all}
+/* dns */
+.sites{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.site{background:var(--navy);color:var(--ink);border:2px solid #2C3B72;border-radius:12px;padding:6px 12px;font:700 15px "DejaVu Sans Mono",Consolas,monospace;cursor:pointer}
+.site[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.dns{width:100%;height:auto;display:block;background:var(--navy);border-radius:14px}
+.dns .bx rect{fill:#22356B;stroke:#2C3B72;stroke-width:3}
+.dns .bx.on rect{stroke:var(--gold);fill:#2A3F7C}
+.dns .bx text{fill:var(--ink);font:800 14px "Nunito Sans",sans-serif;text-anchor:middle}
+.dns .bx .s{font:400 12px "Nunito Sans",sans-serif;fill:var(--muted)}
+.dns .ar{stroke:#2C3B72;stroke-width:4;fill:none}
+.dns .ar.on{stroke:var(--gold)}
+.dns .msg{fill:var(--gold);font:800 13px "Nunito Sans",sans-serif;text-anchor:middle}
+.stepbox{background:var(--navy);border-radius:12px;padding:12px 16px;margin:10px 0;min-height:92px}
+.stepbox .n{color:var(--gold);font:800 15px "Baloo 2",sans-serif}
+.stepbox .t{font-size:17px;font-weight:700}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.dots i{width:10px;height:10px;border-radius:50%;background:#2C3B72;display:block}
+.dots i.on{background:var(--gold)}
+.order{display:grid;gap:8px;margin:10px 0}
+.step{background:var(--navy);color:var(--ink);border:2px solid #2C3B72;border-radius:12px;padding:10px 12px;text-align:left;font:700 15px "Nunito Sans",sans-serif;cursor:pointer;display:flex;gap:10px;align-items:center}
+.step .k{flex:none;width:30px;height:30px;border-radius:50%;background:#2C3B72;display:flex;align-items:center;justify-content:center;font:800 15px "Baloo 2",sans-serif}
+.step.done{border-color:var(--good);cursor:default}
+.step.done .k{background:var(--good);color:var(--navy)}
+.step.no{border-color:var(--bad)}
+/* safety */
+.meter{height:16px;background:var(--navy);border-radius:999px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.pwres{font:800 22px "Baloo 2",sans-serif}
+.checks{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+.checks li{font-size:15px}
+.checks li.ok{color:var(--good)}.checks li.no{color:var(--muted)}
+.card{background:var(--navy);border-radius:14px;padding:16px;font-size:18px;font-weight:700;min-height:96px;display:flex;align-items:center}
+.sorts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.pkt{min-width:80px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lang{flex:0 0 auto;font-size:14px;font-weight:700;color:#F4B942;text-decoration:none;border:2px solid #2C3B72;border-radius:999px;padding:3px 12px}.lang:hover{border-color:#F4B942}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/es/" lang="es" hreflang="es" aria-current="true">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/el/" lang="el" hreflang="el">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/" aria-current="page">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <div class="top"><nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a> › Cómo funciona internet</nav></div>
+  <h1>Cómo funciona internet 🌐</h1>
+  <p class="lead">Internet es una red gigante de computadoras conectadas entre sí. Envía un mensaje y mira cómo se divide en paquetes que corren entre routers, descubre cómo tu navegador encuentra un sitio web, comprueba qué tan segura es una contraseña y aprende a protegerte en línea. <span style="white-space:nowrap">De 9 a 13 años.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modos de internet">
+    <button class="tab" role="tab" id="t-pk" aria-controls="pk" aria-selected="true" data-p="pk">Envía un mensaje</button>
+    <button class="tab" role="tab" id="t-dns" aria-controls="dns" aria-selected="false" tabindex="-1" data-p="dns">Visita un sitio web</button>
+    <button class="tab" role="tab" id="t-safe" aria-controls="safe" aria-selected="false" tabindex="-1" data-p="safe">Protégete en línea</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+  </div>
+
+  <!-- ============ PACKETS ============ -->
+  <section class="panel on" id="pk" role="tabpanel" aria-labelledby="t-pk">
+    <h2>Los mensajes viajan en paquetes</h2>
+    <p>Los datos no viajan por internet en un solo bloque grande. Se cortan en pequeños <b>paquetes</b>. Cada paquete lleva una etiqueta con su destino, su origen y su número. Los <b>routers</b> van pasando los paquetes, y cada paquete puede tomar una ruta diferente.</p>
+    <label for="msg" class="muted" style="font-weight:700">Escribe un mensaje (hasta 24 letras)</label>
+    <div class="row" style="margin-top:4px">
+      <input type="text" id="msg" maxlength="24" value="MEET ME AT THE PARK" autocomplete="off" spellcheck="false">
+      <button class="btn" id="send">¡Envíalo! 🚀</button>
+    </div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="lose"> Perder un paquete por el camino</label>
+      <button class="btn ghost sm" id="fix">Arreglar todos los routers</button>
+    </div>
+    <div class="netwrap"><svg class="net" id="net" viewBox="0 0 640 300" role="img" aria-label="Una red: tu computadora a la izquierda, siete routers en el medio y el servidor a la derecha. Toca un router para averiarlo o arreglarlo."></svg></div>
+    <p class="muted center" style="font-size:14px;margin:6px 0">Toca un router para averiarlo (o para arreglarlo otra vez). Los paquetes buscarán otro camino.</p>
+    <h3>Paquetes</h3>
+    <div class="pkts" id="pkts"></div>
+    <div class="log" id="log" aria-live="polite">Pulsa <b>¡Envíalo!</b> para enviar tu mensaje.</div>
+    <h3>Mensaje recibido en el servidor</h3>
+    <div class="out" id="outMsg" aria-live="polite"></div>
+    <p class="tip"><b>¿Por qué paquetes?</b> Los paquetes pequeños comparten la red de forma justa y, si uno se pierde, solo hay que volver a enviar ese paquete. Si un router se avería, los paquetes simplemente van por otro lado, así que internet sigue funcionando.</p>
+  </section>
+
+  <!-- ============ DNS ============ -->
+  <section class="panel" id="dns" role="tabpanel" aria-labelledby="t-dns">
+    <h2>Cómo encuentra tu navegador un sitio web</h2>
+    <p>Cada computadora en internet tiene una <b>dirección IP</b>: cuatro números como <span class="mono">198.51.100.7</span>. Las personas prefieren los nombres, así que un <b>servidor DNS</b> funciona como la guía telefónica de internet: convierte el nombre de un sitio web en su dirección IP.</p>
+    <p class="muted" style="margin-bottom:0">Elige un sitio web para visitar:</p>
+    <div class="sites" id="sites" role="group" aria-label="Sitios web"></div>
+    <svg class="dns" id="dnsSvg" viewBox="0 0 640 230" role="img" aria-label="Diagrama de tu dispositivo, un servidor DNS y un servidor web"></svg>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="stepbox" aria-live="polite"><div class="n" id="sN"></div><div class="t" id="sT"></div><div class="muted" id="sX"></div></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost sm" id="sPrev">← Atrás</button>
+      <button class="btn" id="sNext">Siguiente paso →</button>
+    </div>
+    <h3 style="margin-top:22px">Ponlo en orden 🔢</h3>
+    <p>Toca los pasos en el orden correcto, desde escribir la dirección hasta ver la página. <span class="score" id="oScore"></span></p>
+    <div class="order" id="order"></div>
+    <div class="fb" id="oFb" aria-live="polite"></div>
+    <button class="btn sm" id="oAgain">Mezclar otra vez</button>
+    <p class="tip" style="margin-top:14px"><b>¿Sabías que…?</b> Cada uno de los cuatro números de una dirección IP va de 0 a 255. Eso es exactamente un byte, así que una dirección IP como esta mide 32 bits.</p>
+  </section>
+
+  <!-- ============ SAFETY ============ -->
+  <section class="panel" id="safe" role="tabpanel" aria-labelledby="t-safe">
+    <h2>El poder de las contraseñas 🔐</h2>
+    <p>Una contraseña segura es larga y difícil de adivinar. Prueba algunas contraseñas <b>inventadas</b> para ver cuánto tardaría una computadora en adivinarlas. <b>Nunca escribas una contraseña real aquí</b> ni en ningún sitio en el que no confíes. (Este comprobador funciona solo en tu dispositivo y no envía nada a ninguna parte.)</p>
+    <label for="pw" class="muted" style="font-weight:700">Prueba una contraseña inventada</label>
+    <div class="row" style="margin-top:4px">
+      <input type="text" id="pw" autocomplete="off" spellcheck="false" placeholder="purple-tiger-cloud">
+    </div>
+    <div class="meter" aria-hidden="true"><i id="pwBar"></i></div>
+    <div class="pwres" id="pwRes" aria-live="polite">Escribe una contraseña para probarla.</div>
+    <div class="muted" id="pwTime"></div>
+    <ul class="checks" id="pwChecks"></ul>
+    <div class="row">
+      <span class="muted">Prueba:</span>
+      <button class="btn ghost sm" data-try="password">password</button>
+      <button class="btn ghost sm" data-try="Fluffy2015">Fluffy2015</button>
+      <button class="btn ghost sm" data-try="purple-tiger-cloud">purple-tiger-cloud</button>
+      <button class="btn ghost sm" data-try="Moon!Pickle7Rocket">Moon!Pickle7Rocket</button>
+    </div>
+    <p class="tip"><b>Consejo:</b> une tres palabras al azar, como <span class="mono">purple-tiger-cloud</span> (en español podría ser «tigre-nube-violeta»). Es larga, fácil de recordar y muy difícil de adivinar. Usa una contraseña distinta para cada cuenta y nunca la compartas con tus amigos.</p>
+
+    <h2 style="margin-top:24px">¿Seguro o no seguro? 🛡️</h2>
+    <p>Lee cada situación. ¿Es segura o no es segura? <span class="score" id="sfScore">Puntos: 0</span> · <span id="sfCount"></span></p>
+    <div id="sfBox">
+      <div class="card" id="sfCard"></div>
+      <div class="sorts">
+        <button class="choice" id="sfSafe">✅ Seguro</button>
+        <button class="choice" id="sfNot">⛔ No seguro</button>
+      </div>
+      <div class="fb" id="sfFb" aria-live="polite"></div>
+      <p class="why" id="sfWhy"></p>
+      <button class="btn" id="sfNext" style="display:none">Siguiente →</button>
+    </div>
+    <div id="sfEnd" style="display:none">
+      <p class="q" id="sfEndText"></p>
+      <button class="btn" id="sfAgain">Jugar otra vez</button>
+    </div>
+    <p class="tip"><b>Si algo en internet te preocupa</b>, detente, no respondas y cuéntaselo a un adulto de confianza, como tu mamá, tu papá, la persona que te cuida o tu maestro.</p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario: cómo funciona internet</h2>
+    <p class="muted">10 preguntas. <span class="score" id="qScore">Puntos: 0</span> · <span id="qCount">Pregunta 1 de 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <p class="why" id="qWhy"></p>
+      <button class="btn" id="qNext" style="display:none">Siguiente pregunta →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Jugar otra vez</button>
+    </div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>¿Quieres saber más?</b> Mira qué pasa dentro de una computadora con <a href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/es/">Cómo funcionan las computadoras</a>, o descubre cómo todos los datos se convierten en unos y ceros con <a href="https://classroom.ellisknowledgestudio.com/it/binary/es/">Binario: unos y ceros</a>.</p>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Explora los paquetes de hojas de trabajo imprimibles en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+
+  /* ---------- packets ---------- */
+  var MY_IP="203.0.113.25",SV_IP="198.51.100.7";
+  var N={PC:[58,150],R1:[180,70],R2:[180,230],R3:[320,45],R4:[320,150],R5:[320,255],R6:[460,90],R7:[460,210],SV:[585,150]};
+  var EDGES=[["PC","R1"],["PC","R2"],["R1","R3"],["R1","R4"],["R2","R4"],["R2","R5"],["R3","R6"],["R4","R6"],["R4","R7"],["R5","R7"],["R6","SV"],["R7","SV"]];
+  var PATHS=[["PC","R1","R3","R6","SV"],["PC","R1","R4","R6","SV"],["PC","R1","R4","R7","SV"],["PC","R2","R4","R6","SV"],["PC","R2","R4","R7","SV"],["PC","R2","R5","R7","SV"]];
+  var COLS=["#F4B942","#5AA9FF","#FF8FB1","#4CC38A","#C39BFF","#FF9F5A"];
+  var dead={},edgeEls={},rtEls={},svg=$("net"),pkLayer;
+  function drawNet(){
+    svg.innerHTML="";
+    EDGES.forEach(function(e){var a=N[e[0]],b=N[e[1]];edgeEls[e.join("-")]=el("line",{"class":"edge",x1:a[0],y1:a[1],x2:b[0],y2:b[1]},svg);});
+    ["PC","SV"].forEach(function(k){
+      var g=el("g",{"class":"end"},svg),p=N[k];
+      el("rect",{x:p[0]-52,y:p[1]-30,width:104,height:60,rx:12},g);
+      var t=el("text",{x:p[0],y:p[1]-4},g);t.textContent=k==="PC"?"💻 Tú":"🖥️ Servidor";
+      var ip=el("text",{"class":"ip",x:p[0],y:p[1]+16},g);ip.textContent=k==="PC"?MY_IP:SV_IP;
+    });
+    for(var i=1;i<=7;i++){
+      (function(k){
+        var g=el("g",{"class":"rt",tabindex:"0",role:"button","aria-label":"Router "+k.substr(1)+", funciona. Pulsa para averiarlo."},svg),p=N[k];
+        el("circle",{cx:p[0],cy:p[1],r:22},g);
+        var t=el("text",{x:p[0],y:p[1]+5},g);t.textContent=k;
+        var x=el("text",{"class":"x",x:p[0],y:p[1]+9},g);x.textContent="✕";
+        function tog(){if(busy)return;dead[k]=!dead[k];paintDead();}
+        g.addEventListener("click",tog);
+        g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog();}});
+        rtEls[k]=g;
+      })("R"+i);
+    }
+    pkLayer=el("g",{},svg);
+    paintDead();
+  }
+  function paintDead(){
+    for(var k in rtEls){
+      rtEls[k].setAttribute("class","rt"+(dead[k]?" dead":""));
+      rtEls[k].setAttribute("aria-label","Router "+k.substr(1)+", "+(dead[k]?"averiado. Pulsa para arreglarlo.":"funciona. Pulsa para averiarlo."));
+    }
+    EDGES.forEach(function(e){edgeEls[e.join("-")].setAttribute("class","edge"+(dead[e[0]]||dead[e[1]]?" dead":""));});
+    var ok=livePaths().length;
+    if(!busy)$("log").innerHTML=ok?"Pulsa <b>¡Envíalo!<\/b> para enviar tu mensaje."+(Object.keys(dead).some(function(k){return dead[k];})?" Algunos routers están averiados, así que los paquetes buscarán otro camino.":""):"<b>¡Todas las rutas están bloqueadas!<\/b> Ningún paquete puede pasar. Arregla un router para abrir una ruta.";
+    $("send").disabled=!ok||busy;
+  }
+  function livePaths(){return PATHS.filter(function(p){return p.every(function(n){return !dead[n];});});}
+  function pathLen(p){var L=0;for(var i=1;i<p.length;i++){var a=N[p[i-1]],b=N[p[i]];L+=Math.hypot(b[0]-a[0],b[1]-a[1]);}return L;}
+  function posOn(p,d){
+    for(var i=1;i<p.length;i++){var a=N[p[i-1]],b=N[p[i]],s=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(d<=s){var t=d/s;return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];} d-=s;}
+    return N[p[p.length-1]];
+  }
+  var busy=false,pkts=[],arrived=[],order=[];
+  function split(m){var out=[];for(var i=0;i<m.length;i+=4)out.push(m.substr(i,4));return out;}
+  function drawCards(){
+    var box=$("pkts");box.innerHTML="";
+    pkts.forEach(function(p,i){
+      var d=document.createElement("div");
+      d.className="pkt"+(arrived[i]?" got":p.lost?" lost":" wait");
+      d.style.borderLeft="6px solid "+COLS[i%COLS.length];
+      d.innerHTML='<div class="h">#'+(i+1)+' de '+pkts.length+'<\/div><div class="h">para '+SV_IP+'<\/div><div class="h">de '+MY_IP+'</div><div class="d">'+p.data.replace(/ /g,"·")+'</div>';
+      box.appendChild(d);
+    });
+  }
+  function showOut(){
+    var s="";pkts.forEach(function(p,i){s+=arrived[i]?p.data:"____".substr(0,p.data.length);});
+    $("outMsg").textContent=s;
+  }
+  function launch(list,done){
+    var routes=livePaths(),movers=[];
+    list.forEach(function(idx,j){
+      var path=routes[rnd(0,routes.length-1)],len=pathLen(path);
+      var g=el("g",{"class":"pk"},pkLayer);
+      el("circle",{r:14,fill:COLS[idx%COLS.length]},g);
+      var t=el("text",{},g);t.textContent=idx+1;
+      movers.push({idx:idx,path:path,len:len,g:g,start:j*380+rnd(0,250),speed:0.09+Math.random()*0.08,lostAt:pkts[idx].lost?len*(0.35+Math.random()*0.3):-1,done:false});
+    });
+    var t0=null;
+    function frame(ts){
+      if(t0===null)t0=ts;
+      var el2=ts-t0,left=0;
+      movers.forEach(function(m){
+        if(m.done)return;
+        var d=Math.max(0,(el2-m.start)*m.speed);
+        if(m.lostAt>=0&&d>=m.lostAt){
+          m.done=true;m.g.style.transition="opacity .5s";m.g.style.opacity="0";
+          setTimeout(function(){m.g.remove();},600);
+          $("log").innerHTML="<b>¡Oh, no! El paquete "+(m.idx+1)+" se perdió<\/b> por el camino.";
+          drawCards();return;
+        }
+        if(d>=m.len){
+          m.done=true;m.g.remove();arrived[m.idx]=true;order.push(m.idx+1);
+          $("log").innerHTML="El paquete <b>"+(m.idx+1)+"<\/b> llegó. Orden de llegada hasta ahora: <b>"+order.join(", ")+"</b>";
+          drawCards();showOut();return;
+        }
+        var p=posOn(m.path,d);m.g.setAttribute("transform","translate("+p[0]+","+p[1]+")");
+        m.g.style.opacity=el2<m.start?"0":"1";left++;
+      });
+      if(left>0)requestAnimationFrame(frame);else done();
+    }
+    requestAnimationFrame(frame);
+  }
+  function finish(){
+    var missing=[];pkts.forEach(function(p,i){if(!arrived[i])missing.push(i);});
+    if(missing.length){
+      $("log").innerHTML="El servidor ordenó los paquetes y notó que <b>falta el paquete "+(missing[0]+1)+" <\/b>. Le pide a tu computadora que lo vuelva a enviar…";
+      setTimeout(function(){
+        missing.forEach(function(i){pkts[i].lost=false;});drawCards();
+        launch(missing,finish);
+      },1600);
+      return;
+    }
+    var inOrder=order.every(function(v,i){return i===0||v>order[i-1];});
+    busy=false;$("msg").disabled=false;paintDead();
+    $("log").innerHTML="✓ Llegaron los "+pkts.length+" paquetes"+(inOrder?" (¡esta vez en orden!).":", en el orden <b>"+order.join(", ")+"<\/b>. El servidor usó los números de los paquetes para volver a ponerlos en el orden correcto.");
+    $("send").focus({preventScroll:true});
+  }
+  function send(){
+    if(busy)return;
+    var m=$("msg").value.toUpperCase().replace(/[^A-Z0-9 !?.,]/g,"").trim().substr(0,24);
+    if(!m){m="HOLA";}
+    $("msg").value=m;
+    if(!livePaths().length)return;
+    busy=true;$("send").disabled=true;$("msg").disabled=true;
+    pkts=split(m).map(function(d){return {data:d,lost:false};});
+    arrived=pkts.map(function(){return false;});order=[];
+    if($("lose").checked&&pkts.length>1)pkts[rnd(0,pkts.length-1)].lost=true;
+    drawCards();showOut();
+    $("log").innerHTML="Tu mensaje se dividió en <b>"+pkts.length+" paquetes<\/b>. ¡Allá van!";
+    launch(pkts.map(function(p,i){return i;}),finish);
+  }
+  $("send").addEventListener("click",send);
+  $("msg").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();send();}});
+  $("fix").addEventListener("click",function(){if(busy)return;dead={};paintDead();});
+  drawNet();
+  pkts=split("MEET ME AT THE PARK").map(function(d){return {data:d,lost:false};});arrived=pkts.map(function(){return false;});drawCards();showOut();
+
+  /* ---------- DNS ---------- */
+  var SITES=[["www.happy-zoo.com","198.51.100.7"],["www.space-facts.org","203.0.113.88"],["www.pizza-planet.net","192.0.2.140"]];
+  var site=0,step=0;
+  function stepsFor(s){
+    var name=SITES[s][0],ip=SITES[s][1],short=name.replace(/^www\./,"");
+    return [
+      {on:["you"],arrow:null,msg:"",t:"Escribes "+name+" en tu navegador web y pulsas Enter.",x:"Tu navegador conoce el nombre, pero necesita un número (una dirección IP) para encontrar la computadora correcta."},
+      {on:["you","dns"],arrow:"a1",msg:"¿Dónde está "+short+"?",t:"Tu navegador le pregunta a un servidor DNS: \"¿Cuál es la dirección IP de "+short+"?\"",x:"DNS significa Sistema de Nombres de Dominio (Domain Name System). Es como una guía telefónica de internet."},
+      {on:["dns","you"],arrow:"a2",msg:"Es "+ip,t:"El servidor DNS busca el nombre y responde: \""+ip+"\".",x:"Ahora tu navegador sabe exactamente con qué computadora comunicarse."},
+      {on:["you","web"],arrow:"a3",msg:"Envíame la página, por favor",t:"Tu navegador envía una solicitud a "+ip+" pidiendo la página web.",x:"La solicitud viaja en paquetes, que los routers van pasando."},
+      {on:["web","you"],arrow:"a4",msg:"¡Aquí está! (en paquetes)",t:"El servidor web en "+ip+" devuelve la página, dividida en paquetes.",x:"Las cosas grandes, como imágenes y videos, necesitan muchísimos paquetes."},
+      {on:["you"],arrow:null,msg:"",t:"Tu navegador vuelve a juntar los paquetes y muestra la página. 🎉",x:"¡Todo esto suele pasar en menos de un segundo!"}
+    ];
+  }
+  var dsvg=$("dnsSvg"),bx={},ar={},msgEl;
+  (function(){
+    function box(k,x,y,t1,t2){var g=el("g",{"class":"bx"},dsvg);el("rect",{x:x,y:y,width:150,height:70,rx:14},g);var a=el("text",{x:x+75,y:y+30},g);a.textContent=t1;var b=el("text",{"class":"s",x:x+75,y:y+50},g);b.textContent=t2;bx[k]=g;}
+    box("you",20,80,"💻 Tu dispositivo","Navegador web");
+    box("dns",245,10,"📖 Servidor DNS","Nombres → direcciones IP");
+    box("web",470,80,"🖥️ Servidor web","Guarda el sitio web");
+    ar.a1=el("path",{"class":"ar",d:"M120 78 Q150 30 240 40"},dsvg);
+    ar.a2=el("path",{"class":"ar",d:"M245 65 Q190 100 172 110"},dsvg);
+    ar.a3=el("path",{"class":"ar",d:"M172 125 L468 125"},dsvg);
+    ar.a4=el("path",{"class":"ar",d:"M468 145 Q320 200 172 145"},dsvg);
+    msgEl=el("text",{"class":"msg",x:320,y:215},dsvg);
+  })();
+  function showStep(){
+    var S=stepsFor(site),s=S[step];
+    for(var k in bx)bx[k].setAttribute("class","bx"+(s.on.indexOf(k)>=0?" on":""));
+    for(var a in ar)ar[a].setAttribute("class","ar"+(s.arrow===a?" on":""));
+    msgEl.textContent=s.msg?"“"+s.msg+"”":"";
+    $("sN").textContent="Paso "+(step+1)+" de "+S.length;$("sT").textContent=s.t;$("sX").textContent=s.x;
+    var dots=$("dots");dots.innerHTML="";for(var i=0;i<S.length;i++){var d=document.createElement("i");if(i<=step)d.className="on";dots.appendChild(d);}
+    $("sPrev").disabled=step===0;$("sNext").textContent=step===S.length-1?"Empezar de nuevo ↺":"Siguiente paso →";
+  }
+  $("sNext").addEventListener("click",function(){step=(step+1)%stepsFor(site).length;showStep();});
+  $("sPrev").addEventListener("click",function(){if(step>0){step--;showStep();}});
+  SITES.forEach(function(s,i){
+    var b=document.createElement("button");b.className="site";b.textContent=s[0];b.setAttribute("aria-pressed",String(i===0));
+    b.addEventListener("click",function(){site=i;step=0;var bs=$("sites").children;for(var j=0;j<bs.length;j++)bs[j].setAttribute("aria-pressed",String(j===i));showStep();});
+    $("sites").appendChild(b);
+  });
+  showStep();
+
+  var ORDER=["Escribes el nombre del sitio web en el navegador","El navegador le pide la dirección IP a un servidor DNS","El servidor DNS responde con la dirección IP","El navegador envía una solicitud a esa dirección IP","El servidor web devuelve la página en paquetes","El navegador junta los paquetes y muestra la página"];
+  var oNext=0,oMiss=0;
+  function startO(){
+    oNext=0;oMiss=0;$("oFb").textContent="";$("oFb").className="fb";$("oScore").textContent="";
+    var box=$("order");box.innerHTML="";
+    shuffle(ORDER.map(function(t,i){return i;})).forEach(function(i){
+      var b=document.createElement("button");b.className="step";b.setAttribute("data-i",i);
+      b.innerHTML='<span class="k">?</span><span>'+ORDER[i]+'</span>';
+      b.addEventListener("click",function(){
+        if(b.classList.contains("done"))return;
+        if(i===oNext){b.className="step done";b.querySelector(".k").textContent=oNext+1;oNext++;
+          $("oFb").textContent=oNext===ORDER.length?(oMiss===0?"✓ ¡Perfecto! Todos los pasos en el orden correcto.":"✓ ¡Listo! Lo lograste con "+oMiss+" fallo"+(oMiss>1?"s":"")+"."):"✓ Correcto. ¿Qué viene después?";
+          $("oFb").className="fb ok";
+        } else {oMiss++;b.classList.add("no");setTimeout(function(){b.classList.remove("no");},500);
+          $("oFb").textContent="✗ Ese todavía no. Piensa en lo que tiene que pasar antes.";$("oFb").className="fb no";}
+      });
+      box.appendChild(b);
+    });
+  }
+  $("oAgain").addEventListener("click",startO);
+
+  /* ---------- password ---------- */
+  var COMMON=["password","123456","12345678","123456789","qwerty","abc123","password1","111111","iloveyou","letmein","football","monkey","dragon","admin","welcome","sunshine","princess","000000","1234","12345"];
+  function analyse(pw){
+    var lower=/[a-z]/.test(pw),upper=/[A-Z]/.test(pw),dig=/\d/.test(pw),sym=/[^A-Za-z0-9]/.test(pw);
+    var pool=(lower?26:0)+(upper?26:0)+(dig?10:0)+(sym?33:0);
+    var common=COMMON.indexOf(pw.toLowerCase())>=0;
+    var simple=/^(.)\1+$/.test(pw)||/^(0123|1234|2345|3456|4567|5678|6789|abcd|qwer)/i.test(pw);
+    var log10=pw.length*Math.log(pool||1)/Math.LN10;
+    if(common||simple)log10=Math.min(log10,3);
+    else if(/^[A-Z]?[a-z]+\d{1,4}$/.test(pw))log10=Math.min(log10,7); // word + numbers is a common pattern
+    return {len:pw.length,lower:lower,upper:upper,dig:dig,sym:sym,common:common,simple:simple,log10:log10};
+  }
+  function timeText(log10){
+    var secs=Math.pow(10,log10)/1e10/2; // 10 billion guesses a second, found halfway on average
+    if(secs<1)return "en menos de un segundo";
+    var u=[[31536000*1e9,"mil millones de años"],[31536000*1e6,"millones de años"],[31536000*1000,"miles de años"],[31536000,"años"],[86400,"días"],[3600,"horas"],[60,"minutos"],[1,"segundos"]];
+    if(secs>=31536000*1e12)return "en más de un billón de años";
+    for(var i=0;i<u.length;i++)if(secs>=u[i][0]){var v=Math.round(secs/u[i][0]);return "en unos "+v.toLocaleString("en-GB")+" "+(v===1?u[i][1].replace(/s$/,""):u[i][1]);}
+  }
+  function showPw(){
+    var pw=$("pw").value;
+    if(!pw){$("pwRes").textContent="Escribe una contraseña para probarla.";$("pwTime").textContent="";$("pwBar").style.width="0";$("pwChecks").innerHTML="";return;}
+    var a=analyse(pw),lv;
+    if(a.log10<6)lv=["Muy débil 😟","#FF6B6B",15];else if(a.log10<10)lv=["Débil 😕","#FF9F5A",35];else if(a.log10<14)lv=["Aceptable 🙂","#F4B942",60];else if(a.log10<18)lv=["Fuerte 💪","#8BD36B",82];else lv=["Muy fuerte 🦾","#4CC38A",100];
+    $("pwRes").textContent=lv[0];$("pwRes").style.color=lv[1];$("pwBar").style.width=lv[2]+"%";$("pwBar").style.background=lv[1];
+    $("pwTime").textContent=(a.common?"¡Esta es una de las contraseñas más comunes del mundo! ":"")+"Una computadora rápida podría adivinarla "+timeText(a.log10)+".";
+    var ch=[[a.len>=12,"Al menos 12 caracteres ("+a.len+" hasta ahora)"],[a.lower&&a.upper,"Usa mayúsculas y minúsculas"],[a.dig,"Incluye un número"],[a.sym,"Incluye un símbolo como ! o -"],[!a.common&&!a.simple,"No es un patrón común ni simple"]];
+    $("pwChecks").innerHTML=ch.map(function(c){return '<li class="'+(c[0]?"ok":"no")+'">'+(c[0]?"✓ ":"○ ")+c[1]+'</li>';}).join("");
+  }
+  $("pw").addEventListener("input",showPw);
+  var tries=document.querySelectorAll("[data-try]");
+  for(var ti0=0;ti0<tries.length;ti0++)tries[ti0].addEventListener("click",function(){$("pw").value=this.getAttribute("data-try");showPw();});
+
+  /* ---------- safe or not ---------- */
+  var SAFE=[
+    ["Una ventana emergente dice que ganaste una tableta gratis. Solo tienes que hacer clic y escribir la dirección de tu casa.",false,"Los premios de concursos en los que nunca participaste son un truco para conseguir tus datos. Ciérrala y avísale a un adulto."],
+    ["Un amigo te pide tu contraseña para jugar a tu juego por ti.",false,"Nunca compartas tus contraseñas, ni siquiera con amigos. Las amistades cambian y podrían dejarte fuera de tu cuenta."],
+    ["Usas una contraseña distinta para tu cuenta de la escuela y para tu cuenta de juegos.",true,"¡Bien pensado! Si alguien descubre una contraseña, tus otras cuentas siguen seguras."],
+    ["Alguien a quien solo conoces de un juego en línea te pide que se vean en el parque.",false,"Las personas en internet pueden no ser quienes dicen ser. Nunca te reúnas con ellas y cuéntaselo enseguida a un adulto de confianza."],
+    ["Le preguntas a tu mamá, tu papá o a quien te cuida antes de descargar una aplicación nueva.",true,"Muy buena idea. Algunas aplicaciones tienen software dañino o cuestan dinero."],
+    ["Un correo de alguien que no conoces trae un archivo adjunto llamado prize.exe.",false,"Los archivos adjuntos inesperados, sobre todo los que terminan en .exe, pueden tener virus. No lo abras."],
+    ["Mantienes tu perfil privado para que solo te vean las personas que conoces.",true,"Un perfil privado mantiene tus fotos y tu información lejos de desconocidos."],
+    ["Un sitio web te pide tu nombre completo, tu escuela y tu fecha de nacimiento para participar en un concurso.",false,"Eso es mucha información personal. Pregúntale a un adulto antes de dar cualquier dato en internet."],
+    ["Ves un mensaje que te hace sentir mal, así que tomas una captura de pantalla y se la muestras a tu maestro.",true,"Exactamente. Guarda una prueba, no respondas y cuéntaselo a un adulto de confianza."],
+    ["Cierras sesión en tu cuenta cuando terminas de usar una computadora compartida de la escuela.",true,"Cerrar sesión impide que la siguiente persona use tu cuenta."],
+    ["Un mensaje dice que tu cuenta se borrará si no haces clic en un enlace y escribes tu contraseña ahora mismo.",false,"Esto se llama phishing. Las empresas de verdad no te piden la contraseña así. No hagas clic."],
+    ["Publicas una foto tuya con el uniforme de la escuela y el nombre de tu calle al fondo.",false,"Eso podría mostrarles a desconocidos dónde vives y a qué escuela vas. Revisa las fotos antes de compartirlas."]
+  ];
+  var SFN=8,sfList=[],sfi=0,sfRight=0;
+  function showSf(){
+    var it=sfList[sfi];
+    $("sfCount").textContent="Tarjeta "+(sfi+1)+" de "+SFN;$("sfCard").textContent=it[0];
+    $("sfSafe").disabled=false;$("sfNot").disabled=false;$("sfSafe").className="choice";$("sfNot").className="choice";
+    $("sfFb").textContent="";$("sfFb").className="fb";$("sfWhy").textContent="";$("sfNext").style.display="none";
+  }
+  function answerSf(saidSafe){
+    var it=sfList[sfi],right=saidSafe===it[1];
+    $("sfSafe").disabled=true;$("sfNot").disabled=true;
+    (it[1]?$("sfSafe"):$("sfNot")).className="choice ok";
+    if(!right)(saidSafe?$("sfSafe"):$("sfNot")).className="choice no";
+    if(right)sfRight++;
+    $("sfFb").textContent=right?"✓ ¡Correcto!":"✗ No exactamente. Esta situación es "+(it[1]?"segura.":"insegura.");$("sfFb").className="fb "+(right?"ok":"no");
+    $("sfWhy").textContent=it[2];$("sfScore").textContent="Puntos: "+sfRight;
+    $("sfNext").style.display="";$("sfNext").focus({preventScroll:true});
+  }
+  $("sfSafe").addEventListener("click",function(){answerSf(true);});
+  $("sfNot").addEventListener("click",function(){answerSf(false);});
+  $("sfNext").addEventListener("click",function(){
+    sfi++;
+    if(sfi>=SFN){$("sfBox").style.display="none";$("sfEnd").style.display="";
+      $("sfEndText").textContent=(sfRight===SFN?"¡Estrella de la seguridad en internet! ":sfRight>=6?"¡Muy buenas decisiones! ":sfRight>=4?"¡Buen esfuerzo! ":"¡Sigue aprendiendo! ")+"Obtuviste "+sfRight+" de "+SFN+" aciertos.";
+      $("sfAgain").focus({preventScroll:true});}
+    else showSf();
+  });
+  function startSf(){sfList=shuffle(SAFE).slice(0,SFN);sfi=0;sfRight=0;$("sfScore").textContent="Puntos: 0";$("sfEnd").style.display="none";$("sfBox").style.display="";showSf();}
+  $("sfAgain").addEventListener("click",startSf);
+
+  /* ---------- quiz ---------- */
+  var BANK=[
+    {q:"¿Qué es internet?",a:"Una red gigante de computadoras conectadas entre sí",w:["Una sola computadora enorme","Un tipo de navegador web","Un sitio web para buscar cosas"],why:"Internet conecta miles de millones de dispositivos en todo el mundo."},
+    {q:"Cuando se envían datos por internet, se dividen en pedacitos llamados…",a:"paquetes",w:["píxeles","encomiendas","programas"],why:"Los datos viajan en paquetes, que se vuelven a juntar al llegar."},
+    {q:"¿Qué hace un router?",a:"Va pasando los paquetes hacia su destino",w:["Guarda todos los sitios web","Revisa tu ortografía","Hace que la pantalla brille más"],why:"Los routers leen la dirección de cada paquete y lo envían al siguiente tramo de su viaje."},
+    {q:"¿Por qué cada paquete tiene un número?",a:"Para poder volver a ponerlos en el orden correcto",w:["Para que viajen más rápido","Para mostrar cuánto cuestan","Para poder borrarlos"],why:"Los paquetes pueden llegar desordenados, así que los números sirven para reconstruir los datos."},
+    {q:"¿Qué pasa si se avería un router del camino?",a:"Los paquetes toman otra ruta",w:["Todo internet se detiene","El mensaje se envía por correo postal","Se borran todos los paquetes"],why:"Hay muchas rutas, así que los paquetes simplemente van por otro lado."},
+    {q:"¿Qué pasa si se pierde un paquete?",a:"Se vuelve a enviar",w:["El mensaje se pierde para siempre","Se tiran los demás paquetes","Nada, no hace falta"],why:"El receptor nota el hueco y pide otra vez solo ese paquete."},
+    {q:"¿Qué es una dirección IP?",a:"Un número que identifica a un dispositivo en internet",w:["El nombre de un sitio web","Un tipo de contraseña","La dirección de una calle"],why:"Cada dispositivo en internet tiene una dirección IP, como 198.51.100.7."},
+    {q:"¿Qué hace un servidor DNS?",a:"Convierte nombres de sitios web en direcciones IP",w:["Guarda tus fotos","Bloquea todos los anuncios","Hace que los sitios web carguen más lento"],why:"El DNS es como la guía telefónica de internet."},
+    {q:"¿Cuál de estas es la contraseña más segura?",a:"purple-tiger-cloud",w:["password","Fluffy2015","123456"],why:"Tres palabras al azar forman una contraseña larga, difícil de adivinar pero fácil de recordar."},
+    {q:"Un amigo te pide tu contraseña. ¿Qué deberías hacer?",a:"Guardarla para ti",w:["Dársela, es tu amigo","Escribírsela en la mano","Publicarla en internet"],why:"Nunca compartas tus contraseñas, ni siquiera con amigos."},
+    {q:"Un mensaje dice que ganaste un premio y te pide tu dirección. ¿Qué deberías hacer?",a:"No responder y contárselo a un adulto de confianza",w:["Enviar tu dirección rápido","Responder pidiendo un premio más grande","Compartirlo con tus amigos"],why:"Los mensajes así son trucos para conseguir tu información personal."},
+    {q:"¿Qué es el phishing?",a:"Un mensaje engañoso que intenta conseguir tu contraseña o tus datos",w:["Un juego de pesca en línea","Un tipo de cable de computadora","Una forma de acelerar internet"],why:"Los mensajes de phishing se hacen pasar por empresas reales para engañarte."},
+    {q:"Alguien a quien solo conoces de un juego quiere que se vean. ¿Qué deberías hacer?",a:"Decir que no y contárselo a un adulto de confianza",w:["Verte con esa persona en un parque","Darle tu número de teléfono","Verte con esa persona sin decírselo a nadie"],why:"Las personas en internet pueden no ser quienes dicen ser."},
+    {q:"¿Qué es un navegador web?",a:"Un programa que usas para ver sitios web",w:["Una persona que construye internet","Un tipo de router","El cable que se conecta a internet"],why:"Los navegadores piden páginas web y las muestran."},
+    {q:"¿Dónde se guarda un sitio web?",a:"En un servidor web",w:["Dentro de tu teclado","En el servidor DNS","En el router"],why:"Un servidor web es una computadora que guarda sitios web y envía las páginas cuando se las piden."},
+    {q:"¿Por qué es buena idea usar una contraseña distinta para cada cuenta?",a:"Si alguien descubre una, las demás siguen seguras",w:["Hace que internet sea más rápido","Los sitios web lo exigen por ley","Para poder compartirlas"],why:"Usar la misma contraseña en todas partes significa que una sola filtración podría abrirlo todo."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){
+    var it=qList[qi];
+    $("qCount").textContent="Pregunta "+(qi+1)+" de "+QN;$("qBar").style.width=(qi/QN*100)+"%";
+    $("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";
+    shuffle([it.a].concat(it.w)).forEach(function(o){
+      var b=document.createElement("button");b.className="choice";b.textContent=o;
+      b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);
+    });
+  }
+  function answerQ(o,btn){
+    var it=qList[qi],bs=$("qChoices").children;
+    for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ ¡Correcto!";$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="✗ No exactamente. La respuesta es: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Puntos: "+qRight;
+    $("qNext").style.display="";$("qNext").focus({preventScroll:true});
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      $("qEndText").textContent=(qRight===QN?"¡Experto en internet! ":qRight>=7?"¡Excelente trabajo! ":qRight>=4?"¡Buen esfuerzo! ":"¡Sigue explorando! ")+"Obtuviste "+qRight+" de "+QN+". "+stars;
+      $("qAgain").focus({preventScroll:true});}
+    else showQ();
+  });
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN);qi=0;qRight=0;$("qScore").textContent="Puntos: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+    var p=t.getAttribute("data-p");
+    if(p==="dns"&&!started.o){started.o=1;startO();}
+    if(p==="safe"&&!started.s){started.s=1;startSf();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}
+    });
+  }
+  window.__net={BANK:BANK,SAFE:SAFE,ORDER:ORDER,analyse:analyse,timeText:timeText,state:function(){return {busy:busy,arrived:arrived.slice(),order:order.slice(),n:pkts.length};},live:function(){return livePaths().length;},sf:function(){return sfList[sfi];}};
+})();
+</script>
+</body>
+</html>
