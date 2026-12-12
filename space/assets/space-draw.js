@@ -419,8 +419,8 @@
       ctx.bezierCurveTo(w * 0.64, depth * 0.98, w * 0.8, depth * 0.42, w + 2, depth * 0.34);
     }
     var g = ctx.createLinearGradient(0, 0, 0, depth);
-    g.addColorStop(0, '#05070F');
-    g.addColorStop(1, 'rgb(' + Math.round(14 + 26 * lit) + ',' + Math.round(19 + 30 * lit) + ',' + Math.round(34 + 40 * lit) + ')');
+    g.addColorStop(0, '#0A0F1E');
+    g.addColorStop(1, 'rgb(' + Math.round(26 + 44 * lit) + ',' + Math.round(33 + 50 * lit) + ',' + Math.round(52 + 62 * lit) + ')');
     ctx.fillStyle = g;
     ctx.beginPath(); edge(); ctx.lineTo(w + 2, -2); ctx.lineTo(-2, -2); ctx.closePath(); ctx.fill();
     /* panel seams running back from the nose */
