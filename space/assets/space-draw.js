@@ -8,7 +8,7 @@
  * body looks the same on every visit.
  *
  *   SpaceDraw.orbit(ctx, w, h, body, tSeconds)       the body from orbit, slowly turning
- *   SpaceDraw.zip(ctx, w, h, progress, still)        the jump between bodies (progress 0..1)
+ *   SpaceDraw.journey(ctx, w, h, scene)              the trip between bodies: still stars, the world ahead growing, the ship's hull
  *   SpaceDraw.descent(ctx, w, h, body, altitudeKm)   falling through the atmosphere to the end point
  *   SpaceDraw.map(ctx, w, h, view)                   the map: every world where it is on view.jd, seen from above
  *   SpaceDraw.scaleBar(kmPerPx, maxPx)               a round length (1, 2 or 5 followed by noughts) for the map's scale bar
@@ -403,40 +403,137 @@
     globe(ctx, w / 2, h / 2, R, body, t);
   }
 
-  /* ---------- the zip between bodies ---------- */
-  function zip(ctx, w, h, progress, still) {
+  /* ---------- the journey between bodies ---------- */
+  /* The honest view: the stars are so far away that they do not move at all, so nothing streaks.
+     What changes is the world ahead (it grows), the Sun (its real apparent size from where the ship is)
+     and the light on the ship's hull. scene = { progress 0..1, still, from, to, sunKm, sunInView,
+     sunDiameterKm, light 0..1, caption, rocks }. Returns a report of what was drawn. */
+  var JOURNEY_VIEW_DEG = 60;      /* the shorter side of the window spans this much sky */
+
+  function hull(ctx, w, h, light) {
+    var depth = Math.min(h * 0.16, w * 0.14), cx = w / 2;
+    var lit = 0.18 + 0.72 * clamp01(light);
+    function edge() {
+      ctx.moveTo(-2, depth * 0.34);
+      ctx.bezierCurveTo(w * 0.2, depth * 0.42, w * 0.36, depth * 0.98, cx, depth);
+      ctx.bezierCurveTo(w * 0.64, depth * 0.98, w * 0.8, depth * 0.42, w + 2, depth * 0.34);
+    }
+    var g = ctx.createLinearGradient(0, 0, 0, depth);
+    g.addColorStop(0, '#05070F');
+    g.addColorStop(1, 'rgb(' + Math.round(14 + 26 * lit) + ',' + Math.round(19 + 30 * lit) + ',' + Math.round(34 + 40 * lit) + ')');
+    ctx.fillStyle = g;
+    ctx.beginPath(); edge(); ctx.lineTo(w + 2, -2); ctx.lineTo(-2, -2); ctx.closePath(); ctx.fill();
+    /* panel seams running back from the nose */
+    ctx.strokeStyle = 'rgba(150,175,220,' + (0.10 + 0.14 * lit) + ')'; ctx.lineWidth = 1;
+    for (var i = -2; i <= 2; i++) {
+      if (i === 0) { continue; }
+      ctx.beginPath(); ctx.moveTo(cx + i * w * 0.035, depth * 0.9); ctx.lineTo(cx + i * w * 0.16, -2); ctx.stroke();
+    }
+    /* the lit rim: bright near the Sun, faint far from it, never gone */
+    ctx.strokeStyle = 'rgba(206,224,255,' + lit + ')'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+    ctx.beginPath(); edge(); ctx.stroke();
+    /* two small running lights */
+    ctx.fillStyle = 'rgba(244,185,66,0.85)';
+    ctx.beginPath(); ctx.arc(cx - w * 0.3, depth * 0.36, 1.8, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + w * 0.3, depth * 0.36, 1.8, 0, TAU); ctx.fill();
+  }
+
+  function rock(ctx, x, y, r, seed) {
+    var rand = rng(seed), n = 9;
+    ctx.fillStyle = 'rgba(128,124,118,0.75)';
+    ctx.beginPath();
+    for (var k = 0; k < n; k++) {
+      var a = k / n * TAU, rr = r * (0.7 + rand() * 0.45);
+      if (k) { ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.8); } else { ctx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.8); }
+    }
+    ctx.closePath(); ctx.fill();
+  }
+
+  function journey(ctx, w, h, scene) {
+    var p = scene.progress > 0 ? Math.min(1, scene.progress) : 0;      /* NaN and negatives count as the start */
+    var report = { stars: 'still', toRadius: 0, fromShown: false, sunRadius: 0, rocks: 0, hull: false, caption: null, bar: false };
     space(ctx, w, h);
-    var p = clamp01(progress);
-    if (still) {
-      stars(ctx, w, h, 0, 1);
+    stars(ctx, w, h, 0, 1);
+    if (scene.still) {
       var bw = Math.min(w * 0.6, 360), bx = (w - bw) / 2, by = h / 2 - 6;
       ctx.fillStyle = 'rgba(255,255,255,0.18)';
       ctx.fillRect(bx, by, bw, 12);
       ctx.fillStyle = '#F4B942';
       ctx.fillRect(bx, by, bw * p, 12);
-      return;
+      report.bar = true;
+      return report;
     }
-    var power = Math.sin(p * Math.PI);            /* speed up, then slow down */
-    var cx = w / 2, cy = h / 2, reach = Math.sqrt(w * w + h * h) / 2;
-    ctx.lineCap = 'round';
-    for (var i = 0; i < STARS.length; i++) {
-      var s = STARS[i];
-      var ang = s.p + i;
-      var d0 = ((s.x * 0.9 + p * (0.6 + s.y * 1.6)) % 1) * reach;
-      var len = 2 + power * (30 + s.y * 160) * (d0 / reach + 0.2);
-      var x0 = cx + Math.cos(ang) * d0, y0 = cy + Math.sin(ang) * d0;
-      ctx.strokeStyle = s.warm ? 'rgba(255,226,170,' + (0.35 + 0.6 * power) + ')' : 'rgba(200,225,255,' + (0.35 + 0.6 * power) + ')';
-      ctx.lineWidth = s.s * (0.8 + power * 0.8);
+    var side = Math.min(w, h), cx = w / 2, cy = h / 2 + side * 0.04;
+
+    /* the Sun, at the size it really looks from here */
+    if (scene.sunInView && scene.sunKm > 0 && scene.sunDiameterKm > 0) {
+      var angle = Math.atan(scene.sunDiameterKm / 2 / scene.sunKm);
+      var sr = Math.max(1.5, angle / (JOURNEY_VIEW_DEG * Math.PI / 180) * side);
+      var sx = w * 0.8, sy = h * 0.36, reach = sr * 5 + side * 0.07;
+      var glow = ctx.createRadialGradient(sx, sy, sr * 0.6, sx, sy, reach);
+      glow.addColorStop(0, 'rgba(255,238,190,0.55)');
+      glow.addColorStop(1, 'rgba(255,238,190,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(sx, sy, reach, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#FFF7DC';
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.fill();
+      report.sunRadius = sr;
+    }
+
+    /* the asteroid belt: almost empty, so one or two far-off rocks and no more */
+    if (scene.rocks) {
+      var drift = p * 3;
+      rock(ctx, w * (0.16 + 0.05 * drift), h * (0.62 - 0.03 * drift), Math.max(2.5, side * 0.012), 7301);
+      rock(ctx, w * (0.9 - 0.04 * drift), h * (0.7 + 0.02 * drift), Math.max(1.8, side * 0.007), 7302);
+      report.rocks = 2;
+    }
+
+    /* the world we are leaving turns out of view as the ship swings round to face the way it is going */
+    if (p < 0.15 && scene.from) {
+      var k = p / 0.15, fr = side * 0.3 * (1 - 0.35 * k);
+      globe(ctx, cx - (w / 2 + fr) * k * 1.15, cy + side * 0.2 * k, fr, scene.from, 0);
+      report.fromShown = true;
+    }
+
+    /* the world ahead: a point of light for most of the way, a globe as we close in */
+    var full = side * 0.3, tr = p >= 1 ? full : 1.5 + (full - 1.5) * p * p * p;
+    var seen = clamp01((p - 0.08) / 0.1);
+    if (seen > 0 && scene.to) {
+      if (tr < 5) {
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.9 * seen) + ')';
+        ctx.beginPath(); ctx.arc(w / 2, cy, tr, 0, TAU); ctx.fill();
+      } else {
+        globe(ctx, w / 2, cy, tr, scene.to, 0);
+      }
+    }
+    report.toRadius = tr;
+
+    hull(ctx, w, h, scene.light);
+    report.hull = true;
+
+    if (scene.caption) {
+      var size = Math.max(12, Math.min(18, w / 26));
+      ctx.font = '600 ' + size + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+      var tw = ctx.measureText(scene.caption).width;
+      while (tw > w - 40 && size > 9) {
+        size -= 1;
+        ctx.font = '600 ' + size + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+        tw = ctx.measureText(scene.caption).width;
+      }
+      var ph = size * 2, pw = tw + size * 1.8, px = (w - pw) / 2, py = h - ph - Math.max(10, h * 0.05);
+      ctx.fillStyle = 'rgba(7,13,34,0.78)';
       ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.lineTo(x0 + Math.cos(ang) * len, y0 + Math.sin(ang) * len);
-      ctx.stroke();
+      ctx.moveTo(px + ph / 2, py); ctx.lineTo(px + pw - ph / 2, py);
+      ctx.arc(px + pw - ph / 2, py + ph / 2, ph / 2, -Math.PI / 2, Math.PI / 2);
+      ctx.lineTo(px + ph / 2, py + ph);
+      ctx.arc(px + ph / 2, py + ph / 2, ph / 2, Math.PI / 2, Math.PI * 1.5);
+      ctx.fill();
+      ctx.fillStyle = '#F7F9FC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(scene.caption, w / 2, py + ph / 2 + 1);
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+      report.caption = scene.caption;
     }
-    var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, reach * 0.5);
-    glow.addColorStop(0, 'rgba(160,200,255,' + (0.22 * power) + ')');
-    glow.addColorStop(1, 'rgba(160,200,255,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
+    return report;
   }
 
   /* ---------- the descent ---------- */
@@ -774,5 +871,5 @@
     return '#' + two(a[0] + (b[0] - a[0]) * t) + two(a[1] + (b[1] - a[1]) * t) + two(a[2] + (b[2] - a[2]) * t);
   }
 
-  return { orbit: orbit, zip: zip, descent: descent, map: map, scaleBar: scaleBar };
+  return { orbit: orbit, journey: journey, descent: descent, map: map, scaleBar: scaleBar };
 }));
