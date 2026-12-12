@@ -108,6 +108,9 @@
  *   SpaceEngine.distanceKind(idA, idB)    -> 'average' (moon and its planet) or 'orbit-gap'
  *   SpaceEngine.travelSeconds(km, kmh)    -> seconds
  *   SpaceEngine.formatDuration(seconds)   -> '3 days 2 hours'
+ *   SpaceEngine.journeySeconds(km)        -> how long the trip lasts on screen, 4 to 9 seconds
+ *   SpaceEngine.journeySunKm(a, b, jd, f) -> km from the Sun a fraction f of the way from a to b
+ *   SpaceEngine.journeyEvents(a, b, jd)   -> [{at, kind: 'orbit' | 'belt', id}] the orbits and belt the trip crosses
  *   SpaceEngine.descentReadout(body, km)  -> readings for the dials at that altitude
  *   SpaceEngine.mappedOutlines(body, feature) -> a feature's shapes and spots as outlines to draw
  *   SpaceEngine.beltAt(body, latitude)    -> the named cloud belt at that latitude, or null
@@ -523,6 +526,62 @@
 
   function travelSeconds(km, kmh) { return km / kmh * 3600; }
 
+  /* ---------- the journey between two worlds ---------- */
+  /* How long the trip lasts on screen: 4 seconds for the shortest hops, 9 for the longest.
+     (The real journey time is on the dials; this is only how long the visitor watches.) */
+  function journeySeconds(km) {
+    if (!isNum(km) || km <= 0) { return 4; }
+    var k = Math.log(km / 1e5) / Math.LN10 / 4;
+    return 4 + 5 * (k < 0 ? 0 : k > 1 ? 1 : k);
+  }
+
+  /* The two ends of a trip as Sun-centred points. With a date and both positions known, the real places
+     on that day; otherwise only the two average distances from the Sun. A moon stands in for its planet. */
+  function journeyEnds(fromId, toId, jd) {
+    var a = anchor(get(fromId)), b = anchor(get(toId));
+    if (!a || !b) { return null; }
+    var pa = isNum(jd) ? positionKm(a.id, jd) : null, pb = isNum(jd) ? positionKm(b.id, jd) : null;
+    if (a.id === 'sun' || a.sunDistanceKm === 0) { pa = pa || { x: 0, y: 0, z: 0 }; }
+    if (b.id === 'sun' || b.sunDistanceKm === 0) { pb = pb || { x: 0, y: 0, z: 0 }; }
+    return { a: a, b: b, pa: isNum(jd) && pa && pb ? pa : null, pb: isNum(jd) && pa && pb ? pb : null };
+  }
+
+  /* How far the ship is from the Sun, in km, a fraction f (0..1) of the way along the trip. */
+  function journeySunKm(fromId, toId, jd, f) {
+    var ends = journeyEnds(fromId, toId, jd);
+    if (!ends) { return NaN; }
+    f = f < 0 ? 0 : f > 1 ? 1 : (isNum(f) ? f : 0);
+    if (ends.pa) {
+      var x = ends.pa.x + (ends.pb.x - ends.pa.x) * f, y = ends.pa.y + (ends.pb.y - ends.pa.y) * f,
+          z = ends.pa.z + (ends.pb.z - ends.pa.z) * f;
+      return Math.sqrt(x * x + y * y + z * z);
+    }
+    return ends.a.sunDistanceKm + (ends.b.sunDistanceKm - ends.a.sunDistanceKm) * f;
+  }
+
+  /* What the trip passes: every time the ship crosses another planet's orbit, and the asteroid belt
+     (marked by Ceres, which is in it). Each is {at: 0..1, kind: 'orbit' | 'belt', id}, in the order met. */
+  function journeyEvents(fromId, toId, jd) {
+    var ends = journeyEnds(fromId, toId, jd), out = [], N = 200;
+    if (!ends || ends.a === ends.b) { return out; }
+    var others = all().filter(function (b) {
+      return b.parent === null && b.sunDistanceKm > 0 && b !== ends.a && b !== ends.b;
+    });
+    var prev = journeySunKm(fromId, toId, jd, 0);
+    for (var i = 1; i <= N; i++) {
+      var cur = journeySunKm(fromId, toId, jd, i / N);
+      for (var j = 0; j < others.length; j++) {
+        var r = others[j].sunDistanceKm;
+        if ((prev > r) !== (cur > r)) {
+          out.push({ at: (i - 1 + (r - prev) / (cur - prev)) / N, kind: others[j].id === 'ceres' ? 'belt' : 'orbit', id: others[j].id });
+        }
+      }
+      prev = cur;
+    }
+    out.sort(function (p, q) { return p.at - q.at; });
+    return out;
+  }
+
   var UNITS = [
     ['year', 365.25 * 86400], ['day', 86400], ['hour', 3600], ['minute', 60], ['second', 1]
   ];
@@ -622,6 +681,9 @@
     mappedOutlines: mappedOutlines,
     beltAt: beltAt,
     travelSeconds: travelSeconds,
+    journeySeconds: journeySeconds,
+    journeySunKm: journeySunKm,
+    journeyEvents: journeyEvents,
     formatDuration: formatDuration
   };
 }));
