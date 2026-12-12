@@ -149,13 +149,31 @@
     var b = Engine.get(e.id);
     return e.kind === 'belt' ? 'the asteroid belt' : 'the orbit of ' + (b ? b.name : e.id);
   }
-  /* The one caption to show a fraction "progress" of the way along, or null. Each caption gets a moment
-     to be read before the next may take its place, so crossings that come close together never flicker. */
-  function journeyCaption(events, progress) {
-    var shown = null, start = -1;
-    for (var i = 0; i < events.length; i++) {
+  /* When each caption is on screen, as [{from, to, event}] in fractions of the journey. Three rules keep
+     the words readable when crossings come close together: a crossing of the same orbit straight after
+     itself is said once; a caption gets a moment before the next may take its place, and stays up until
+     the next one if the gap between them would only be a blink; and a caption that could not start in
+     time to be read before arrival is left out. */
+  function captionTimes(events) {
+    var out = [], start = -1, i;
+    for (i = 0; i < events.length; i++) {
+      var last = out.length ? out[out.length - 1].event : null;
+      if (last && last.id === events[i].id && last.kind === events[i].kind) { continue; }
       start = Math.max(events[i].at, start + CAPTION_HOLDS);
-      if (progress >= start && progress < start + CAPTION_SHOWS) { shown = events[i]; }
+      if (start > 1 - CAPTION_HOLDS) { break; }
+      out.push({ from: start, to: Math.min(1, start + CAPTION_SHOWS), event: events[i] });
+    }
+    for (i = 0; i < out.length - 1; i++) {
+      if (out[i + 1].from - out[i].to < CAPTION_HOLDS) { out[i].to = out[i + 1].from; }
+    }
+    if (out.length && 1 - out[out.length - 1].to < CAPTION_HOLDS) { out[out.length - 1].to = 1.01; }
+    return out;
+  }
+  /* The one caption to show a fraction "progress" of the way along, or null. */
+  function journeyCaption(events, progress) {
+    var times = captionTimes(events), shown = null;
+    for (var i = 0; i < times.length; i++) {
+      if (progress >= times[i].from && progress < times[i].to) { shown = times[i].event; }
     }
     if (!shown) { return null; }
     return shown.kind === 'belt' ? 'The asteroid belt. It is almost entirely empty space.' : 'Crossing ' + eventText(shown);
@@ -662,7 +680,7 @@
           progress: p, still: reduce, from: Engine.get(state.zipFrom), to: Engine.get(state.zipTo),
           sunKm: sunKm, sunInView: sunAhead(state.zipFrom, state.zipTo),
           sunDiameterKm: sun ? sun.facts.diameter.value : 0,
-          light: journeyLight(sunKm), caption: words, rocks: words !== null && words.indexOf('asteroid belt') >= 0
+          t: reduce ? 0 : t, light: journeyLight(sunKm), caption: words, rocks: words !== null && words.indexOf('asteroid belt') >= 0
         });
         if (p >= 1) { arrive(); }
       } else if (state.mode === 'descent') {

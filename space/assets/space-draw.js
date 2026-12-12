@@ -407,7 +407,8 @@
   /* The honest view: the stars are so far away that they do not move at all, so nothing streaks.
      What changes is the world ahead (it grows), the Sun (its real apparent size from where the ship is)
      and the light on the ship's hull. scene = { progress 0..1, still, from, to, sunKm, sunInView,
-     sunDiameterKm, light 0..1, caption, rocks }. Returns a report of what was drawn. */
+     sunDiameterKm, light 0..1, caption, rocks, t }. t is the clock in seconds, so the world ahead is turned
+     exactly as the orbit view will show it on arrival. Returns a report of what was drawn. */
   var JOURNEY_VIEW_DEG = 60;      /* the shorter side of the window spans this much sky */
 
   function hull(ctx, w, h, light) {
@@ -463,7 +464,7 @@
       report.bar = true;
       return report;
     }
-    var side = Math.min(w, h), cx = w / 2, cy = h / 2 + side * 0.04;
+    var side = Math.min(w, h), cx = w / 2, cy = h / 2, turn = scene.t > 0 ? scene.t : 0;
 
     /* the Sun, at the size it really looks from here */
     if (scene.sunInView && scene.sunKm > 0 && scene.sunDiameterKm > 0) {
@@ -503,33 +504,51 @@
         ctx.fillStyle = 'rgba(255,255,255,' + (0.9 * seen) + ')';
         ctx.beginPath(); ctx.arc(w / 2, cy, tr, 0, TAU); ctx.fill();
       } else {
-        globe(ctx, w / 2, cy, tr, scene.to, 0);
+        globe(ctx, w / 2, cy, tr, scene.to, turn);
       }
     }
     report.toRadius = tr;
+    report.toCentre = { x: w / 2, y: cy };
 
     hull(ctx, w, h, scene.light);
     report.hull = true;
 
     if (scene.caption) {
-      var size = Math.max(12, Math.min(18, w / 26));
-      ctx.font = '600 ' + size + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
-      var tw = ctx.measureText(scene.caption).width;
-      while (tw > w - 40 && size > 9) {
-        size -= 1;
-        ctx.font = '600 ' + size + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
-        tw = ctx.measureText(scene.caption).width;
+      var room = w - 40, lines = [scene.caption], size = Math.max(12, Math.min(18, w / 26));
+      var setFont = function () { ctx.font = '600 ' + size + 'px system-ui, -apple-system, "Segoe UI", sans-serif'; };
+      var widest = function () {
+        var m = 0;
+        for (var q = 0; q < lines.length; q++) { m = Math.max(m, ctx.measureText(lines[q]).width); }
+        return m;
+      };
+      setFont();
+      while (widest() > room && size > 11) { size -= 1; setFont(); }
+      if (widest() > room) {
+        /* still too wide (a phone held upright): break it into two lines as near the middle as the words allow */
+        var words = scene.caption.split(' '), best = 1, gap = Infinity;
+        for (var c = 1; c < words.length; c++) {
+          var d = Math.abs(words.slice(0, c).join(' ').length - words.slice(c).join(' ').length);
+          if (d < gap) { gap = d; best = c; }
+        }
+        lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+        while (widest() > room && size > 8) { size -= 1; setFont(); }
       }
-      var ph = size * 2, pw = tw + size * 1.8, px = (w - pw) / 2, py = h - ph - Math.max(10, h * 0.05);
+      var tw = widest(), lineH = size * 1.35;
+      var ph = lineH * lines.length + size * 0.7, pw = Math.min(w - 8, tw + size * 1.8), rad = Math.min(ph / 2, size);
+      var px = (w - pw) / 2, py = h - ph - Math.max(10, h * 0.05);
       ctx.fillStyle = 'rgba(7,13,34,0.78)';
       ctx.beginPath();
-      ctx.moveTo(px + ph / 2, py); ctx.lineTo(px + pw - ph / 2, py);
-      ctx.arc(px + pw - ph / 2, py + ph / 2, ph / 2, -Math.PI / 2, Math.PI / 2);
-      ctx.lineTo(px + ph / 2, py + ph);
-      ctx.arc(px + ph / 2, py + ph / 2, ph / 2, Math.PI / 2, Math.PI * 1.5);
+      ctx.moveTo(px + rad, py); ctx.lineTo(px + pw - rad, py);
+      ctx.arc(px + pw - rad, py + rad, rad, -Math.PI / 2, 0);
+      ctx.lineTo(px + pw, py + ph - rad);
+      ctx.arc(px + pw - rad, py + ph - rad, rad, 0, Math.PI / 2);
+      ctx.lineTo(px + rad, py + ph);
+      ctx.arc(px + rad, py + ph - rad, rad, Math.PI / 2, Math.PI);
+      ctx.lineTo(px, py + rad);
+      ctx.arc(px + rad, py + rad, rad, Math.PI, Math.PI * 1.5);
       ctx.fill();
       ctx.fillStyle = '#F7F9FC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(scene.caption, w / 2, py + ph / 2 + 1);
+      for (var li = 0; li < lines.length; li++) { ctx.fillText(lines[li], w / 2, py + size * 0.35 + lineH * (li + 0.5) + 1); }
       ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
       report.caption = scene.caption;
     }

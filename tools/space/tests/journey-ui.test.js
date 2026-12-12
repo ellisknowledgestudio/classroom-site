@@ -55,3 +55,41 @@ test('the page no longer talks about zipping or streaks', () => {
   assert.ok(!/Draw\.zip/.test(ui));
   assert.ok(/The stars stay still because they are so far away\./.test(ui));
 });
+
+/* Runs of the same caption (or of no caption) along a journey, as [text or null, length]. */
+function runs(ev) {
+  const out = [];
+  for (let i = 0; i <= 2000; i++) {
+    const c = UI.journeyCaption(ev, i / 2000);
+    if (out.length && out[out.length - 1][0] === c) { out[out.length - 1][1] += 1 / 2000; } else { out.push([c, 1 / 2000]); }
+  }
+  return out;
+}
+
+test('a crowded route past the Sun: no flash at arrival, no blink between captions, no repeat', () => {
+  loadAll();
+  const ev = [{ at: 0.424, kind: 'belt', id: 'ceres' }, { at: 0.621, kind: 'orbit', id: 'mars' }, { at: 0.755, kind: 'orbit', id: 'venus' },
+    { at: 0.835, kind: 'orbit', id: 'mercury' }, { at: 0.870, kind: 'orbit', id: 'mercury' }, { at: 0.950, kind: 'orbit', id: 'venus' }];
+  assert.equal(UI.journeyCaption(ev, 0.61), 'The asteroid belt. It is almost entirely empty space.', 'held until Mars, not blinked off');
+  assert.equal(UI.journeyCaption(ev, 0.999), 'Crossing the orbit of Mercury', 'a caption too late to read is left out');
+  const r = runs(ev);
+  assert.deepEqual(r.map(x => x[0]).filter(Boolean), ['The asteroid belt. It is almost entirely empty space.',
+    'Crossing the orbit of Mars', 'Crossing the orbit of Venus', 'Crossing the orbit of Mercury']);
+});
+
+test('on every dated route between planets, each caption and each gap between captions lasts long enough to read', () => {
+  loadAll();
+  const ids = E.all().filter(b => b.parent === null).map(b => b.id);
+  let checked = 0;
+  for (let d = 0; d <= 800; d += 40) {
+    ids.forEach(a => ids.forEach(b => {
+      if (a === b) { return; }
+      const r = runs(E.journeyEvents(a, b, 2461385.5 + d));
+      r.forEach((x, i) => {
+        const inner = i > 0 && i < r.length - 1;
+        if (x[0] !== null || inner) { assert.ok(x[1] >= 0.079, a + ' to ' + b + ' day ' + d + ': "' + x[0] + '" lasts ' + x[1].toFixed(3)); checked++; }
+      });
+    }));
+  }
+  assert.ok(checked > 500);
+});

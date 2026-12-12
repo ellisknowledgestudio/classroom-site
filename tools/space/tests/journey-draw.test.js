@@ -75,3 +75,34 @@ test('captions pass through; reduced motion keeps the bar; odd inputs do not thr
   [-1, 2, NaN].forEach(p => assert.doesNotThrow(() => Draw.journey(fakeCtx(), 360, 300, Object.assign(base(), { progress: p }))));
   assert.equal(Draw.zip, undefined);
 });
+
+test('on arrival the world sits exactly where the orbit view draws it, turned as it will be', () => {
+  loadAll();
+  const end = Draw.journey(fakeCtx(), 820, 460, Object.assign(base(), { progress: 1 }));
+  assert.deepEqual(end.toCentre, { x: 410, y: 230 });
+  const small = Draw.journey(fakeCtx(), 360, 300, Object.assign(base(), { progress: 1 }));
+  assert.deepEqual(small.toCentre, { x: 180, y: 150 });
+  const drawn = t => { const ctx = fakeCtx(); Draw.journey(ctx, 820, 460, Object.assign(base(), { progress: 1, t })); return JSON.stringify(ctx.calls); };
+  const orbit = t => { const ctx = fakeCtx(); Draw.orbit(ctx, 820, 460, E.get('mars'), t); return JSON.stringify(ctx.calls); };
+  assert.notEqual(drawn(0), drawn(40), 'the globe turns with the clock it is given');
+  assert.ok(drawn(40).startsWith(orbit(40).slice(0, -1)), 'the arrival frame begins with exactly what the orbit view draws at that moment');
+});
+
+test('a long caption on a narrow screen wraps onto two lines and never runs off the edge', () => {
+  loadAll();
+  const text = 'The asteroid belt. It is almost entirely empty space.';
+  [300, 200].forEach(w => {
+    const grad = { addColorStop() {} }, lines = [], state = { font: '' };
+    const ctx = new Proxy(state, { get(t, k) {
+      if (k === 'measureText') { return s => ({ width: String(s).length * parseFloat(/(\d+(\.\d+)?)px/.exec(t.font)[1]) * 0.55 }); }
+      if (k === 'createRadialGradient' || k === 'createLinearGradient') { return () => grad; }
+      if (k === 'fillText') { return s => { lines.push([s, ctx.measureText(s).width]); }; }
+      if (k in t) { return t[k]; }
+      return () => {};
+    }, set(t, k, v) { t[k] = v; return true; } });
+    const r = Draw.journey(ctx, w, 240, Object.assign(base(), { caption: text }));
+    assert.equal(r.caption, text);
+    assert.equal(lines.map(l => l[0]).join(' '), text);
+    lines.forEach(l => assert.ok(l[1] <= w - 40, 'at ' + w + ' px wide, "' + l[0] + '" is ' + Math.round(l[1]) + ' px'));
+  });
+});

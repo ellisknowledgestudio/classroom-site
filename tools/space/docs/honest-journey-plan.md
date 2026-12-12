@@ -8,7 +8,7 @@
 
 **Tech Stack:** Plain browser JavaScript (UMD modules, ES5 style, 2D canvas), `node:test` + `node:assert/strict` for tests. No new dependencies.
 
-**Spec:** `docs/superpowers/specs/2026-12-11-space-explorer-honest-journey-design.md`
+**Spec:** `tools/space/docs/honest-journey-design.md`
 
 ## Global Constraints
 
