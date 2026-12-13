@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source d0dbc8adb2da">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramienta gratuita de algoritmos de búsqueda y ordenamiento para niños: búsqueda lineal, búsqueda binaria y ordenamiento de burbuja | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva y gratuita de búsqueda y ordenamiento para niños de 10 a 14 años. Busca cartas una por una, encuentra un número en pocos intentos con la búsqueda binaria, sigue paso a paso un ordenamiento de burbuja, haz competir los ordenamientos de burbuja, por inserción y por mezcla, y haz un cuestionario con corrección automática.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/es/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.seg button:focus-visible,.cd:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--navy);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+
+/* ---------- cards (search) ---------- */
+.target{display:inline-block;background:var(--navy);border:2px solid var(--gold);border-radius:14px;padding:6px 16px;font:800 24px "Baloo 2",sans-serif;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:14px 0}
+.cards.small{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.cw{text-align:center}
+.cd{width:100%;aspect-ratio:3/4;border-radius:10px;border:2px solid #3B4F8F;background:repeating-linear-gradient(45deg,#24387A 0 8px,#2B4290 8px 16px);color:var(--ink);font:800 22px "Baloo 2",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.cards.small .cd{font-size:17px}
+.cd:hover:not(:disabled){transform:translateY(-3px)}
+.cd.up{background:#F5F7FF;color:#16213F;border-color:#F5F7FF}
+.cd.hit{background:var(--good);border-color:var(--good);color:#0B2A1C;transform:scale(1.08)}
+.cd.out{opacity:.28}
+.cd.mid{outline:3px dashed var(--gold);outline-offset:2px}
+.cd:disabled{cursor:default}
+.ix{font-size:11px;color:var(--muted)}
+.stat{font-weight:700;color:var(--gold)}
+table.cmp{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.cmp th,table.cmp td{padding:7px 10px;text-align:center;border-bottom:1px solid #2C3B72}
+table.cmp th{color:var(--gold);font-family:"Baloo 2",sans-serif;font-size:16px}
+table.cmp td.win{color:var(--good);font-weight:800}
+
+/* ---------- bars (sort) ---------- */
+.bars{display:flex;align-items:flex-end;gap:8px;height:220px;background:#0B1530;border-radius:14px;padding:12px 12px 0;margin:12px 0}
+.bb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;transition:transform .25s}
+.bb i{display:block;width:100%;border-radius:8px 8px 0 0;background:var(--hi);transition:height .25s,background .2s}
+.bb b{font:800 20px "Baloo 2",sans-serif;margin-bottom:2px}
+.bb.cmp i{background:var(--gold)}
+.bb.cmp b{color:var(--gold)}
+.bb.lock i{background:var(--good)}
+.bb.lock b{color:var(--good)}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.lane{background:var(--navy);border-radius:14px;padding:10px}
+.lane h3{font-size:18px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
+.lane .medal{font-size:24px}
+.lbars{display:flex;align-items:flex-end;gap:2px;height:130px;background:#0B1530;border-radius:10px;padding:6px 6px 0}
+.lbars i{flex:1;background:var(--hi);border-radius:3px 3px 0 0}
+.lbars i.c{background:var(--gold)}
+.lane.done .lbars i{background:var(--good)}
+.lane .cc{font-weight:700;color:var(--muted);font-size:14px;margin-top:4px}
+.lane .cc span{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ctl label{font-weight:700;color:var(--muted);margin-right:6px}
+@media (max-width:760px){.lanes{grid-template-columns:1fr}.bars{height:180px}.bb b{font-size:16px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lang{flex:0 0 auto;font-size:14px;font-weight:700;color:#F4B942;text-decoration:none;border:2px solid #2C3B72;border-radius:999px;padding:3px 12px}.lang:hover{border-color:#F4B942}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/es/" lang="es" hreflang="es" aria-current="true">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/el/" lang="el" hreflang="el">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/" aria-current="page">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <div class="top"><nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a> › Búsqueda y ordenamiento</nav></div>
+  <h1>Algoritmos de búsqueda y ordenamiento 🔍</h1>
+  <p class="lead">Las computadoras buscan y ordenan listas todo el tiempo, desde encontrar un contacto en tu teléfono hasta clasificar las puntuaciones de un juego. Prueba los mismos <b>algoritmos</b> que usa una computadora: busca en una fila de cartas, encuentra un número en muy pocos intentos, ordena números con el <b>ordenamiento de burbuja</b> y luego haz competir tres algoritmos de ordenamiento para ver cuál es el más rápido. <span style="white-space:nowrap">De 10 a 14 años.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modos de búsqueda y ordenamiento">
+    <button class="tab" role="tab" id="t-lin" aria-controls="p-lin" aria-selected="true" data-p="p-lin">Búsqueda lineal</button>
+    <button class="tab" role="tab" id="t-bin" aria-controls="p-bin" aria-selected="false" tabindex="-1" data-p="p-bin">Búsqueda binaria</button>
+    <button class="tab" role="tab" id="t-bub" aria-controls="p-bub" aria-selected="false" tabindex="-1" data-p="p-bub">Ordenamiento de burbuja</button>
+    <button class="tab" role="tab" id="t-race" aria-controls="p-race" aria-selected="false" tabindex="-1" data-p="p-race">Carrera de ordenamiento</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+  </div>
+
+  <!-- ============ LINEAR SEARCH ============ -->
+  <section class="panel on" id="p-lin" role="tabpanel" aria-labelledby="t-lin">
+    <h2>Búsqueda lineal 🃏</h2>
+    <p>En una <b>búsqueda lineal</b> revisas los elementos <b>de uno en uno</b>, del principio al final, hasta encontrar lo que buscas. Estas cartas <b>no siguen ningún orden</b>. Toca las cartas para darles la vuelta y encontrar el objetivo. Cuidado: ¡a veces el número no está!</p>
+    <div class="row"><span class="target" id="lTarget"></span><span class="stat" id="lChecks"></span></div>
+    <div class="cards" id="lCards"></div>
+    <div class="fb" id="lFb" aria-live="polite"></div>
+    <div class="row"><button class="btn" id="lNot">¡No está!</button><button class="btn ghost" id="lWatch">Mira a la computadora</button><button class="btn ghost" id="lNew">Cartas nuevas</button></div>
+    <p class="score" id="lScore"></p>
+  </section>
+
+  <!-- ============ BINARY SEARCH ============ -->
+  <section class="panel" id="p-bin" role="tabpanel" aria-labelledby="t-bin">
+    <h2>Búsqueda binaria ✂️</h2>
+    <p>Estas cartas están <b>ordenadas</b> de menor a mayor. En una <b>búsqueda binaria</b> revisas la carta del <b>medio</b>. Si el objetivo es mayor, descarta la mitad izquierda. Si es menor, descarta la mitad derecha. ¡Cada intento divide las cartas a la mitad!</p>
+    <div class="row"><span class="muted" style="font-weight:700">Cartas:</span><span class="seg" id="bSize"><button aria-pressed="true" data-n="15">15</button><button aria-pressed="false" data-n="31">31</button></span></div>
+    <div class="row"><span class="target" id="bTarget"></span><span class="stat" id="bGuesses"></span><span class="muted" id="bLeft"></span></div>
+    <div class="cards small" id="bCards"></div>
+    <div class="fb" id="bFb" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost" id="bWatch">Mira a la computadora</button><button class="btn ghost" id="bNew">Cartas nuevas</button></div>
+    <h3>¿Cuántas revisiones en el peor caso?</h3>
+    <table class="cmp"><thead><tr><th>Elementos de la lista</th><th>Búsqueda lineal</th><th>Búsqueda binaria</th></tr></thead>
+    <tbody><tr><td>10</td><td>10</td><td class="win">4</td></tr><tr><td>100</td><td>100</td><td class="win">7</td></tr><tr><td>1,000</td><td>1,000</td><td class="win">10</td></tr><tr><td>1,000,000</td><td>1,000,000</td><td class="win">20</td></tr></tbody></table>
+    <p class="tip"><b>La búsqueda binaria es mucho más rápida</b>, pero solo funciona si la lista está <b>ordenada</b> primero. ¡Esa es una de las grandes razones por las que las computadoras ordenan las cosas!</p>
+  </section>
+
+  <!-- ============ BUBBLE SORT ============ -->
+  <section class="panel" id="p-bub" role="tabpanel" aria-labelledby="t-bub">
+    <h2>Ordenamiento de burbuja 🫧</h2>
+    <p>El <b>ordenamiento de burbuja</b> compara dos <b>vecinos</b> a la vez. Si el de la izquierda es <b>mayor</b>, intercámbialos. Luego avanza un lugar hacia la derecha. Después de cada <b>pasada</b> por la lista, el número más grande que no estaba ordenado ha subido como una burbuja hasta el final y queda fijo en su sitio (verde). Ordena los números de menor a mayor.</p>
+    <div class="row"><span class="muted" style="font-weight:700">Números:</span><span class="seg" id="uSize"><button aria-pressed="true" data-n="6">6</button><button aria-pressed="false" data-n="8">8</button></span><span class="stat" id="uStats"></span></div>
+    <div class="bars" id="uBars"></div>
+    <p class="q" id="uQ" style="font-size:20px"></p>
+    <div class="row"><button class="btn" id="uSwap">⇄ Intercambiar</button><button class="btn" id="uLeave">Dejarlos</button><button class="btn ghost" id="uWatch">Mira a la computadora</button><button class="btn ghost" id="uNew">Números nuevos</button></div>
+    <div class="fb" id="uFb" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ RACE ============ -->
+  <section class="panel" id="p-race" role="tabpanel" aria-labelledby="t-race">
+    <h2>Carrera de ordenamiento 🏁</h2>
+    <p>Tres algoritmos ordenan los mismos números. En cada turno, cada uno hace <b>una comparación</b>, así que gana el algoritmo que necesita menos comparaciones. El <b>ordenamiento por inserción</b> toma cada número por turno y lo desliza hacia atrás hasta su lugar. El <b>ordenamiento por mezcla</b> divide la lista en trozos diminutos y luego los vuelve a unir en orden. ¡Prueba distintos órdenes iniciales y mira quién gana!</p>
+    <div class="ctl">
+      <span><label>Números:</label><span class="seg" id="rSize"><button aria-pressed="false" data-n="8">8</button><button aria-pressed="true" data-n="16">16</button><button aria-pressed="false" data-n="32">32</button></span></span>
+      <span><label>Orden inicial:</label><span class="seg" id="rOrder"><button aria-pressed="true" data-o="random">Aleatorio</button><button aria-pressed="false" data-o="nearly">Casi ordenado</button><button aria-pressed="false" data-o="reversed">Invertido</button></span></span>
+    </div>
+    <div class="row"><button class="btn" id="rGo">▶ Empezar la carrera</button><button class="btn ghost" id="rReset">Reiniciar</button></div>
+    <div class="lanes" id="rLanes"></div>
+    <div class="fb" id="rFb" aria-live="polite" style="margin-top:10px"></div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario de búsqueda y ordenamiento</h2>
+    <p class="muted">10 preguntas. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Siguiente pregunta →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Jugar otra vez</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>¿Quieres saber más?</b> Escribe tus propias instrucciones paso a paso con <a href="https://classroom.ellisknowledgestudio.com/it/robot-algorithms/es/">Algoritmos: programa el robot</a> y luego aprende sobre variables, condiciones y bucles con <a href="https://classroom.ellisknowledgestudio.com/it/coding-basics/es/">Fundamentos de programación</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Ver paquetes de hojas de trabajo imprimibles en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  var T={"findTarget": "Busca: {t}", "checked": "Cartas revisadas: {n}", "cardAria": "Carta {n}", "solved": "Rondas resueltas: {n}", "checkWord": ["revisión", "revisiones"], "guessWord": ["intento", "intentos"], "linStart": "Toca una carta para revisarla.", "linNo": "{v} no es {t}. ¡Sigue buscando!", "linFound": "✓ ¡Encontraste el {t}! Te llevó {n} {w}. Con {total} cartas, una búsqueda lineal podría necesitar hasta {total} revisiones.", "linNotSure": "✗ ¡Todavía no puedes estar seguro! Quedan cartas que no has revisado. Una búsqueda lineal tiene que mirar todas las cartas antes de poder decir \"no está\".", "linNotHereOk": "✓ Correcto: el {t} no está en la lista. Tuviste que revisar las {total} cartas para estar seguro. Ese es el peor caso de una búsqueda lineal.", "linWatch": "La computadora revisa la carta 1, luego la carta 2, luego la carta 3…", "linWatchEnd": "Una computadora hace exactamente esto, solo que millones de veces más rápido.", "guesses": "Intentos: {n} (máximo necesario: {max})", "binLeft": "Cartas aún posibles: {n}", "binStart": "Toca cualquier carta. ¡Lo más inteligente es elegir la del medio!", "binLow": "{v} es demasiado pequeño, así que {t} tiene que estar más a la derecha. Las cartas de la izquierda quedan descartadas.", "binHigh": "{v} es demasiado grande, así que {t} tiene que estar más a la izquierda. Las cartas de la derecha quedan descartadas.", "binFound": "✓ ¡Encontraste el {t} en {n} {w}!", "binGood": "La búsqueda binaria nunca necesita más de {max} intentos para {size} cartas.", "binSlow": "Elegir siempre la carta del medio te garantiza encontrarlo en {max} intentos o menos. ¡Inténtalo de nuevo!", "binWatchNote": "La computadora elige el medio de las cartas {a} a {b}: la carta {m}.", "bubStats": "Pasada {p} · Comparaciones: {c} · Intercambios: {s}", "bubCompare": "Compara {a} y {b}. ¿El de la izquierda es mayor?", "bubShouldSwap": "✗ {a} es mayor que {b}, así que deberían intercambiarse. El número mayor se mueve a la derecha.", "bubShouldLeave": "✗ {a} es menor que {b}, así que ya están en orden. Déjalos.", "bubSwapped": "✓ Intercambiados: {a} era mayor que {b}.", "bubLeft": "✓ Se quedan igual: {a} es menor que {b}.", "bubPassEnd": "Fin de la pasada {p}: el {v} queda fijo en su sitio.", "bubDoneEarly": "🎉 ¡Ordenado! En la pasada {p} no hubo intercambios, así que la computadora sabe que la lista está en orden. Total: {c} comparaciones y {s} intercambios.", "bubDone": "🎉 Ordenado después de {p} pasadas, con {c} comparaciones y {s} intercambios.", "alg": {"bubble": "Burbuja", "insertion": "Inserción", "merge": "Mezcla"}, "comps": "Comparaciones: {n}", "raceReady": "Elige cuántos números y el orden inicial, y luego pulsa Empezar la carrera.", "raceGo": "¡Y arrancan!", "raceWin": "¡{a} gana con {n} comparaciones!", "raceTie": "¡Empate entre {a}, con {n} comparaciones cada uno!", "and": " y ", "raceTip": {"random": "Con números desordenados, el ordenamiento por mezcla suele ser el más rápido, y su ventaja crece a medida que la lista es más larga. ¡Prueba con 32 números!", "nearly": "Cuando la lista está casi ordenada, el ordenamiento por inserción apenas tiene que mover nada, así que suele ganar. El de burbuja también puede terminar antes.", "reversed": "Una lista invertida es el peor caso para los ordenamientos de burbuja y por inserción, porque todos los pares están en el orden equivocado. ¡Al ordenamiento por mezcla no le importa!"}, "qCount": "Pregunta {i} de {n}", "qScore": "Puntuación: {n}", "qRight": "✓ ¡Correcto!", "qWrong": "✗ No exactamente. La respuesta es: {a}", "qEnd": ["¡As de los algoritmos!", "¡Excelente trabajo!", "¡Buen esfuerzo!", "¡Sigue practicando!"], "qScored": "Obtuviste {r} de {n}.", "bank": [{"q": "¿Qué es una búsqueda lineal?", "a": "Revisar los elementos de uno en uno desde el principio", "w": ["Revisar siempre el elemento del medio", "Ordenar primero la lista", "Adivinar un elemento al azar"], "why": "Una búsqueda lineal recorre la lista en orden hasta que encuentra el objetivo o llega al final."}, {"q": "Una lista tiene 50 elementos. En el peor caso, ¿cuántas revisiones necesita una búsqueda lineal?", "a": "50", "w": ["1", "25", "6"], "why": "Si el objetivo es el último, o no está, hay que revisar todos los elementos."}, {"q": "¿Qué debe cumplirse antes de poder usar una búsqueda binaria?", "a": "La lista tiene que estar ordenada", "w": ["La lista tiene que ser corta", "La lista solo puede tener números pares", "El objetivo tiene que estar cerca del principio"], "why": "La búsqueda binaria descarta la mitad de la lista cada vez, y eso solo funciona si los elementos están en orden."}, {"q": "En una búsqueda binaria, ¿qué elemento revisas primero?", "a": "El del medio", "w": ["El primero", "El último", "Uno al azar"], "why": "Revisar el del medio te permite descartar la mitad de la lista de inmediato."}, {"q": "Búsqueda binaria: el objetivo es 40 y el elemento del medio es 25. ¿Qué pasa después?", "a": "Se descarta la mitad izquierda y se busca en la mitad derecha", "w": ["Se descarta la mitad derecha", "Se empieza otra vez desde el primer elemento", "Se para, porque el 40 no está"], "why": "40 es mayor que 25, así que en una lista ordenada tiene que estar a la derecha."}, {"q": "En el peor caso, ¿cuántas revisiones necesita aproximadamente una búsqueda binaria para 1,000 elementos ordenados?", "a": "10", "w": ["500", "1,000", "100"], "why": "Si divides 1,000 a la mitad una y otra vez, llegas a 1 elemento en unos 10 pasos."}, {"q": "¿Qué hace un algoritmo de ordenamiento?", "a": "Pone los elementos en orden", "w": ["Encuentra un elemento", "Borra los elementos repetidos", "Suma números"], "why": "Ordenar coloca los elementos en orden, por ejemplo de menor a mayor o de la A a la Z."}, {"q": "En el ordenamiento de burbuja, ¿qué elementos se comparan?", "a": "Dos elementos vecinos", "w": ["El primer y el último elemento", "Cada elemento con el del medio", "Solo los elementos en posiciones pares"], "why": "El ordenamiento de burbuja compara vecinos y los intercambia si están en el orden equivocado."}, {"q": "El ordenamiento de burbuja (de menor a mayor) compara 9 y 4. ¿Qué pasa?", "a": "Se intercambian", "w": ["Nada", "Se borra el 9", "El ordenamiento se detiene"], "why": "9 es mayor que 4 y está a la izquierda, así que están en el orden equivocado y se intercambian."}, {"q": "Después de la primera pasada del ordenamiento de burbuja (de menor a mayor), ¿dónde está el número más grande?", "a": "Al final", "w": ["Al principio", "En el medio", "Podría estar en cualquier lugar"], "why": "El número más grande gana todas sus comparaciones, así que sube como una burbuja hasta el final."}, {"q": "¿Cómo sabe el ordenamiento de burbuja que la lista ya está ordenada?", "a": "Una pasada completa no tiene intercambios", "w": ["Ha hecho 10 pasadas", "El primer número es el más pequeño", "Revisa el elemento del medio"], "why": "Si no hubo que intercambiar nada, todos los vecinos ya están en orden."}, {"q": "¿Qué algoritmo divide la lista en trozos diminutos y luego los vuelve a unir en orden?", "a": "Mezcla", "w": ["Burbuja", "Búsqueda lineal", "Inserción"], "why": "El ordenamiento por mezcla divide la lista y luego une los trozos ordenados."}, {"q": "¿Qué algoritmo toma cada elemento por turno y lo desliza hacia atrás hasta su lugar?", "a": "Inserción", "w": ["Mezcla", "Búsqueda binaria", "Burbuja"], "why": "El ordenamiento por inserción construye una parte ordenada elemento a elemento, un poco como ordenar las cartas que tienes en la mano."}, {"q": "¿Cuál suele ser el más rápido para una lista larga y desordenada?", "a": "Mezcla", "w": ["Burbuja", "Inserción", "Todos son iguales"], "why": "En listas grandes y aleatorias, el ordenamiento por mezcla necesita muchas menos comparaciones que el de burbuja o el de inserción."}, {"q": "Ordena 3, 1, 2 de menor a mayor.", "a": "1, 2, 3", "w": ["3, 2, 1", "2, 1, 3", "1, 3, 2"], "why": "De menor a mayor significa orden ascendente: 1, 2, 3."}, {"q": "¿Por qué las computadoras suelen mantener los datos ordenados?", "a": "Para poder usar búsquedas rápidas como la búsqueda binaria", "w": ["Los datos ordenados ocupan menos espacio", "Hace que la pantalla se vea más bonita", "Las computadoras no pueden leer datos desordenados"], "why": "Una lista ordenada se puede buscar con la búsqueda binaria, que es mucho más rápida que revisar cada elemento."}]};
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function fmt(s,o){return String(s).replace(/\{(\w+)\}/g,function(m,k){return o[k]!==undefined?o[k]:m;});}
+  function pl(n,w){return n===1?w[0]:w[1];}
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function uniq(n,lo,hi){var pool=[];for(var i=lo;i<=hi;i++)pool.push(i);return shuffle(pool).slice(0,n);}
+  function segInit(id,cb){var bs=$(id).querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){for(var k=0;k<bs.length;k++)bs[k].setAttribute("aria-pressed",bs[k]===this?"true":"false");cb(this);});}
+  function setFb(id,html,cls){$(id).innerHTML=html;$(id).className="fb"+(cls?" "+cls:"");}
+
+  /* =================== LINEAR SEARCH =================== */
+  var LN=12,L={},lSolved=0,lTimer=null;
+  function newLinear(){
+    stopL();L.nums=uniq(LN,1,99);L.present=Math.random()<0.75;
+    if(L.present)L.target=L.nums[rnd(0,LN-1)];else{do{L.target=rnd(1,99);}while(L.nums.indexOf(L.target)>=0);}
+    L.up={};L.checks=0;L.done=false;drawL();setFb("lFb",T.linStart,"");
+  }
+  function drawL(){
+    $("lTarget").textContent=fmt(T.findTarget,{t:L.target});
+    $("lChecks").textContent=fmt(T.checked,{n:L.checks});
+    var h="";for(var i=0;i<LN;i++){var up=L.up[i],hit=up&&L.nums[i]===L.target;
+      h+='<div class="cw"><button class="cd'+(up?" up":"")+(hit?" hit":"")+'" data-i="'+i+'" aria-label="'+fmt(T.cardAria,{n:i+1})+(up?": "+L.nums[i]:"")+'"'+(up||L.done?" disabled":"")+'>'+(up?L.nums[i]:"?")+'</button><div class="ix">'+(i+1)+'</div></div>';}
+    $("lCards").innerHTML=h;
+    var bs=$("lCards").querySelectorAll(".cd");for(var k=0;k<bs.length;k++)bs[k].addEventListener("click",function(){stopL();flipL(+this.getAttribute("data-i"));});
+    $("lNot").disabled=L.done;$("lScore").textContent=fmt(T.solved,{n:lSolved});
+  }
+  function flipL(i){
+    if(L.done||L.up[i])return;L.up[i]=1;L.checks++;var v=L.nums[i];
+    if(v===L.target){L.done=true;lSolved++;setFb("lFb",fmt(T.linFound,{t:L.target,n:L.checks,w:pl(L.checks,T.checkWord),total:LN}),"ok");}
+    else if(Object.keys(L.up).length===LN){L.done=true;lSolved++;setFb("lFb",fmt(T.linNotHereOk,{t:L.target,total:LN}),"ok");}
+    else setFb("lFb",fmt(T.linNo,{v:v,t:L.target}),"");
+    drawL();
+  }
+  function stopL(){if(lTimer){clearInterval(lTimer);lTimer=null;}}
+  $("lNot").addEventListener("click",function(){stopL();if(L.done)return;setFb("lFb",T.linNotSure,"no");});
+  $("lNew").addEventListener("click",newLinear);
+  $("lWatch").addEventListener("click",function(){
+    stopL();L.up={};L.checks=0;if(L.done){L.done=false;lSolved=Math.max(0,lSolved-1);}drawL();setFb("lFb",T.linWatch,"");var i=0;
+    lTimer=setInterval(function(){if(L.done||i>=LN){stopL();return;}flipL(i);i++;if(L.done){stopL();$("lFb").innerHTML+=" "+T.linWatchEnd;}},550);
+  });
+
+  /* =================== BINARY SEARCH =================== */
+  var B={size:15},bTimer=null;
+  function newBinary(){
+    stopB();B.nums=uniq(B.size,1,B.size===15?60:99).sort(function(a,b){return a-b;});
+    B.target=B.nums[rnd(0,B.size-1)];B.lo=0;B.hi=B.size-1;B.up={};B.g=0;B.done=false;B.mid=-1;
+    B.max=Math.round(Math.log(B.size+1)/Math.LN2);drawB();setFb("bFb",T.binStart,"");
+  }
+  function drawB(){
+    $("bTarget").textContent=fmt(T.findTarget,{t:B.target});
+    $("bGuesses").textContent=fmt(T.guesses,{n:B.g,max:B.max});
+    $("bLeft").textContent=B.done?"":fmt(T.binLeft,{n:B.hi-B.lo+1});
+    var h="";for(var i=0;i<B.size;i++){var up=B.up[i],out=i<B.lo||i>B.hi,hit=up&&B.nums[i]===B.target;
+      h+='<div class="cw"><button class="cd'+(up?" up":"")+(hit?" hit":"")+(out&&!hit?" out":"")+(i===B.mid&&!up?" mid":"")+'" data-i="'+i+'" aria-label="'+fmt(T.cardAria,{n:i+1})+(up?": "+B.nums[i]:"")+'"'+(up||out||B.done?" disabled":"")+'>'+(up?B.nums[i]:"?")+'</button><div class="ix">'+(i+1)+'</div></div>';}
+    $("bCards").innerHTML=h;
+    var bs=$("bCards").querySelectorAll(".cd");for(var k=0;k<bs.length;k++)bs[k].addEventListener("click",function(){stopB();pickB(+this.getAttribute("data-i"));});
+  }
+  function pickB(i){
+    if(B.done||i<B.lo||i>B.hi||B.up[i])return;B.up[i]=1;B.g++;B.mid=-1;var v=B.nums[i];
+    if(v===B.target){B.done=true;setFb("bFb",fmt(T.binFound,{t:B.target,n:B.g,w:pl(B.g,T.guessWord)})+" "+fmt(B.g<=B.max?T.binGood:T.binSlow,{max:B.max,size:B.size}),B.g<=B.max?"ok":"");}
+    else if(v<B.target){B.lo=i+1;setFb("bFb",fmt(T.binLow,{v:v,t:B.target}),"");}
+    else{B.hi=i-1;setFb("bFb",fmt(T.binHigh,{v:v,t:B.target}),"");}
+    drawB();
+  }
+  function stopB(){if(bTimer){clearInterval(bTimer);bTimer=null;}}
+  $("bNew").addEventListener("click",newBinary);
+  segInit("bSize",function(b){B.size=+b.getAttribute("data-n");newBinary();});
+  $("bWatch").addEventListener("click",function(){
+    stopB();B.lo=0;B.hi=B.size-1;B.up={};B.g=0;B.done=false;B.mid=-1;drawB();var phase=0;
+    function tick(){if(B.done){stopB();return;}
+      if(phase===0){B.mid=Math.floor((B.lo+B.hi)/2);setFb("bFb",fmt(T.binWatchNote,{a:B.lo+1,b:B.hi+1,m:B.mid+1}),"");drawB();phase=1;}
+      else{var m=B.mid;phase=0;pickB(m);if(B.done)stopB();}}
+    tick();bTimer=setInterval(tick,900);
+  });
+
+  /* =================== BUBBLE SORT =================== */
+  var U={n:6},uTimer=null;
+  function newBubble(){
+    stopU();U.a=uniq(U.n,1,20);if(isSorted(U.a))U.a.reverse();
+    U.j=0;U.end=U.n;U.pass=1;U.sp=0;U.c=0;U.s=0;U.done=false;drawU();setFb("uFb","","");
+  }
+  function isSorted(a){for(var i=1;i<a.length;i++)if(a[i-1]>a[i])return false;return true;}
+  function drawU(){
+    var mx=20,h="";
+    for(var i=0;i<U.n;i++){var cls=U.done||i>=U.end?" lock":(!U.done&&(i===U.j||i===U.j+1)?" cmp":"");
+      h+='<div class="bb'+cls+'"><b>'+U.a[i]+'</b><i style="height:'+Math.round(U.a[i]/mx*82+8)+'%"></i></div>';}
+    $("uBars").innerHTML=h;
+    $("uStats").textContent=fmt(T.bubStats,{p:U.pass,c:U.c,s:U.s});
+    $("uQ").textContent=U.done?"":fmt(T.bubCompare,{a:U.a[U.j],b:U.a[U.j+1]});
+    $("uSwap").disabled=$("uLeave").disabled=U.done;
+  }
+  function decideU(swap){
+    if(U.done)return;var a=U.a[U.j],b=U.a[U.j+1],should=a>b;
+    if(swap!==should){setFb("uFb",fmt(should?T.bubShouldSwap:T.bubShouldLeave,{a:a,b:b}),"no");return;}
+    U.c++;var msg;
+    if(swap){U.a[U.j]=b;U.a[U.j+1]=a;U.s++;U.sp++;msg=fmt(T.bubSwapped,{a:a,b:b});}else msg=fmt(T.bubLeft,{a:a,b:b});
+    U.j++;
+    if(U.j>=U.end-1){
+      var locked=U.a[U.end-1];U.end--;
+      if(U.sp===0){U.done=true;msg=fmt(T.bubDoneEarly,{p:U.pass,c:U.c,s:U.s});}
+      else if(U.end<=1){U.done=true;msg=fmt(T.bubDone,{p:U.pass,c:U.c,s:U.s});}
+      else{msg+=" "+fmt(T.bubPassEnd,{p:U.pass,v:locked});U.pass++;U.j=0;U.sp=0;}
+    }
+    setFb("uFb",msg,U.done?"ok":"ok");drawU();
+  }
+  function stopU(){if(uTimer){clearInterval(uTimer);uTimer=null;}}
+  $("uSwap").addEventListener("click",function(){stopU();decideU(true);});
+  $("uLeave").addEventListener("click",function(){stopU();decideU(false);});
+  $("uNew").addEventListener("click",newBubble);
+  segInit("uSize",function(b){U.n=+b.getAttribute("data-n");newBubble();});
+  $("uWatch").addEventListener("click",function(){stopU();if(U.done)newBubble();uTimer=setInterval(function(){if(U.done){stopU();return;}decideU(U.a[U.j]>U.a[U.j+1]);},800);});
+
+  /* =================== RACE =================== */
+  function opsBubble(a){a=a.slice();var ops=[],n=a.length;
+    for(var end=n;end>1;end--){var sw=false;for(var j=0;j<end-1;j++){ops.push({c:[j,j+1]});if(a[j]>a[j+1]){var t=a[j];a[j]=a[j+1];a[j+1]=t;ops.push({s:[j,j+1]});sw=true;}}if(!sw)break;}return ops;}
+  function opsInsertion(a){a=a.slice();var ops=[];
+    for(var i=1;i<a.length;i++){for(var j=i;j>0;j--){ops.push({c:[j-1,j]});if(a[j-1]>a[j]){var t=a[j];a[j]=a[j-1];a[j-1]=t;ops.push({s:[j-1,j]});}else break;}}return ops;}
+  function opsMerge(a){a=a.slice();var ops=[];
+    function sort(lo,hi){if(hi<=lo)return;var mid=Math.floor((lo+hi)/2);sort(lo,mid);sort(mid+1,hi);
+      var aux=a.slice(lo,hi+1),i=lo,j=mid+1,k=lo;
+      while(i<=mid&&j<=hi){ops.push({c:[i,j]});if(aux[i-lo]<=aux[j-lo]){a[k]=aux[i-lo];i++;}else{a[k]=aux[j-lo];j++;}ops.push({w:[k,a[k]]});k++;}
+      while(i<=mid){a[k]=aux[i-lo];ops.push({w:[k,a[k]]});i++;k++;}
+      while(j<=hi){a[k]=aux[j-lo];ops.push({w:[k,a[k]]});j++;k++;}}
+    sort(0,a.length-1);return ops;}
+  var ALGS=[{k:"bubble",f:opsBubble},{k:"insertion",f:opsInsertion},{k:"merge",f:opsMerge}];
+  var R={n:16,order:"random"},rTimer=null;
+  function startArr(){var n=R.n,a=[];for(var i=1;i<=n;i++)a.push(i);
+    if(R.order==="random")return shuffle(a);
+    if(R.order==="reversed")return a.reverse();
+    var sw=Math.max(1,Math.round(n/8));for(var k=0;k<sw;k++){var p=rnd(0,n-2);var t=a[p];a[p]=a[p+1];a[p+1]=t;}return a;}
+  function resetRace(){
+    stopR();R.base=startArr();R.lanes=ALGS.map(function(al){return {k:al.k,a:R.base.slice(),ops:al.f(R.base),p:0,c:0,hl:[],done:false,rank:0};});R.finished=0;R.tick=0;
+    $("rLanes").innerHTML=R.lanes.map(function(l,i){return '<div class="lane" id="lane'+i+'"><h3>'+T.alg[l.k]+'<span class="medal"></span></h3><div class="lbars"></div><div class="cc">'+fmt(T.comps,{n:'<span>0</span>'})+'</div></div>';}).join("");
+    R.lanes.forEach(drawLane);setFb("rFb",T.raceReady,"");$("rGo").disabled=false;
+  }
+  function drawLane(l,i){if(i===undefined)i=R.lanes.indexOf(l);var el=$("lane"+i),h="";
+    for(var k=0;k<l.a.length;k++)h+='<i'+(l.hl.indexOf(k)>=0?' class="c"':'')+' style="height:'+Math.round(l.a[k]/R.n*92+6)+'%"></i>';
+    el.querySelector(".lbars").innerHTML=h;el.querySelector(".cc span").textContent=l.c;el.className="lane"+(l.done?" done":"");
+    el.querySelector(".medal").textContent=l.rank?["🥇","🥈","🥉"][l.rank-1]:"";}
+  function stepLane(l){
+    if(l.done)return false;var seen=false;l.hl=[];
+    while(l.p<l.ops.length){var o=l.ops[l.p];if(o.c){if(seen)break;seen=true;l.c++;l.hl=o.c.slice();}
+      else if(o.s){var t=l.a[o.s[0]];l.a[o.s[0]]=l.a[o.s[1]];l.a[o.s[1]]=t;}
+      else if(o.w){l.a[o.w[0]]=o.w[1];}
+      l.p++;}
+    if(l.p>=l.ops.length){l.done=true;l.hl=[];return true;}return false;}
+  function stopR(){if(rTimer){clearInterval(rTimer);rTimer=null;}}
+  function raceTick(){
+    R.tick++;var justDone=[];
+    R.lanes.forEach(function(l){if(stepLane(l))justDone.push(l);});
+    if(justDone.length){var rank=R.finished+1;justDone.forEach(function(l){l.rank=Math.min(rank,3);});R.finished+=justDone.length;}
+    R.lanes.forEach(function(l,i){drawLane(l,i);});
+    if(R.finished>=R.lanes.length){stopR();summary();}
+  }
+  function summary(){
+    var best=Math.min.apply(null,R.lanes.map(function(l){return l.c;}));
+    var winners=R.lanes.filter(function(l){return l.c===best;}).map(function(l){return (T.algS||T.alg)[l.k];});
+    var head=winners.length>1?fmt(T.raceTie,{a:winners.join(T.and),n:best}):fmt(T.raceWin,{a:winners[0],n:best});
+    var line=R.lanes.map(function(l){return T.alg[l.k]+": "+l.c;}).join(" · ");
+    setFb("rFb","🏁 "+head+" <span class='muted'>("+line+")</span><br>"+T.raceTip[R.order],"ok");
+  }
+  $("rGo").addEventListener("click",function(){
+    if(R.finished>=R.lanes.length||R.tick>0)resetRace();
+    $("rGo").disabled=true;setFb("rFb",T.raceGo,"");var sp=R.n===8?260:R.n===16?90:28;rTimer=setInterval(raceTick,sp);
+  });
+  $("rReset").addEventListener("click",resetRace);
+  segInit("rSize",function(b){R.n=+b.getAttribute("data-n");resetRace();});
+  segInit("rOrder",function(b){R.order=b.getAttribute("data-o");resetRace();});
+
+  /* =================== QUIZ =================== */
+  var BANK=T.bank,QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){var it=qList[qi];$("qCount").textContent=fmt(T.qCount,{i:qi+1,n:QN});$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent=T.qRight;$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent=fmt(T.qWrong,{a:it.a});$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent=fmt(T.qScore,{n:qRight});$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?T.qEnd[0]:qRight>=7?T.qEnd[1]:qRight>=4?T.qEnd[2]:T.qEnd[3])+" "+fmt(T.qScored,{r:qRight,n:QN})+" "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN);qi=0;qRight=0;$("qScore").textContent=fmt(T.qScore,{n:0});$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* =================== TABS =================== */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p!=="p-lin")stopL();if(p!=="p-bin")stopB();if(p!=="p-bub")stopU();if(p!=="p-race")stopR();
+    if(p==="p-bin"&&!started.b){started.b=1;newBinary();}
+    if(p==="p-bub"&&!started.u){started.u=1;newBubble();}
+    if(p==="p-race"&&!started.r){started.r=1;resetRace();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  newLinear();
+  window.__ss={L:L,B:B,U:U,R:R,ops:{bubble:opsBubble,insertion:opsInsertion,merge:opsMerge},flipL:flipL,pickB:pickB,decideU:decideU,newBinary:newBinary,newBubble:newBubble,resetRace:resetRace,raceTick:raceTick,BANK:BANK};
+})();
+</script>
+</body>
+</html>
