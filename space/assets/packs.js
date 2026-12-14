@@ -46,6 +46,14 @@
     deimos: {
       tes: 'https://www.tes.com/teaching-resource/deimos-fact-file-and-worksheets-space-13725121',
       tpt: null
+    },
+    ceres: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Ceres-Dwarf-Planet-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18760348'
+    },
+    jupiter: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Jupiter-Planet-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18769591'
     }
   };
   if (typeof module === 'object' && module.exports) { module.exports = PACKS; }
