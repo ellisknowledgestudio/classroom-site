@@ -23,7 +23,7 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 
 ## Next, in order
 
-1. Saturn, then Titan and Enceladus (stop first: Saturn's rings need real radii, to be agreed with James)
+1. Real rings (design agreed 14 December 2026, see "Agreed designs"): one pull request with no new body. Then Saturn in the next run, then Titan and Enceladus
 2. Uranus
 3. Neptune, then Triton
 4. Pluto, then Charon
@@ -50,6 +50,22 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
 - Rings are unchanged for now and are revisited at Saturn.
 - This is one pull request (drawing code, engine validation, schema comment, tests, this file) with no new body. Jupiter follows in the next run.
 - How it was built: put `belts` on the `bands` feature and any storms as `spots` on that same `bands` feature (they are drawn on top of the belts, in orbit and in the dive). The globe is seen from over its equator, so in orbit each belt is a level stripe cut off by the edge of the disc; in the dive the cloud tops are tipped as the ground is for solid worlds, so the belts curve away to the horizon. The belt at `descent.lookAt` is named on the "What happens here" dial ("You are falling through the ..."), after the layer note, because the page code was not changed; `SpaceEngine.descentReadout` also returns it as `belt`. If `lookAt` sits in a gap between belts, no belt is named, so list the light zones as belts too (with their own colours) if the dive comes down in one. Tests are in `tools/space/tests/belts.test.js`.
+
+### Real rings for Saturn (James, 14 December 2026; not built yet)
+
+- **Which rings:** the main rings (C, B and A, with the Cassini Division and the Encke Gap left as real gaps) and the thin F ring, plus the faint, wide E ring, because Enceladus orbits inside it. The D and G rings are left out.
+- **Real radii:** a `rings` feature carries named rings, as `bands` carries `belts`:
+  `{ kind: 'rings', colour: '#D8C7A0', amount: 0.6, rings: [ { name: 'B ring', innerKm: ..., outerKm: ..., opacity: ..., colour: '#E3D3AE' } ] }`
+  Radii are in km from Saturn's centre. Take them from NASA's Saturnian rings fact sheet (`https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html`) and list it in `sources`. Gaps are just the space between rings, so they need no entry of their own.
+- **The real look, with no images:** each ring's `opacity` comes from its published optical depth (how much light it blocks), so the B ring is bright and solid, the C ring is faint, and the Cassini Division shows as a dark gap. Where a published table gives finer brightness steps across a ring (for example Cassini profiles from the PDS Ring-Moon Systems Node, `https://pds-rings.seti.org/`), a ring may carry them as `steps: [[km, opacity], ...]`. Say in a comment where each figure came from. If no figure can be found, use `null`, not a guess, and say so under "Known gaps".
+- **Drawn to scale** against the globe (Saturn's equatorial radius from the fact sheet), at Saturn's real axial tilt of 26.7 degrees (from the fact sheet) relative to the ship's view. The back half is drawn behind the globe and the front half in front, as `ringHalf()` does now. This replaces the four made-up ellipses in `ringHalf()` for any `rings` feature that has `rings`. A `rings` feature without `rings` keeps today's drawing.
+- **Shadows:** Saturn casts its shadow across the rings on the side away from the Sun, and the rings cast a thin dark band on the globe. Paint the rings into a saved picture, as `mapLayer()` does for maps, so tablets stay fast.
+- **Arriving:** the zip into Saturn comes in from above the ring plane, so the rings open out as Saturn grows. Then the dive starts with a **ring-plane crossing** through the gap between the innermost ring and the cloud tops, the route Cassini took on its Grand Finale in 2017. A short caption names it ("Crossing the ring plane, through the gap Cassini flew in 2017"). After that, the normal cloud-belt dive goes on as for Jupiter. Take the Grand Finale figures from NASA's pages and list them in `sources`. The crossing does not go through the Cassini Division.
+- **Ring facts panel:** Saturn's fact file gets a `rings` entry for the panel: what the rings are made of (mostly water ice, from dust-sized pieces to pieces as big as a house), how wide they are, how thin they are, and the main gaps. Every figure comes from a page in `sources`. Fact text for ages 7 to 14, in British spelling.
+- **Not a map stop:** the rings stay part of Saturn, not a stop of their own. On the map, Saturn may show a small ring outline.
+- `validate` checks rings (name, inner less than outer, opacity 0 to 1 or `null`, and steps inside their ring). Add `tools/space/tests/rings.test.js`: every ring's radii must come from a page in `sources`, and rings must not overlap.
+- This is one pull request (drawing code, engine validation, schema comment, the arrival and crossing, tests, this file) with no new body, as the cloud belts were. Saturn follows in the next run. If the crossing needs page changes beyond the dive and its caption, stop and say so in the pull request.
+- Jupiter's faint rings stay undrawn for now. They can use the same schema later.
 
 ### Regions: the asteroid belt, Kuiper belt, heliopause, Oort Cloud (not built yet)
 
