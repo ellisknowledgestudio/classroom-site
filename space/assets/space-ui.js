@@ -523,6 +523,7 @@
       row('One day', b.facts.day.text);
       row('One year', b.facts.year.text);
       row('Moons', b.facts.moons.text);
+      if (b.facts.rings) { row('Rings', b.facts.rings.text); }
       row('Visitors', b.facts.missions.text);
       elFactsBody.appendChild(dl);
       elFactsBody.appendChild(el('h3', null, 'Sources'));

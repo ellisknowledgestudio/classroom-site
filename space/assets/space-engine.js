@@ -23,7 +23,8 @@
  *     sunDistanceKm: 149600000,  // AVERAGE distance from the Sun. Number when parent is null (0 for the Sun), else null
  *     orbitKm: null,             // AVERAGE distance from the parent. Number when parent is set, else null
  *     solidSurface: true,
- *     facts: {                   // all eight keys required; each is {value, unit, text}
+ *     facts: {                   // all eight keys required; each is {value, unit, text}. A world with rings may add
+ *                                //   rings: {value: null, unit: null, text: '...'}   (its own row in the fact file)
  *       diameter:    {value: 12756, unit: 'km', text: '12,756 km'},
  *       gravity:     {value: 9.82, unit: 'm/s2', text: '...'},
  *       day:         {value: null, unit: null, text: '24 hours'},
@@ -48,6 +49,16 @@
  *       //   belts: [ {name: 'North Equatorial Belt', latTop: 18, latBottom: 7, colour: '#9C6B4A'} ]
  *       // Latitudes in degrees, north positive, latTop greater than latBottom; colour is optional.
  *       // EVERY planet with no solid surface must have named belts, plus descent.lookAt (the dials name the belt there).
+ *       // A 'rings' feature may carry real, named rings, drawn to scale against the globe in place of the made-up ones:
+ *       //   {kind: 'rings', colour: '#D8C7A0', amount: 0.6, tiltDeg: 26.7,
+ *       //    rings: [ {name: 'B ring', innerKm: 92000, outerKm: 117580, opacity: 0.8, colour: '#E3D3AE'} ]}
+ *       // innerKm and outerKm are km from the planet's centre (the globe's own radius is half facts.diameter.value).
+ *       // opacity is how much light the ring blocks, 0 to 1, worked out from its published optical depth
+ *       // (1 - e^-depth); null when no figure is published, and the ring is then not drawn. colour is optional.
+ *       // A ring may add finer brightness steps from a published profile:  steps: [[km, opacity], ...]  (each
+ *       // step runs from its km out to the next step, or to outerKm; rising km, all inside the ring).
+ *       // Gaps are just the space between rings. Rings must not overlap. tiltDeg (needed with rings) is how far
+ *       // the rings are tipped towards the ship: the planet's real axial tilt.
  *     },
  *     atmosphere: {
  *       summary: 'Mostly nitrogen and oxygen',
@@ -62,6 +73,10 @@
  *     },
  *     descent: {startKm: 700, endKm: 0, endLabel: 'Surface'},
  *       // optional: lookAt: {lon: -2, lat: 51}  the spot the dive comes down over, for a body whose land has shapes
+ *       // optional, for a world with real rings: crossing: {caption: 'Crossing the ring plane, ...'}. When the dive
+ *       // starts above the top of the air, inside the innermost ring, it opens with a ring-plane crossing: the
+ *       // rings sweep across the sky and thin to a line as the ship passes through their plane. The caption is
+ *       // shown while it happens.
  *     sources: ['https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'],  // at least one nasa.gov page
  *     orbit: {...}               // optional: where the body is on any date, for the map (see WHERE A BODY IS NOW)
  *   }
@@ -194,6 +209,28 @@
         Math.abs(bt.latTop) <= 90 && Math.abs(bt.latBottom) <= 90 && bt.latTop > bt.latBottom &&
         (bt.colour === undefined || isStr(bt.colour));
     });
+  }
+
+  /* Real rings for a 'rings' feature: named rings between two distances from the planet's centre, in km. */
+  function ringsOk(rings) {
+    if (!Array.isArray(rings) || !rings.length) { return false; }
+    var ok = rings.every(function (rg) {
+      if (!isObj(rg) || !isStr(rg.name) || !isNum(rg.innerKm) || !isNum(rg.outerKm) || rg.innerKm <= 0 ||
+          rg.innerKm >= rg.outerKm || !(rg.opacity === null || (isNum(rg.opacity) && rg.opacity >= 0 && rg.opacity <= 1)) ||
+          !(rg.colour === undefined || isStr(rg.colour))) { return false; }
+      if (rg.steps === undefined) { return true; }
+      if (!Array.isArray(rg.steps) || !rg.steps.length) { return false; }
+      for (var k = 0; k < rg.steps.length; k++) {
+        var st = rg.steps[k];
+        if (!Array.isArray(st) || st.length !== 2 || !isNum(st[0]) || !isNum(st[1]) || st[1] < 0 || st[1] > 1 ||
+            st[0] < rg.innerKm || st[0] >= rg.outerKm || (k > 0 && st[0] <= rg.steps[k - 1][0])) { return false; }
+      }
+      return true;
+    });
+    if (!ok) { return false; }
+    var sorted = rings.slice().sort(function (a, b) { return a.innerKm - b.innerKm; });
+    for (var i = 1; i < sorted.length; i++) { if (sorted[i].innerKm < sorted[i - 1].outerKm) { return false; } }
+    return true;
   }
 
   /* The named belt at a latitude (the first that covers it), or null: no belts, or a gap between them. */
@@ -404,6 +441,10 @@
           p.push('facts.' + FACT_KEYS[i] + ' must be {value, unit, text}');
         }
       }
+      var fr = b.facts.rings;
+      if (fr !== undefined && (!isObj(fr) || !numOrNull(fr.value) || !isStr(fr.text) || !(fr.unit === null || isStr(fr.unit)))) {
+        p.push('facts.rings must be {value, unit, text}');
+      }
     }
 
     if (!isObj(b.look) || !isStr(b.look.base) || !isStr(b.look.shade) || !Array.isArray(b.look.features)) {
@@ -421,6 +462,12 @@
         }
         if (isObj(ft) && ft.belts !== undefined && (ft.kind !== 'bands' || !beltsOk(ft.belts))) {
           p.push('look.features[' + i + '].belts must be on a bands feature, as a list of {name, latTop, latBottom} with latTop above latBottom');
+        }
+        if (isObj(ft) && ft.rings !== undefined && (ft.kind !== 'rings' || !ringsOk(ft.rings) ||
+            !isNum(ft.tiltDeg) || ft.tiltDeg < 0 || ft.tiltDeg > 90)) {
+          p.push('look.features[' + i + '].rings must be on a rings feature with tiltDeg (0 to 90), as a list of {name, innerKm, outerKm, opacity} that do not overlap, with inner less than outer, opacity 0 to 1 or null, and any steps inside their ring');
+        } else if (isObj(ft) && ft.rings === undefined && ft.tiltDeg !== undefined) {
+          p.push('look.features[' + i + '].tiltDeg belongs with real rings');
         }
       }
     }
@@ -455,6 +502,9 @@
     } else if (b.descent.lookAt !== undefined && !(isObj(b.descent.lookAt) && isNum(b.descent.lookAt.lon) &&
         isNum(b.descent.lookAt.lat) && Math.abs(b.descent.lookAt.lon) <= 180 && Math.abs(b.descent.lookAt.lat) <= 90)) {
       p.push('descent.lookAt must be {lon, lat}');
+    }
+    if (isObj(b.descent) && b.descent.crossing !== undefined && !(isObj(b.descent.crossing) && isStr(b.descent.crossing.caption))) {
+      p.push('descent.crossing must be {caption}');
     }
 
     if (b.orbit !== undefined && !orbitOk(b)) {

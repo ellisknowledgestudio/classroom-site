@@ -137,9 +137,12 @@
     return layer;
   }
 
-  function globe(ctx, cx, cy, R, body, t) {
+  function globe(ctx, cx, cy, R, body, t, open) {
     var look = body.look, rand, f;
     var rot = t * 0.05;
+    /* a world with real rings is tipped towards the ship by its real tilt (or by "open", in radians, on the way in),
+       so the rings open out and the cloud belts curve to match; every other world is seen from over its equator */
+    var real = realRings(body), tip = real ? (open === undefined ? ringOpen(real) : open) : 0;
 
     f = feature(body, 'glow');
     if (f) {
@@ -151,7 +154,8 @@
     }
 
     var rings = feature(body, 'rings');
-    if (rings) { ringHalf(ctx, cx, cy, R, rings, true); }
+    if (real) { ringsToScale(ctx, cx, cy, R, body, real, tip, true); }
+    else if (rings) { ringHalf(ctx, cx, cy, R, rings, true); }
 
     ctx.save();
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.clip();
@@ -161,8 +165,8 @@
     f = feature(body, 'bands');
     if (f && f.belts) {
       /* real, named belts at their true latitudes, with any storms (spots) on top, turning with the globe */
-      belts(ctx, cx, cy, R, f, 0);
-      outlines(ctx, cx, cy, R, mappedFor(body, body.look.features.indexOf(f)), f.colour, rot, 0, false);
+      belts(ctx, cx, cy, R, f, tip);
+      outlines(ctx, cx, cy, R, mappedFor(body, body.look.features.indexOf(f)), f.colour, rot, tip, false);
     } else if (f) {
       rand = rng(seedFrom(body.id + 'bands'));
       var y = cy - R;
@@ -214,6 +218,8 @@
       });
     }
 
+    if (real) { ringShadowOnGlobe(ctx, cx, cy, R, body, real, tip); }
+
     /* day and night: light comes from the upper left. A star makes its own light, so it has no night side. */
     if (body.type !== 'star') {
       var shade = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.4, R * 0.15, cx - R * 0.1, cy - R * 0.05, R * 1.25);
@@ -226,7 +232,8 @@
     }
     ctx.restore();
 
-    if (rings) { ringHalf(ctx, cx, cy, R, rings, false); }
+    if (real) { ringsToScale(ctx, cx, cy, R, body, real, tip, false); }
+    else if (rings) { ringHalf(ctx, cx, cy, R, rings, false); }
   }
 
   /* A feature's real shapes and spots as outlines, worked out once per body and kept. */
@@ -396,11 +403,228 @@
     ctx.restore();
   }
 
+  /* ---------- real rings, drawn to scale ---------- */
+  /* A 'rings' feature with real, named rings (km from the planet's centre) is drawn to scale against the globe,
+     whose own radius is half facts.diameter.value. The rings lie in the plane of the equator, tipped towards the
+     ship by the feature's tiltDeg, so each ring edge is an ellipse: the far half is drawn behind the globe and
+     the near half in front. Each ring is painted at its own opacity (worked out in the body file from its
+     published optical depth), so a dense ring is bright and solid, a thin one is faint, and a gap is just the
+     space between two rings. A ring whose opacity is null (no published figure) is not drawn. */
+  var RING_FIT = 0.05;               /* the orbit view is fitted round every ring at least this opaque; fainter ones may run off the window */
+  var LIGHT = [-0.8, 0.25, 0.55];    /* the way to the Sun, for ring shadows: from the left, a little above, and towards the ship */
+  function realRings(body) {
+    var f = feature(body, 'rings');
+    return (f && Array.isArray(f.rings) && f.rings.length && body.facts.diameter.value > 0) ? f : null;
+  }
+  function ringOpen(f) { return Math.max(0.5, Math.min(90, f.tiltDeg > 0 ? f.tiltDeg : 0)) * Math.PI / 180; }
+  /* How far the rings the view is fitted round reach, in globe radii (1 when there are none). */
+  function ringReach(body, f) {
+    var far = 0;
+    f.rings.forEach(function (rg) { if (rg.opacity !== null && rg.opacity >= RING_FIT) { far = Math.max(far, rg.outerKm); } });
+    return Math.max(1, far / (body.facts.diameter.value / 2));
+  }
+  /* The globe's radius on screen in orbit: three tenths of the shorter side, or less so that real rings fit. */
+  function orbitRadius(w, h, body) {
+    var R = Math.min(w, h) * 0.3, f = body ? realRings(body) : null;
+    if (f) {
+      var far = ringReach(body, f);
+      if (far > 1) { R = Math.min(R, w * 0.48 / far, h * 0.46 / (far * Math.sin(ringOpen(f)))); }
+    }
+    return R;
+  }
+  /* The rings as plain pieces to paint, inside to outside: a ring with brightness steps becomes one piece a step. */
+  function ringPieces(f) {
+    var out = [];
+    f.rings.forEach(function (rg) {
+      var colour = rg.colour || f.colour;
+      if (rg.opacity === null) { return; }
+      if (!Array.isArray(rg.steps) || !rg.steps.length) { out.push({ inner: rg.innerKm, outer: rg.outerKm, opacity: rg.opacity, colour: colour }); return; }
+      if (rg.steps[0][0] > rg.innerKm) { out.push({ inner: rg.innerKm, outer: rg.steps[0][0], opacity: rg.opacity, colour: colour }); }
+      for (var k = 0; k < rg.steps.length; k++) {
+        out.push({ inner: rg.steps[k][0], outer: k + 1 < rg.steps.length ? rg.steps[k + 1][0] : rg.outerKm, opacity: rg.steps[k][1], colour: colour });
+      }
+    });
+    return out;
+  }
+  /* The far (back) or near half of the band between two ring edges, added to the current path. a and b are the
+     edges' radii in pixels; squash is the sine of the angle the rings are opened by. */
+  function halfBand(ctx, cx, cy, a, b, squash, back) {
+    ctx.ellipse(cx, cy, b, b * squash, 0, back ? Math.PI : 0, back ? TAU : Math.PI);
+    ctx.ellipse(cx, cy, a, a * squash, 0, back ? TAU : Math.PI, back ? Math.PI : 0, true);
+    ctx.closePath();
+  }
+  function paintRings(ctx, cx, cy, R, body, f, tip, back) {
+    var Rp = body.facts.diameter.value / 2, k = R / Rp, squash = Math.sin(tip), i;
+    var pieces = ringPieces(f);
+    for (i = 0; i < pieces.length; i++) {
+      if (!(pieces[i].opacity > 0)) { continue; }
+      ctx.fillStyle = rgba(pieces[i].colour, pieces[i].opacity);
+      ctx.beginPath();
+      halfBand(ctx, cx, cy, pieces[i].inner * k, pieces[i].outer * k, squash, back);
+      ctx.fill();
+    }
+    /* the planet's shadow, lying across the rings on the side away from the Sun. In the plane of the rings the
+       shadow is half an ellipse: as wide as the planet, and stretched away from the Sun the lower the Sun is. */
+    var a = LIGHT[0], b = LIGHT[1] * Math.sin(tip) - LIGHT[2] * Math.cos(tip), q = a * a + b * b;
+    if (q <= 0 || q >= 0.9999) { return; }
+    var reachKm = Rp / Math.sqrt(1 - q), n = Math.sqrt(q), dx = -a / n, dy = -b / n;
+    for (i = 0; i < f.rings.length; i++) {
+      if (!(f.rings[i].opacity > 0)) { continue; }
+      ctx.save();
+      ctx.beginPath();
+      halfBand(ctx, cx, cy, f.rings[i].innerKm * k, f.rings[i].outerKm * k, squash, back);
+      ctx.clip();
+      ctx.beginPath();
+      for (var j = 0; j <= 32; j++) {
+        var th = -Math.PI / 2 + Math.PI * j / 32;
+        var u = Math.cos(th) * reachKm * dx - Math.sin(th) * Rp * dy, v = Math.cos(th) * reachKm * dy + Math.sin(th) * Rp * dx;
+        if (j === 0) { ctx.moveTo(cx + u * k, cy - v * squash * k); } else { ctx.lineTo(cx + u * k, cy - v * squash * k); }
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(0,0,8,0.88)';
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  /* The rings kept as two saved pictures (far half, near half), as mapLayer() keeps a map: rings do not turn, so
+     in orbit they are painted once and then only put down. While the view is still changing (the way in), or
+     where a picture cannot be kept, they are painted directly. */
+  var ringKept = { back: null, front: null }, ringSeen = { back: '', front: '' };
+  function ringsToScale(ctx, cx, cy, R, body, f, tip, back) {
+    var which = back ? 'back' : 'front';
+    var m = (typeof document !== 'undefined' && ctx.getTransform && ctx.canvas) ? ctx.getTransform() : null;
+    var W = m ? ctx.canvas.width : 0, H = m ? ctx.canvas.height : 0;
+    if (!m || !(W > 0) || !(H > 0) || W * H > 4096 * 4096) { paintRings(ctx, cx, cy, R, body, f, tip, back); return; }
+    var key = [body.id, cx, cy, R, tip, W, H, m.a, m.b, m.c, m.d, m.e, m.f].join(',');
+    var kept = ringKept[which];
+    if (!kept || kept.key !== key) {
+      if (ringSeen[which] !== key) {              /* the first frame of a new view: it may change again at once */
+        ringSeen[which] = key;
+        paintRings(ctx, cx, cy, R, body, f, tip, back);
+        return;
+      }
+      if (!kept) { kept = ringKept[which] = { canvas: document.createElement('canvas') }; kept.ctx = kept.canvas.getContext && kept.canvas.getContext('2d'); }
+      if (!kept.ctx) { paintRings(ctx, cx, cy, R, body, f, tip, back); return; }
+      if (kept.canvas.width !== W || kept.canvas.height !== H) { kept.canvas.width = W; kept.canvas.height = H; }
+      kept.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      kept.ctx.clearRect(0, 0, W, H);
+      kept.ctx.setTransform(m.a, m.b, m.c, m.d, m.e, m.f);
+      paintRings(kept.ctx, cx, cy, R, body, f, tip, back);
+      kept.key = key;
+    }
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(kept.canvas, 0, 0);
+    ctx.restore();
+  }
+  /* The dark band the rings cast on the globe. Each ring edge is followed round the planet; from every point on
+     it a line is run away from the Sun, and where that line meets the side of the globe facing the ship, the
+     shadow falls. The caller has already clipped to the disc. */
+  function ringShadowOnGlobe(ctx, cx, cy, R, body, f, tip) {
+    var Rp = body.facts.diameter.value / 2, sB = Math.sin(tip), cB = Math.cos(tip), N = 96;
+    function hit(r, phi) {
+      var hx = r * Math.cos(phi), hy = r * Math.sin(phi) * sB, hz = -r * Math.sin(phi) * cB;
+      var hs = hx * LIGHT[0] + hy * LIGHT[1] + hz * LIGHT[2], disc = hs * hs - (r * r - Rp * Rp);
+      if (disc < 0) { return null; }
+      var t = hs - Math.sqrt(disc);
+      if (t <= 0 || hz - t * LIGHT[2] <= 0) { return null; }
+      return [cx + (hx - t * LIGHT[0]) / Rp * R, cy - (hy - t * LIGHT[1]) / Rp * R];
+    }
+    f.rings.forEach(function (rg) {
+      if (!(rg.opacity > 0) || rg.innerKm <= Rp) { return; }
+      var outer = [], inner = [], any = false;
+      function flush() {
+        if (outer.length > 1) {
+          var j;
+          ctx.moveTo(outer[0][0], outer[0][1]);
+          for (j = 1; j < outer.length; j++) { ctx.lineTo(outer[j][0], outer[j][1]); }
+          for (j = inner.length - 1; j >= 0; j--) { ctx.lineTo(inner[j][0], inner[j][1]); }
+          ctx.closePath();
+          any = true;
+        }
+        outer = []; inner = [];
+      }
+      ctx.beginPath();
+      for (var i = 0; i <= N; i++) {
+        var o = hit(rg.outerKm, i / N * TAU), n = hit(rg.innerKm, i / N * TAU);
+        if (o && n) { outer.push(o); inner.push(n); } else { flush(); }
+      }
+      flush();
+      if (any) { ctx.fillStyle = 'rgba(0,0,8,' + (0.7 * rg.opacity) + ')'; ctx.fill(); }
+    });
+  }
+  /* The ring-plane crossing at the top of a dive: seen from the gap between the innermost ring and the cloud
+     tops, the rings are a sheet stretching away overhead. From just off their plane they are a thin wedge of
+     stripes to one side, nearest ring widest; as the ship passes through the plane (x = 0.5) the wedge closes to
+     a line, because the rings are so thin, and then opens on the other side. Returns true if it was drawn. */
+  function ringCrossing(ctx, w, h, body, f, alt, x, horizonY) {
+    var r0 = body.facts.diameter.value / 2 + alt, pieces = ringPieces(f), near = Infinity, i;
+    for (i = 0; i < pieces.length; i++) { if (pieces[i].opacity > 0) { near = Math.min(near, pieces[i].inner); } }
+    if (!(near > r0) || near === Infinity) { return false; }
+    var swing = (1 - 2 * clamp01(x)) * w * 0.42, topY = -h * 0.1, ax = w / 2;
+    function off(r) { return swing * (near - r0) / (r - r0); }
+    for (i = 0; i < pieces.length; i++) {
+      if (!(pieces[i].opacity > 0)) { continue; }
+      ctx.fillStyle = rgba(pieces[i].colour, pieces[i].opacity);
+      ctx.beginPath();
+      ctx.moveTo(ax, horizonY);
+      ctx.lineTo(ax + off(pieces[i].inner), topY);
+      ctx.lineTo(ax + off(pieces[i].outer), topY);
+      ctx.closePath();
+      ctx.fill();
+    }
+    /* edge-on, the rings are only a hair's breadth across */
+    ctx.strokeStyle = rgba(f.colour, 0.55);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(ax, horizonY); ctx.lineTo(ax + swing * 0.5, topY); ctx.stroke();
+    return true;
+  }
+
   function orbit(ctx, w, h, body, t) {
     space(ctx, w, h);
     stars(ctx, w, h, t, 1);
-    var R = Math.min(w, h) * 0.3;
+    var R = orbitRadius(w, h, body);
     globe(ctx, w / 2, h / 2, R, body, t);
+  }
+
+  /* A caption in a dark pill along the bottom of the window, shrunk or broken in two to fit. */
+  function captionPill(ctx, w, h, text) {
+    var room = w - 40, lines = [text], size = Math.max(12, Math.min(18, w / 26));
+    var setFont = function () { ctx.font = '600 ' + size + 'px system-ui, -apple-system, "Segoe UI", sans-serif'; };
+    var widest = function () {
+      var m = 0;
+      for (var q = 0; q < lines.length; q++) { m = Math.max(m, ctx.measureText(lines[q]).width); }
+      return m;
+    };
+    setFont();
+    while (widest() > room && size > 11) { size -= 1; setFont(); }
+    if (widest() > room) {
+      /* still too wide (a phone held upright): break it into two lines as near the middle as the words allow */
+      var words = text.split(' '), best = 1, gap = Infinity;
+      for (var c = 1; c < words.length; c++) {
+        var d = Math.abs(words.slice(0, c).join(' ').length - words.slice(c).join(' ').length);
+        if (d < gap) { gap = d; best = c; }
+      }
+      lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+      while (widest() > room && size > 8) { size -= 1; setFont(); }
+    }
+    var tw = widest(), lineH = size * 1.35;
+    var ph = lineH * lines.length + size * 0.7, pw = Math.min(w - 8, tw + size * 1.8), rad = Math.min(ph / 2, size);
+    var px = (w - pw) / 2, py = h - ph - Math.max(10, h * 0.05);
+    ctx.fillStyle = 'rgba(7,13,34,0.78)';
+    ctx.beginPath();
+    ctx.moveTo(px + rad, py); ctx.lineTo(px + pw - rad, py);
+    ctx.arc(px + pw - rad, py + rad, rad, -Math.PI / 2, 0);
+    ctx.lineTo(px + pw, py + ph - rad);
+    ctx.arc(px + pw - rad, py + ph - rad, rad, 0, Math.PI / 2);
+    ctx.lineTo(px + rad, py + ph);
+    ctx.arc(px + rad, py + ph - rad, rad, Math.PI / 2, Math.PI);
+    ctx.lineTo(px, py + rad);
+    ctx.arc(px + rad, py + rad, rad, Math.PI, Math.PI * 1.5);
+    ctx.fill();
+    ctx.fillStyle = '#F7F9FC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (var li = 0; li < lines.length; li++) { ctx.fillText(lines[li], w / 2, py + size * 0.35 + lineH * (li + 0.5) + 1); }
+    ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
   }
 
   /* ---------- the journey between bodies ---------- */
@@ -491,20 +715,22 @@
 
     /* the world we are leaving turns out of view as the ship swings round to face the way it is going */
     if (p < 0.15 && scene.from) {
-      var k = p / 0.15, fr = side * 0.3 * (1 - 0.35 * k);
+      var k = p / 0.15, fr = orbitRadius(w, h, scene.from) * (1 - 0.35 * k);
       globe(ctx, cx - (w / 2 + fr) * k * 1.15, cy + side * 0.2 * k, fr, scene.from, 0);
       report.fromShown = true;
     }
 
     /* the world ahead: a point of light for most of the way, a globe as we close in */
-    var full = side * 0.3, tr = p >= 1 ? full : 1.5 + (full - 1.5) * p * p * p;
+    var full = orbitRadius(w, h, scene.to), tr = p >= 1 ? full : 1.5 + (full - 1.5) * p * p * p;
     var seen = clamp01((p - 0.08) / 0.1);
     if (seen > 0 && scene.to) {
       if (tr < 5) {
         ctx.fillStyle = 'rgba(255,255,255,' + (0.9 * seen) + ')';
         ctx.beginPath(); ctx.arc(w / 2, cy, tr, 0, TAU); ctx.fill();
       } else {
-        globe(ctx, w / 2, cy, tr, scene.to, turn);
+        /* a world with real rings is come at from above their plane, so the rings open out as it grows */
+        var ahead = realRings(scene.to);
+        globe(ctx, w / 2, cy, tr, scene.to, turn, ahead ? ringOpen(ahead) * (0.25 + 0.75 * p * p) : undefined);
       }
     }
     report.toRadius = tr;
@@ -514,42 +740,7 @@
     report.hull = true;
 
     if (scene.caption) {
-      var room = w - 40, lines = [scene.caption], size = Math.max(12, Math.min(18, w / 26));
-      var setFont = function () { ctx.font = '600 ' + size + 'px system-ui, -apple-system, "Segoe UI", sans-serif'; };
-      var widest = function () {
-        var m = 0;
-        for (var q = 0; q < lines.length; q++) { m = Math.max(m, ctx.measureText(lines[q]).width); }
-        return m;
-      };
-      setFont();
-      while (widest() > room && size > 11) { size -= 1; setFont(); }
-      if (widest() > room) {
-        /* still too wide (a phone held upright): break it into two lines as near the middle as the words allow */
-        var words = scene.caption.split(' '), best = 1, gap = Infinity;
-        for (var c = 1; c < words.length; c++) {
-          var d = Math.abs(words.slice(0, c).join(' ').length - words.slice(c).join(' ').length);
-          if (d < gap) { gap = d; best = c; }
-        }
-        lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
-        while (widest() > room && size > 8) { size -= 1; setFont(); }
-      }
-      var tw = widest(), lineH = size * 1.35;
-      var ph = lineH * lines.length + size * 0.7, pw = Math.min(w - 8, tw + size * 1.8), rad = Math.min(ph / 2, size);
-      var px = (w - pw) / 2, py = h - ph - Math.max(10, h * 0.05);
-      ctx.fillStyle = 'rgba(7,13,34,0.78)';
-      ctx.beginPath();
-      ctx.moveTo(px + rad, py); ctx.lineTo(px + pw - rad, py);
-      ctx.arc(px + pw - rad, py + rad, rad, -Math.PI / 2, 0);
-      ctx.lineTo(px + pw, py + ph - rad);
-      ctx.arc(px + pw - rad, py + ph - rad, rad, 0, Math.PI / 2);
-      ctx.lineTo(px + rad, py + ph);
-      ctx.arc(px + rad, py + ph - rad, rad, Math.PI / 2, Math.PI);
-      ctx.lineTo(px, py + rad);
-      ctx.arc(px + rad, py + rad, rad, Math.PI, Math.PI * 1.5);
-      ctx.fill();
-      ctx.fillStyle = '#F7F9FC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (var li = 0; li < lines.length; li++) { ctx.fillText(lines[li], w / 2, py + size * 0.35 + lineH * (li + 0.5) + 1); }
-      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+      captionPill(ctx, w, h, scene.caption);
       report.caption = scene.caption;
     }
     return report;
@@ -594,6 +785,13 @@
 
     /* the ground (or the deep haze of a world with no surface) curving below us */
     var horizonY = lerp(h * 0.8, h * 0.52, fall);
+
+    /* a world with real rings: the dive opens with the ring-plane crossing, while the ship is still above the air */
+    var ringF = realRings(body), crossed = false, airTop = d.endKm;
+    body.atmosphere.layers.forEach(function (l) { airTop = Math.max(airTop, l.topKm); });
+    if (ringF && alt > airTop && d.startKm > airTop) {
+      crossed = ringCrossing(ctx, w, h, body, ringF, alt, (d.startKm - alt) / (d.startKm - airTop), horizonY);
+    }
     var mapped = body.solidSurface && hasMap(body);
     /* a world with real outlines stays a little further out at the end, so its coastlines do not turn into straight lines */
     var radius = lerp(w * 0.85, w * (mapped ? 6 : 14), fall * fall);
@@ -694,6 +892,8 @@
         ctx.beginPath(); ctx.ellipse(cx0 + size * 0.35, cy0 - size * 0.1, size * 0.6, size * 0.22, 0, 0, TAU); ctx.fill();
       }
     }
+
+    if (crossed && d.crossing && d.crossing.caption) { captionPill(ctx, w, h, d.crossing.caption); }
   }
 
   /* ---------- the map ---------- */
