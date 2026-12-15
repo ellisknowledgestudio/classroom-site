@@ -23,7 +23,7 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 
 ## Next, in order
 
-1. Real rings (design agreed 14 December 2026, see "Agreed designs"): one pull request with no new body. Then Saturn in the next run, then Titan and Enceladus
+1. Saturn, with its real rings (rings are supported since the "real rings" pull request, see "Agreed designs"), then Titan and Enceladus
 2. Uranus
 3. Neptune, then Triton
 4. Pluto, then Charon
@@ -51,7 +51,7 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
 - This is one pull request (drawing code, engine validation, schema comment, tests, this file) with no new body. Jupiter follows in the next run.
 - How it was built: put `belts` on the `bands` feature and any storms as `spots` on that same `bands` feature (they are drawn on top of the belts, in orbit and in the dive). The globe is seen from over its equator, so in orbit each belt is a level stripe cut off by the edge of the disc; in the dive the cloud tops are tipped as the ground is for solid worlds, so the belts curve away to the horizon. The belt at `descent.lookAt` is named on the "What happens here" dial ("You are falling through the ..."), after the layer note, because the page code was not changed; `SpaceEngine.descentReadout` also returns it as `belt`. If `lookAt` sits in a gap between belts, no belt is named, so list the light zones as belts too (with their own colours) if the dive comes down in one. Tests are in `tools/space/tests/belts.test.js`.
 
-### Real rings for Saturn (James, 14 December 2026; not built yet)
+### Real rings for Saturn (James, 14 December 2026. BUILT: supported since the "real rings" pull request)
 
 - **Which rings:** the main rings (C, B and A, with the Cassini Division and the Encke Gap left as real gaps) and the thin F ring, plus the faint, wide E ring, because Enceladus orbits inside it. The D and G rings are left out.
 - **Real radii:** a `rings` feature carries named rings, as `bands` carries `belts`:
@@ -66,6 +66,18 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
 - `validate` checks rings (name, inner less than outer, opacity 0 to 1 or `null`, and steps inside their ring). Add `tools/space/tests/rings.test.js`: every ring's radii must come from a page in `sources`, and rings must not overlap.
 - This is one pull request (drawing code, engine validation, schema comment, the arrival and crossing, tests, this file) with no new body, as the cloud belts were. Saturn follows in the next run. If the crossing needs page changes beyond the dive and its caption, stop and say so in the pull request.
 - Jupiter's faint rings stay undrawn for now. They can use the same schema later.
+- How it was built, and what Saturn's file needs:
+  - Put `rings` and `tiltDeg` (the real axial tilt, 26.7 for Saturn) on the `rings` feature. Radii are km from the planet's centre; the globe's own radius is half `facts.diameter.value`, so the rings are to scale against the diameter the fact file shows. `amount` is not used for real rings.
+  - `opacity` is what is painted, 0 to 1. Work it out in the body file from the published optical depth as 1 - e^(-depth), and say in a comment which figure it came from. A ring with `opacity: null` is not drawn. Leave the Encke Gap as a real gap by listing the A ring as two entries, one each side of it.
+  - The orbit view shrinks the globe until every ring with an opacity of 0.05 or more fits in the window (`RING_FIT` in `space-draw.js`). A fainter ring may run off the edge. At its true optical depth the E ring is far too faint to see, which is honest (it cannot be seen by eye); if James wants it visible, that is a choice for him, to be stated in a comment.
+  - The globe of a world with real rings is tipped towards the ship by `tiltDeg`, so its cloud belts curve to match the rings. Every other world is drawn exactly as before.
+  - Shadows: the planet's shadow lies across the far side of the rings and the rings cast dark bands on the globe. The direction of the Sun for these (`LIGHT` in `space-draw.js`) is a drawing choice that matches the globe's day side, not the real season.
+  - The rings are kept as two saved pictures (far half and near half) once the view has stopped changing; on the way in they are painted directly.
+  - The way in: the rings start a quarter open and open out to `tiltDeg` as the planet grows. No page code was needed.
+  - The crossing: give Saturn `descent.startKm` above the top of its highest air layer and inside the innermost ring (Cassini's Grand Finale height above the clouds, from NASA), and `descent.crossing: {caption: '...'}`. The stretch from `startKm` down to the top of the air is then the ring-plane crossing: the rings are a wedge of stripes in the sky that closes to a line as the ship passes through their plane and opens again on the other side, with the caption shown. No page code was needed beyond one line for the fact file.
+  - The fact file shows `facts.rings` (`{value, unit, text}`) as a "Rings" row when a body has it.
+  - Not built: the small ring outline for Saturn on the map (the design says "may"), and finer `steps` have only been tried with made-up figures. Real rings on a world with a solid surface would not tip its land map; no such world is on the route.
+  - Tests are in `tools/space/tests/rings.test.js`. One of them needs NASA's ring fact sheet for the planet in `sources` and a `facts.rings` entry.
 
 ### Regions: the asteroid belt, Kuiper belt, heliopause, Oort Cloud (not built yet)
 
@@ -120,6 +132,7 @@ Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box u
 - **Every body with a solid surface is drawn from its real map.** This is enforced by a test. Give its features real `shapes` (outlines as longitude, latitude pairs) or real `spots` (`{name, lon, lat, diameterKm}` for seas, craters, volcanoes, basins), taken from the IAU Gazetteer of Planetary Nomenclature (planetarynames.wr.usgs.gov) or NASA. Earth uses `shapes` from Natural Earth, shared with the History globe (see above); the Moon uses `spots` for its seas and 21 named craters. A feature with neither is scattered at random and should only be used as fine texture (small unnamed craters).
 - Every solid body also needs `descent.lookAt` (longitude, latitude): a real, named place the dive comes down over, preferably a landing site. The dive draws the same map on the ground. Name the place in `descent.endLabel`.
 - A long, thin spot can take `heightKm` (north-south size) as well as `diameterKm` (east-west). If a second dimension is your own estimate, say so in a comment, as `moon.js` does.
+- **A world with rings is drawn with its real, named rings** (`rings` and `tiltDeg` on its `rings` feature, radii in km from NASA's ring fact sheet, opacity from published optical depth, `null` where there is none). See "Agreed designs".
 - **Every planet with no solid surface is drawn with its real, named cloud belts** (`belts` on its `bands` feature, at true latitudes) and needs `descent.lookAt`. This is enforced by a test; the Sun (a star) is exempt. Use `spots` on the `bands` feature for real storms such as Jupiter's Great Red Spot. See "Agreed designs".
 
 ## Known gaps to improve when a NASA figure is found
