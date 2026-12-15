@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source ed4d39ddda14">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolos de red y capas de TCP/IP: herramienta gratuita | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva y gratuita sobre protocolos de red para estudiantes de 14 a 16 años. Explora las cuatro capas de TCP/IP, HTTP, HTTPS, FTP, SMTP, IMAP, TCP, UDP e IP, envía un mensaje a través de las capas, compara TCP y UDP y haz un cuestionario que se corrige solo.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--deep:#0B1530;--line:#2C3B72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.part:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.okk{border-left:5px solid var(--good)}
+/* layers */
+.stack{display:grid;gap:8px;margin:12px 0}
+.layer{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;background:var(--deep);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:8px 10px}
+.layer .chips{display:flex;flex-wrap:wrap;gap:6px}
+.part{background:var(--navy2);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:7px 12px;font:800 15px "Baloo 2",sans-serif;cursor:pointer;min-height:42px}
+.part.lay{text-align:left;background:transparent;border-color:transparent;font-size:17px}
+.part small{display:block;font:400 12px "Nunito Sans",sans-serif;color:var(--muted)}
+.part.sel{border-color:var(--gold);color:var(--gold)}
+.card{background:var(--navy);border-radius:14px;padding:14px;margin-top:12px;border-left:5px solid var(--gold)}
+.card h3{margin:0 0 4px;color:var(--gold)}
+.card p{margin:4px 0}
+/* journey */
+input[type=text]{background:var(--deep);color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:8px 10px;font:700 16px "Nunito Sans",sans-serif;width:min(100%,300px)}
+select{background:var(--deep);color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 15px "Nunito Sans",sans-serif;max-width:100%}
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:10px}
+.box h3{font-size:16px;color:var(--gold);margin:0 0 6px}
+.lv{border:2px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:5px 10px;margin:5px 0;font:800 15px "Baloo 2",sans-serif;color:var(--muted)}
+.lv.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.pkts{display:grid;gap:8px;margin:12px 0}
+.pkt{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch}
+.pkt span{border-radius:8px;padding:5px 9px;font:700 13px Consolas,"Courier New",monospace;color:#0B1530;overflow-wrap:anywhere}
+.pkt .pay{background:#F5F7FF;white-space:pre-wrap}
+/* tcp udp */
+.net{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+.cell{background:var(--navy2);color:var(--ink);border:2px solid var(--line);border-radius:10px;min-height:52px;text-align:center;padding:4px;font:800 18px "Baloo 2",sans-serif}
+button.cell{cursor:pointer}
+.cell small{display:block;font:400 11px "Nunito Sans",sans-serif;color:var(--muted)}
+.cell.lost{border-color:var(--bad);background:#4a1d27}
+.cell.got{border-color:var(--good);background:#1d4a3a}
+.cell.re{border-color:var(--gold);background:#3a3216}
+.cell:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.log{font-size:14px;color:var(--muted);margin:6px 0 0;padding-left:20px}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{color:var(--gold);background:var(--deep)}
+@media (max-width:700px){.vs,.hosts{grid-template-columns:1fr}.layer{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}.net{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/" aria-current="page">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a> › Protocolos y capas de red</nav>
+  <h1>Protocolos y capas de red 📨</h1>
+  <p class="lead">Un <b>protocolo</b> es un conjunto de reglas que permite que los dispositivos se comuniquen. Internet funciona porque todos los dispositivos siguen los mismos protocolos, organizados en las cuatro capas del <b>modelo TCP/IP</b>. Explora las capas, envía un mensaje hacia abajo por una pila y hacia arriba por otra, pierde algunos paquetes para comparar <b>TCP</b> y <b>UDP</b>, y luego ponte a prueba. <span style="white-space:nowrap">De 14 a 16 años.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modos de la herramienta de protocolos">
+    <button class="tab" role="tab" id="t-lay" aria-controls="p-lay" aria-selected="true" data-p="p-lay">Las 4 capas</button>
+    <button class="tab" role="tab" id="t-send" aria-controls="p-send" aria-selected="false" tabindex="-1" data-p="p-send">Envía un mensaje</button>
+    <button class="tab" role="tab" id="t-tcp" aria-controls="p-tcp" aria-selected="false" tabindex="-1" data-p="p-tcp">¿TCP o UDP?</button>
+    <button class="tab" role="tab" id="t-which" aria-controls="p-which" aria-selected="false" tabindex="-1" data-p="p-which">¿Qué protocolo?</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+  </div>
+
+  <section class="panel on" id="p-lay" role="tabpanel" aria-labelledby="t-lay">
+    <h2>El modelo TCP/IP</h2>
+    <p class="muted">Cada capa tiene su propia función y solo se comunica con las capas vecinas. Toca una capa o un protocolo para descubrir qué hace.</p>
+    <div class="stack" id="stack"></div>
+    <div class="card" id="layCard" aria-live="polite"></div>
+    <p class="tip" style="margin-top:12px"><b>¿Por qué usar capas?</b> Cada capa se puede diseñar, probar y actualizar sin cambiar las demás; los equipos de distintos fabricantes pueden trabajar juntos; y un problema grande se divide en otros más pequeños. Puedes cambiar un cable Ethernet por wifi y tu navegador ni se entera.</p>
+  </section>
+
+  <section class="panel" id="p-send" role="tabpanel" aria-labelledby="t-send">
+    <h2>Hacia abajo por una pila, hacia arriba por la otra</h2>
+    <p class="muted">Escribe un mensaje y sigue su viaje paso a paso. Cada capa del dispositivo emisor agrega su propio <b>encabezado</b>. El dispositivo receptor los quita en el orden contrario.</p>
+    <div class="row"><label for="msgIn"><b>Mensaje:</b></label><input type="text" id="msgIn" maxlength="32" value="Hello from my laptop!"><label for="size"><b>Caracteres por paquete:</b></label><select id="size"><option>4</option><option selected>8</option><option>12</option></select></div>
+    <div class="msg" id="sMsg" aria-live="polite"></div>
+    <div class="row"><button class="btn" id="sNext">Siguiente paso →</button><button class="btn ghost sm" id="sBack">← Atrás</button><button class="btn ghost sm" id="sReset">Empezar de nuevo</button></div>
+    <div class="hosts">
+      <div class="box"><h3>💻 Emisor (192.168.1.20)</h3><div id="sndL"></div></div>
+      <div class="box"><h3>🖥️ Receptor (203.0.113.8)</h3><div id="rcvL"></div></div>
+    </div>
+    <div class="pkts" id="pkts"></div>
+    <p class="tip">Este es un <b>modelo simplificado</b>. Los paquetes reales llevan hasta unos 1500 bytes, y los encabezados tienen más campos de los que se muestran aquí.</p>
+  </section>
+
+  <section class="panel" id="p-tcp" role="tabpanel" aria-labelledby="t-tcp">
+    <h2>¿Qué pasa cuando se pierden paquetes?</h2>
+    <p class="muted">Vas a enviar la palabra <b>PAQUETES</b>, una letra por paquete. Toca los paquetes que quieras que la red pierda y luego envía la palabra con los dos protocolos.</p>
+    <div class="net" id="netPick"></div>
+    <div class="row"><button class="btn" id="tSend">Enviar con los dos</button><button class="btn ghost sm" id="tRand">Perder algunos al azar</button><button class="btn ghost sm" id="tClear">Borrar</button></div>
+    <div class="vs">
+      <div class="box"><h3>TCP: confiable</h3><div class="net" id="tcpOut"></div><ol class="log" id="tcpLog"></ol></div>
+      <div class="box"><h3>UDP: rápido</h3><div class="net" id="udpOut"></div><ol class="log" id="udpLog"></ol></div>
+    </div>
+    <div class="msg okk" id="tMsg" aria-live="polite"></div>
+    <table class="tbl"><thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead><tbody>
+      <tr><th>¿Primero se conecta?</th><td>Sí, con una negociación en tres pasos</td><td>No, envía directamente</td></tr>
+      <tr><th>Paquetes perdidos</th><td>Se detectan y se vuelven a enviar</td><td>No se vuelven a enviar</td></tr>
+      <tr><th>Orden</th><td>Los números de secuencia vuelven a ordenar los paquetes</td><td>No está garantizado</td></tr>
+      <tr><th>Velocidad</th><td>Más datos de control, así que es más lento</td><td>Menos datos de control, así que es más rápido</td></tr>
+      <tr><th>Ideal para</th><td>Páginas web, correo electrónico, descarga de archivos</td><td>Videollamadas en vivo, juegos en línea</td></tr></tbody></table>
+  </section>
+
+  <section class="panel" id="p-which" role="tabpanel" aria-labelledby="t-which">
+    <h2>¿Qué protocolo es?</h2>
+    <p class="muted">Lee lo que está pasando y elige el protocolo que hace ese trabajo. <span class="score" id="wScore"></span></p>
+    <p class="q" id="wText"></p>
+    <div class="choices" id="wChoices"></div>
+    <div class="fb" id="wFb" aria-live="polite"></div><p class="why" id="wWhy"></p>
+    <button class="btn" id="wNext" style="display:none">Siguiente →</button>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario de protocolos</h2>
+    <p class="muted">10 preguntas. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Siguiente pregunta →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Jugar otra vez</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>¿Quieres saber más?</b> Explora los routers, los switches y las direcciones IP en <a href="https://classroom.ellisknowledgestudio.com/it/networks/es/">Redes de computadoras</a>, sigue una solicitud web en <a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/es/">Cómo funciona internet</a>, descubre cómo empezó el cifrado en <a href="https://classroom.ellisknowledgestudio.com/it/secret-codes/es/">Códigos secretos</a> y protégete en línea con <a href="https://classroom.ellisknowledgestudio.com/it/cyber-safety-passwords/es/">Ciberseguridad y contraseñas</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Explora los paquetes de hojas de trabajo imprimibles en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+
+  /* ---------- LAYERS ---------- */
+  var LAYERS=[
+    {k:"app",n:"Aplicación",c:"#F4B942",s:"lo que necesitan las aplicaciones del usuario",t:"La capa más cercana al usuario. Es donde las aplicaciones, como los navegadores web y los programas de correo, trabajan con la red. Sus protocolos fijan las reglas para las páginas web, el correo electrónico y la transferencia de archivos.",d:"Agrega: la solicitud o el encabezado propio de la aplicación, como GET /index.html"},
+    {k:"tra",n:"Transporte",c:"#4CC38A",s:"divide, numera y comprueba",t:"Establece la comunicación entre los dos dispositivos. Divide los datos en partes numeradas, agrega números de puerto para que los datos lleguen a la aplicación correcta y, si se usa TCP, comprueba que todo haya llegado.",d:"Agrega: números de puerto y, en TCP, números de secuencia"},
+    {k:"net",n:"Internet",c:"#5AA9FF",s:"direcciones y rutas",t:"Agrega las direcciones IP de origen y de destino y forma los paquetes. Los routers trabajan en esta capa: leen la dirección IP de destino y reenvían cada paquete hacia ella.",d:"Agrega: direcciones IP de origen y de destino"},
+    {k:"lnk",n:"Enlace",c:"#C79BFF",s:"la conexión física",t:"Pasa los datos por la conexión local, como señales eléctricas en un cable de cobre, luz en una fibra u ondas de radio. Incluye la tarjeta de interfaz de red (NIC) y sus controladores. También se llama capa de acceso a la red.",d:"Agrega: direcciones MAC de origen y de destino, que cambian en cada salto"}];
+  var PROT={
+    HTTP:{l:"app",f:"Protocolo de transferencia de hipertexto",t:"Lo usan los navegadores y los servidores web para pedir y enviar páginas web. Los datos no van cifrados."},
+    HTTPS:{l:"app",f:"Protocolo seguro de transferencia de hipertexto",t:"La versión segura de HTTP. Cifra los datos y comprueba el certificado del sitio web, por eso se usa para iniciar sesión, comprar, hacer trámites bancarios y en la mayoría de los demás sitios."},
+    FTP:{l:"app",f:"Protocolo de transferencia de archivos",t:"Se usa para subir y descargar archivos entre un cliente y un servidor."},
+    SMTP:{l:"app",f:"Protocolo simple de transferencia de correo",t:"Se usa para enviar correo desde tu dispositivo a un servidor de correo, y de un servidor de correo a otro."},
+    POP:{l:"app",f:"Protocolo de oficina de correo",t:"Se usa para descargar el correo de un servidor a un solo dispositivo. Después, la copia del servidor se suele borrar."},
+    IMAP:{l:"app",f:"Protocolo de acceso a mensajes de internet",t:"Se usa para leer el correo que permanece en el servidor, así tu bandeja de entrada se ve igual en todos los dispositivos."},
+    DNS:{l:"app",f:"Sistema de nombres de dominio",t:"Se usa para convertir un nombre de dominio, como example.com, en una dirección IP."},
+    TCP:{l:"tra",f:"Protocolo de control de transmisión",t:"Primero establece una conexión, numera cada parte de los datos y vuelve a enviar todo lo que se pierde. Es confiable, pero usa más datos de control."},
+    UDP:{l:"tra",f:"Protocolo de datagramas de usuario",t:"Envía datos sin establecer una conexión ni comprobar que hayan llegado. Es más rápido, pero se pueden perder partes."},
+    IP:{l:"net",f:"Protocolo de internet",t:"Pone las direcciones IP de origen y de destino en cada paquete para que los routers puedan enviarlo al lugar correcto."},
+    Ethernet:{l:"lnk",f:"una familia de protocolos con cable",t:"Las reglas para enviar datos por cables en una red local, usando direcciones MAC."},
+    "Wi-Fi":{l:"lnk",f:"una familia de protocolos inalámbricos",t:"Las reglas para enviar datos por ondas de radio en una red local, usando direcciones MAC."}};
+  var PKEYS=["HTTP","HTTPS","FTP","SMTP","POP","IMAP","DNS","TCP","UDP","IP","Ethernet","Wi-Fi"];
+  function layer(k){for(var i=0;i<LAYERS.length;i++)if(LAYERS[i].k===k)return LAYERS[i];}
+  (function(){var h="";LAYERS.forEach(function(L){h+='<div class="layer" style="--c:'+L.c+'"><button class="part lay" data-l="'+L.k+'">'+L.n+' <small>'+L.s+'</small></button><div class="chips">';
+    PKEYS.forEach(function(p){if(PROT[p].l===L.k)h+='<button class="part" data-l="'+p+'">'+p+'</button>';});h+='</div></div>';});$("stack").innerHTML=h;
+    var ps=$("stack").querySelectorAll(".part");for(var i=0;i<ps.length;i++)ps[i].addEventListener("click",function(){showL(this.getAttribute("data-l"));});})();
+  function showL(k){var ps=$("stack").querySelectorAll(".part"),i,L=layer(k),P=PROT[k];
+    for(i=0;i<ps.length;i++){var on=ps[i].getAttribute("data-l")===k;ps[i].className=ps[i].className.replace(" sel","")+(on?" sel":"");ps[i].setAttribute("aria-pressed",on?"true":"false");}
+    if(L)$("layCard").innerHTML="<h3>"+L.n+" <\/h3><p>"+L.t+"</p><p class=\"muted\">"+L.d+".</p>";
+    else $("layCard").innerHTML="<h3>"+k+"</h3><p><b>"+P.f+"</b></p><p>"+P.t+"<\/p><p class=\"muted\">Funciona en la capa de "+layer(P.l).n.toLowerCase()+" del modelo TCP/IP.<\/p>";}
+  showL("app");
+
+  /* ---------- SEND A MESSAGE ---------- */
+  function splitMsg(m,n){var o=[];for(var i=0;i<m.length;i+=n)o.push(m.slice(i,i+n));return o;}
+  function joinPk(list){return list.slice().sort(function(a,b){return a.seq-b.seq;}).map(function(p){return p.data;}).join("");}
+  var ST=["","app","tra","net","lnk","wire","lnk","net","tra","app"],sAt=0;
+  function getMsg(){return $("msgIn").value||"¡Hola!";}
+  function drawS(){
+    var m=getMsg(),n=+$("size").value,parts=splitMsg(m,n),N=parts.length,pl=N+(N===1?" paquete":" paquetes"),i,
+    T=["Pulsa Siguiente paso. El mensaje empieza en una aplicación del dispositivo emisor.",
+      "Capa de aplicación: la aplicación prepara el mensaje y agrega su propio encabezado (HTTP en este ejemplo).",
+      "Capa de transporte: TCP divide el mensaje de "+m.length+" caracteres en "+N+(N===1?" parte":" partes numeradas")+" y agrega números de puerto. (El encabezado de la aplicación va en la primera parte.)",
+      "Capa de internet: IP agrega las direcciones IP de origen y de destino a cada parte y forma "+pl+".",
+      "Capa de enlace: se agregan las direcciones MAC de origen y de destino, y se forman tramas listas para el cable o el wifi.",
+      "En la red: los routers reenvían cada paquete por separado. Pueden tomar rutas distintas y llegar desordenados"+(N>1?", como ha pasado aquí.":"."),
+      "Receptor, capa de enlace: las señales vuelven a convertirse en tramas y se quita el encabezado MAC.",
+      "Receptor, capa de internet: la dirección IP coincide con la de este dispositivo, así que se quita el encabezado IP.",
+      "Receptor, capa de transporte: TCP comprueba que no falte nada y usa los números de secuencia para volver a ordenar las partes.",
+      "Receptor, capa de aplicación: se quita el encabezado HTTP y la aplicación muestra el mensaje. ¡Ya llegó!"];
+    $("sMsg").textContent=T[sAt];$("sMsg").className="msg"+(sAt===9?" okk":"");
+    function lv(up){var h="",ls=LAYERS.slice();ls.forEach(function(L){var on=ST[sAt]===L.k&&(up?sAt>5:sAt<5);h+='<div class="lv'+(on?" on":"")+'" style="--c:'+L.c+'">'+L.n+'</div>';});return h;}
+    $("sndL").innerHTML=lv(false);$("rcvL").innerHTML=lv(true);
+    var depth=[0,1,2,3,4,4,3,2,1,0][sAt],list=[];
+    if(depth<=1)list=[{seq:0,data:m}];else parts.forEach(function(p,j){list.push({seq:j+1,data:p});});
+    if(sAt>=5&&sAt<=7&&depth>1)list=list.slice(1).concat(list[0]).reverse();
+    var box=$("pkts");box.innerHTML="";
+    list.forEach(function(p){var d=document.createElement("div");d.className="pkt";
+      function sp(t,c,cl){var s=document.createElement("span");s.textContent=t;if(c)s.style.background=c;if(cl)s.className=cl;d.appendChild(s);}
+      if(depth>=4)sp("MAC de/para",LAYERS[3].c);
+      if(depth>=3)sp("IP 192.168.1.20 → 203.0.113.8",LAYERS[2].c);
+      if(depth>=2)sp("TCP "+p.seq+" de "+N+", puerto 80",LAYERS[1].c);
+      if(depth>=1&&p.seq<=1)sp("HTTP",LAYERS[0].c);
+      sp(p.data,"","pay");box.appendChild(d);});
+    $("sNext").disabled=sAt===9;$("sBack").disabled=sAt===0;
+  }
+  $("sNext").addEventListener("click",function(){if(sAt<9)sAt++;drawS();});
+  $("sBack").addEventListener("click",function(){if(sAt>0)sAt--;drawS();});
+  $("sReset").addEventListener("click",function(){sAt=0;drawS();});
+  $("msgIn").addEventListener("input",function(){sAt=0;drawS();});
+  $("size").addEventListener("change",function(){sAt=0;drawS();});
+
+  /* ---------- TCP / UDP ---------- */
+  var WORD="PAQUETES",lost=[0,0,1,0,0,1,0,0];
+  function sim(word,lo){var n=word.length,k=0,i,u="";for(i=0;i<n;i++){if(lo[i]){k++;u+="_";}else u+=word.charAt(i);}
+    return {lost:k,udp:u,tcp:word,tcpTotal:3+n+k+n,udpTotal:n};}
+  function drawPick(){var b=$("netPick");b.innerHTML="";WORD.split("").forEach(function(c,i){var e=document.createElement("button");e.className="cell"+(lost[i]?" lost":"");e.innerHTML=c+"<small>"+(lost[i]?"perdido ✗":"paquete "+(i+1))+"</small>";e.setAttribute("aria-pressed",lost[i]?"true":"false");e.setAttribute("aria-label","Paquete "+(i+1)+", letra "+c+(lost[i]?", se perderá":""));
+      e.addEventListener("click",function(){lost[i]=lost[i]?0:1;drawPick();clearOut();$("netPick").children[i].focus();});b.appendChild(e);});}
+  function clearOut(){$("tcpOut").innerHTML="";$("udpOut").innerHTML="";$("tcpLog").innerHTML="";$("udpLog").innerHTML="";$("tMsg").textContent="Pulsa Enviar con los dos para ver qué recibe cada receptor.";}
+  function sendBoth(){var r=sim(WORD,lost),t="",u="",L=[],i;
+    for(i=0;i<WORD.length;i++){if(lost[i])L.push(i+1);t+='<div class="cell '+(lost[i]?"re":"got")+'">'+WORD.charAt(i)+'<small>'+(lost[i]?"reenviado":"a la primera")+'</small></div>';u+='<div class="cell '+(lost[i]?"lost":"got")+'">'+(lost[i]?"?":WORD.charAt(i))+'<small>'+(lost[i]?"falta":"llegó")+'</small></div>';}
+    $("tcpOut").innerHTML=t;$("udpOut").innerHTML=u;
+    $("tcpLog").innerHTML="<li>Negociación: SYN, SYN-ACK, ACK (3 mensajes).<\/li><li>8 paquetes enviados.<\/li><li>"+(L.length?"Sin confirmación: paquete"+(L.length>1?"s ":" ")+L.join(", ")+", así que "+(L.length>1?"se vuelven":"se vuelve")+" a enviar.":"Todos los paquetes se confirman, así que no se vuelve a enviar nada.")+"<\/li><li>Los 8 confirmados y puestos en orden.<\/li>";
+    $("udpLog").innerHTML="<li>Sin negociación.<\/li><li>8 paquetes enviados.<\/li><li>"+(L.length?"Nadie vuelve a pedir lo que falta: paquete"+(L.length>1?"s":"")+" sin recuperar.":"Esta vez llegaron todos por casualidad.")+"</li>";
+    $("tMsg").textContent="TCP necesitó "+r.tcpTotal+" mensajes y entregó PAQUETES. UDP solo necesitó "+r.udpTotal+" y entregó "+r.udp.replace(/_/g,"?")+". "+(r.lost?"En un archivo, ese hueco sería un desastre. En una llamada en vivo apenas lo notarías, y esperar un reenvío sería peor.":"Sin paquetes perdidos llegan las dos palabras, pero UDP usó muchos menos mensajes.")+" (Simplificado: una confirmación por paquete.)";}
+  $("tSend").addEventListener("click",sendBoth);
+  $("tClear").addEventListener("click",function(){lost=[0,0,0,0,0,0,0,0];drawPick();clearOut();});
+  $("tRand").addEventListener("click",function(){var ix=shuffle([0,1,2,3,4,5,6,7]).slice(0,rnd(1,3));lost=[0,0,0,0,0,0,0,0];ix.forEach(function(i){lost[i]=1;});drawPick();clearOut();});
+
+  /* ---------- WHICH PROTOCOL ---------- */
+  var SCEN=[
+    ["Inicias sesión en el sitio web de tu banco.","HTTPS",["HTTP","FTP","UDP"],"HTTPS cifra los datos, así que nadie puede leer la contraseña por el camino."],
+    ["Un navegador pide una página web sin cifrado.","HTTP",["HTTPS","SMTP","IMAP"],"HTTP transfiere páginas web, pero no las cifra."],
+    ["Pulsas Enviar en un correo electrónico.","SMTP",["IMAP","POP","HTTP"],"SMTP sirve para enviar correo. POP e IMAP sirven para recibirlo."],
+    ["Lees la misma bandeja de entrada en el teléfono y en la computadora portátil, y siempre coincide.","IMAP",["POP","SMTP","FTP"],"IMAP guarda el correo en el servidor, así que todos los dispositivos ven la misma bandeja de entrada."],
+    ["Un programa de correo antiguo descarga todos los mensajes a una sola computadora y luego los borra del servidor.","POP",["IMAP","SMTP","DNS"],"POP descarga el correo a un dispositivo y normalmente elimina la copia del servidor."],
+    ["Una diseñadora web sube una carpeta de archivos a un servidor web.","FTP",["SMTP","DNS","IMAP"],"FTP está hecho para transferir archivos entre un cliente y un servidor."],
+    ["Tu computadora necesita la dirección IP de example.com.","DNS",["IP","FTP","HTTP"],"DNS busca el nombre de dominio y devuelve su dirección IP."],
+    ["Un archivo grande debe llegar completo y en el orden correcto.","TCP",["UDP","DNS","Wi-Fi"],"TCP numera las partes y vuelve a enviar las que se pierden."],
+    ["Un juego en línea muy rápido envía las posiciones de los jugadores muchas veces por segundo.","UDP",["TCP","FTP","IMAP"],"UDP tiene menos retraso, y una posición perdida se reemplaza enseguida por otra más reciente."],
+    ["Un router lee la dirección de destino de un paquete para decidir adónde enviarlo.","IP",["TCP","HTTP","SMTP"],"IP pone las direcciones de origen y de destino en cada paquete."],
+    ["Una computadora de escritorio envía datos por un cable a un switch.","Ethernet",["Wi-Fi","IP","UDP"],"Ethernet es el estándar de la capa de enlace para redes locales con cable."],
+    ["Una tableta envía datos por ondas de radio a un punto de acceso.","Wi-Fi",["Ethernet","TCP","DNS"],"Wi-Fi es el estándar de la capa de enlace para redes locales inalámbricas."]];
+  var wList=[],wi=0,wR=0,wN=0;
+  function showW(){if(wi>=wList.length){wList=shuffle(SCEN);wi=0;}var s=wList[wi];$("wText").textContent=s[0];$("wFb").textContent="";$("wFb").className="fb";$("wWhy").textContent="";$("wNext").style.display="none";$("wScore").textContent="Aciertos: "+wR+" de "+wN;
+    var b=$("wChoices");b.innerHTML="";shuffle([s[1]].concat(s[2])).forEach(function(o){var e=document.createElement("button");e.className="choice";e.textContent=o;e.addEventListener("click",function(){if(e.disabled)return;wN++;var bs=b.children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===s[1])bs[i].className="choice ok";}
+      if(o===s[1]){wR++;$("wFb").textContent="✓ ¡Correcto!";$("wFb").className="fb ok";}else{e.className="choice no";$("wFb").textContent="✗ Es "+s[1]+".";$("wFb").className="fb no";}
+      $("wWhy").textContent=s[3];$("wScore").textContent="Aciertos: "+wR+" de "+wN;$("wNext").style.display="";$("wNext").focus({preventScroll:true});});b.appendChild(e);});}
+  $("wNext").addEventListener("click",function(){wi++;showW();});
+
+  /* ---------- QUIZ ---------- */
+  function opts(ans,cands){var out=[ans],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<4;i++){var c=cands[i];if(c!==undefined&&c!==null&&!seen[c]){seen[c]=1;out.push(c);}}return out.length===4?out:null;}
+  var WORDS=["TECLADO","INTERNET","ETHERNET","TRANSPORTE","NAVEGADOR","SERVIDOR","SEGURIDAD","PROGRAMA"];
+  var GEN={
+    count:function(){var s=[100,200,250,400,500][rnd(0,4)],n=rnd(3,12),b=s*(n-1)+rnd(1,s-1);var o=opts(String(n),[String(n-1),String(n+1),String(n+2)]);
+      return {q:"Un archivo de "+b+" bytes se divide en paquetes que llevan, cada uno, hasta "+s+" bytes de datos. ¿Cuántos paquetes se necesitan?",a:String(n),w:o.slice(1),why:b+" ÷ "+s+" = "+(b/s).toFixed(2)+", así que se redondea hacia arriba a "+n+". El último paquete solo va lleno en parte.",d:[b,s]};},
+    order:function(){var w=WORDS[rnd(0,WORDS.length-1)],p=splitMsg(w,w.length>8?3:2).map(function(x,i){return {seq:i+1,data:x};}),a=shuffle(p);
+      function js(l){return l.map(function(x){return x.data;}).join("");}
+      var c=[js(a),js(p.slice().reverse())],i;for(i=0;i<20;i++)c.push(js(shuffle(p)));var o=opts(w,c);if(!o)return null;
+      return {q:"Llegan estos paquetes TCP: "+a.map(function(x){return x.seq+" = "+x.data;}).join(", ")+". ¿Qué recibe la aplicación receptora?",a:w,w:o.slice(1),why:"TCP usa los números de secuencia para volver a ordenar las partes: "+w+".",d:a};},
+    miss:function(){var n=rnd(6,10),m=rnd(2,n-1),l=[],i;for(i=1;i<=n;i++)if(i!==m)l.push(i);l=shuffle(l);var o=opts("Paquete "+m,shuffle(l).map(function(x){return "Paquete "+x;}));
+      return {q:"Se envió un mensaje con TCP en "+n+" paquetes. Los paquetes "+l.join(", ")+" ya llegaron. ¿Qué paquete hay que volver a enviar?",a:o[0],w:o.slice(1),why:"El número "+m+" falta en la serie del 1 al "+n+". Nunca se confirma, así que TCP lo vuelve a enviar.",d:[n,l]};},
+    layerOf:function(){var p=PKEYS[rnd(0,PKEYS.length-1)],L=layer(PROT[p].l);
+      return {q:"¿En qué capa del modelo TCP/IP funciona "+p+"?",a:L.n,w:LAYERS.filter(function(x){return x!==L;}).map(function(x){return x.n;}),why:p+" funciona en la capa de "+L.n.toLowerCase()+" del modelo TCP/IP.",d:p};},
+    scen:function(){var s=SCEN[rnd(0,SCEN.length-1)];return {q:s[0]+" ¿Qué protocolo hace este trabajo?",a:s[1],w:s[2].slice(),why:s[3]};}
+  };
+  var GKEYS=["count","order","miss","layerOf","scen"];
+  function genQuestion(type){var q=null,n=0;while(!q&&n<50){n++;try{q=GEN[type]();if(!q||!q.w||q.w.length!==3)q=null;}catch(e){q=null;}}q.type=type;return q;}
+  var BANK=[
+    {q:"¿Qué es un protocolo de red?",a:"Un conjunto de reglas sobre cómo se comunican los dispositivos",w:["Un tipo de cable de red","Un programa que bloquea a los hackers","La dirección de un servidor web"],why:"Los dos dispositivos deben seguir las mismas reglas para entenderse."},
+    {q:"¿Cuál es el orden correcto de las capas de TCP/IP, de arriba abajo?",a:"Aplicación, Transporte, Internet, Enlace",w:["Aplicación, Internet, Transporte, Enlace","Enlace, Transporte, Aplicación, Internet","Transporte, Aplicación, Enlace, Internet"],why:"Los datos bajan por esta lista al enviarse y suben por ella al recibirse."},
+    {q:"¿Qué capa agrega las direcciones IP de origen y de destino?",a:"Internet",w:["Aplicación","Transporte","Enlace"],why:"La capa de internet se encarga de las direcciones y las rutas con IP."},
+    {q:"¿Qué hace HTTPS que no hace HTTP?",a:"Cifra los datos",w:["Hace que las páginas carguen sin un servidor","Envía correo electrónico","Le da a cada dispositivo una dirección IP"],why:"La S significa seguro: los datos se cifran entre el navegador y el servidor."},
+    {q:"¿Qué afirmación sobre UDP es verdadera?",a:"No comprueba que los paquetes hayan llegado",w:["Empieza con una negociación en tres pasos","Vuelve a enviar los paquetes perdidos","Funciona en la capa de aplicación"],why:"UDP sacrifica confiabilidad a cambio de velocidad."},
+    {q:"¿Cuál es una ventaja de usar capas?",a:"Se puede cambiar una capa sin afectar a las demás",w:["Los datos nunca se pierden","Las redes ya no necesitan hardware","Todos los mensajes caben en un paquete"],why:"Cada capa es independiente y tiene su propia función."},
+    {q:"¿Qué pasa con los encabezados cuando los datos llegan al receptor?",a:"Cada capa quita su propio encabezado, desde la de enlace hasta la de aplicación",w:["El router borra todos los encabezados","Se conservan y se muestran al usuario","La capa de aplicación quita primero su encabezado"],why:"El receptor deshace los pasos del emisor en el orden contrario."},
+    {q:"¿Qué tipo de dirección se usa en la capa de enlace?",a:"Dirección MAC",w:["Dirección IP","Dirección de correo","Dirección web (URL)"],why:"Las direcciones MAC identifican el hardware de red en la red local."},
+    {q:"¿Cuál es la diferencia entre IMAP y POP?",a:"IMAP guarda el correo en el servidor; POP normalmente lo descarga y lo elimina",w:["IMAP envía correo; POP lo recibe","POP es para páginas web; IMAP es para archivos","No hay ninguna diferencia"],why:"IMAP es útil para quienes revisan el correo en varios dispositivos."},
+    {q:"¿Por qué TCP le da a cada paquete un número de secuencia?",a:"Para que el receptor pueda ordenarlos y detectar si falta alguno",w:["Para que los routers puedan elegir una ruta","Para que los datos se cifren","Para que los paquetes viajen más rápido"],why:"Los paquetes pueden tomar rutas distintas y llegar desordenados."}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,5)));qi=0;qRight=0;$("qScore").textContent="Puntos: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Pregunta "+(qi+1)+" de "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ ¡Correcto!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Casi. La respuesta es: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Puntos: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"¡Campeonato de protocolos!":qRight>=7?"¡Excelente trabajo!":qRight>=4?"¡Buen esfuerzo!":"¡Sigue practicando!")+" Obtuviste "+qRight+" de "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    if(t.getAttribute("data-p")==="quiz"&&!started.q){started.q=1;startQuiz();}
+    if(t.getAttribute("data-p")==="p-which"&&!started.w){started.w=1;showW();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  wList=shuffle(SCEN);drawS();drawPick();clearOut();
+  window.__np={GEN:GEN,GKEYS:GKEYS,genQuestion:genQuestion,BANK:BANK,SCEN:SCEN,PROT:PROT,sim:sim,splitMsg:splitMsg,joinPk:joinPk,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
