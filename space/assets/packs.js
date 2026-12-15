@@ -45,7 +45,7 @@
     },
     deimos: {
       tes: 'https://www.tes.com/teaching-resource/deimos-fact-file-and-worksheets-space-13725121',
-      tpt: null
+      tpt: 'https://www.teacherspayteachers.com/Product/Deimos-Moon-of-Mars-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18773845'
     },
     ceres: {
       tes: null,
@@ -54,6 +54,10 @@
     jupiter: {
       tes: null,
       tpt: 'https://www.teacherspayteachers.com/Product/Jupiter-Planet-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18769591'
+    },
+    io: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Io-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18786137'
     }
   };
   if (typeof module === 'object' && module.exports) { module.exports = PACKS; }
