@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source e68db50a1aed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué tan lejos es lejos? Un viaje desde la Tierra</title>
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/space/how-far-is-far/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/space/how-far-is-far/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/space/how-far-is-far/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/space/how-far-is-far/">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  @property --hue {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 208;
+  }
+
+  :root{
+    --void: #05060c;
+    --panel: #0c0f1e;
+    --ink: #edecf5;
+    --ink-dim: #838aa6;
+    --ember: #e7b24c;
+    --ice: #6fb8e0;
+    --violet: #9c7fe0;
+    --hue: 208;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--void);
+    color:var(--ink);
+    font-family:'Fraunces', serif;
+    overflow-x:hidden;
+    transition:--hue 1.4s ease-out;
+  }
+
+  ::selection{ background:var(--ember); color:var(--void); }
+
+  /* ---------- backdrop ---------- */
+  #glow{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 50% 28%, hsl(calc(var(--hue) * 1deg) 75% 58% / 0.22), transparent 55%),
+      var(--void);
+    transition:--hue 1.4s ease-out;
+  }
+  canvas#stars{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+  /* ---------- hud ---------- */
+  .hud{
+    position:fixed; top:0; left:0; right:0; z-index:20;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px clamp(18px,4vw,44px);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.04em; color:var(--ink-dim);
+    pointer-events:none;
+  }
+  .hud span{ color:var(--ink); }
+  .hud-right{ display:flex; align-items:center; gap:14px; pointer-events:none; }
+  .mode-toggle{
+    pointer-events:auto; cursor:pointer;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.03em;
+    color:var(--ink); background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.18); border-radius:100px;
+    padding:6px 13px; transition:background .25s, border-color .25s;
+  }
+  .mode-toggle:hover{ background:rgba(255,255,255,.12); }
+
+  .readout-compare{ display:none; }
+  body.compare-mode .readout-real{ display:none; }
+  body.compare-mode .readout-compare{ display:inline; }
+
+  /* ---------- rail ---------- */
+  .rail-wrap{
+    position:fixed; left:0; right:0; bottom:0; z-index:30;
+    padding:14px clamp(16px,4vw,40px) 18px;
+    background:linear-gradient(to top, rgba(5,6,12,.92), rgba(5,6,12,0));
+  }
+  .rail-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-dim);
+    margin-bottom:8px; display:flex; justify-content:space-between;
+  }
+  .rail-label b{ color:var(--ink); font-weight:500; }
+  .rail{
+    position:relative; height:26px; cursor:pointer;
+  }
+  .rail-track{
+    position:absolute; top:50%; left:0; right:0; height:1px;
+    background:rgba(255,255,255,.16); transform:translateY(-50%);
+  }
+  .rail-tick{
+    position:absolute; top:50%; width:2px; height:8px; background:rgba(255,255,255,.28);
+    transform:translate(-50%,-50%); border-radius:1px;
+  }
+  .rail-thumb{
+    position:absolute; top:50%; width:11px; height:11px; border-radius:50%;
+    background:hsl(calc(var(--hue) * 1deg) 80% 68%);
+    box-shadow:0 0 14px 3px hsl(calc(var(--hue) * 1deg) 80% 60% / .7);
+    transform:translate(-50%,-50%); transition:left .5s cubic-bezier(.3,.7,.3,1), background .6s, box-shadow .6s;
+  }
+
+  /* ---------- sections ---------- */
+  main{ position:relative; z-index:10; }
+  section.stage{
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:120px clamp(20px,6vw,60px) 140px;
+  }
+  .stage-inner{
+    width:100%; max-width:640px;
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center;
+  }
+
+  .visual{
+    position:relative; width:min(74vw,300px); height:min(74vw,300px);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:36px;
+  }
+  .ring{
+    position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,.08);
+  }
+  .halo{
+    border-radius:50%;
+    background:radial-gradient(circle at 38% 32%,
+      hsl(calc(var(--hue) * 1deg) 85% 72% / .9),
+      hsl(calc(var(--hue) * 1deg) 70% 45% / .35) 60%,
+      transparent 75%);
+    box-shadow:0 0 60px hsl(calc(var(--hue) * 1deg) 70% 50% / .35);
+    transition:width 1.1s cubic-bezier(.2,.7,.2,1), height 1.1s cubic-bezier(.2,.7,.2,1), background 1.2s, box-shadow 1.2s;
+  }
+  .core{
+    position:absolute; width:9px; height:9px; border-radius:50%;
+    background:var(--ink); box-shadow:0 0 10px 2px rgba(255,255,255,.8);
+  }
+
+  .kicker{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    color:var(--ink-dim); margin-bottom:10px;
+  }
+  .kicker b{ color:var(--ink); font-weight:500; }
+
+  h2{
+    font-weight:340; font-size:clamp(34px,7vw,56px); line-height:1.05;
+    letter-spacing:-.01em; margin-bottom:14px;
+  }
+
+  .readout{
+    font-family:'IBM Plex Mono', monospace; font-size:clamp(15px,2.4vw,18px);
+    color:hsl(calc(var(--hue) * 1deg) 70% 72%);
+    margin-bottom:22px; letter-spacing:.02em;
+  }
+
+  .tag{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:11px;
+    color:var(--ink-dim); border:1px solid rgba(255,255,255,.15);
+    border-radius:100px; padding:4px 12px; margin-bottom:22px;
+  }
+
+  p.blurb{
+    font-size:17px; line-height:1.65; color:var(--ink); font-weight:300;
+    max-width:56ch;
+  }
+  p.blurb em{ color:var(--ink); font-style:normal; border-bottom:1px solid hsl(calc(var(--hue)*1deg) 70% 60% / .5); }
+
+  .intro{ padding-top:0; }
+  .intro .stage-inner{ max-width:680px; }
+  .intro h1{
+    font-weight:300; font-size:clamp(40px,9vw,80px); line-height:1.02; letter-spacing:-.015em;
+    margin-bottom:18px;
+  }
+  .intro p{ font-size:18px; color:var(--ink-dim); font-weight:300; max-width:52ch; margin:0 auto 30px; }
+  .intro .hint{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-dim);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:.5;} 50%{opacity:1;} }
+
+  footer{
+    position:relative; z-index:10; text-align:center; padding:80px 24px 160px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-dim);
+  }
+  footer a{ color:var(--ink); }
+
+  @media (max-width:640px){
+    .rail-label{ font-size:10px; }
+    section.stage{ padding:100px 20px 130px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .intro .hint{ animation:none; }
+  }
+</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+
+<div id="glow"></div>
+<canvas id="stars"></canvas>
+
+<div class="hud">
+  <div>TIERRA → <span id="hud-current">el borde de lo que podemos ver</span></div>
+  <div class="hud-right">
+    <button id="mode-toggle" class="mode-toggle" type="button">escala cotidiana</button>
+    <span><span id="hud-count">01</span> / 18</span>
+  </div>
+</div>
+
+<main id="journey"></main>
+
+<footer>
+  un viaje de unos 46,500 millones de años luz, contado en dieciocho paradas · Ellis Knowledge Studio
+</footer>
+
+<div class="rail-wrap">
+  <div class="rail-label"><span>hogar</span><b id="rail-current-label">Tierra</b><span>el borde observable</span></div>
+  <div class="rail" id="rail">
+    <div class="rail-track"></div>
+    <div class="rail-thumb" id="rail-thumb"></div>
+  </div>
+</div>
+
+<script>
+const STAGES = [
+  {
+    name:"La Tierra", tag:"Hogar", hue:208, km:0,
+    kicker:"Estás aquí",
+    readout:"distancia desde casa: ninguna — esta es tu casa",
+    compare:"manejar a velocidad de autopista alrededor del ecuador de la Tierra te llevaría unos 15 días sin parar",
+    blurb:"Cada etapa de este viaje se mide desde este punto exacto. Antes de ir a cualquier parte, vale la pena recordar lo extraño que es estar quieto sobre una roca que gira por el espacio a más de 1,600 km/h."
+  },
+  {
+    name:"La Luna", tag:"Satélite natural", hue:206, km:384400,
+    kicker:"A 1.3 segundos luz",
+    readout:"384,400 km — un rayo de luz tarda 1.3 segundos en cruzar esta distancia",
+    compare:"si pones los ocho planetas en fila, uno al lado del otro, ocuparían casi exactamente el espacio entre la Tierra y la Luna",
+    blurb:"Cuando los astronautas del Apolo hablaban con el centro de control, sus palabras tardaban más de un segundo en llegar. Todos los planetas que verás a simple vista, y todo lo que hay más allá, están más lejos que esto."
+  },
+  {
+    name:"El Sol", tag:"Nuestra estrella", hue:42, km:149600000,
+    kicker:"A 8.3 minutos luz",
+    readout:"149.6 millones de km — una unidad astronómica (1 UA)",
+    compare:"encoge la Tierra hasta el tamaño de un chícharo y el Sol será una pelota de playa a unos 150 metros — una cancha y media de fútbol",
+    blurb:"La luz que te calienta la piel ahora mismo salió del Sol hace ocho minutos. A partir de aquí, las distancias se miden desde el propio Sol: la Tierra gira a su alrededor demasiado rápido para ser una marca fija."
+  },
+  {
+    name:"Mercurio", tag:"Mundo rocoso", hue:36, km:57900000,
+    kicker:"A 3.2 minutos luz del Sol",
+    readout:"57.9 millones de km desde el Sol",
+    compare:"en la escala del chícharo y la pelota de playa, Mercurio es un grano de pimienta a unos 58 metros del Sol",
+    blurb:"El planeta más cercano a nuestra estrella y uno de los más extraños: sus días son más largos que sus años. Un lugar de extremos: 430 °C al sol, −180 °C a la sombra."
+  },
+  {
+    name:"Venus", tag:"Mundo rocoso", hue:38, km:108200000,
+    kicker:"A 6.0 minutos luz del Sol",
+    readout:"108.2 millones de km desde el Sol",
+    compare:"en la misma escala, Venus es un arándano a unos 109 metros — más o menos el largo de una cancha de fútbol",
+    blurb:"Casi gemelo de la Tierra en tamaño, pero un efecto invernadero descontrolado hizo su superficie tan caliente que derrite el plomo, bajo un cielo de nubes de ácido sulfúrico."
+  },
+  {
+    name:"Marte", tag:"Mundo rocoso", hue:26, km:227900000,
+    kicker:"A 12.7 minutos luz del Sol",
+    readout:"227.9 millones de km desde el Sol",
+    compare:"en la misma escala, Marte está a unos 228 metros — unas dos canchas de fútbol, una tras otra",
+    blurb:"Hogar del volcán más grande y del cañón más profundo del sistema solar. También es el lugar más lejano donde un ser humano podría estar de pie algún día y mirar hacia atrás para ver la Tierra como una estrella más."
+  },
+  {
+    name:"Júpiter", tag:"Gigante gaseoso", hue:44, km:778500000,
+    kicker:"A 43.2 minutos luz del Sol",
+    readout:"778.5 millones de km desde el Sol",
+    compare:"en la misma escala, Júpiter es una toronja a unos 780 metros del Sol — menos de diez minutos a pie",
+    blurb:"Es tan grande que todos los demás planetas del sistema solar cabrían dentro, y sobraría espacio. Su Gran Mancha Roja es una tormenta más ancha que la Tierra, y lleva al menos 190 años activa."
+  },
+  {
+    name:"Saturno", tag:"Gigante gaseoso", hue:48, km:1434000000,
+    kicker:"A 1.33 horas luz del Sol",
+    readout:"1,430 millones de km desde el Sol",
+    compare:"en la misma escala, Saturno es una naranja a unos 1.4 km del Sol — unos 20 minutos a pie",
+    blurb:"Sus anillos están hechos de miles de millones de trozos de hielo y roca, algunos tan pequeños como un grano de azúcar y otros tan grandes como una casa, repartidos en un disco más delgado, en proporción, que una hoja de papel."
+  },
+  {
+    name:"Urano", tag:"Gigante helado", hue:186, km:2871000000,
+    kicker:"A 2.66 horas luz del Sol",
+    readout:"2,870 millones de km desde el Sol",
+    compare:"en la misma escala, Urano está a unos 2.9 km del Sol — más de lo que la mayoría de la gente camina en un día",
+    blurb:"Inclinado casi por completo de lado, rueda alrededor del Sol como una pelota en vez de girar como un trompo, probablemente como resultado de una colisión antigua y colosal."
+  },
+  {
+    name:"Neptuno", tag:"Gigante helado", hue:212, km:4495000000,
+    kicker:"A 4.16 horas luz del Sol",
+    readout:"4,500 millones de km desde el Sol",
+    compare:"en la misma escala, Neptuno está a unos 4.5 km — más o menos una hora a pie desde el Sol",
+    blurb:"El lugar más ventoso que conocemos: las tormentas supersónicas alcanzan los 2,100 km/h. Tan lejos, la luz del Sol es tan débil que el “día” de Neptuno parece el crepúsculo de la Tierra."
+  },
+  {
+    name:"El cinturón de Kuiper", tag:"Campo de restos helados", hue:222, km:5900000000,
+    kicker:"A 5.5 horas luz del Sol",
+    readout:"~5,900 millones de km — el vecindario de Plutón",
+    compare:"en la misma escala, el cinturón de Kuiper empieza a unos 6 km — una hora en bicicleta a buen ritmo desde el Sol",
+    blurb:"Un anillo congelado de cometas, planetas enanos y escombros que sobraron de la construcción del sistema solar, y que se extiende mucho más allá de Neptuno. Plutón es solo un habitante entre muchos."
+  },
+  {
+    name:"Voyager 1", tag:"El objeto humano más lejano", hue:236, km:24000000000,
+    kicker:"A ~22 horas luz del Sol",
+    readout:"~24,000 millones de km — y sigue transmitiendo",
+    compare:"en la misma escala, la Voyager 1 está a unos 24 km — más o menos la distancia del centro de Londres al aeropuerto de Heathrow",
+    blurb:"Lanzada en 1977, es el objeto hecho por humanos más distante que existe. Ya cruzó al espacio interestelar y lleva un disco de oro con sonidos de la Tierra para quien pueda encontrarlo."
+  },
+  {
+    name:"La nube de Oort", tag:"Capa de cometas", hue:252, km:9500000000000,
+    kicker:"la luz tarda alrededor de 1.6 años en cruzarla",
+    readout:"~9.5 billones de km en su borde exterior",
+    compare:"en la misma escala, el borde exterior de la nube de Oort está a unos 9,500 km — parecido a un vuelo sin escalas de Londres a Tokio",
+    blurb:"Una capa enorme y tenue de restos helados que, según se cree, rodea todo el sistema solar como una burbuja. De aquí salen lanzados los cometas de período largo, en viajes hacia el interior que pueden durar millones de años."
+  },
+  {
+    name:"Próxima Centauri", tag:"La estrella más cercana", hue:264, km:40100000000000,
+    kicker:"A 4.24 años luz",
+    readout:"unos 40 billones de km — nuestra vecina estelar más cercana",
+    compare:"en la misma escala, incluso nuestra estrella más cercana está a unos 40,000 km — una vuelta completa al planeta Tierra, y un poquito más",
+    blurb:"La estrella más cercana después de nuestro Sol, y aun así está tan lejos que nuestra nave más rápida tardaría más de 70,000 años en llegar. <em>Todas las estrellas que has visto en el cielo nocturno están más lejos que esto.<\/em>"
+  },
+  {
+    name:"El centro galáctico", tag:"El corazón de la Vía Láctea", hue:270, km:246000000000000000,
+    kicker:"A 26,000 años luz",
+    readout:"un agujero negro supermasivo con cuatro millones de veces la masa del Sol",
+    compare:"encoge toda la Vía Láctea hasta el tamaño de un plato de 30 cm de ancho, y nuestro Sol —con la Tierra y todo lo que hay en ella— será más pequeño que un solo átomo, más o menos a medio camino hacia el borde",
+    blurb:"Nuestro Sol es una de las 100,000 a 400,000 millones de estrellas que, según se calcula, giran alrededor de este centro, dentro de un disco espiral de unos 100,000 años luz de ancho. Nosotros vivimos en las afueras tranquilas."
+  },
+  {
+    name:"Andrómeda", tag:"Galaxia vecina", hue:276, km:23650000000000000000,
+    kicker:"A 2.5 millones de años luz",
+    readout:"lo más lejano que se puede ver a simple vista",
+    compare:"en esa escala del plato, Andrómeda es otro plato de 30 cm a unos 7.5 metros — más o menos el ancho de una sala",
+    blurb:"Cuando miras Andrómeda, ves luz que salió antes de que existieran los humanos modernos. Va en un lento curso de colisión con la Vía Láctea: se fusionarán en unos 4,500 millones de años."
+  },
+  {
+    name:"El supercúmulo de Laniakea", tag:"Nuestro supercúmulo", hue:282, km:4730000000000000000000,
+    kicker:"~500 millones de años luz de ancho",
+    readout:"hogar de unas 100,000 galaxias, incluida la nuestra",
+    compare:"en la escala del plato, Laniakea —100,000 platos-galaxia— forma una esfera de unos 1.5 km de ancho, más o menos el tamaño de un pueblo pequeño",
+    blurb:"“Laniakea” significa “cielo inmenso” en hawaiano. En realidad no es un lugar fijo, sino una corriente: una enorme cuenca de galaxias que se desplazan hacia un centro gravitatorio común."
+  },
+  {
+    name:"El universo observable", tag:"El límite desde el que puede llegarnos la luz", hue:288, km:439900000000000000000000,
+    kicker:"A 46,500 millones de años luz",
+    readout:"el horizonte más allá del cual ninguna luz ha tenido tiempo de llegar",
+    compare:"en la misma escala del plato, todo el universo observable mide unos 280 km de ancho — más o menos la distancia de Londres a París, todo lleno de platos-galaxia",
+    blurb:"Este no es el borde del universo: es el borde de lo que podremos ver alguna vez, incluso en teoría. Más allá, el espacio continúa. Simplemente, su luz no ha tenido tiempo de alcanzarnos."
+  }
+];
+
+const journey = document.getElementById('journey');
+const railEl = document.getElementById('rail');
+const thumb = document.getElementById('rail-thumb');
+
+const MIN_LOG = 5, MAX_LOG = 23.7;
+function posForKm(km){
+  if(km <= 0) return 1.5;
+  const l = Math.log10(km);
+  return Math.min(99, Math.max(1.5, ((l - MIN_LOG) / (MAX_LOG - MIN_LOG)) * 97 + 2));
+}
+function radiusForKm(km){
+  const r = 16 + 13 * Math.log10(km + 1);
+  return Math.min(168, Math.max(16, r));
+}
+
+STAGES.forEach((s, i) => {
+  const section = document.createElement('section');
+  section.className = 'stage' + (i === 0 ? ' intro' : '');
+  section.id = 'stage-' + i;
+  section.dataset.index = i;
+  section.dataset.hue = s.hue;
+
+  const r = radiusForKm(s.km);
+
+  if(i === 0){
+    section.innerHTML = `
+      <div class="stage-inner">
+        <h1>¿Qué tan lejos<br>es lejos?</h1>
+        <p>Desliza la pantalla —o arrastra la línea de abajo— para viajar desde donde estás ahora mismo hasta el borde del universo observable.</p>
+        <div class="hint">↓ empezar</div>
+      </div>`;
+  } else {
+    section.innerHTML = `
+      <div class="stage-inner">
+        <div class="visual">
+          <div class="ring" style="width:${Math.min(r*2+60,320)}px;height:${Math.min(r*2+60,320)}px;"></div>
+          <div class="halo" style="width:${r*2}px;height:${r*2}px;"></div>
+          <div class="core"></div>
+        </div>
+        <div class="kicker">${s.kicker}</div>
+        <h2>${s.name}</h2>
+        <div class="readout">
+          <span class="readout-real">${s.readout}</span>
+          <span class="readout-compare">${s.compare}</span>
+        </div>
+        <div class="tag">${s.tag}</div>
+        <p class="blurb">${s.blurb}</p>
+      </div>`;
+  }
+  journey.appendChild(section);
+});
+
+// build rail ticks
+STAGES.forEach((s, i) => {
+  const tick = document.createElement('div');
+  tick.className = 'rail-tick';
+  tick.style.left = posForKm(s.km) + '%';
+  tick.title = s.name;
+  tick.addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.getElementById('stage-' + i).scrollIntoView({behavior:'smooth'});
+  });
+  railEl.appendChild(tick);
+});
+
+const hudCurrent = document.getElementById('hud-current');
+const hudCount = document.getElementById('hud-count');
+const railLabel = document.getElementById('rail-current-label');
+
+function setActive(i){
+  const s = STAGES[i];
+  document.documentElement.style.setProperty('--hue', s.hue);
+  thumb.style.left = posForKm(s.km) + '%';
+  hudCurrent.textContent = s.name;
+  hudCount.textContent = String(i+1).padStart(2,'0');
+  railLabel.textContent = s.name;
+}
+
+const sections = Array.from(document.querySelectorAll('section.stage'));
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      setActive(parseInt(entry.target.dataset.index));
+    }
+  });
+}, { threshold: 0.55 });
+sections.forEach(sec => observer.observe(sec));
+setActive(0);
+
+// drag on rail
+let dragging = false;
+function jumpToPercent(pct){
+  let closest = 0, closestDist = Infinity;
+  STAGES.forEach((s,i) => {
+    const d = Math.abs(posForKm(s.km) - pct);
+    if(d < closestDist){ closestDist = d; closest = i; }
+  });
+  document.getElementById('stage-' + closest).scrollIntoView({behavior:'smooth'});
+}
+function pctFromEvent(e){
+  const rect = railEl.getBoundingClientRect();
+  const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  return Math.min(100, Math.max(0, (x / rect.width) * 100));
+}
+railEl.addEventListener('mousedown', e => { dragging = true; jumpToPercent(pctFromEvent(e)); });
+window.addEventListener('mousemove', e => { if(dragging) jumpToPercent(pctFromEvent(e)); });
+window.addEventListener('mouseup', () => dragging = false);
+railEl.addEventListener('touchstart', e => { dragging = true; jumpToPercent(pctFromEvent(e)); });
+window.addEventListener('touchmove', e => { if(dragging) jumpToPercent(pctFromEvent(e)); });
+window.addEventListener('touchend', () => dragging = false);
+
+// scale mode toggle
+const modeToggle = document.getElementById('mode-toggle');
+modeToggle.addEventListener('click', () => {
+  const on = document.body.classList.toggle('compare-mode');
+  modeToggle.textContent = on ? 'distancias reales' : 'escala cotidiana';
+});
+
+// starfield
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resize(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const count = Math.floor((canvas.width * canvas.height) / 6000);
+  stars = Array.from({length: count}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.3 + 0.2,
+    phase: Math.random() * Math.PI * 2,
+    speed: Math.random() * 0.02 + 0.006
+  }));
+}
+window.addEventListener('resize', resize);
+resize();
+
+let t = 0;
+function draw(){
+  t += 1;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = '#fff';
+  stars.forEach(st => {
+    const alpha = 0.35 + 0.5 * Math.abs(Math.sin(st.phase + t * st.speed));
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" class="eksn-bottom" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/space/how-far-is-far/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/space/how-far-is-far/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/es/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/es/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/es/" aria-current="page">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/es/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/es/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+</body>
+</html>
