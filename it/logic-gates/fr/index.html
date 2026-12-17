@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="fr; source f1dc398adc1d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur gratuit de portes logiques pour les enfants&nbsp;: AND, OR, NOT et tables de vérité | Ellis Knowledge Studio</title>
+<meta name="description" content="Outil interactif gratuit sur les portes logiques pour les 11-14 ans. Bascule des interrupteurs pour allumer une ampoule avec les portes AND, OR, NOT, XOR, NAND et NOR, complète des tables de vérité, résous des énigmes de circuits et réponds à un quiz corrigé automatiquement.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/logic-gates/fr/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/logic-gates/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/logic-gates/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/logic-gates/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/logic-gates/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/logic-gates/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.seg button:focus-visible,.sw:focus-visible,.tcell:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.mono{font-family:"DejaVu Sans Mono",Consolas,monospace}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--navy);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+/* circuits */
+.circ{width:100%;height:auto;display:block;background:var(--navy);border-radius:14px}
+.circ .w{fill:none;stroke:#3A4B85;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.circ .w.on{stroke:var(--gold)}
+.circ .g{fill:#22356B;stroke:var(--hi);stroke-width:3}
+.circ .gl{fill:var(--ink);font:800 14px "Nunito Sans",sans-serif;text-anchor:middle;pointer-events:none}
+.circ .dot{fill:#3A4B85}.circ .dot.on{fill:var(--gold)}
+.circ .sw{cursor:pointer}
+.circ .sw rect{fill:#22356B;stroke:var(--muted);stroke-width:3}
+.circ .sw.on rect{fill:var(--gold);stroke:var(--gold)}
+.circ .sw text{font:800 20px "Baloo 2",sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.circ .sw.on text{fill:var(--navy)}
+.circ .sw .v{font:800 13px "DejaVu Sans Mono",Consolas,monospace}
+.circ .bulb circle.b{fill:#2C3B72;stroke:var(--muted);stroke-width:3;transition:fill .2s}
+.circ .bulb.on circle.b{fill:#FFE27A;stroke:#FFF3B0}
+.circ .bulb .glow{fill:#FFE27A;opacity:0;transition:opacity .2s}
+.circ .bulb.on .glow{opacity:.35}
+.circ .bulb text{font:800 13px "DejaVu Sans Mono",Consolas,monospace;fill:var(--ink);text-anchor:middle}
+.ex{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.tt{border-collapse:collapse;margin:8px auto;font:700 18px "DejaVu Sans Mono",Consolas,monospace}
+.tt th{background:var(--navy);color:var(--muted);font:800 14px "Nunito Sans",sans-serif;padding:6px 14px}
+.tt td{border:2px solid #2C3B72;padding:6px 16px;text-align:center}
+.tt tr.cur td{background:#3A3216;border-color:var(--gold)}
+.tt td.o{color:var(--gold)}
+.desc{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0}
+.desc b.n{color:var(--gold);font:800 20px "Baloo 2",sans-serif}
+.tcell{background:var(--navy2);color:var(--ink);border:2px dashed var(--muted);border-radius:8px;width:48px;height:36px;font:800 18px "DejaVu Sans Mono",Consolas,monospace;cursor:pointer}
+.tcell.ok{border:2px solid var(--good);background:#1d4a3a}
+.tcell.no{border:2px solid var(--bad);background:#4a1d27}
+.tcell:disabled{cursor:default}
+.expr{font:800 20px "DejaVu Sans Mono",Consolas,monospace;color:var(--gold);text-align:center;margin:6px 0}
+.found{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0;min-height:30px}
+.found span{background:#1d4a3a;border:2px solid var(--good);border-radius:8px;padding:2px 8px;font:700 14px "DejaVu Sans Mono",Consolas,monospace}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:720px){.ex{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/fr/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a><span class="eksn-label eksn-push">Plus d&#x27;Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Boutique</a><a href="https://chess.ellisknowledgestudio.com/">Échecs</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Langue">&#127760; Français</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/logic-gates/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/logic-gates/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/logic-gates/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/logic-gates/el/" lang="el" hreflang="el">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matières</span><a href="https://classroom.ellisknowledgestudio.com/math/">Mathématiques</a><a href="https://classroom.ellisknowledgestudio.com/science/">Sciences</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Géographie</a><a href="https://classroom.ellisknowledgestudio.com/space/">L&#x27;espace</a><a href="https://classroom.ellisknowledgestudio.com/it/fr/" aria-current="page">Informatique</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Électricité et électronique</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Téléphonie et voix</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Histoire</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a> › <a href="https://classroom.ellisknowledgestudio.com/it/fr/">Informatique</a> › Les portes logiques</nav>
+  <h1>Les portes logiques 💡</h1>
+  <p class="lead">Chaque puce d'ordinateur contient des milliards de minuscules portes logiques. Chaque porte reçoit des entrées allumées (1) ou éteintes (0) et donne une seule sortie. Bascule les interrupteurs pour allumer l'ampoule, remplis des tables de vérité et résous des énigmes de circuits. Les portes portent leur nom anglais&nbsp;: AND (ET), OR (OU), NOT (NON), XOR (OU exclusif), NAND (NON-ET) et NOR (NON-OU). <span style="white-space:nowrap">De 11 à 14 ans.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modes des portes logiques">
+    <button class="tab" role="tab" id="t-ex" aria-controls="ex" aria-selected="true" data-p="ex">Explorer les portes</button>
+    <button class="tab" role="tab" id="t-tt" aria-controls="tt" aria-selected="false" tabindex="-1" data-p="tt">Tables de vérité</button>
+    <button class="tab" role="tab" id="t-lb" aria-controls="lb" aria-selected="false" tabindex="-1" data-p="lb">Allume l'ampoule</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <!-- ============ EXPLORER ============ -->
+  <section class="panel on" id="ex" role="tabpanel" aria-labelledby="t-ex">
+    <h2>Découvre les portes</h2>
+    <div class="row"><div class="seg" role="group" aria-label="Choisis une porte" id="exGates"></div></div>
+    <div class="ex">
+      <div>
+        <svg class="circ" id="exSvg" viewBox="0 0 600 260" role="img" aria-label="Un circuit avec des interrupteurs, une porte logique et une ampoule"></svg>
+        <p class="muted center" style="font-size:14px;margin:6px 0">Touche les interrupteurs pour les allumer (1) ou les éteindre (0).</p>
+      </div>
+      <div>
+        <table class="tt" id="exTT" aria-label="Table de vérité"></table>
+      </div>
+    </div>
+    <div class="desc" id="exDesc" aria-live="polite"></div>
+    <p class="tip"><b>1 et 0&nbsp;:</b> en logique, 1 veut dire allumé ou vrai, et 0 veut dire éteint ou faux. Ce sont les mêmes 1 et 0 que dans le binaire, car dans une puce, une porte est faite de minuscules interrupteurs&nbsp;: les transistors.</p>
+  </section>
+
+  <!-- ============ TRUTH TABLES ============ -->
+  <section class="panel" id="tt" role="tabpanel" aria-labelledby="t-tt">
+    <h2>Complète la table de vérité</h2>
+    <p>Une <b>table de vérité</b> montre la sortie pour chaque combinaison possible des entrées. Touche chaque case de sortie pour choisir 0 ou 1, puis appuie sur Vérifier. <span class="score" id="fScore">Tables correctes&nbsp;: 0</span></p>
+    <div class="row"><div class="seg" role="group" aria-label="Porte à compléter" id="fGates"></div></div>
+    <div class="desc center" id="fName"></div>
+    <table class="tt" id="fTT"></table>
+    <div class="row" style="justify-content:center">
+      <button class="btn" id="fCheck">Vérifier</button>
+      <button class="btn ghost sm" id="fNext">Porte suivante →</button>
+    </div>
+    <div class="fb center" id="fFb" aria-live="polite"></div>
+
+    <h2 style="margin-top:24px">La porte mystère 🕵️</h2>
+    <p>Regarde la table de vérité. De quelle porte s'agit-il&nbsp;? <span class="score" id="mScore">Score&nbsp;: 0</span> · <span id="mCount"></span></p>
+    <div id="mBox">
+      <table class="tt" id="mTT"></table>
+      <div class="choices" id="mChoices"></div>
+      <div class="fb" id="mFb" aria-live="polite"></div>
+      <p class="why" id="mWhy"></p>
+      <button class="btn" id="mNext" style="display:none">Suivant →</button>
+    </div>
+    <div id="mEnd" style="display:none">
+      <p class="q" id="mEndText"></p>
+      <button class="btn" id="mAgain">Rejouer</button>
+    </div>
+  </section>
+
+  <!-- ============ LIGHT THE BULB ============ -->
+  <section class="panel" id="lb" role="tabpanel" aria-labelledby="t-lb">
+    <h2>Allume l'ampoule</h2>
+    <p>Chaque circuit relie deux ou trois portes. Bascule les interrupteurs jusqu'à ce que l'ampoule s'allume. Essaie ensuite de trouver <b>toutes</b> les façons de l'allumer. <span class="score" id="lScore"></span></p>
+    <div class="row" style="justify-content:space-between">
+      <span class="q" id="lTitle" style="margin:0"></span>
+      <span><button class="btn ghost sm" id="lPrev">← Retour</button> <button class="btn sm" id="lNext">Circuit suivant →</button></span>
+    </div>
+    <div class="expr" id="lExpr"></div>
+    <svg class="circ" id="lSvg" viewBox="0 0 640 300" role="img" aria-label="Énigme de circuit"></svg>
+    <div class="fb center" id="lFb" aria-live="polite"></div>
+    <p class="muted center" style="margin:4px 0">Façons trouvées d'allumer l'ampoule&nbsp;:</p>
+    <div class="found" id="lFound"></div>
+    <p class="tip"><b>Comment le lire&nbsp;:</b> va de gauche à droite. Trouve la sortie des premières portes, puis utilise-la comme entrée de la porte suivante. L'expression au-dessus du circuit dit la même chose avec des mots.</p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz sur les portes logiques</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score&nbsp;: 0</span> · <span id="qCount">Question 1 sur 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <p class="why" id="qWhy"></p>
+      <button class="btn" id="qNext" style="display:none">Question suivante →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Rejouer</button>
+    </div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Tu veux en savoir plus&nbsp;?</b> Les portes logiques fonctionnent avec des 1 et des 0&nbsp;: essaie donc <a href="https://classroom.ellisknowledgestudio.com/it/binary/fr/">Le binaire&nbsp;: des 1 et des 0</a>, puis découvre comment les programmeurs écrivent le binaire avec <a href="https://classroom.ellisknowledgestudio.com/it/hexadecimal/fr/">L'hexadécimal&nbsp;: compter en base 16</a>.</p>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Découvrir les packs de fiches à imprimer dans la boutique (en anglais) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+
+  /* ---------- gate logic ---------- */
+  var G={
+    AND:{n:2,f:function(a,b){return a&b;},d:"La sortie vaut 1 seulement quand les <b>deux<\/b> entrées valent 1.",e:"Une voiture démarre seulement si on tourne la clé ET si on appuie sur le frein."},
+    OR:{n:2,f:function(a,b){return a|b;},d:"La sortie vaut 1 quand <b>au moins une<\/b> entrée vaut 1.",e:"Une sonnette retentit si on appuie sur le bouton de devant OU sur celui de derrière."},
+    NOT:{n:1,f:function(a){return a?0:1;},d:"La sortie est l'<b>inverse<\/b> de l'entrée. On l'appelle parfois un inverseur.",e:"Une veilleuse s'allume quand il ne fait PAS jour dehors."},
+    XOR:{n:2,f:function(a,b){return a^b;},d:"OU exclusif : la sortie vaut 1 quand les entrées sont <b>différentes<\/b> (l'une ou l'autre, mais pas les deux).",e:"La lumière d'un escalier avec un interrupteur en haut et un en bas : basculer l'un ou l'autre change la lumière."},
+    NAND:{n:2,f:function(a,b){return (a&b)?0:1;},d:"NOT AND (NON-ET) : l'inverse de AND. La sortie vaut 0 seulement quand les deux entrées valent 1.",e:"Le savais-tu ? On peut construire toutes les autres portes avec seulement des portes NAND."},
+    NOR:{n:2,f:function(a,b){return (a|b)?0:1;},d:"NOT OR (NON-OU) : l'inverse de OR. La sortie vaut 1 seulement quand les deux entrées valent 0.",e:"Une alarme reste silencieuse sauf si on ouvre une porte OU une fenêtre. Le voyant « tout va bien » est un NOR."}
+  };
+  var ORDER=["AND","OR","NOT","XOR","NAND","NOR"];
+  function rows(n){return n===1?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];}
+
+  /* draw a gate with its left edge at x, centre y. Returns input points and output point */
+  function drawGate(svg,type,x,y,k){
+    k=k||1;function q(v){return v*k;}
+    var base=type==="NAND"?"AND":type==="NOR"?"OR":type,bub=(type==="NAND"||type==="NOR"||type==="NOT"),out,ins;
+    if(base==="AND"){el("path",{"class":"g",d:"M"+x+" "+(y-q(26))+" h"+q(34)+" a"+q(26)+" "+q(26)+" 0 0 1 0 "+q(52)+" h-"+q(34)+" z"},svg);out=x+q(60);ins=[[x,y-q(13)],[x,y+q(13)]];}
+    else if(base==="OR"||base==="XOR"){
+      var ox=base==="XOR"?x+q(8):x;
+      if(base==="XOR")el("path",{"class":"g",d:"M"+x+" "+(y-q(26))+" Q"+(x+q(14))+" "+y+" "+x+" "+(y+q(26)),style:"fill:none"},svg);
+      el("path",{"class":"g",d:"M"+ox+" "+(y-q(26))+" Q"+(ox+q(14))+" "+y+" "+ox+" "+(y+q(26))+" Q"+(ox+q(42))+" "+(y+q(26))+" "+(ox+q(62))+" "+y+" Q"+(ox+q(42))+" "+(y-q(26))+" "+ox+" "+(y-q(26))+" z"},svg);
+      out=ox+q(62);ins=[[ox+q(9),y-q(13)],[ox+q(9),y+q(13)]];
+    } else {el("path",{"class":"g",d:"M"+x+" "+(y-q(22))+" L"+(x+q(46))+" "+y+" L"+x+" "+(y+q(22))+" z"},svg);out=x+q(46);ins=[[x,y]];}
+    if(bub){el("circle",{"class":"g",cx:out+q(6),cy:y,r:q(6)},svg);out+=q(12);}
+    var lab=el("text",{"class":"gl",x:x+q(base==="NOT"?17:28),y:y+5,style:k>1?"font-size:"+Math.round(14*k*0.85)+"px":""},svg);lab.textContent=type;
+    return {ins:ins,out:[out,y]};
+  }
+  function wire(svg,a,b,mx){
+    mx=mx===undefined?(a[0]+b[0])/2:mx;
+    return el("path",{"class":"w",d:"M"+a[0]+" "+a[1]+" H"+mx+" V"+b[1]+" H"+b[0]},svg);
+  }
+  function drawSwitch(svg,label,x,y,onToggle){
+    var g=el("g",{"class":"sw",tabindex:"0",role:"switch","aria-checked":"false","aria-label":"Interrupteur "+label},svg);
+    el("rect",{x:x-28,y:y-24,width:56,height:48,rx:12},g);
+    var t=el("text",{x:x,y:y},g);t.textContent=label;
+    var v=el("text",{"class":"v",x:x,y:y+17},g);v.textContent="0";
+    g.addEventListener("click",onToggle);
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();onToggle();}});
+    return {g:g,v:v,out:[x+28,y]};
+  }
+  function setSwitch(s,on){s.g.setAttribute("class","sw"+(on?" on":""));s.g.setAttribute("aria-checked",on?"true":"false");s.v.textContent=on?"1":"0";}
+  function drawBulb(svg,x,y){
+    var g=el("g",{"class":"bulb"},svg);
+    el("circle",{"class":"glow",cx:x,cy:y,r:44},g);
+    el("circle",{"class":"b",cx:x,cy:y,r:26},g);
+    el("path",{d:"M"+(x-10)+" "+(y+30)+" h20 v12 h-20 z",fill:"#8C97B8"},g);
+    var t=el("text",{x:x,y:y+62},g);t.textContent="Sortie 0";
+    return {g:g,t:t,in:[x-26,y]};
+  }
+  function setBulb(b,on){b.g.setAttribute("class","bulb"+(on?" on":""));b.t.textContent="Sortie "+(on?1:0);}
+
+  /* ---------- explorer ---------- */
+  var exGate="AND",exIn=[0,0],exParts=null;
+  function buildEx(){
+    var svg=$("exSvg");svg.innerHTML="";var n=G[exGate].n;
+    var sw=[],gp,bulb,wires=[];
+    var gy=130,gx=230;
+    gp=null;
+    var tmp=el("g",{},svg);
+    bulb=drawBulb(svg,520,gy);
+    gp=drawGate(svg,exGate,gx,gy,1.6);
+    if(n===1){
+      sw.push(drawSwitch(svg,"A",70,gy,function(){exIn[0]^=1;paintEx();}));
+      wires.push(wire(tmp,sw[0].out,gp.ins[0]));
+    } else {
+      sw.push(drawSwitch(svg,"A",70,70,function(){exIn[0]^=1;paintEx();}));
+      sw.push(drawSwitch(svg,"B",70,190,function(){exIn[1]^=1;paintEx();}));
+      wires.push(wire(tmp,sw[0].out,gp.ins[0],170));
+      wires.push(wire(tmp,sw[1].out,gp.ins[1],170));
+    }
+    var ow=wire(tmp,gp.out,bulb.in);
+    exParts={sw:sw,bulb:bulb,wires:wires,ow:ow};
+    paintEx();
+  }
+  function paintEx(){
+    var g=G[exGate],n=g.n,ins=exIn.slice(0,n),o=g.f.apply(null,ins);
+    exParts.sw.forEach(function(s,i){setSwitch(s,ins[i]);exParts.wires[i].setAttribute("class","w"+(ins[i]?" on":""));});
+    exParts.ow.setAttribute("class","w"+(o?" on":""));setBulb(exParts.bulb,o);
+    var t=$("exTT"),h="<tr>"+(n===1?"<th>A</th>":"<th>A</th><th>B</th>")+"<th>Sortie<\/th><\/tr>";
+    rows(n).forEach(function(r){var cur=r.every(function(v,i){return v===ins[i];});h+='<tr'+(cur?' class="cur"':'')+'>'+r.map(function(v){return "<td>"+v+"</td>";}).join("")+'<td class="o">'+g.f.apply(null,r)+"</td></tr>";});
+    t.innerHTML=h;
+    $("exDesc").innerHTML='<b class="n">'+exGate+' (porte logique)<\/b><br>'+g.d+'<br><span class="muted">Exemple : '+g.e+'<\/span><br>En ce moment : '+(n===1?"A = "+ins[0]:"A = "+ins[0]+", B = "+ins[1])+' → sortie <b>'+o+'</b>'+(o?" 💡":"");
+  }
+  (function(){
+    var box=$("exGates");
+    ORDER.forEach(function(k){var b=document.createElement("button");b.textContent=k;b.setAttribute("aria-pressed",String(k===exGate));
+      b.addEventListener("click",function(){exGate=k;exIn=[0,0];var bs=box.children;for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",String(bs[i]===b));buildEx();});
+      box.appendChild(b);});
+  })();
+  buildEx();
+
+  /* ---------- fill truth tables ---------- */
+  var fGate="AND",fVals=[],fDone=false,fRight=0,fSolved={};
+  function buildF(){
+    var g=G[fGate],R=rows(g.n);fVals=R.map(function(){return null;});fDone=false;
+    $("fName").innerHTML='<b class="n">'+fGate+'<\/b> &nbsp; <span class="muted">'+g.d.replace(/<[^>]+>/g,"")+'</span>';
+    var t=$("fTT"),h="<tr>"+(g.n===1?"<th>A</th>":"<th>A</th><th>B</th>")+"<th>Sortie<\/th><\/tr>";
+    R.forEach(function(r,i){h+="<tr>"+r.map(function(v){return "<td>"+v+"</td>";}).join("")+'<td><button class="tcell" data-i="'+i+'" aria-label="Sortie de la ligne '+(i+1)+'">?</button></td></tr>';});
+    t.innerHTML=h;
+    var cs=t.querySelectorAll(".tcell");
+    for(var i=0;i<cs.length;i++)cs[i].addEventListener("click",function(){
+      if(fDone)return;var k=+this.getAttribute("data-i");fVals[k]=fVals[k]===null?0:fVals[k]?0:1;if(this.textContent==="?")fVals[k]=0;this.textContent=fVals[k];this.className="tcell";
+    });
+    $("fFb").textContent="";$("fFb").className="fb center";$("fCheck").disabled=false;
+  }
+  $("fCheck").addEventListener("click",function(){
+    if(fDone)return;
+    if(fVals.some(function(v){return v===null;})){$("fFb").textContent="Remplis d'abord toutes les cases de sortie.";$("fFb").className="fb center";return;}
+    var g=G[fGate],R=rows(g.n),cs=$("fTT").querySelectorAll(".tcell"),wrong=0;
+    R.forEach(function(r,i){var ok=fVals[i]===g.f.apply(null,r);if(!ok)wrong++;cs[i].className="tcell "+(ok?"ok":"no");});
+    if(!wrong){fDone=true;for(var i=0;i<cs.length;i++)cs[i].disabled=true;$("fCheck").disabled=true;
+      if(!fSolved[fGate]){fSolved[fGate]=1;fRight++;}$("fScore").textContent="Tables correctes : "+fRight+" sur 6";
+      $("fFb").textContent="✓ Parfait ! C'est bien la table de vérité de "+fGate+".";$("fFb").className="fb center ok";}
+    else{$("fFb").textContent="✗ "+wrong+" erreur"+(wrong>1?"s":" ")+" (en rouge). Corrige "+(wrong>1?"ces cases":"cette case")+" et vérifie à nouveau.";$("fFb").className="fb center no";}
+  });
+  function setF(k){fGate=k;var bs=$("fGates").children;for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",String(bs[i].textContent===k));buildF();}
+  (function(){var box=$("fGates");ORDER.forEach(function(k){var b=document.createElement("button");b.textContent=k;b.setAttribute("aria-pressed",String(k===fGate));b.addEventListener("click",function(){setF(k);});box.appendChild(b);});})();
+  $("fNext").addEventListener("click",function(){setF(ORDER[(ORDER.indexOf(fGate)+1)%ORDER.length]);});
+
+  /* ---------- mystery gate ---------- */
+  var MN=6,mList=[],mi=0,mRight=0;
+  function showM(){
+    var k=mList[mi],g=G[k];
+    $("mCount").textContent="Porte "+(mi+1)+" sur "+MN;
+    var h="<tr>"+(g.n===1?"<th>A</th>":"<th>A</th><th>B</th>")+"<th>Sortie<\/th><\/tr>";
+    rows(g.n).forEach(function(r){h+="<tr>"+r.map(function(v){return "<td>"+v+"</td>";}).join("")+'<td class="o">'+g.f.apply(null,r)+"</td></tr>";});
+    $("mTT").innerHTML=h;
+    var opts=g.n===1?["NOT","AND","OR","XOR"]:[k].concat(shuffle(ORDER.filter(function(x){return x!==k&&x!=="NOT";})).slice(0,3));
+    var box=$("mChoices");box.innerHTML="";
+    shuffle(opts).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerM(o,b);});box.appendChild(b);});
+    $("mFb").textContent="";$("mFb").className="fb";$("mWhy").textContent="";$("mNext").style.display="none";
+  }
+  function answerM(o,btn){
+    var k=mList[mi],bs=$("mChoices").children;
+    for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===k)bs[i].className="choice ok";}
+    if(o===k){mRight++;$("mFb").textContent="✓ Correct !";$("mFb").className="fb ok";}
+    else{btn.className="choice no";$("mFb").textContent="✗ Pas tout à fait. C'est la porte "+k+".";$("mFb").className="fb no";}
+    $("mWhy").innerHTML=G[k].d;$("mScore").textContent="Score : "+mRight;$("mNext").style.display="";$("mNext").focus({preventScroll:true});
+  }
+  $("mNext").addEventListener("click",function(){mi++;if(mi>=MN){$("mBox").style.display="none";$("mEnd").style.display="";$("mEndText").textContent=(mRight===MN?"Vrai détective de la logique ! ":mRight>=4?"Bien observé ! ":"Continue à t'entraîner ! ")+"Portes reconnues : "+mRight+" sur "+MN+".";$("mAgain").focus({preventScroll:true});}else showM();});
+  function startM(){mList=shuffle(ORDER);mi=0;mRight=0;$("mScore").textContent="Score : 0";$("mEnd").style.display="none";$("mBox").style.display="";showM();}
+  $("mAgain").addEventListener("click",startM);
+
+  /* ---------- light the bulb ---------- */
+  /* nodes: inputs A,B,C at fixed spots; gates {id,type,in:[ids],x,y}; out: id of last gate */
+  var LEVELS=[
+    {t:"Les deux allumés",expr:"A AND B",inputs:["A","B"],gates:[{id:"g1",type:"AND",in:["A","B"],x:300,y:150}],out:"g1"},
+    {t:"L'un ou l'autre",expr:"A OR B",inputs:["A","B"],gates:[{id:"g1",type:"OR",in:["A","B"],x:300,y:150}],out:"g1"},
+    {t:"Le monde à l'envers",expr:"NOT A",inputs:["A"],gates:[{id:"g1",type:"NOT",in:["A"],x:300,y:150}],out:"g1"},
+    {t:"Celui-ci mais pas celui-là",expr:"A AND (NOT B)",inputs:["A","B"],gates:[{id:"n1",type:"NOT",in:["B"],x:200,y:205},{id:"g1",type:"AND",in:["A","n1"],x:380,y:150}],out:"g1"},
+    {t:"Silence total",expr:"NOT (A OR B)",inputs:["A","B"],gates:[{id:"o1",type:"OR",in:["A","B"],x:220,y:150},{id:"n1",type:"NOT",in:["o1"],x:400,y:150}],out:"n1"},
+    {t:"Deux ou un",expr:"(A AND B) OR C",inputs:["A","B","C"],gates:[{id:"a1",type:"AND",in:["A","B"],x:220,y:95},{id:"o1",type:"OR",in:["a1","C"],x:400,y:150}],out:"o1"},
+    {t:"Le gardien",expr:"(A OR B) AND C",inputs:["A","B","C"],gates:[{id:"o1",type:"OR",in:["A","B"],x:220,y:95},{id:"a1",type:"AND",in:["o1","C"],x:400,y:150}],out:"a1"},
+    {t:"Fabrique ton propre XOR",expr:"(A OR B) AND NOT (A AND B)",inputs:["A","B"],gates:[{id:"o1",type:"OR",in:["A","B"],x:200,y:85},{id:"a1",type:"AND",in:["A","B"],x:200,y:215},{id:"n1",type:"NOT",in:["a1"],x:330,y:215},{id:"a2",type:"AND",in:["o1","n1"],x:460,y:150}],out:"a2"}
+  ];
+  var IPOS={A:[50,60],B:[50,150],C:[50,240]},IPOS2={A:[50,85],B:[50,215]},IPOS1={A:[50,150]};
+  var li=0,lIn={A:0,B:0,C:0},lParts=null,lFound={},lDone={};
+  function evalLevel(L,vals){
+    var v={};L.inputs.forEach(function(k){v[k]=vals[k];});
+    L.gates.forEach(function(g){v[g.id]=G[g.type].f.apply(null,g.in.map(function(i){return v[i];}));});
+    return v;
+  }
+  function combos(L){var n=L.inputs.length,out=[];for(var m=0;m<(1<<n);m++){var o={};L.inputs.forEach(function(k,i){o[k]=(m>>(n-1-i))&1;});out.push(o);}return out;}
+  function buildL(){
+    var L=LEVELS[li],svg=$("lSvg");svg.innerHTML="";lIn={A:0,B:0,C:0};
+    var pos=L.inputs.length===3?IPOS:L.inputs.length===2?IPOS2:IPOS1;
+    var wl=el("g",{},svg),pts={},gps={},sw={},wires=[];
+    L.gates.forEach(function(g){gps[g.id]=drawGate(svg,g.type,g.x,g.y);pts[g.id]=gps[g.id].out;});
+    L.inputs.forEach(function(k){sw[k]=drawSwitch(svg,k,pos[k][0]+18,pos[k][1],function(){lIn[k]^=1;paintL();});pts[k]=sw[k].out;});
+    var bulb=drawBulb(svg,585,150);
+    /* wires; fan-out from inputs gets a dot at the split */
+    var used={};
+    L.gates.forEach(function(g){
+      g.in.forEach(function(src,j){
+        var a=pts[src],b=gps[g.id].ins[j];
+        var mx=Math.max(a[0]+18,b[0]-26-(j*8));
+        if(L.inputs.indexOf(src)>=0&&L.gates.length>1)mx=Math.min(mx,a[0]+40+(used[src]||0)*14);
+        var w=wire(wl,a,b,mx);wires.push({w:w,src:src});
+        if(used[src]){var d=el("circle",{"class":"dot",cx:mx,cy:a[1],r:6},wl);wires.push({w:d,src:src,dot:1});}
+        used[src]=(used[src]||0)+1;
+      });
+    });
+    var ow=wire(wl,pts[L.out],bulb.in);wires.push({w:ow,src:L.out});
+    lParts={sw:sw,bulb:bulb,wires:wires};
+    if(evalLevel(L,lIn)[L.out])L.inputs.forEach(function(k){lIn[k]=1;});
+    if(!lFound[li])lFound[li]={};
+    $("lTitle").textContent="Circuit "+(li+1)+" sur "+LEVELS.length+": "+L.t;
+    $("lExpr").textContent="Ampoule = "+L.expr;
+    $("lPrev").disabled=li===0;$("lNext").textContent=li===LEVELS.length-1?"Retour au circuit 1 ↺":"Circuit suivant →";
+    paintL();
+  }
+  function paintL(){
+    var L=LEVELS[li],v=evalLevel(L,lIn);
+    for(var k in lParts.sw)setSwitch(lParts.sw[k],lIn[k]);
+    lParts.wires.forEach(function(x){x.w.setAttribute("class",(x.dot?"dot":"w")+(v[x.src]?" on":""));});
+    var o=v[L.out];setBulb(lParts.bulb,o);
+    var all=combos(L),win=all.filter(function(c){return evalLevel(L,c)[L.out];});
+    var key=L.inputs.map(function(k){return k+"="+lIn[k];}).join(" ");
+    if(o)lFound[li][key]=1;
+    var nf=Object.keys(lFound[li]).length;
+    var fb=$("lFb");
+    if(o){fb.textContent=nf===win.length?"💡 Allumée ! Tu as tout trouvé : "+win.length+" façon"+(win.length>1?"s":"")+" d'allumer cette ampoule.":"💡 Allumée ! Peux-tu trouver une autre façon ? ("+nf+" sur "+win.length+" trouvées)";fb.className="fb center ok";if(nf===win.length&&!lDone[li]){lDone[li]=1;}}
+    else{fb.textContent=nf?"Solutions trouvées : "+nf+" sur "+win.length+" pour l'instant.":"L'ampoule est éteinte. Continue à essayer !";fb.className="fb center";}
+    $("lFound").innerHTML=Object.keys(lFound[li]).map(function(k){return "<span>"+k+"</span>";}).join("");
+    $("lScore").textContent="Circuits entièrement résolus : "+Object.keys(lDone).length+" sur "+LEVELS.length;
+  }
+  $("lNext").addEventListener("click",function(){li=(li+1)%LEVELS.length;buildL();});
+  $("lPrev").addEventListener("click",function(){if(li>0){li--;buildL();}});
+
+  /* ---------- quiz ---------- */
+  var BANK=[
+    {q:"Que fait une porte logique ?",a:"Elle reçoit des entrées de 1 ou 0 et donne une seule sortie",w:["Elle stocke des photos","Elle se connecte à Internet","Elle ouvre le boîtier de l'ordinateur"],why:"Une porte logique suit une règle pour transformer ses entrées en une seule sortie."},
+    {q:"En logique, que veut dire 1 ?",a:"Allumé ou vrai",w:["Éteint ou faux","En panne","À moitié allumé"],why:"1 veut dire allumé/vrai et 0 veut dire éteint/faux."},
+    {q:"Une porte AND a pour entrées 1 et 0. Quelle est la sortie ?",a:"0",w:["1","2","10"],why:"AND donne 1 seulement quand les deux entrées valent 1."},
+    {q:"Une porte OR a pour entrées 1 et 0. Quelle est la sortie ?",a:"1",w:["0","2","10"],why:"OR donne 1 quand au moins une entrée vaut 1."},
+    {q:"Une porte NOT a pour entrée 1. Quelle est la sortie ?",a:"0",w:["1","2","Elle n'a pas de sortie"],why:"NOT inverse l'entrée : 1 devient 0."},
+    {q:"Quelle porte donne 1 seulement quand les deux entrées valent 1 ?",a:"AND",w:["OR","NOT","XOR"],why:"C'est la règle de AND."},
+    {q:"Quelle porte n'a qu'une seule entrée ?",a:"NOT",w:["AND","OR","XOR"],why:"NOT inverse simplement une seule entrée."},
+    {q:"Une porte XOR a pour entrées 1 et 1. Quelle est la sortie ?",a:"0",w:["1","2","11"],why:"XOR donne 1 seulement quand les entrées sont différentes."},
+    {q:"Quelle porte donne 1 quand les entrées sont différentes ?",a:"XOR",w:["AND","NOR","NAND"],why:"XOR veut dire OU exclusif : l'une ou l'autre, pas les deux."},
+    {q:"Combien de lignes a la table de vérité d'une porte à 2 entrées ?",a:"4",w:["2","3","8"],why:"00, 01, 10 et 11 : quatre paires d'entrées possibles."},
+    {q:"Combien de lignes a une table de vérité à 3 entrées ?",a:"8",w:["3","6","9"],why:"Chaque entrée supplémentaire double le nombre de lignes : 2 × 2 × 2 = 8."},
+    {q:"Qu'est-ce qu'une porte NAND ?",a:"Une porte AND suivie d'une porte NOT",w:["Une porte OR suivie d'une porte NOT","Deux portes NOT","Une porte sans entrée"],why:"NAND veut dire NOT AND (NON-ET) : sa sortie est donc l'inverse de celle de AND."},
+    {q:"Une porte NOR a pour entrées 0 et 0. Quelle est la sortie ?",a:"1",w:["0","2","00"],why:"NOR est l'inverse de OR. Ici, OR donne 0, donc NOR donne 1."},
+    {q:"Une sonnette retentit si on appuie sur le bouton de devant OU sur celui de derrière. De quelle porte s'agit-il ?",a:"OR",w:["AND","NOT","NAND"],why:"Un seul des deux boutons suffit, c'est donc OR."},
+    {q:"De quoi sont faites les portes logiques dans une puce ?",a:"De minuscules interrupteurs : des transistors",w:["De petites ampoules","De pièces de monnaie en cuivre","D'aimants"],why:"Des milliards de transistors servent d'interrupteurs pour former les portes."},
+    {q:"Pour (A AND B) OR C, quelles entrées allument l'ampoule ?",a:"A = 0, B = 0, C = 1",w:["A = 1, B = 0, C = 0","A = 0, B = 1, C = 0","A = 0, B = 0, C = 0"],why:"C vaut 1, donc la porte OR donne 1, quelle que soit la sortie de la porte AND."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){
+    var it=qList[qi];
+    $("qCount").textContent="Question "+(qi+1)+" sur "+QN;$("qBar").style.width=(qi/QN*100)+"%";
+    $("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";
+    shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});
+  }
+  function answerQ(o,btn){
+    var it=qList[qi],bs=$("qChoices").children;
+    for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Correct !";$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="✗ Pas tout à fait. La réponse est : "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score : "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      $("qEndText").textContent=(qRight===QN?"Une légende de la logique ! ":qRight>=7?"Excellent travail ! ":qRight>=4?"Bel effort ! ":"Continue à explorer ! ")+"Ton score : "+qRight+" sur "+QN+". "+stars;
+      $("qAgain").focus({preventScroll:true});}
+    else showQ();
+  });
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN);qi=0;qRight=0;$("qScore").textContent="Score : 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="tt"&&!started.t){started.t=1;buildF();startM();}
+    if(p==="lb"&&!started.l){started.l=1;buildL();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});
+  }
+  window.__lg={G:G,ORDER:ORDER,LEVELS:LEVELS,evalLevel:evalLevel,combos:combos,BANK:BANK,ex:function(){return {gate:exGate,ins:exIn.slice()};},level:function(){return li;},found:function(){return Object.keys(lFound[li]||{}).length;},mcur:function(){return mList[mi];}};
+})();
+</script>
+</body>
+</html>
