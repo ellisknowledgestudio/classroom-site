@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="fr; source ed4d39ddda14">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocoles réseau et couches TCP/IP&nbsp;: outil gratuit | Ellis Knowledge Studio</title>
+<meta name="description" content="Outil interactif gratuit sur les protocoles réseau, de 14 à 16 ans. Explore les quatre couches TCP/IP, HTTP, HTTPS, FTP, SMTP, IMAP, TCP, UDP et IP, envoie un message à travers les couches, compare TCP et UDP et réponds à un quiz corrigé automatiquement.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/fr/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/fr/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--deep:#0B1530;--line:#2C3B72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.part:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.okk{border-left:5px solid var(--good)}
+/* layers */
+.stack{display:grid;gap:8px;margin:12px 0}
+.layer{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;background:var(--deep);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:8px 10px}
+.layer .chips{display:flex;flex-wrap:wrap;gap:6px}
+.part{background:var(--navy2);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:7px 12px;font:800 15px "Baloo 2",sans-serif;cursor:pointer;min-height:42px}
+.part.lay{text-align:left;background:transparent;border-color:transparent;font-size:17px}
+.part small{display:block;font:400 12px "Nunito Sans",sans-serif;color:var(--muted)}
+.part.sel{border-color:var(--gold);color:var(--gold)}
+.card{background:var(--navy);border-radius:14px;padding:14px;margin-top:12px;border-left:5px solid var(--gold)}
+.card h3{margin:0 0 4px;color:var(--gold)}
+.card p{margin:4px 0}
+/* journey */
+input[type=text]{background:var(--deep);color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:8px 10px;font:700 16px "Nunito Sans",sans-serif;width:min(100%,300px)}
+select{background:var(--deep);color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 15px "Nunito Sans",sans-serif;max-width:100%}
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:10px}
+.box h3{font-size:16px;color:var(--gold);margin:0 0 6px}
+.lv{border:2px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:5px 10px;margin:5px 0;font:800 15px "Baloo 2",sans-serif;color:var(--muted)}
+.lv.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.pkts{display:grid;gap:8px;margin:12px 0}
+.pkt{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch}
+.pkt span{border-radius:8px;padding:5px 9px;font:700 13px Consolas,"Courier New",monospace;color:#0B1530;overflow-wrap:anywhere}
+.pkt .pay{background:#F5F7FF;white-space:pre-wrap}
+/* tcp udp */
+.net{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+.cell{background:var(--navy2);color:var(--ink);border:2px solid var(--line);border-radius:10px;min-height:52px;text-align:center;padding:4px;font:800 18px "Baloo 2",sans-serif}
+button.cell{cursor:pointer}
+.cell small{display:block;font:400 11px "Nunito Sans",sans-serif;color:var(--muted)}
+.cell.lost{border-color:var(--bad);background:#4a1d27}
+.cell.got{border-color:var(--good);background:#1d4a3a}
+.cell.re{border-color:var(--gold);background:#3a3216}
+.cell:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.log{font-size:14px;color:var(--muted);margin:6px 0 0;padding-left:20px}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{color:var(--gold);background:var(--deep)}
+@media (max-width:700px){.vs,.hosts{grid-template-columns:1fr}.layer{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}.net{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/fr/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a><span class="eksn-label eksn-push">Plus d&#x27;Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Boutique</a><a href="https://chess.ellisknowledgestudio.com/">Échecs</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Langue">&#127760; Français</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matières</span><a href="https://classroom.ellisknowledgestudio.com/math/">Mathématiques</a><a href="https://classroom.ellisknowledgestudio.com/science/">Sciences</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Géographie</a><a href="https://classroom.ellisknowledgestudio.com/space/">L&#x27;espace</a><a href="https://classroom.ellisknowledgestudio.com/it/fr/" aria-current="page">Informatique</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Électricité et électronique</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Téléphonie et voix</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Histoire</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a> › <a href="https://classroom.ellisknowledgestudio.com/it/fr/">Informatique</a> › Protocoles réseau et couches</nav>
+  <h1>Protocoles réseau et couches 📨</h1>
+  <p class="lead">Un <b>protocole</b> est un ensemble de règles qui permet à des appareils de communiquer. Internet fonctionne parce que tous les appareils suivent les mêmes protocoles, organisés selon les quatre couches du <b>modèle TCP/IP</b>. Explore les couches, fais descendre un message d'un côté et remonter de l'autre, perds quelques paquets pour comparer <b>TCP</b> et <b>UDP</b>, puis teste-toi. <span style="white-space:nowrap">De 14 à 16 ans.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modes des protocoles">
+    <button class="tab" role="tab" id="t-lay" aria-controls="p-lay" aria-selected="true" data-p="p-lay">Les 4 couches</button>
+    <button class="tab" role="tab" id="t-send" aria-controls="p-send" aria-selected="false" tabindex="-1" data-p="p-send">Envoyer un message</button>
+    <button class="tab" role="tab" id="t-tcp" aria-controls="p-tcp" aria-selected="false" tabindex="-1" data-p="p-tcp">TCP ou UDP&nbsp;?</button>
+    <button class="tab" role="tab" id="t-which" aria-controls="p-which" aria-selected="false" tabindex="-1" data-p="p-which">Quel protocole&nbsp;?</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-lay" role="tabpanel" aria-labelledby="t-lay">
+    <h2>Le modèle TCP/IP</h2>
+    <p class="muted">Chaque couche a son propre rôle et n'échange qu'avec les couches voisines. Touche une couche ou un protocole pour découvrir ce qu'il fait.</p>
+    <div class="stack" id="stack"></div>
+    <div class="card" id="layCard" aria-live="polite"></div>
+    <p class="tip" style="margin-top:12px"><b>Pourquoi utiliser des couches&nbsp;?</b> Chaque couche peut être conçue, testée et mise à jour sans modifier les autres&nbsp;; du matériel de différents fabricants peut fonctionner ensemble&nbsp;; et un gros problème est découpé en problèmes plus petits. Tu peux remplacer un câble Ethernet par le Wi-Fi sans que ton navigateur ait besoin de le savoir.</p>
+  </section>
+
+  <section class="panel" id="p-send" role="tabpanel" aria-labelledby="t-send">
+    <h2>On descend d'un côté, on remonte de l'autre</h2>
+    <p class="muted">Saisis un message, puis suis son voyage étape par étape. Chaque couche de l'appareil émetteur ajoute son propre <b>en-tête</b>. L'appareil récepteur les retire dans l'ordre inverse.</p>
+    <div class="row"><label for="msgIn"><b>Message&nbsp;:</b></label><input type="text" id="msgIn" maxlength="32" value="Bonjour depuis mon PC !"><label for="size"><b>Caractères par paquet&nbsp;:</b></label><select id="size"><option>4</option><option selected>8</option><option>12</option></select></div>
+    <div class="msg" id="sMsg" aria-live="polite"></div>
+    <div class="row"><button class="btn" id="sNext">Étape suivante →</button><button class="btn ghost sm" id="sBack">← Retour</button><button class="btn ghost sm" id="sReset">Recommencer</button></div>
+    <div class="hosts">
+      <div class="box"><h3>💻 Émetteur (192.168.1.20)</h3><div id="sndL"></div></div>
+      <div class="box"><h3>🖥️ Récepteur (203.0.113.8)</h3><div id="rcvL"></div></div>
+    </div>
+    <div class="pkts" id="pkts"></div>
+    <p class="tip">C'est un <b>modèle simplifié</b>. Les vrais paquets transportent jusqu'à environ 1&nbsp;500 octets, et les en-têtes contiennent plus de champs que ceux montrés ici.</p>
+  </section>
+
+  <section class="panel" id="p-tcp" role="tabpanel" aria-labelledby="t-tcp">
+    <h2>Que se passe-t-il quand des paquets se perdent&nbsp;?</h2>
+    <p class="muted">Tu envoies le mot anglais <b>PROTOCOL</b> («&nbsp;protocole&nbsp;»), une lettre par paquet. Touche des paquets pour que le réseau les perde, puis envoie le mot avec les deux protocoles.</p>
+    <div class="net" id="netPick"></div>
+    <div class="row"><button class="btn" id="tSend">Envoyer avec les deux</button><button class="btn ghost sm" id="tRand">En perdre au hasard</button><button class="btn ghost sm" id="tClear">Effacer</button></div>
+    <div class="vs">
+      <div class="box"><h3>TCP&nbsp;: fiable</h3><div class="net" id="tcpOut"></div><ol class="log" id="tcpLog"></ol></div>
+      <div class="box"><h3>UDP&nbsp;: rapide</h3><div class="net" id="udpOut"></div><ol class="log" id="udpLog"></ol></div>
+    </div>
+    <div class="msg okk" id="tMsg" aria-live="polite"></div>
+    <table class="tbl"><thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead><tbody>
+      <tr><th>Connexion d'abord&nbsp;?</th><td>Oui, une poignée de main en trois temps (three-way handshake)</td><td>Non, il envoie directement</td></tr>
+      <tr><th>Paquets perdus</th><td>Repérés et renvoyés</td><td>Pas renvoyés</td></tr>
+      <tr><th>Ordre</th><td>Les numéros de séquence remettent les paquets dans l'ordre</td><td>Non garanti</td></tr>
+      <tr><th>Vitesse</th><td>Plus de données de contrôle, donc plus lent</td><td>Moins de données de contrôle, donc plus rapide</td></tr>
+      <tr><th>Idéal pour</th><td>Pages web, e-mails, téléchargement de fichiers</td><td>Appels vidéo en direct, jeux en ligne</td></tr></tbody></table>
+  </section>
+
+  <section class="panel" id="p-which" role="tabpanel" aria-labelledby="t-which">
+    <h2>De quel protocole s'agit-il&nbsp;?</h2>
+    <p class="muted">Lis ce qui se passe et choisis le protocole qui fait ce travail. <span class="score" id="wScore"></span></p>
+    <p class="q" id="wText"></p>
+    <div class="choices" id="wChoices"></div>
+    <div class="fb" id="wFb" aria-live="polite"></div><p class="why" id="wWhy"></p>
+    <button class="btn" id="wNext" style="display:none">Suivant →</button>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz sur les protocoles</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Question suivante →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Rejouer</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Tu veux en savoir plus&nbsp;?</b> Explore les routeurs, les commutateurs et les adresses IP dans <a href="https://classroom.ellisknowledgestudio.com/it/networks/fr/">Les réseaux informatiques</a>, suis une requête web dans <a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/fr/">Comment fonctionne Internet</a>, découvre les débuts du chiffrement dans <a href="https://classroom.ellisknowledgestudio.com/it/secret-codes/">Codes secrets</a> et reste en sécurité en ligne avec <a href="https://classroom.ellisknowledgestudio.com/it/cyber-safety-passwords/fr/">Cybersécurité et mots de passe</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Découvrir les packs de fiches à imprimer dans la boutique (en anglais) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+
+  /* ---------- LAYERS ---------- */
+  var LAYERS=[
+    {k:"app",n:"Application",c:"#F4B942",s:"ce dont les applis ont besoin",t:"La couche la plus proche de l'utilisateur. C'est là que les applications comme les navigateurs web et les logiciels de messagerie travaillent avec le réseau. Ses protocoles fixent les règles pour les pages web, les e-mails et les transferts de fichiers.",d:"Ajoute : la requête ou l'en-tête propre à l'application, par exemple GET /index.html"},
+    {k:"tra",n:"Transport",c:"#4CC38A",s:"découpe, numérote, vérifie",t:"Établit la communication entre les deux appareils. Elle découpe les données en morceaux numérotés, ajoute des numéros de port pour que les données arrivent à la bonne application et, si TCP est utilisé, vérifie que tout est bien arrivé.",d:"Ajoute : les numéros de port et, pour TCP, les numéros de séquence"},
+    {k:"net",n:"Internet",c:"#5AA9FF",s:"adresse et achemine",t:"Ajoute les adresses IP source et destination et forme des paquets. Les routeurs travaillent dans cette couche : ils lisent l'adresse IP de destination et font avancer chaque paquet vers elle.",d:"Ajoute : les adresses IP source et destination"},
+    {k:"lnk",n:"Liaison",c:"#C79BFF",s:"la connexion physique",t:"Fait passer les données sur la connexion locale, sous forme de signaux électriques dans un câble en cuivre, de lumière dans une fibre ou d'ondes radio. Elle comprend la carte réseau (NIC) et ses pilotes. On l'appelle aussi la couche accès réseau.",d:"Ajoute : les adresses MAC source et destination, qui changent à chaque saut"}];
+  var PROT={
+    HTTP:{l:"app",f:"Hypertext Transfer Protocol (protocole de transfert hypertexte)",t:"Utilisé par les navigateurs et les serveurs web pour demander et envoyer des pages web. Les données ne sont pas chiffrées."},
+    HTTPS:{l:"app",f:"Hypertext Transfer Protocol Secure (version sécurisée de HTTP)",t:"La version sécurisée de HTTP. Elle chiffre les données et vérifie le certificat du site web : on l'utilise donc pour se connecter à un compte, faire des achats, gérer sa banque et sur la plupart des autres sites."},
+    FTP:{l:"app",f:"File Transfer Protocol (protocole de transfert de fichiers)",t:"Utilisé pour envoyer et télécharger des fichiers entre un client et un serveur."},
+    SMTP:{l:"app",f:"Simple Mail Transfer Protocol (protocole simple de transfert de courrier)",t:"Utilisé pour envoyer un e-mail de ton appareil à un serveur de messagerie, puis d'un serveur de messagerie à un autre."},
+    POP:{l:"app",f:"Post Office Protocol (protocole de bureau de poste)",t:"Utilisé pour télécharger les e-mails d'un serveur de messagerie sur un seul appareil. La copie du serveur est généralement supprimée ensuite."},
+    IMAP:{l:"app",f:"Internet Message Access Protocol (protocole d'accès aux messages Internet)",t:"Utilisé pour lire des e-mails qui restent sur le serveur de messagerie : ta boîte de réception est donc la même sur tous tes appareils."},
+    DNS:{l:"app",f:"Domain Name System (système de noms de domaine)",t:"Utilisé pour convertir un nom de domaine comme example.com en adresse IP."},
+    TCP:{l:"tra",f:"Transmission Control Protocol (protocole de contrôle de transmission)",t:"Établit d'abord une connexion, numérote chaque morceau de données et renvoie tout ce qui se perd. Fiable, mais avec plus de données de contrôle."},
+    UDP:{l:"tra",f:"User Datagram Protocol (protocole de datagramme utilisateur)",t:"Envoie les données sans établir de connexion ni vérifier qu'elles sont arrivées. Plus rapide, mais des morceaux peuvent se perdre."},
+    IP:{l:"net",f:"Internet Protocol (protocole Internet)",t:"Met les adresses IP source et destination sur chaque paquet pour que les routeurs puissent l'envoyer au bon endroit."},
+    Ethernet:{l:"lnk",f:"une famille de protocoles filaires",t:"Les règles pour envoyer des données par câble sur un réseau local, à l'aide des adresses MAC."},
+    "Wi-Fi":{l:"lnk",f:"une famille de protocoles sans fil",t:"Les règles pour envoyer des données par ondes radio sur un réseau local, à l'aide des adresses MAC."}};
+  var PKEYS=["HTTP","HTTPS","FTP","SMTP","POP","IMAP","DNS","TCP","UDP","IP","Ethernet","Wi-Fi"];
+  function layer(k){for(var i=0;i<LAYERS.length;i++)if(LAYERS[i].k===k)return LAYERS[i];}
+  (function(){var h="";LAYERS.forEach(function(L){h+='<div class="layer" style="--c:'+L.c+'"><button class="part lay" data-l="'+L.k+'">Couche '+L.n.toLowerCase()+'<small>'+L.s+'</small></button><div class="chips">';
+    PKEYS.forEach(function(p){if(PROT[p].l===L.k)h+='<button class="part" data-l="'+p+'">'+p+'</button>';});h+='</div></div>';});$("stack").innerHTML=h;
+    var ps=$("stack").querySelectorAll(".part");for(var i=0;i<ps.length;i++)ps[i].addEventListener("click",function(){showL(this.getAttribute("data-l"));});})();
+  function showL(k){var ps=$("stack").querySelectorAll(".part"),i,L=layer(k),P=PROT[k];
+    for(i=0;i<ps.length;i++){var on=ps[i].getAttribute("data-l")===k;ps[i].className=ps[i].className.replace(" sel","")+(on?" sel":"");ps[i].setAttribute("aria-pressed",on?"true":"false");}
+    if(L)$("layCard").innerHTML="<h3>Couche "+L.n.toLowerCase()+"<\/h3><p>"+L.t+"</p><p class=\"muted\">"+L.d+".</p>";
+    else $("layCard").innerHTML="<h3>"+k+"</h3><p><b>"+P.f+"</b></p><p>"+P.t+"<\/p><p class=\"muted\">Fonctionne dans la couche "+layer(P.l).n.toLowerCase()+" du modèle TCP/IP.<\/p>";}
+  showL("app");
+
+  /* ---------- SEND A MESSAGE ---------- */
+  function splitMsg(m,n){var o=[];for(var i=0;i<m.length;i+=n)o.push(m.slice(i,i+n));return o;}
+  function joinPk(list){return list.slice().sort(function(a,b){return a.seq-b.seq;}).map(function(p){return p.data;}).join("");}
+  var ST=["","app","tra","net","lnk","wire","lnk","net","tra","app"],sAt=0;
+  function getMsg(){return $("msgIn").value||"Bonjour !";}
+  function drawS(){
+    var m=getMsg(),n=+$("size").value,parts=splitMsg(m,n),N=parts.length,pl=N+(N===1?" paquet":" paquets"),i,
+    T=["Appuie sur Étape suivante. Le message part d'une application sur l'appareil émetteur.",
+      "Couche application : l'application prépare le message et ajoute son propre en-tête (HTTP dans cet exemple).",
+      "Couche transport : TCP découpe le message de "+m.length+"caractères en "+N+(N===1?" morceau":" morceaux numérotés")+" et ajoute les numéros de port. (L'en-tête de l'application voyage dans le premier morceau.)",
+      "Couche internet : IP ajoute les adresses IP source et destination à chaque morceau, ce qui donne "+pl+".",
+      "Couche liaison : les adresses MAC source et destination sont ajoutées, ce qui forme des trames prêtes pour le câble ou le Wi-Fi.",
+      "Sur le réseau : les routeurs font suivre chaque paquet séparément. Les paquets peuvent prendre des chemins différents et arriver dans le désordre"+(N>1?", comme ici.":"."),
+      "Récepteur, couche liaison : les signaux redeviennent des trames et l'en-tête MAC est retiré.",
+      "Récepteur, couche internet : l'adresse IP correspond à cet appareil, donc l'en-tête IP est retiré.",
+      "Récepteur, couche transport : TCP vérifie qu'il ne manque rien et utilise les numéros de séquence pour remettre les morceaux dans l'ordre.",
+      "Récepteur, couche application : l'en-tête HTTP est retiré et l'application affiche le message. Il est arrivé !"];
+    $("sMsg").textContent=T[sAt];$("sMsg").className="msg"+(sAt===9?" okk":"");
+    function lv(up){var h="",ls=LAYERS.slice();ls.forEach(function(L){var on=ST[sAt]===L.k&&(up?sAt>5:sAt<5);h+='<div class="lv'+(on?" on":"")+'" style="--c:'+L.c+'">'+L.n+'</div>';});return h;}
+    $("sndL").innerHTML=lv(false);$("rcvL").innerHTML=lv(true);
+    var depth=[0,1,2,3,4,4,3,2,1,0][sAt],list=[];
+    if(depth<=1)list=[{seq:0,data:m}];else parts.forEach(function(p,j){list.push({seq:j+1,data:p});});
+    if(sAt>=5&&sAt<=7&&depth>1)list=list.slice(1).concat(list[0]).reverse();
+    var box=$("pkts");box.innerHTML="";
+    list.forEach(function(p){var d=document.createElement("div");d.className="pkt";
+      function sp(t,c,cl){var s=document.createElement("span");s.textContent=t;if(c)s.style.background=c;if(cl)s.className=cl;d.appendChild(s);}
+      if(depth>=4)sp("MAC source/dest.",LAYERS[3].c);
+      if(depth>=3)sp("IP 192.168.1.20 → 203.0.113.8",LAYERS[2].c);
+      if(depth>=2)sp("TCP "+p.seq+" sur "+N+", port 80",LAYERS[1].c);
+      if(depth>=1&&p.seq<=1)sp("HTTP",LAYERS[0].c);
+      sp(p.data,"","pay");box.appendChild(d);});
+    $("sNext").disabled=sAt===9;$("sBack").disabled=sAt===0;
+  }
+  $("sNext").addEventListener("click",function(){if(sAt<9)sAt++;drawS();});
+  $("sBack").addEventListener("click",function(){if(sAt>0)sAt--;drawS();});
+  $("sReset").addEventListener("click",function(){sAt=0;drawS();});
+  $("msgIn").addEventListener("input",function(){sAt=0;drawS();});
+  $("size").addEventListener("change",function(){sAt=0;drawS();});
+
+  /* ---------- TCP / UDP ---------- */
+  var WORD="PROTOCOL",lost=[0,0,1,0,0,1,0,0];
+  function sim(word,lo){var n=word.length,k=0,i,u="";for(i=0;i<n;i++){if(lo[i]){k++;u+="_";}else u+=word.charAt(i);}
+    return {lost:k,udp:u,tcp:word,tcpTotal:3+n+k+n,udpTotal:n};}
+  function drawPick(){var b=$("netPick");b.innerHTML="";WORD.split("").forEach(function(c,i){var e=document.createElement("button");e.className="cell"+(lost[i]?" lost":"");e.innerHTML=c+"<small>"+(lost[i]?"perdu ✗":"paquet "+(i+1))+"</small>";e.setAttribute("aria-pressed",lost[i]?"true":"false");e.setAttribute("aria-label","Packet "+(i+1)+", lettre "+c+(lost[i]?", sera perdu":""));
+      e.addEventListener("click",function(){lost[i]=lost[i]?0:1;drawPick();clearOut();$("netPick").children[i].focus();});b.appendChild(e);});}
+  function clearOut(){$("tcpOut").innerHTML="";$("udpOut").innerHTML="";$("tcpLog").innerHTML="";$("udpLog").innerHTML="";$("tMsg").textContent="Appuie sur Envoyer avec les deux pour voir ce que reçoit chaque récepteur.";}
+  function sendBoth(){var r=sim(WORD,lost),t="",u="",L=[],i;
+    for(i=0;i<WORD.length;i++){if(lost[i])L.push(i+1);t+='<div class="cell '+(lost[i]?"re":"got")+'">'+WORD.charAt(i)+'<small>'+(lost[i]?"renvoyé":"1er essai")+'</small></div>';u+='<div class="cell '+(lost[i]?"lost":"got")+'">'+(lost[i]?"?":WORD.charAt(i))+'<small>'+(lost[i]?"manquant":"arrivé")+'</small></div>';}
+    $("tcpOut").innerHTML=t;$("udpOut").innerHTML=u;
+    $("tcpLog").innerHTML="<li>Poignée de main : SYN, SYN-ACK, ACK (3 messages).<\/li><li>8 paquets envoyés.<\/li><li>"+(L.length?"Aucun accusé de réception pour "+(L.length>1?"les paquets ":"le paquet ")+L.join(", ")+", donc "+(L.length>1?"ils sont renvoyés.":"il est renvoyé."):"Chaque paquet reçoit un accusé de réception, donc rien n'est renvoyé.")+"<\/li><li>Les 8 paquets sont confirmés et remis dans l'ordre.<\/li>";
+    $("udpLog").innerHTML="<li>Pas de poignée de main.<\/li><li>8 paquets envoyés.<\/li><li>"+(L.length?(L.length>1?"Personne ne redemande les paquets manquants.":"Personne ne redemande le paquet manquant."):"Par chance, ils sont tous arrivés cette fois-ci.")+"</li>";
+    $("tMsg").textContent="TCP a eu besoin de "+r.tcpTotal+" messages et a livré PROTOCOL. UDP n'en a utilisé que "+r.udpTotal+" et a livré "+r.udp.replace(/_/g,"?")+". "+(r.lost?"Pour un fichier, ce trou serait une catastrophe. Dans un appel en direct, tu le remarquerais à peine, et attendre un renvoi serait pire.":"Sans paquet perdu, les deux mots arrivent, mais UDP a utilisé beaucoup moins de messages.")+" (Version simplifiée : un accusé de réception par paquet.)";}
+  $("tSend").addEventListener("click",sendBoth);
+  $("tClear").addEventListener("click",function(){lost=[0,0,0,0,0,0,0,0];drawPick();clearOut();});
+  $("tRand").addEventListener("click",function(){var ix=shuffle([0,1,2,3,4,5,6,7]).slice(0,rnd(1,3));lost=[0,0,0,0,0,0,0,0];ix.forEach(function(i){lost[i]=1;});drawPick();clearOut();});
+
+  /* ---------- WHICH PROTOCOL ---------- */
+  var SCEN=[
+    ["Tu te connectes au site web de ta banque.","HTTPS",["HTTP","FTP","UDP"],"HTTPS chiffre les données : un mot de passe ne peut donc pas être lu en chemin."],
+    ["Un navigateur demande une page web sans aucun chiffrement.","HTTP",["HTTPS","SMTP","IMAP"],"HTTP transfère les pages web mais ne les chiffre pas."],
+    ["Tu appuies sur Envoyer dans un e-mail.","SMTP",["IMAP","POP","HTTP"],"SMTP sert à envoyer le courrier. POP et IMAP servent à le recevoir."],
+    ["Tu lis la même boîte de réception sur ton téléphone et sur ton ordinateur portable, et elles sont toujours identiques.","IMAP",["POP","SMTP","FTP"],"IMAP garde les e-mails sur le serveur : tous les appareils voient donc la même boîte de réception."],
+    ["Un vieux logiciel de messagerie télécharge tous les messages sur un seul PC, puis les supprime du serveur.","POP",["IMAP","SMTP","DNS"],"POP télécharge les e-mails sur un seul appareil et supprime généralement la copie du serveur."],
+    ["Une conceptrice de sites web envoie un dossier de fichiers sur un serveur web.","FTP",["SMTP","DNS","IMAP"],"FTP est fait pour transférer des fichiers entre un client et un serveur."],
+    ["Ton ordinateur a besoin de l'adresse IP de example.com.","DNS",["IP","FTP","HTTP"],"DNS recherche le nom de domaine et renvoie son adresse IP."],
+    ["Un gros fichier doit arriver complet et dans le bon ordre.","TCP",["UDP","DNS","Wi-Fi"],"TCP numérote les morceaux et renvoie ceux qui se perdent."],
+    ["Un jeu en ligne rapide envoie la position des joueurs plusieurs fois par seconde.","UDP",["TCP","FTP","IMAP"],"UDP a moins de délai, et une position perdue est vite remplacée par une plus récente."],
+    ["Un routeur lit l'adresse de destination d'un paquet pour décider où l'envoyer.","IP",["TCP","HTTP","SMTP"],"IP met les adresses source et destination sur chaque paquet."],
+    ["Un PC fixe envoie des données par câble à un commutateur.","Ethernet",["Wi-Fi","IP","UDP"],"Ethernet est la norme de la couche liaison pour les réseaux locaux filaires."],
+    ["Une tablette envoie des données par ondes radio à un point d'accès.","Wi-Fi",["Ethernet","TCP","DNS"],"Le Wi-Fi est la norme de la couche liaison pour les réseaux locaux sans fil."]];
+  var wList=[],wi=0,wR=0,wN=0;
+  function showW(){if(wi>=wList.length){wList=shuffle(SCEN);wi=0;}var s=wList[wi];$("wText").textContent=s[0];$("wFb").textContent="";$("wFb").className="fb";$("wWhy").textContent="";$("wNext").style.display="none";$("wScore").textContent="Bonnes réponses : "+wR+" sur "+wN;
+    var b=$("wChoices");b.innerHTML="";shuffle([s[1]].concat(s[2])).forEach(function(o){var e=document.createElement("button");e.className="choice";e.textContent=o;e.addEventListener("click",function(){if(e.disabled)return;wN++;var bs=b.children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===s[1])bs[i].className="choice ok";}
+      if(o===s[1]){wR++;$("wFb").textContent="✓ Bravo !";$("wFb").className="fb ok";}else{e.className="choice no";$("wFb").textContent="✗ C'est "+s[1]+".";$("wFb").className="fb no";}
+      $("wWhy").textContent=s[3];$("wScore").textContent="Bonnes réponses : "+wR+" sur "+wN;$("wNext").style.display="";$("wNext").focus({preventScroll:true});});b.appendChild(e);});}
+  $("wNext").addEventListener("click",function(){wi++;showW();});
+
+  /* ---------- QUIZ ---------- */
+  function opts(ans,cands){var out=[ans],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<4;i++){var c=cands[i];if(c!==undefined&&c!==null&&!seen[c]){seen[c]=1;out.push(c);}}return out.length===4?out:null;}
+  var WORDS=["MESSAGE","INTERNET","ETHERNET","TRANSPORT","SERVEUR","ROUTEUR","PAQUETS","FICHIER"];
+  var GEN={
+    count:function(){var s=[100,200,250,400,500][rnd(0,4)],n=rnd(3,12),b=s*(n-1)+rnd(1,s-1);var o=opts(String(n),[String(n-1),String(n+1),String(n+2)]);
+      return {q:"Un fichier de "+b+" octets est découpé en paquets qui transportent chacun au maximum "+s+" octets de données. Combien de paquets faut-il ?",a:String(n),w:o.slice(1),why:b+" ÷ "+s+" = "+(b/s).toFixed(2).replace(".",",")+", donc on arrondit à "+n+". Le dernier paquet n'est que partiellement rempli.",d:[b,s]};},
+    order:function(){var w=WORDS[rnd(0,WORDS.length-1)],p=splitMsg(w,w.length>8?3:2).map(function(x,i){return {seq:i+1,data:x};}),a=shuffle(p);
+      function js(l){return l.map(function(x){return x.data;}).join("");}
+      var c=[js(a),js(p.slice().reverse())],i;for(i=0;i<20;i++)c.push(js(shuffle(p)));var o=opts(w,c);if(!o)return null;
+      return {q:"Ces paquets TCP arrivent : "+a.map(function(x){return x.seq+" = "+x.data;}).join(", ")+". Que reçoit l'application du récepteur ?",a:w,w:o.slice(1),why:"TCP utilise les numéros de séquence pour remettre les morceaux dans l'ordre : "+w+".",d:a};},
+    miss:function(){var n=rnd(6,10),m=rnd(2,n-1),l=[],i;for(i=1;i<=n;i++)if(i!==m)l.push(i);l=shuffle(l);var o=opts("Paquet "+m,shuffle(l).map(function(x){return "Paquet "+x;}));
+      return {q:"Un message a été envoyé avec TCP en "+n+" paquets. Les paquets "+l.join(", ")+" sont arrivés. Quel paquet faut-il renvoyer ?",a:o[0],w:o.slice(1),why:"Le numéro "+m+" manque entre 1 et "+n+". Il n'est jamais confirmé, donc TCP le renvoie.",d:[n,l]};},
+    layerOf:function(){var p=PKEYS[rnd(0,PKEYS.length-1)],L=layer(PROT[p].l);
+      return {q:"Dans quelle couche du modèle TCP/IP fonctionne le protocole "+p+" ?",a:L.n,w:LAYERS.filter(function(x){return x!==L;}).map(function(x){return x.n;}),why:p+" fonctionne dans la couche "+L.n.toLowerCase()+" du modèle TCP/IP.",d:p};},
+    scen:function(){var s=SCEN[rnd(0,SCEN.length-1)];return {q:s[0]+" Quel protocole fait ce travail ?",a:s[1],w:s[2].slice(),why:s[3]};}
+  };
+  var GKEYS=["count","order","miss","layerOf","scen"];
+  function genQuestion(type){var q=null,n=0;while(!q&&n<50){n++;try{q=GEN[type]();if(!q||!q.w||q.w.length!==3)q=null;}catch(e){q=null;}}q.type=type;return q;}
+  var BANK=[
+    {q:"Qu'est-ce qu'un protocole réseau ?",a:"Un ensemble de règles qui définit comment les appareils communiquent",w:["Un type de câble réseau","Un programme qui bloque les pirates","L'adresse d'un serveur web"],why:"Les deux appareils doivent suivre les mêmes règles pour se comprendre."},
+    {q:"Quel est le bon ordre des couches TCP/IP, de haut en bas ?",a:"Application, Transport, Internet, Liaison",w:["Application, Internet, Transport, Liaison","Liaison, Transport, Application, Internet","Transport, Application, Liaison, Internet"],why:"Les données descendent cette liste à l'envoi et la remontent à la réception."},
+    {q:"Quelle couche ajoute les adresses IP source et destination ?",a:"Internet",w:["Application","Transport","Liaison"],why:"La couche internet gère l'adressage et le routage avec IP."},
+    {q:"Que fait HTTPS que HTTP ne fait pas ?",a:"Il chiffre les données",w:["Il charge les pages sans serveur","Il envoie des e-mails","Il donne une adresse IP à chaque appareil"],why:"Le S signifie « secure » (sécurisé) : les données sont chiffrées entre le navigateur et le serveur."},
+    {q:"Quelle affirmation sur UDP est vraie ?",a:"Il ne vérifie pas que les paquets sont arrivés",w:["Il commence par une poignée de main en trois temps","Il renvoie les paquets perdus","Il fonctionne dans la couche application"],why:"UDP sacrifie la fiabilité pour gagner en vitesse."},
+    {q:"Quel est l'avantage d'utiliser des couches ?",a:"On peut modifier une couche sans toucher aux autres",w:["Les données ne se perdent jamais","Les réseaux n'ont plus besoin de matériel","Chaque message tient dans un seul paquet"],why:"Chaque couche est indépendante et a son propre rôle."},
+    {q:"Que deviennent les en-têtes quand les données arrivent au récepteur ?",a:"Chaque couche retire son propre en-tête, de la liaison jusqu'à l'application",w:["Tous les en-têtes sont supprimés par le routeur","Ils sont conservés et montrés à l'utilisateur","La couche application retire son en-tête en premier"],why:"Le récepteur défait les étapes de l'émetteur dans l'ordre inverse."},
+    {q:"Quel type d'adresse est utilisé dans la couche liaison ?",a:"L'adresse MAC",w:["L'adresse IP","L'adresse e-mail","L'adresse web (URL)"],why:"Les adresses MAC identifient le matériel sur le réseau local."},
+    {q:"Quelle est la différence entre IMAP et POP ?",a:"IMAP garde les e-mails sur le serveur ; POP les télécharge et les supprime généralement",w:["IMAP envoie les e-mails ; POP les reçoit","POP sert aux pages web ; IMAP sert aux fichiers","Il n'y a aucune différence"],why:"IMAP convient aux personnes qui lisent leurs e-mails sur plusieurs appareils."},
+    {q:"Pourquoi TCP donne-t-il un numéro de séquence à chaque paquet ?",a:"Pour que le récepteur puisse les remettre dans l'ordre et repérer ceux qui manquent",w:["Pour que les routeurs puissent choisir un chemin","Pour que les données soient chiffrées","Pour que les paquets voyagent plus vite"],why:"Les paquets peuvent prendre des chemins différents et arriver dans le désordre."}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,5)));qi=0;qRight=0;$("qScore").textContent="Score : 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" sur "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Bravo !";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Pas tout à fait. La réponse est : "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score : "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Champion des protocoles !":qRight>=7?"Excellent travail !":qRight>=4?"Bel effort !":"Continue à t'entraîner !")+" Tu as obtenu "+qRight+" sur "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    if(t.getAttribute("data-p")==="quiz"&&!started.q){started.q=1;startQuiz();}
+    if(t.getAttribute("data-p")==="p-which"&&!started.w){started.w=1;showW();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  wList=shuffle(SCEN);drawS();drawPick();clearOut();
+  window.__np={GEN:GEN,GKEYS:GKEYS,genQuestion:genQuestion,BANK:BANK,SCEN:SCEN,PROT:PROT,sim:sim,splitMsg:splitMsg,joinPk:joinPk,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
