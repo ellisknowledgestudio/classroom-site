@@ -7,7 +7,8 @@ const path = require('node:path');
 const root = path.join(__dirname, '../../..');
 const dir = path.join(root, 'telephony');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
-const tools = fs.readdirSync(dir).filter(f => f !== 'assets' && fs.existsSync(path.join(dir, f, 'index.html')));
+const SKIP = ['assets', 'es', 'fr', 'el', 'de', 'it', 'nl', 'pt', 'pl']; // shared files and translations, not tools
+const tools = fs.readdirSync(dir).filter(f => !SKIP.includes(f) && fs.existsSync(path.join(dir, f, 'index.html')));
 const pages = ['telephony/index.html'].concat(tools.map(t => 'telephony/' + t + '/index.html'));
 const count = (s, sub) => s.split(sub).length - 1;
 
