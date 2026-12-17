@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="fr; source 16163ed2dd02">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Cahier de calculs en colonnes · Ellis Knowledge Studio</title>
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/math/column-arithmetic/fr/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/math/column-arithmetic/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/math/column-arithmetic/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/math/column-arithmetic/fr/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/math/column-arithmetic/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF7EC;
+    --rule:#C7DCEC;
+    --margin:#C0453B;
+    --ink:#223046;
+    --pencil:#3B4550;
+    --mustard:#C98A2B;
+    --mustard-bg:#F4E3C4;
+    --good:#3C8D66;
+    --good-bg:#DDEFE4;
+    --bad:#C0453B;
+    --bad-bg:#F7E1DE;
+    --cellsize:2.6em;
+    --cellsize-sm:1.9em;
+    --display-font:'Patrick Hand',cursive;
+    --display-weight:400;
+  }
+  /* Patrick Hand is a Latin-only handwriting font with no proper glyphs for
+     Greek, Chinese, or Japanese, so headings in those languages fall back
+     to a font that actually supports the script instead of rendering
+     broken/malformed characters. */
+  html[lang="el"], html[lang="zh"], html[lang="ja"]{
+    --display-font:'Work Sans',sans-serif;
+    --display-weight:700;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Work Sans',sans-serif;
+    color:var(--ink);
+    background:#E7EEF4;
+    padding:24px 12px 60px;
+  }
+  .book{
+    max-width:920px;
+    margin:0 auto;
+    background:var(--paper);
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(34,48,70,.18);
+    position:relative;
+    padding:34px 26px 26px 66px;
+    overflow:hidden;
+  }
+  .book::before{
+    content:'';
+    position:absolute; left:48px; top:0; bottom:0; width:2px;
+    background:var(--margin); opacity:.55;
+  }
+  .binder-holes{
+    position:absolute; left:14px; top:0; bottom:0; width:16px;
+    background-image:radial-gradient(circle, #cfd8e0 0 5px, transparent 5.5px);
+    background-size:16px 46px;
+    background-position:0 20px;
+    background-repeat:repeat-y;
+    opacity:.8;
+  }
+  .site-nav{font-size:.85em; color:#5A6472; margin-bottom:10px;}
+  .site-nav a{color:#5A6472; text-decoration:underline; text-underline-offset:2px;}
+  .site-nav a:hover{color:var(--mustard);}
+  header.top{margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;}
+  h1{
+    font-family:var(--display-font);
+    font-weight:var(--display-weight);
+    font-size:2.3em;
+    margin:0 0 2px 0;
+    color:var(--ink);
+    line-height:1;
+  }
+  .subtitle{margin:0; color:#5A6472; font-size:.95em; max-width:56ch;}
+  .best-badge{
+    font-size:.8em; color:var(--mustard); font-weight:700;
+    background:var(--mustard-bg); border:1px solid var(--mustard);
+    border-radius:20px; padding:4px 12px; white-space:nowrap; margin-top:4px;
+  }
+  .header-side{display:flex; flex-direction:column; align-items:flex-end; gap:8px;}
+  .lang-field{display:flex; align-items:center; gap:6px; font-size:.85em;}
+  .lang-field label{font-weight:600; color:#5A6472;}
+  .lang-field select{padding:4px 8px; font-size:.95em;}
+
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .tab-btn{
+    font-family:var(--display-font);
+    font-weight:var(--display-weight);
+    font-size:1.15em;
+    background:#fff;
+    border:2px solid var(--ink);
+    border-bottom-width:4px;
+    border-radius:8px 8px 4px 4px;
+    padding:6px 16px;
+    cursor:pointer;
+    color:var(--ink);
+    transition:transform .12s ease, background .15s ease;
+  }
+  .tab-btn:hover{transform:translateY(-1px);}
+  .tab-btn.active{background:var(--mustard-bg); border-color:var(--mustard);}
+  .locked{opacity:.45; pointer-events:none;}
+
+  details.howto{
+    background:#fff;
+    border:1px solid var(--rule);
+    border-radius:8px;
+    padding:10px 14px;
+    margin-bottom:14px;
+  }
+  details.howto summary{
+    cursor:pointer; font-weight:600; font-family:var(--display-font); font-size:1.25em;
+  }
+  details.howto ol{margin:10px 0 4px 0; padding-left:22px;}
+  details.howto li{margin-bottom:5px; line-height:1.4;}
+
+  .custom-sum-panel{
+    background:#fff; border:1px solid var(--rule); border-radius:8px;
+    padding:10px 14px; margin-bottom:16px;
+  }
+  .custom-sum-panel summary{cursor:pointer; font-weight:600; font-family:var(--display-font); font-size:1.15em;}
+  .custom-sum-body{margin-top:12px; display:flex; flex-direction:column; gap:8px;}
+  .custom-sum-body label{font-weight:600; color:#5A6472; font-size:.85em;}
+  .custom-sum-fields{display:flex; gap:14px; flex-wrap:wrap;}
+  .custom-num-list{display:flex; gap:8px; flex-wrap:wrap;}
+  .custom-num-input{
+    font-family:'Space Mono',monospace; font-size:1em;
+    border:1px solid #B9C2CC; border-radius:6px; padding:7px 10px; width:8em;
+  }
+  .custom-num-input:focus{outline:2px solid var(--mustard); outline-offset:1px; border-color:var(--mustard);}
+  .custom-sum-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .custom-sum-error{color:var(--bad); font-size:.85em; font-weight:600; min-height:1.2em;}
+
+  .settings-panel{
+    background:#fff;
+    border:1px solid var(--rule);
+    border-radius:8px;
+    padding:14px;
+    margin-bottom:16px;
+    display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;
+  }
+  .settings-group{display:none; flex-wrap:wrap; gap:14px; align-items:flex-end;}
+  .settings-group.active{display:flex;}
+  .field{display:flex; flex-direction:column; gap:3px; font-size:.85em;}
+  .field label{font-weight:600; color:#5A6472;}
+  select, .btn{
+    font-family:'Work Sans',sans-serif;
+    font-size:.95em;
+    padding:6px 10px;
+    border-radius:6px;
+    border:1px solid #B9C2CC;
+    background:#fff;
+    color:var(--ink);
+  }
+  .btn{
+    cursor:pointer;
+    border:2px solid var(--ink);
+    background:var(--ink);
+    color:#fff;
+    font-weight:600;
+    padding:9px 16px;
+    transition:transform .1s ease, box-shadow .15s ease;
+  }
+  .btn:hover:not(:disabled){transform:translateY(-1px); box-shadow:0 3px 0 rgba(34,48,70,.25);}
+  .btn:active:not(:disabled){transform:translateY(0); box-shadow:none;}
+  .btn.secondary{background:#fff; color:var(--ink);}
+  .btn.subtle{background:transparent; color:#5A6472; border-color:#B9C2CC; font-weight:500;}
+  .btn:disabled{opacity:.4; cursor:not-allowed; transform:none; box-shadow:none;}
+  .eraser-icon{
+    width:20px; height:13px; display:inline-block; margin-right:6px;
+    background:linear-gradient(90deg,#EFA9A2 50%,#ECECEC 50%);
+    border:1px solid var(--ink); border-radius:3px; transform:rotate(-8deg) translateY(1px);
+  }
+  select:focus-visible, .btn:focus-visible, .tab-btn:focus-visible, input:focus-visible{
+    outline:3px solid var(--mustard); outline-offset:2px;
+  }
+
+  .problem-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:6px 0 10px 0;}
+  #problemTitle{
+    font-family:var(--display-font);
+    font-weight:var(--display-weight);
+    font-size:1.6em;
+    margin:0;
+  }
+  .streak-badge{
+    font-size:.85em; font-weight:700; color:var(--mustard);
+    background:var(--mustard-bg); padding:3px 10px; border-radius:20px;
+    display:none;
+  }
+  .streak-badge.show{display:inline-block; animation:pop .25s ease;}
+
+  .grid-scroll{overflow-x:auto; padding-bottom:4px; margin-bottom:4px;}
+  #problemArea{margin-bottom:12px;}
+  .step-label{font-weight:600; color:#5A6472; margin:14px 0 6px 0; font-size:.9em;}
+  .block{display:inline-flex; flex-direction:column; align-items:flex-end; margin-bottom:6px; animation:fadeInUp .35s ease;}
+  .grid-row{display:grid; column-gap:2px; align-items:center;}
+  .cell{
+    height:var(--cellsize); min-width:var(--cellsize);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono',monospace; font-size:1.25em;
+  }
+  .cell.fixed{color:var(--ink); font-weight:700;}
+  .cell.op-cell{font-weight:700; color:var(--ink); justify-content:flex-start; font-size:1.25em;}
+  .cell.blank{}
+  .input-cell{
+    border:none; border-bottom:3px solid var(--ink);
+    background:transparent; text-align:center; color:var(--pencil);
+    font-family:'Space Mono',monospace; font-size:1.05em; font-weight:700;
+    padding:0; position:relative;
+  }
+  .input-cell:focus{outline:none; border-bottom-color:var(--mustard); background:rgba(201,138,43,.08);}
+  .input-cell:disabled{cursor:not-allowed; opacity:.65;}
+  .carry-row .cell{height:var(--cellsize-sm); min-width:var(--cellsize-sm);}
+  .carry-row .input-cell{
+    border-bottom:2px solid var(--mustard); color:var(--mustard); font-size:.85em;
+  }
+  .answer-row{border-top:3px solid var(--ink); margin-top:2px; padding-top:4px;}
+  .placeholder-cell{color:#9AA4AF;}
+  .needs-answer{animation:needsAnswer .9s ease; border-bottom-color:var(--bad) !important;}
+  .correct{background:var(--good-bg); border-bottom-color:var(--good) !important; color:var(--good) !important; animation:pop .2s ease;}
+  .incorrect{background:var(--bad-bg); border-bottom-color:var(--bad) !important; color:var(--bad) !important; animation:shake .3s ease;}
+  .carry-row .input-cell.correct::after{
+    content:'\21B0'; position:absolute; top:-14px; left:50%;
+    color:var(--mustard); font-size:1.1em; opacity:0;
+    animation:carryHop .6s ease forwards;
+  }
+
+  .division-block{align-items:flex-start;}
+  .division-quotient{}
+  .division-main{align-items:end;}
+  .divisor-cell{
+    font-family:'Space Mono',monospace; font-weight:700; font-size:1.25em;
+    padding-right:8px; border-right:3px solid var(--ink);
+    display:flex; align-items:center; justify-content:flex-end;
+    height:var(--cellsize);
+  }
+  .bracket-top{border-top:3px solid var(--ink);}
+  .remainder-line{margin:10px 0 4px 2px; font-size:.95em; color:#5A6472;}
+  .remainder-line .input-cell{display:inline-flex; width:1.6em; margin-left:4px;}
+
+  .scratch-section{margin-top:18px;}
+  .scratch-section label{display:block; font-weight:600; color:#5A6472; font-size:.85em; margin-bottom:6px;}
+  textarea#scratchpad{
+    width:100%; min-height:130px; resize:vertical;
+    font-family:'Space Mono',monospace; font-size:1em; color:var(--pencil);
+    border:1px solid var(--rule); border-radius:6px; padding:10px;
+    background:
+      repeating-linear-gradient(#fff 0px, #fff 27px, var(--rule) 28px, #fff 29px),
+      repeating-linear-gradient(90deg, #fff 0px, #fff 27px, var(--rule) 28px, #fff 29px);
+  }
+
+  .controls-bar{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    margin-top:16px; padding-top:14px; border-top:1px dashed #B9C2CC;
+  }
+  .feedback{font-weight:600;}
+  .feedback.ok{color:var(--good);}
+  .feedback.bad{color:var(--bad);}
+  .progress-info{margin-left:auto; font-size:.9em; color:#5A6472; font-weight:600;}
+
+  .hidden{display:none !important;}
+  #summaryPanel{background:#fff; border:1px solid var(--rule); border-radius:8px; padding:18px; position:relative; overflow:hidden;}
+  #summaryPanel h2{font-family:var(--display-font); font-weight:var(--display-weight); margin-top:0;}
+  #summaryScore{font-size:1.8em; font-weight:700; color:var(--mustard);}
+  #summaryList{list-style:none; padding:0; margin:14px 0;}
+  #summaryList li{padding:6px 8px; border-radius:6px; margin-bottom:4px;}
+  #summaryList li.ok{background:var(--good-bg); color:var(--good);}
+  #summaryList li.bad{background:var(--bad-bg); color:var(--bad);}
+  .confetti-piece{
+    position:absolute; top:-10px; width:8px; height:14px; opacity:.9;
+    animation:confettiFall 1.6s ease-in forwards;
+  }
+
+  @keyframes fadeInUp{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes pop{0%{transform:scale(1);} 40%{transform:scale(1.18);} 100%{transform:scale(1);}}
+  @keyframes shake{0%,100%{transform:translateX(0);} 25%{transform:translateX(-3px);} 75%{transform:translateX(3px);}}
+  @keyframes carryHop{0%{opacity:0; transform:translate(-50%,4px) scale(.7);} 40%{opacity:1; transform:translate(-50%,-6px) scale(1);} 100%{opacity:0; transform:translate(-50%,-14px) scale(.9);}}
+  @keyframes confettiFall{to{transform:translateY(340px) rotate(280deg); opacity:0;}}
+  @keyframes needsAnswer{0%,100%{background:transparent;} 30%,70%{background:var(--bad-bg);}}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  .pack-cta{max-width:640px; margin:28px auto 8px; padding:18px 20px; border:2px dashed #B9C2CC; border-radius:10px; background:#fff; text-align:center;}
+  .pack-cta h2{margin:0 0 6px; font-size:1.15em; color:var(--ink);}
+  .pack-cta p{margin:0 0 14px; font-size:.92em; color:#5A6472;}
+  .pack-cta .btn{display:inline-block; margin:4px; text-decoration:none;}
+
+  #printArea{display:none;}
+  @media print{
+    body *{visibility:hidden;}
+    #printArea, #printArea *{visibility:visible;}
+    #printArea{display:block; position:absolute; top:0; left:0; width:100%;}
+    .print-problem{break-inside:avoid; margin-bottom:22px; display:flex; gap:10px;}
+    .print-answer-key{page-break-before:always;}
+  }
+
+  @media (max-width:600px){
+    :root{--cellsize:2.15em; --cellsize-sm:1.6em;}
+    .book{padding:26px 14px 22px 40px;}
+    .book::before{left:26px;}
+    .binder-holes{left:6px; width:12px; background-size:12px 40px;}
+    h1{font-size:1.7em;}
+    .subtitle{font-size:.88em;}
+  }
+</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/fr/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a><span class="eksn-label eksn-push">Plus d&#x27;Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Boutique</a><a href="https://chess.ellisknowledgestudio.com/">Échecs</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Langue">&#127760; Français</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/math/column-arithmetic/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/math/column-arithmetic/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/math/column-arithmetic/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matières</span><a href="https://classroom.ellisknowledgestudio.com/math/fr/" aria-current="page">Mathématiques</a><a href="https://classroom.ellisknowledgestudio.com/science/fr/">Sciences</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Géographie</a><a href="https://classroom.ellisknowledgestudio.com/space/">L&#x27;espace</a><a href="https://classroom.ellisknowledgestudio.com/it/fr/">Informatique</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Électricité et électronique</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Téléphonie et voix</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Histoire</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="book">
+  <div class="binder-holes"></div>
+  <nav class="site-nav">
+    <a href="https://classroom.ellisknowledgestudio.com/fr/">Classroom</a><span aria-hidden="true"> › </span><a href="https://classroom.ellisknowledgestudio.com/math/fr/">Ressources de mathématiques</a>
+  </nav>
+  <header class="top">
+    <div>
+      <h1 data-i18n="appTitle">Cahier de calculs en colonnes</h1>
+      <p class="subtitle" data-i18n="appSubtitle">Entraîne-toi à l'addition, la soustraction, la multiplication et la division posées : montre tes retenues, tes emprunts et tes calculs, puis fais corriger ton travail.</p>
+    </div>
+    <div class="header-side">
+      <div class="lang-field">
+        <label for="langSelect" data-i18n="labelLanguage">Langue</label>
+        <select id="langSelect">
+          <option value="en">English</option>
+          <option value="el">Ελληνικά</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+        </select>
+      </div>
+      <div class="best-badge hidden" id="bestBadge"></div>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button class="tab-btn" data-op="add" data-i18n="tabAdd">Addition</button>
+    <button class="tab-btn" data-op="sub" data-i18n="tabSub">Soustraction</button>
+    <button class="tab-btn" data-op="mul" data-i18n="tabMul">Multiplication</button>
+    <button class="tab-btn" data-op="div" data-i18n="tabDiv">Division</button>
+  </div>
+
+  <details class="howto" id="howto" open>
+    <summary data-i18n="howtoSummary">Comment faire</summary>
+    <ol id="howtoList"></ol>
+  </details>
+
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-group" data-op="add">
+      <div class="field"><label data-i18n="labelDigitsPerNumber">Chiffres par nombre</label>
+        <select id="add-digits">
+          <option value="2">2</option><option value="3" selected>3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="labelNumbersToAdd">Nombres à additionner</label>
+        <select id="add-addends">
+          <option value="2" selected>2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+    </div>
+    <div class="settings-group" data-op="sub">
+      <div class="field"><label data-i18n="labelDigitsTop">Chiffres du nombre du haut</label>
+        <select id="sub-top-digits">
+          <option value="2">2</option><option value="3" selected>3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="labelDigitsBottom">Chiffres du nombre du bas</label>
+        <select id="sub-bottom-digits">
+          <option value="2">2</option><option value="3" selected>3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+    </div>
+    <div class="settings-group" data-op="mul">
+      <div class="field"><label data-i18n="labelDigitsFirstNumber">Chiffres du premier nombre</label>
+        <select id="mul-mc">
+          <option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="labelDigitsMultiplier">Chiffres du multiplicateur</label>
+        <select id="mul-mr">
+          <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="labelMulMethod">Méthode de travail</label>
+        <select id="mul-method">
+          <option value="steps" selected data-i18n="optMulSteps">Afficher les étapes</option>
+          <option value="whole" data-i18n="optMulWhole">Calcul complet (à toi de le résoudre)</option>
+        </select>
+      </div>
+    </div>
+    <div class="settings-group" data-op="div">
+      <div class="field"><label data-i18n="labelDigitsDividend">Chiffres du dividende</label>
+        <select id="div-dd">
+          <option value="2">2</option><option value="3" selected>3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="labelDigitsDivisor">Chiffres du diviseur</label>
+        <select id="div-dr">
+          <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="labelType">Type</label>
+        <select id="div-exact"><option value="exact" selected data-i18n="optExact">Division exacte</option><option value="rem" data-i18n="optRem">Peut laisser un reste</option></select>
+      </div>
+      <div class="field"><label data-i18n="labelMulMethod">Méthode de travail</label>
+        <select id="div-method">
+          <option value="whole" selected data-i18n="optMulWhole">Calcul complet (à toi de le résoudre)</option>
+          <option value="steps" data-i18n="optMulSteps">Afficher les étapes</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <button class="btn secondary" id="newBtn" data-i18n="btnNewProblem">Nouvel exercice</button>
+    </div>
+    <div class="field">
+      <label data-i18n="labelTestLength">Longueur du test</label>
+      <select id="testCount"><option value="5" data-i18n="opt5Questions">5 questions</option><option value="10" selected data-i18n="opt10Questions">10 questions</option><option value="15" data-i18n="opt15Questions">15 questions</option></select>
+    </div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <button class="btn" id="startTestBtn" data-i18n="btnStartTest">Commencer le test</button>
+    </div>
+    <div class="field">
+      <label data-i18n="labelWorksheetSize">Taille de la fiche</label>
+      <select id="printCount"><option value="6" data-i18n="opt6Problems">6 exercices</option><option value="10" selected data-i18n="opt10Problems">10 exercices</option><option value="16" data-i18n="opt16Problems">16 exercices</option></select>
+    </div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <button class="btn subtle" id="printBtn" data-i18n="btnPrintWorksheet">Imprimer la fiche</button>
+    </div>
+  </div>
+
+  <details class="custom-sum-panel" id="customSumPanel">
+    <summary data-i18n="customSumSummary">Saisis ton propre calcul</summary>
+    <div class="custom-sum-body" data-op="add" id="customBody-add">
+      <label data-i18n="labelNumbersToAdd">Nombres à additionner</label>
+      <div class="custom-num-list" id="customAddList">
+        <input type="text" inputmode="numeric" class="custom-num-input" data-i18n-placeholder="customNumPlaceholder" placeholder="Saisis un nombre">
+        <input type="text" inputmode="numeric" class="custom-num-input" data-i18n-placeholder="customNumPlaceholder" placeholder="Saisis un nombre">
+      </div>
+      <div class="custom-sum-row">
+        <button class="btn subtle" id="addAnotherNumBtn" data-i18n="btnAddNumber">+ Ajouter un nombre</button>
+        <button class="btn" id="useCustomAddBtn" data-i18n="btnUseSum">Utiliser ce calcul</button>
+      </div>
+      <div class="custom-sum-error" id="customAddError"></div>
+    </div>
+    <div class="custom-sum-body hidden" data-op="sub" id="customBody-sub">
+      <div class="custom-sum-fields">
+        <div class="field"><label data-i18n="labelTopNumber">Nombre du haut</label><input type="text" inputmode="numeric" class="custom-num-input" id="customSubTop"></div>
+        <div class="field"><label data-i18n="labelBottomNumber">Nombre du bas</label><input type="text" inputmode="numeric" class="custom-num-input" id="customSubBottom"></div>
+      </div>
+      <div class="custom-sum-row">
+        <button class="btn" id="useCustomSubBtn" data-i18n="btnUseSum">Utiliser ce calcul</button>
+      </div>
+      <div class="custom-sum-error" id="customSubError"></div>
+    </div>
+    <div class="custom-sum-body hidden" data-op="mul" id="customBody-mul">
+      <div class="custom-sum-fields">
+        <div class="field"><label data-i18n="labelFirstNumber">Premier nombre</label><input type="text" inputmode="numeric" class="custom-num-input" id="customMulA"></div>
+        <div class="field"><label data-i18n="labelSecondNumber">Deuxième nombre</label><input type="text" inputmode="numeric" class="custom-num-input" id="customMulB"></div>
+      </div>
+      <div class="custom-sum-row">
+        <button class="btn" id="useCustomMulBtn" data-i18n="btnUseSum">Utiliser ce calcul</button>
+      </div>
+      <div class="custom-sum-error" id="customMulError"></div>
+    </div>
+    <div class="custom-sum-body hidden" data-op="div" id="customBody-div">
+      <div class="custom-sum-fields">
+        <div class="field"><label data-i18n="labelDividendValue">Dividende</label><input type="text" inputmode="numeric" class="custom-num-input" id="customDivA"></div>
+        <div class="field"><label data-i18n="labelDivisorValue">Diviseur</label><input type="text" inputmode="numeric" class="custom-num-input" id="customDivB"></div>
+      </div>
+      <div class="custom-sum-row">
+        <button class="btn" id="useCustomDivBtn" data-i18n="btnUseSum">Utiliser ce calcul</button>
+      </div>
+      <div class="custom-sum-error" id="customDivError"></div>
+    </div>
+  </details>
+
+  <div id="practiceArea">
+    <div class="problem-head">
+      <h2 id="problemTitle"></h2>
+      <span class="streak-badge" id="streakBadge"></span>
+    </div>
+    <div class="grid-scroll"><div id="problemArea"></div></div>
+
+    <div class="scratch-section">
+      <label data-i18n="labelPencilPad">Brouillon — utilise cet espace pour tes calculs</label>
+      <textarea id="scratchpad" spellcheck="false"></textarea>
+    </div>
+
+    <div class="controls-bar" id="controlsBar">
+      <button class="btn eraser" id="eraseBtn"><span class="eraser-icon"></span><span data-i18n="btnErase">Effacer</span></button>
+      <button class="btn secondary" id="checkBtn" data-i18n="btnCheckAnswer">Vérifier la réponse</button>
+      <button class="btn secondary hidden" id="tryAgainBtn" data-i18n="btnTryAgain">Réessayer</button>
+      <button class="btn" id="nextBtn" data-i18n="btnNewProblem">Nouvel exercice</button>
+      <button class="btn subtle hidden" id="quitTestBtn" data-i18n="btnQuitTest">Quitter le test</button>
+      <span class="feedback" id="feedback"></span>
+      <span class="progress-info" id="progressInfo"></span>
+    </div>
+  </div>
+
+  <div id="summaryPanel" class="hidden">
+    <h2 data-i18n="testCompleteTitle">Test terminé</h2>
+    <div id="summaryScore"></div>
+    <ol id="summaryList"></ol>
+    <button class="btn secondary" id="backToPracticeBtn" data-i18n="btnBackToPractice">Retour à l'entraînement</button>
+    <button class="btn" id="retryTestBtn" data-i18n="btnTakeAnotherTest">Refaire un test</button>
+  </div>
+</div>
+
+<section class="pack-cta" id="packCta">
+  <h2>Obtiens les fiches à imprimer (en anglais)</h2>
+  <p>64 exercices de difficulté progressive sur les quatre opérations posées, avec une révision mixte, une page de rappel des méthodes et un corrigé complet. 16 pages.</p>
+  <a class="btn" href="https://www.teacherspayteachers.com/Product/Addition-Subtraction-Long-Multiplication-Division-Practice-Worksheets-A4-17612415" target="_blank" rel="noopener">Obtenir le pack (en anglais) : A4</a> <a class="btn secondary" href="https://www.teacherspayteachers.com/Product/Addition-Subtraction-Long-Multiplication-Division-Practice-Worksheets-US-17606895" target="_blank" rel="noopener">Format US Letter</a>
+</section>
+
+<div id="printArea">
+  <h1 id="printTitle"></h1>
+  <div id="printProblems"></div>
+  <div class="print-answer-key">
+    <h2 data-i18n="printAnswerKeyTitle">Corrigé</h2>
+    <ol id="printAnswerKey"></ol>
+  </div>
+</div>
+
+<script>
+/* ---------------- helpers ---------------- */
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function randDigitsNumber(n){
+  if(n<=0) return 0;
+  let first=randInt(1,9);
+  let rest='';
+  for(let i=1;i<n;i++) rest+=randInt(0,9);
+  return parseInt(first+String(rest),10);
+}
+function row(cols, extraClass){
+  const r=document.createElement('div');
+  r.className='grid-row '+(extraClass||'');
+  r.style.gridTemplateColumns=`repeat(${cols}, var(--cellsize))`;
+  return r;
+}
+function fixedCell(ch){
+  const d=document.createElement('div');
+  const blank = (ch===undefined || ch.trim()==='');
+  d.className='cell fixed'+(blank?' blank':'');
+  d.textContent = blank ? '' : ch;
+  return d;
+}
+function blankCell(){
+  const d=document.createElement('div');
+  d.className='cell blank';
+  return d;
+}
+function opCell(sym){
+  const d=document.createElement('div');
+  d.className='cell op-cell';
+  d.textContent=sym||'';
+  return d;
+}
+function editCell(){
+  const inp=document.createElement('input');
+  inp.className='cell input-cell';
+  inp.maxLength=1;
+  inp.setAttribute('inputmode','numeric');
+  inp.setAttribute('autocomplete','off');
+  return inp;
+}
+function makeCheck(input, expected, opts){
+  opts=opts||{};
+  return {input:input, expected:expected, blankZero: !!opts.blankZero, acceptAlt: opts.acceptAlt||[], group: opts.group||'answer'};
+}
+function gradeAll(checks){
+  let allOk=true;
+  checks.forEach(c=>{
+    const val=c.input.value.trim();
+    let ok;
+    if(c.expected===null){ ok = (val===''||val==='0'); }
+    else if(c.blankZero){ ok = (val===''?'0':val)===c.expected; }
+    else { ok = val===c.expected; }
+    if(!ok && val!=='' && c.acceptAlt.indexOf(val)!==-1){ ok=true; }
+    c.input.classList.remove('correct','incorrect');
+    void c.input.offsetWidth;
+    c.input.classList.add(ok?'correct':'incorrect');
+    c.input.disabled=true;
+    if(!ok && c.group==='answer') allOk=false;
+  });
+  return allOk;
+}
+function setupInputNav(inputs){
+  inputs.forEach((inp,idx)=>{
+    inp.addEventListener('input', ()=>{
+      inp.value = inp.value.replace(/[^0-9]/g,'').slice(-1);
+      if(inp.value!==''){
+        const next=inputs[idx+1];
+        if(next) next.focus();
+      }
+    });
+    inp.addEventListener('keydown',(e)=>{
+      if(e.key==='Backspace' && inp.value===''){
+        const prev=inputs[idx-1];
+        if(prev) prev.focus();
+      }
+    });
+  });
+}
+
+/* ---------------- addition ---------------- */
+function addBlock(container, checks, inputs, numbers){
+  const n=Math.max(...numbers.map(x=>x.toString().length));
+  const strs=numbers.map(x=>x.toString().padStart(n,'0'));
+  let carry=0; const digitsOut=new Array(n); const carryIn=new Array(n);
+  for(let col=n-1; col>=0; col--){
+    let sum=carry;
+    for(const s2 of strs) sum+=parseInt(s2[col],10);
+    carryIn[col]=carry;
+    digitsOut[col]=sum%10;
+    carry=Math.floor(sum/10);
+  }
+  const answerDigits = carry>0 ? [carry,...digitsOut] : digitsOut;
+  const trueValue=parseInt(answerDigits.join(''),10);
+  const W=answerDigits.length; const offset=W-n;
+
+  const block=document.createElement('div'); block.className='block';
+
+  const carryRow=row(W+1,'carry-row'); carryRow.appendChild(opCell(''));
+  for(let c=0;c<W;c++){
+    if(c<offset){ carryRow.appendChild(blankCell()); continue; }
+    const localCol=c-offset;
+    const inp=editCell();
+    carryRow.appendChild(inp);
+    checks.push(makeCheck(inp,String(carryIn[localCol]),{blankZero:true, group:'carry'}));
+    inputs.push(inp);
+  }
+  block.appendChild(carryRow);
+
+  numbers.forEach((num,i)=>{
+    const r=row(W+1);
+    r.appendChild(i===numbers.length-1 ? opCell('+') : opCell(''));
+    const str=num.toString().padStart(W,' ');
+    for(let c=0;c<W;c++) r.appendChild(fixedCell(str[c]));
+    block.appendChild(r);
+  });
+
+  const ansRow=row(W+1,'answer-row'); ansRow.appendChild(opCell(''));
+  const trueStr=trueValue.toString().padStart(W,'0');
+  let firstSig=trueStr.search(/[1-9]/); if(firstSig===-1) firstSig=trueStr.length-1;
+  for(let c=0;c<W;c++){
+    const inp=editCell(); ansRow.appendChild(inp);
+    const lenient=c<firstSig;
+    checks.push(makeCheck(inp, trueStr[c], {blankZero:lenient}));
+    inputs.push(inp);
+  }
+  block.appendChild(ansRow);
+  container.appendChild(block);
+  return {trueValue};
+}
+function renderAddition(container, s, checks, inputs){
+  const numbers=[];
+  for(let i=0;i<s.addends;i++) numbers.push(randDigitsNumber(s.digits));
+  const r=addBlock(container, checks, inputs, numbers);
+  return {title: numbers.join(' + ')+' = ?', answer:String(r.trueValue)};
+}
+
+/* ---------------- subtraction ---------------- */
+function subBlock(container, checks, inputs, top, bottom){
+  const n=top.toString().length;
+  const W=n;
+  const topStr=top.toString().padStart(n,'0');
+  const bottomStr=bottom.toString().padStart(n,'0');
+  let borrow=0; const digitsOut=new Array(n); const borrowFlag=new Array(n).fill(0); const incomingBorrow=new Array(n).fill(0);
+  for(let col=n-1; col>=0; col--){
+    incomingBorrow[col]=borrow;
+    let t=parseInt(topStr[col],10)-borrow;
+    const b=parseInt(bottomStr[col],10);
+    if(t<b){ digitsOut[col]=t+10-b; borrow=1; } else { digitsOut[col]=t-b; borrow=0; }
+    borrowFlag[col]=borrow;
+  }
+  const trueValue=parseInt(digitsOut.join(''),10);
+
+  const block=document.createElement('div'); block.className='block';
+
+  /* Two valid UK-classroom conventions for annotating a borrow, both accepted:
+     (a) a simple "1" flag above a column that had to borrow, or
+     (b) the crossed-out reduced digit written above a column that lent 1 to its right neighbour. */
+  const bRow=row(W+1,'carry-row'); bRow.appendChild(opCell(''));
+  for(let c=0;c<W;c++){
+    const inp=editCell(); bRow.appendChild(inp);
+    const flagVal = borrowFlag[c] ? '1' : '0';
+    const reducedVal = String(parseInt(topStr[c],10) - incomingBorrow[c]);
+    checks.push(makeCheck(inp, flagVal, {blankZero:true, acceptAlt:[reducedVal], group:'carry'}));
+    inputs.push(inp);
+  }
+  block.appendChild(bRow);
+
+  const topRow=row(W+1); topRow.appendChild(opCell(''));
+  const topDisp=top.toString().padStart(W,' ');
+  for(let c=0;c<W;c++) topRow.appendChild(fixedCell(topDisp[c]));
+  block.appendChild(topRow);
+
+  const botRow=row(W+1); botRow.appendChild(opCell('\u2212'));
+  const botDisp=bottom.toString().padStart(W,' ');
+  for(let c=0;c<W;c++) botRow.appendChild(fixedCell(botDisp[c]));
+  block.appendChild(botRow);
+
+  const ansRow=row(W+1,'answer-row'); ansRow.appendChild(opCell(''));
+  const trueStr=trueValue.toString().padStart(W,'0');
+  let firstSig=trueStr.search(/[1-9]/); if(firstSig===-1) firstSig=trueStr.length-1;
+  for(let c=0;c<W;c++){
+    const inp=editCell(); ansRow.appendChild(inp);
+    checks.push(makeCheck(inp, trueStr[c], {blankZero:c<firstSig}));
+    inputs.push(inp);
+  }
+  block.appendChild(ansRow);
+  container.appendChild(block);
+  return {trueValue};
+}
+function renderSubtraction(container, s, checks, inputs){
+  let top=randDigitsNumber(s.topDigits);
+  let bottom=randDigitsNumber(s.bottomDigits);
+  if(bottom>top){ const t=top; top=bottom; bottom=t; }
+  const r=subBlock(container, checks, inputs, top, bottom);
+  return {title:`${top} \u2212 ${bottom} = ?`, answer:String(r.trueValue)};
+}
+
+/* ---------------- multiplication ---------------- */
+function multBlock(container, checks, inputs, multiplicand, multiplierDigit, opSymbol, shift){
+  shift = shift||0;
+  const n=multiplicand.toString().length;
+  const topStr=multiplicand.toString().padStart(n,'0');
+  let carry=0; const digitsOut=new Array(n); const carryIn=new Array(n);
+  for(let col=n-1; col>=0; col--){
+    const d=parseInt(topStr[col],10);
+    const prod=d*multiplierDigit+carry;
+    carryIn[col]=carry;
+    digitsOut[col]=prod%10;
+    carry=Math.floor(prod/10);
+  }
+  const answerDigits = carry>0 ? [carry,...digitsOut] : digitsOut;
+  const trueValue=parseInt(answerDigits.join(''),10);
+  const W=answerDigits.length; const offset=W-n;
+  const totalW = W+shift;
+
+  const block=document.createElement('div'); block.className='block';
+
+  const cRow=row(totalW+1,'carry-row'); cRow.appendChild(opCell(''));
+  for(let c=0;c<W;c++){
+    if(c<offset){ cRow.appendChild(blankCell()); continue; }
+    const localCol=c-offset;
+    const inp=editCell(); cRow.appendChild(inp);
+    checks.push(makeCheck(inp, String(carryIn[localCol]), {blankZero:true, group:'carry'}));
+    inputs.push(inp);
+  }
+  for(let i=0;i<shift;i++) cRow.appendChild(blankCell());
+  block.appendChild(cRow);
+
+  const topRow=row(totalW+1); topRow.appendChild(opCell(''));
+  const topDisp=multiplicand.toString().padStart(W,' ');
+  for(let c=0;c<W;c++) topRow.appendChild(fixedCell(topDisp[c]));
+  for(let i=0;i<shift;i++) topRow.appendChild(blankCell());
+  block.appendChild(topRow);
+
+  const mulRow=row(totalW+1); mulRow.appendChild(opCell(opSymbol||'\u00d7'));
+  const mulDisp=String(multiplierDigit).padStart(W,' ');
+  for(let c=0;c<W;c++) mulRow.appendChild(fixedCell(mulDisp[c]));
+  for(let i=0;i<shift;i++) mulRow.appendChild(blankCell());
+  block.appendChild(mulRow);
+
+  const ansRow=row(totalW+1,'answer-row'); ansRow.appendChild(opCell(''));
+  const trueStr=trueValue.toString().padStart(W,'0');
+  let firstSig=trueStr.search(/[1-9]/); if(firstSig===-1) firstSig=trueStr.length-1;
+  for(let c=0;c<W;c++){
+    const inp=editCell(); ansRow.appendChild(inp);
+    checks.push(makeCheck(inp, trueStr[c], {blankZero:c<firstSig}));
+    inputs.push(inp);
+  }
+  for(let i=0;i<shift;i++){
+    const inp=editCell(); inp.classList.add('placeholder-cell'); ansRow.appendChild(inp);
+    checks.push(makeCheck(inp,'0',{blankZero:true}));
+    inputs.push(inp);
+  }
+  block.appendChild(ansRow);
+  container.appendChild(block);
+  return {trueValue};
+}
+function wholeMultBlock(container, checks, inputs, multiplicand, multiplier){
+  const trueValue = multiplicand * multiplier;
+  const trueStr = trueValue.toString();
+  const W = Math.max(multiplicand.toString().length, multiplier.toString().length, trueStr.length);
+
+  const block=document.createElement('div'); block.className='block';
+
+  const topRow=row(W+1); topRow.appendChild(opCell(''));
+  const topDisp=multiplicand.toString().padStart(W,' ');
+  for(let c=0;c<W;c++) topRow.appendChild(fixedCell(topDisp[c]));
+  block.appendChild(topRow);
+
+  const mulRow=row(W+1); mulRow.appendChild(opCell('\u00d7'));
+  const mulDisp=multiplier.toString().padStart(W,' ');
+  for(let c=0;c<W;c++) mulRow.appendChild(fixedCell(mulDisp[c]));
+  block.appendChild(mulRow);
+
+  const ansRow=row(W+1,'answer-row'); ansRow.appendChild(opCell(''));
+  const trueStrPadded=trueValue.toString().padStart(W,'0');
+  let firstSig=trueStrPadded.search(/[1-9]/); if(firstSig===-1) firstSig=trueStrPadded.length-1;
+  for(let c=0;c<W;c++){
+    const inp=editCell(); ansRow.appendChild(inp);
+    checks.push(makeCheck(inp, trueStrPadded[c], {blankZero:c<firstSig}));
+    inputs.push(inp);
+  }
+  block.appendChild(ansRow);
+  container.appendChild(block);
+  return {trueValue};
+}
+function buildMultiplication(container, checks, inputs, multiplicand, multiplier, method){
+  let finalAnswer;
+  const multiplierStr=multiplier.toString();
+  const numDigits=multiplierStr.length;
+  if(method==='whole'){
+    const r=wholeMultBlock(container, checks, inputs, multiplicand, multiplier);
+    finalAnswer=r.trueValue;
+  } else if(numDigits===1){
+    const r=multBlock(container, checks, inputs, multiplicand, multiplier, '\u00d7', 0);
+    finalAnswer=r.trueValue;
+  } else {
+    const partials=[];
+    for(let i=0;i<numDigits;i++){
+      const digit=parseInt(multiplierStr[numDigits-1-i],10);
+      const step=document.createElement('div');
+      const label = i===0 ? stepOnesLabel(i+1, digit) : stepPlaceLabel(i+1, i, digit);
+      step.innerHTML=`<div class="step-label"></div>`;
+      step.querySelector('.step-label').textContent = label;
+      container.appendChild(step);
+      const r=multBlock(step, checks, inputs, multiplicand, digit, '\u00d7', i);
+      partials.push(r.trueValue * Math.pow(10,i));
+    }
+    const finalStep=document.createElement('div');
+    finalStep.innerHTML=`<div class="step-label"></div>`;
+    finalStep.querySelector('.step-label').textContent = stepAddLabel(numDigits+1, numDigits);
+    container.appendChild(finalStep);
+    const rFinal=addBlock(finalStep, checks, inputs, partials);
+    finalAnswer=rFinal.trueValue;
+  }
+  return {finalAnswer};
+}
+function renderMultiplication(container, s, checks, inputs){
+  const multiplicand=randDigitsNumber(s.mcDigits);
+  const multiplier=randDigitsNumber(s.mrDigits);
+  const r=buildMultiplication(container, checks, inputs, multiplicand, multiplier, s.method);
+  return {title:`${multiplicand} \u00d7 ${multiplier} = ?`, answer:String(r.finalAnswer)};
+}
+
+
+/* ---------------- division ---------------- */
+function simulateLongDivision(dividendStr, divisor){
+  let remainder=0;
+  const steps=[];
+  for(let i=0;i<dividendStr.length;i++){
+    const digit=parseInt(dividendStr[i],10);
+    const workingBefore=remainder*10+digit;
+    const qDigit=Math.floor(workingBefore/divisor);
+    const product=qDigit*divisor;
+    const remainderAfter=workingBefore-product;
+    steps.push({digit, workingBefore, qDigit, product, remainderAfter});
+    remainder=remainderAfter;
+  }
+  return {steps, finalRemainder:remainder};
+}
+function divisionStepBlock(container, checks, inputs, workingNumber, product, remainder){
+  const W=Math.max(String(workingNumber).length, String(product).length, 1);
+  const block=document.createElement('div'); block.className='block';
+
+  const topRow=row(W+1); topRow.appendChild(opCell(''));
+  const topDisp=String(workingNumber).padStart(W,' ');
+  for(let c=0;c<W;c++) topRow.appendChild(fixedCell(topDisp[c]));
+  block.appendChild(topRow);
+
+  const prodRow=row(W+1); prodRow.appendChild(opCell('\u2212'));
+  const prodStr=String(product).padStart(W,'0');
+  let prodFirstSig=prodStr.search(/[1-9]/); if(prodFirstSig===-1) prodFirstSig=prodStr.length-1;
+  for(let c=0;c<W;c++){
+    const inp=editCell(); prodRow.appendChild(inp);
+    checks.push(makeCheck(inp, prodStr[c], {blankZero:c<prodFirstSig}));
+    inputs.push(inp);
+  }
+  block.appendChild(prodRow);
+
+  const remRow=row(W+1,'answer-row'); remRow.appendChild(opCell(''));
+  const remStr=String(remainder).padStart(W,'0');
+  let remFirstSig=remStr.search(/[1-9]/); if(remFirstSig===-1) remFirstSig=remStr.length-1;
+  for(let c=0;c<W;c++){
+    const inp=editCell(); remRow.appendChild(inp);
+    checks.push(makeCheck(inp, remStr[c], {blankZero:c<remFirstSig}));
+    inputs.push(inp);
+  }
+  block.appendChild(remRow);
+  container.appendChild(block);
+}
+function buildDivision(container, checks, inputs, dividend, divisor, method){
+  const dividendStr=dividend.toString();
+  const W=dividendStr.length;
+
+  const {steps, finalRemainder}=simulateLongDivision(dividendStr, divisor);
+  const quotientDigitsStr=steps.map(st=>st.qDigit).join('');
+  let qOffset=quotientDigitsStr.search(/[1-9]/); if(qOffset===-1) qOffset=quotientDigitsStr.length-1;
+  const quotient=parseInt(quotientDigitsStr,10);
+  const remainder=finalRemainder;
+
+  const block=document.createElement('div'); block.className='block division-block';
+
+  const qRow=row(W+1,'answer-row division-quotient'); qRow.appendChild(opCell(''));
+  for(let c=0;c<W;c++){
+    const inp=editCell(); qRow.appendChild(inp);
+    if(c<qOffset){ checks.push(makeCheck(inp,null,{})); }
+    else { checks.push(makeCheck(inp, quotientDigitsStr[c], {blankZero:false})); }
+    inputs.push(inp);
+  }
+  block.appendChild(qRow);
+
+  const dRow=row(W+1,'division-main');
+  const divCell=document.createElement('div'); divCell.className='cell divisor-cell'; divCell.textContent=divisor;
+  dRow.appendChild(divCell);
+  for(let c=0;c<W;c++){
+    const cell=fixedCell(dividendStr[c]); cell.classList.add('bracket-top');
+    dRow.appendChild(cell);
+  }
+  block.appendChild(dRow);
+  container.appendChild(block);
+
+  if(method==='steps'){
+    for(let i=qOffset;i<steps.length;i++){
+      const st=steps[i];
+      const stepWrap=document.createElement('div');
+      stepWrap.innerHTML=`<div class="step-label"></div>`;
+      stepWrap.querySelector('.step-label').textContent = divStepLabel(i-qOffset+1, st.workingBefore, divisor);
+      container.appendChild(stepWrap);
+      divisionStepBlock(stepWrap, checks, inputs, st.workingBefore, st.product, st.remainderAfter);
+    }
+  }
+
+  const remWrap=document.createElement('div'); remWrap.className='remainder-line';
+  remWrap.appendChild(document.createTextNode(t('labelRemainder')+' '));
+  const remInput=editCell(); remWrap.appendChild(remInput);
+  checks.push(makeCheck(remInput, String(remainder), {blankZero: remainder===0}));
+  inputs.push(remInput);
+  container.appendChild(remWrap);
+
+  return {quotient, remainder};
+}
+function renderDivision(container, s, checks, inputs){
+  let divisor=randDigitsNumber(s.divisorDigits);
+  if(divisor<2) divisor=2;
+  let dividend;
+  if(s.exact){
+    const qDigits=Math.max(1, s.dividendDigits - s.divisorDigits + 1);
+    const quotient=randDigitsNumber(qDigits);
+    dividend=quotient*divisor;
+  } else {
+    dividend=randDigitsNumber(s.dividendDigits);
+  }
+  const r=buildDivision(container, checks, inputs, dividend, divisor, s.method);
+  return {title:`${dividend} \u00f7 ${divisor} = ?`, answer: r.remainder? `${r.quotient} ${t('labelRemainder')} ${r.remainder}` : String(r.quotient)};
+}
+
+/* ---------------- translations ---------------- */
+const TAB_KEY={add:'tabAdd', sub:'tabSub', mul:'tabMul', div:'tabDiv'};
+const translations = {
+  en: {
+    appTitle:'Column Working-Out Pad',
+    appSubtitle:'Practice long addition, subtraction, multiplication and division \u2014 show your carries, borrows and workings, then get it marked.',
+    tabAdd:'Addition', tabSub:'Subtraction', tabMul:'Multiplication', tabDiv:'Division',
+    howtoSummary:'How to do this',
+    labelDigitsPerNumber:'Digits per number', labelNumbersToAdd:'Numbers to add', labelDigits:'Digits',
+    labelDigitsTop:'Digits in top number', labelDigitsBottom:'Digits in bottom number',
+    labelDigitsFirstNumber:'Digits in first number', labelDigitsMultiplier:'Digits in multiplier',
+    labelMulMethod:'Working method', optMulSteps:'Show step-by-step', optMulWhole:'Whole sum (work it out yourself)',
+    customSumSummary:'Type in your own sum instead', customNumPlaceholder:'Enter a number', btnAddNumber:'+ Add another number', btnUseSum:'Use this sum',
+    labelTopNumber:'Top number', labelBottomNumber:'Bottom number', labelFirstNumber:'First number', labelSecondNumber:'Second number',
+    labelDividendValue:'Dividend', labelDivisorValue:'Divisor',
+    errInvalidNumber:'Please enter whole numbers only (up to 8 digits).', errNeedTwo:'Enter at least two numbers.',
+    errSubOrder:'The top number must be greater than or equal to the bottom number.', errDivisorZero:'The divisor must be at least 1.',
+    labelDigitsDividend:'Digits in dividend', labelDigitsDivisor:'Digits in divisor', labelType:'Type',
+    optExact:'Divides exactly', optRem:'May leave a remainder',
+    btnNewProblem:'New problem', labelTestLength:'Test length',
+    opt5Questions:'5 questions', opt10Questions:'10 questions', opt15Questions:'15 questions',
+    btnStartTest:'Start test', labelWorksheetSize:'Worksheet size',
+    opt6Problems:'6 problems', opt10Problems:'10 problems', opt16Problems:'16 problems',
+    btnPrintWorksheet:'Print worksheet', labelPencilPad:'Pencil pad \u2014 use this space for any working out',
+    btnErase:'Erase', btnCheckAnswer:'Check answer', btnNextQuestion:'Next question', btnQuitTest:'Quit test', btnTryAgain:'Try again',
+    btnBackToPractice:'Back to practice', btnTakeAnotherTest:'Take another test',
+    msgAllCorrect:'All correct \u2014 nice work!', msgNotQuite:'Not quite \u2014 check the highlighted cells.',
+    msgFillAnswer:'Fill in the answer boxes (below the line) before checking \u2014 the small boxes above the numbers are just for carries/borrows.',
+    labelRemainder:'remainder', testCompleteTitle:'Test complete', printAnswerKeyTitle:'Answer key',
+    labelLanguage:'Language', summaryCorrect:'Correct', summaryIncorrect:'Incorrect',
+    howto:{
+      add:['Line the numbers up on the right, ones under ones, tens under tens.','Add the right-hand (ones) column first.','If the total is 10 or more, write the ones digit in the answer and carry the tens digit into the small box above the next column.','Add the next column, including any carried digit, and repeat until every column is done.','If there\u2019s a carry left over after the last column, it becomes a new digit at the front of the answer.'],
+      sub:['Line the numbers up on the right, ones under ones, tens under tens.','Subtract the right-hand column first.','If the top digit is smaller than the bottom digit, borrow 1 from the column to the left and add 10 to the digit you\u2019re subtracting from. In the small box above the column you borrowed from, you can write either a small 1 (to show it lent 1) or cross out and write its new, reduced digit \u2014 both are marked as correct.','Work through each column, using any borrows as you reach them.','The digits left along the bottom, read left to right, are your answer.'],
+      mul:['Write the bigger number on top and the multiplier underneath, lined up on the right.','If the multiplier has one digit: multiply it by each digit of the top number, starting from the right, carrying tens into the box above the next column just like in addition.','If the multiplier has more than one digit: multiply by its ones digit first (Step 1), then its tens digit shifted one place left (Step 2), then its hundreds digit shifted two places left (Step 3), and so on for however many digits it has \u2014 one step per digit. You can write a 0 placeholder for each shift or just leave it blank, both are marked as correct.','Finally, add up all the step rows together to get the answer (the last step).'],
+      div:['Write the number you\u2019re dividing (the dividend) under the bus-stop bracket, and the divisor to the left.','Starting from the left, see how many times the divisor fits into the first digit (or first few digits) without going over.','Write that number above the bus stop \u2014 that\u2019s a digit of your answer (the quotient).','Use the pencil pad below to work out the subtraction and bring down the next digit, just like on paper.','Keep going until you\u2019ve brought down every digit. Whatever is left over at the end is the remainder.']
+    },
+    placeNames:{1:'tens',2:'hundreds',3:'thousands'},
+    stepOnes:(n,d)=>`Step ${n} \u2014 multiply by the ones digit (${d})`,
+    stepPlace:(n,s,d)=>{const p=translations.en.placeNames[s]||('10^'+s); const word=s===1?'place':'places'; return `Step ${n} \u2014 multiply by the ${p} digit (${d}), then shift left ${s} ${word}`;},
+    stepAdd:(n,count)=>`Step ${n} \u2014 add the ${count} rows above`,
+    divStepLabel:(n,working,divisor)=>`Step ${n} — divide ${working} by ${divisor}`,
+    streakInARow:(n)=>`${n} in a row`,
+    progressText:(i,n,s)=>`Question ${i} of ${n} \u00b7 Score ${s}`,
+    bestBadgeText:(op,pct)=>`Your best in ${op}: ${pct}%`,
+    summaryScoreLine:(op,score,total,pct)=>`${op}: ${score} / ${total} (${pct}%)`,
+    printWorksheetTitle:(op,n)=>`${op} practice \u2014 ${n} problems`
+  },
+  el: {
+    appTitle:'Τετράδιο Ασκήσεων με Στήλες',
+    appSubtitle:'Εξασκήσου στην πρόσθεση, αφαίρεση, πολλαπλασιασμό και διαίρεση με στήλες — δείξε τα κρατούμενα και τους υπολογισμούς σου και διορθώσου αυτόματα.',
+    tabAdd:'Πρόσθεση', tabSub:'Αφαίρεση', tabMul:'Πολλαπλασιασμός', tabDiv:'Διαίρεση',
+    howtoSummary:'Πώς γίνεται',
+    labelDigitsPerNumber:'Ψηφία ανά αριθμό', labelNumbersToAdd:'Αριθμοί προς πρόσθεση', labelDigits:'Ψηφία',
+    labelDigitsTop:'Ψηφία πάνω αριθμού', labelDigitsBottom:'Ψηφία κάτω αριθμού',
+    labelDigitsFirstNumber:'Ψηφία πρώτου αριθμού', labelDigitsMultiplier:'Ψηφία πολλαπλασιαστή',
+    labelMulMethod:'Μέθοδος εργασίας', optMulSteps:'Εμφάνιση βημάτων', optMulWhole:'Ολόκληρη πράξη (λύσε το μόνος/η σου)',
+    customSumSummary:'Πληκτρολόγησε τη δική σου πράξη', customNumPlaceholder:'Γράψε έναν αριθμό', btnAddNumber:'+ Πρόσθεσε άλλον αριθμό', btnUseSum:'Χρήση αυτής της άσκησης',
+    labelTopNumber:'Πάνω αριθμός', labelBottomNumber:'Κάτω αριθμός', labelFirstNumber:'Πρώτος αριθμός', labelSecondNumber:'Δεύτερος αριθμός',
+    labelDividendValue:'Διαιρετέος', labelDivisorValue:'Διαιρέτης',
+    errInvalidNumber:'Γράψε μόνο ακέραιους αριθμούς (έως 8 ψηφία).', errNeedTwo:'Γράψε τουλάχιστον δύο αριθμούς.',
+    errSubOrder:'Ο πάνω αριθμός πρέπει να είναι μεγαλύτερος ή ίσος από τον κάτω.', errDivisorZero:'Ο διαιρέτης πρέπει να είναι τουλάχιστον 1.',
+    labelDigitsDividend:'Ψηφία διαιρετέου', labelDigitsDivisor:'Ψηφία διαιρέτη', labelType:'Τύπος',
+    optExact:'Διαιρείται ακριβώς', optRem:'Μπορεί να έχει υπόλοιπο',
+    btnNewProblem:'Νέα άσκηση', labelTestLength:'Μήκος τεστ',
+    opt5Questions:'5 ερωτήσεις', opt10Questions:'10 ερωτήσεις', opt15Questions:'15 ερωτήσεις',
+    btnStartTest:'Έναρξη τεστ', labelWorksheetSize:'Μέγεθος φύλλου εργασίας',
+    opt6Problems:'6 ασκήσεις', opt10Problems:'10 ασκήσεις', opt16Problems:'16 ασκήσεις',
+    btnPrintWorksheet:'Εκτύπωση φύλλου', labelPencilPad:'Πρόχειρο — χρησιμοποίησε αυτόν τον χώρο για τους υπολογισμούς σου',
+    btnErase:'Σβήσιμο', btnCheckAnswer:'Έλεγχος απάντησης', btnNextQuestion:'Επόμενη ερώτηση', btnQuitTest:'Έξοδος από το τεστ', btnTryAgain:'Ξαναπροσπάθησε',
+    btnBackToPractice:'Επιστροφή στην εξάσκηση', btnTakeAnotherTest:'Νέο τεστ',
+    msgAllCorrect:'Όλα σωστά — μπράβο!', msgNotQuite:'Όχι ακριβώς — έλεγξε τα σημειωμένα κελιά.',
+    msgFillAnswer:'Συμπλήρωσε τα κελιά της απάντησης (κάτω από τη γραμμή) πριν τον έλεγχο — τα μικρά κελιά πάνω από τους αριθμούς είναι μόνο για τα κρατούμενα/δανεικά.',
+    labelRemainder:'υπόλοιπο', testCompleteTitle:'Το τεστ ολοκληρώθηκε', printAnswerKeyTitle:'Λύσεις',
+    labelLanguage:'Γλώσσα', summaryCorrect:'Σωστό', summaryIncorrect:'Λάθος',
+    howto:{
+      add:['Ευθυγράμισε τους αριθμούς δεξιά, μονάδες κάτω από μονάδες, δεκάδες κάτω από δεκάδες.','Πρόσθεσε πρώτα τη δεξιά στήλη (μονάδες).','Αν το άθροισμα είναι 10 ή περισσότερο, γράψε το ψηφίο των μονάδων στην απάντηση και μετέφερε το κρατούμενο στο μικρό κουτί πάνω από την επόμενη στήλη.','Πρόσθεσε την επόμενη στήλη, μαζί με τυχόν κρατούμενο, και συνέχισε μέχρι να τελειώσουν όλες οι στήλες.','Αν μείνει κρατούμενο μετά την τελευταία στήλη, γίνεται νέο ψηφίο στην αρχή της απάντησης.'],
+      sub:['Ευθυγράμισε τους αριθμούς δεξιά, μονάδες κάτω από μονάδες, δεκάδες κάτω από δεκάδες.','Αφαίρεσε πρώτα τη δεξιά στήλη.','Αν το πάνω ψηφίο είναι μικρότερο από το κάτω, δανείσου 1 από την αριστερή στήλη και πρόσθεσε 10 στο ψηφίο που αφαιρείς. Στο μικρό κουτί πάνω από τη στήλη που δανείστηκες, μπορείς να γράψεις ένα μικρό 1 ή να διαγράψεις και να γράψεις το νέο, μειωμένο ψηφίο — και τα δύο μετράνε σωστά.','Συνέχισε σε κάθε στήλη, χρησιμοποιώντας τυχόν δανεικά όπου χρειάζεται.','Τα ψηφία που μένουν κάτω, από αριστερά προς τα δεξιά, είναι η απάντησή σου.'],
+      mul:['Γράψε τον μεγαλύτερο αριθμό πάνω και τον πολλαπλασιαστή από κάτω, ευθυγραμμισμένους δεξιά.','Αν ο πολλαπλασιαστής έχει ένα ψηφίο: πολλαπλασίασέ το με κάθε ψηφίο του πάνω αριθμού, ξεκινώντας από τα δεξιά, μεταφέροντας τις δεκάδες στο κουτί πάνω από την επόμενη στήλη, όπως στην πρόσθεση.','Αν ο πολλαπλασιαστής έχει περισσότερα ψηφία: πολλαπλασίασε πρώτα με το ψηφίο των μονάδων (Βήμα 1), μετά με το ψηφίο των δεκάδων μετατοπισμένο μία θέση αριστερά (Βήμα 2), και ούτω καθεξής — ένα βήμα ανά ψηφίο. Μπορείς να γράψεις 0 για τη μετατόπιση ή να το αφήσεις κενό — και τα δύο μετράνε σωστά.','Τέλος, πρόσθεσε όλες τις γραμμές των βημάτων για να βρεις την απάντηση (το τελευταίο βήμα).'],
+      div:['Γράψε τον αριθμό που διαιρείς (τον διαιρετέο) κάτω από το σύμβολο της διαίρεσης, και τον διαιρέτη αριστερά.','Ξεκινώντας από τα αριστερά, δες πόσες φορές χωράει ο διαιρέτης στο πρώτο ψηφίο (ή τα πρώτα ψηφία) χωρίς να το ξεπεράσει.','Γράψε αυτόν τον αριθμό πάνω από το σύμβολο — είναι ένα ψηφίο της απάντησής σου (το πηλίκο).','Χρησιμοποίησε το πρόχειρο παρακάτω για να κάνεις την αφαίρεση και να κατεβάσεις το επόμενο ψηφίο, όπως στο χαρτί.','Συνέχισε μέχρι να κατεβάσεις όλα τα ψηφία. Ό,τι απομείνει στο τέλος είναι το υπόλοιπο.']
+    },
+    placeNames:{1:'δεκάδων',2:'εκατοντάδων',3:'χιλιάδων'},
+    stepOnes:(n,d)=>`\u0392\u03ae\u03bc\u03b1 ${n} \u2014 \u03c0\u03bf\u03bb\u03bb\u03b1\u03c0\u03bb\u03b1\u03c3\u03af\u03b1\u03c3\u03b5 \u03bc\u03b5 \u03c4\u03bf \u03c8\u03b7\u03c6\u03af\u03bf \u03c4\u03c9\u03bd \u03bc\u03bf\u03bd\u03ac\u03b4\u03c9\u03bd (${d})`,
+    stepPlace:(n,s,d)=>{const p=translations.el.placeNames[s]||('10^'+s); const word=s===1?'θέση':'θέσεις'; return `\u0392\u03ae\u03bc\u03b1 ${n} \u2014 \u03c0\u03bf\u03bb\u03bb\u03b1\u03c0\u03bb\u03b1\u03c3\u03af\u03b1\u03c3\u03b5 \u03bc\u03b5 \u03c4\u03bf \u03c8\u03b7\u03c6\u03af\u03bf \u03c4\u03c9\u03bd ${p} (${d}), \u03bc\u03b5\u03c4\u03ac \u03bc\u03b5\u03c4\u03b1\u03c4\u03cc\u03c0\u03b9\u03c3\u03b5 ${s} ${word} \u03b1\u03c1\u03b9\u03c3\u03c4\u03b5\u03c1\u03ac`;},
+    stepAdd:(n,count)=>`\u0392\u03ae\u03bc\u03b1 ${n} \u2014 \u03c0\u03c1\u03cc\u03c3\u03b8\u03b5\u03c3\u03b5 \u03c4\u03b9\u03c2 ${count} \u03c0\u03b1\u03c1\u03b1\u03c0\u03ac\u03bd\u03c9 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ad\u03c2`,
+    divStepLabel:(n,working,divisor)=>`Βήμα ${n} — διαίρεσε το ${working} με το ${divisor}`,
+    streakInARow:(n)=>`${n} \u03c3\u03c4\u03b7 \u03c3\u03b5\u03b9\u03c1\u03ac`,
+    progressText:(i,n,s)=>`\u0395\u03c1\u03ce\u03c4\u03b7\u03c3\u03b7 ${i} \u03b1\u03c0\u03cc ${n} \u00b7 \u0392\u03b1\u03b8\u03bc\u03bf\u03bb\u03bf\u03b3\u03af\u03b1 ${s}`,
+    bestBadgeText:(op,pct)=>`\u03a4\u03bf \u03ba\u03b1\u03bb\u03cd\u03c4\u03b5\u03c1\u03cc \u03c3\u03bf\u03c5 \u03c3\u03c4\u03b7\u03bd ${op}: ${pct}%`,
+    summaryScoreLine:(op,score,total,pct)=>`${op}: ${score} / ${total} (${pct}%)`,
+    printWorksheetTitle:(op,n)=>`\u0395\u03be\u03ac\u03c3\u03ba\u03b7\u03c3\u03b7 ${op} \u2014 ${n} \u03b1\u03c3\u03ba\u03ae\u03c3\u03b5\u03b9\u03c2`
+  },
+  fr: {
+    appTitle:"Cahier de calculs en colonnes",
+    appSubtitle:"Entraîne-toi à l'addition, la soustraction, la multiplication et la division posées : montre tes retenues, tes emprunts et tes calculs, puis fais corriger ton travail.",
+    tabAdd:'Addition', tabSub:'Soustraction', tabMul:'Multiplication', tabDiv:'Division',
+    howtoSummary:'Comment faire',
+    labelDigitsPerNumber:'Chiffres par nombre', labelNumbersToAdd:'Nombres à additionner', labelDigits:'Chiffres',
+    labelDigitsTop:'Chiffres du nombre du haut', labelDigitsBottom:'Chiffres du nombre du bas',
+    labelDigitsFirstNumber:'Chiffres du premier nombre', labelDigitsMultiplier:'Chiffres du multiplicateur',
+    labelMulMethod:'Méthode de travail', optMulSteps:'Afficher les étapes', optMulWhole:'Calcul complet (à toi de le résoudre)',
+    customSumSummary:'Saisis ton propre calcul', customNumPlaceholder:'Saisis un nombre', btnAddNumber:'+ Ajouter un nombre', btnUseSum:'Utiliser ce calcul',
+    labelTopNumber:'Nombre du haut', labelBottomNumber:'Nombre du bas', labelFirstNumber:'Premier nombre', labelSecondNumber:'Deuxième nombre',
+    labelDividendValue:'Dividende', labelDivisorValue:'Diviseur',
+    errInvalidNumber:'Saisis uniquement des nombres entiers (8 chiffres maximum).', errNeedTwo:'Saisis au moins deux nombres.',
+    errSubOrder:'Le nombre du haut doit être supérieur ou égal à celui du bas.', errDivisorZero:'Le diviseur doit être au moins 1.',
+    labelDigitsDividend:'Chiffres du dividende', labelDigitsDivisor:'Chiffres du diviseur', labelType:'Type',
+    optExact:'Division exacte', optRem:'Peut laisser un reste',
+    btnNewProblem:'Nouvel exercice', labelTestLength:'Longueur du test',
+    opt5Questions:'5 questions', opt10Questions:'10 questions', opt15Questions:'15 questions',
+    btnStartTest:'Commencer le test', labelWorksheetSize:'Taille de la fiche',
+    opt6Problems:'6 exercices', opt10Problems:'10 exercices', opt16Problems:'16 exercices',
+    btnPrintWorksheet:'Imprimer la fiche', labelPencilPad:"Brouillon — utilise cet espace pour tes calculs",
+    btnErase:'Effacer', btnCheckAnswer:'Vérifier la réponse', btnNextQuestion:'Question suivante', btnQuitTest:'Quitter le test', btnTryAgain:'Réessayer',
+    btnBackToPractice:"Retour à l'entraînement", btnTakeAnotherTest:'Refaire un test',
+    msgAllCorrect:'Tout est correct — bravo !', msgNotQuite:'Pas tout à fait — vérifie les cases surlignées.',
+    msgFillAnswer:"Remplis les cases de la réponse (sous la ligne) avant de vérifier — les petites cases au-dessus des nombres servent uniquement aux retenues et aux emprunts.",
+    labelRemainder:'reste', testCompleteTitle:'Test terminé', printAnswerKeyTitle:'Corrigé',
+    labelLanguage:'Langue', summaryCorrect:'Correct', summaryIncorrect:'Incorrect',
+    howto:{
+      add:['Aligne les nombres à droite, unités sous unités, dizaines sous dizaines.',"Additionne d'abord la colonne de droite (les unités).",'Si le total est 10 ou plus, écris le chiffre des unités dans la réponse et reporte la dizaine dans la petite case au-dessus de la colonne suivante.','Additionne la colonne suivante, en incluant toute retenue, et continue jusqu’à la fin.','S’il reste une retenue après la dernière colonne, elle devient un nouveau chiffre au début de la réponse.'],
+      sub:['Aligne les nombres à droite, unités sous unités, dizaines sous dizaines.',"Soustrais d'abord la colonne de droite.",'Si le chiffre du haut est plus petit que celui du bas, emprunte 1 à la colonne de gauche et ajoute 10 au chiffre du haut. Dans la petite case au-dessus de la colonne empruntée, tu peux écrire un petit 1 (pour montrer qu\'elle a prêté 1), ou bien barrer le chiffre et écrire sa nouvelle valeur réduite — les deux sont acceptés.','Continue colonne par colonne, en utilisant les emprunts au fur et à mesure.','Les chiffres restants en bas, lus de gauche à droite, forment ta réponse.'],
+      mul:['Écris le plus grand nombre en haut et le multiplicateur en dessous, alignés à droite.','Si le multiplicateur a un chiffre : multiplie-le par chaque chiffre du nombre du haut, en partant de la droite, en reportant les dizaines dans la case au-dessus de la colonne suivante, comme pour l’addition.','Si le multiplicateur a plusieurs chiffres : multiplie d’abord par son chiffre des unités (Étape 1), puis par celui des dizaines décalé d’une place vers la gauche (Étape 2), puis celui des centaines décalé de deux places (Étape 3), et ainsi de suite — une étape par chiffre. Tu peux écrire un 0 pour chaque décalage ou le laisser vide, les deux sont acceptés.','Enfin, additionne toutes les lignes des étapes pour obtenir la réponse (la dernière étape).'],
+      div:['Écris le nombre à diviser (le dividende) sous la potence, et le diviseur à gauche.','En partant de la gauche, regarde combien de fois le diviseur entre dans le premier chiffre (ou les premiers chiffres) sans dépasser.','Écris ce nombre au-dessus de la potence — c’est un chiffre de ta réponse (le quotient).','Utilise le brouillon ci-dessous pour faire la soustraction et abaisser le chiffre suivant, comme sur papier.','Continue jusqu’à avoir abaissé tous les chiffres. Ce qui reste à la fin est le reste.']
+    },
+    placeNames:{1:'dizaines',2:'centaines',3:'milliers'},
+    stepOnes:(n,d)=>`\u00c9tape ${n} \u2014 multiplie par le chiffre des unit\u00e9s (${d})`,
+    stepPlace:(n,s,d)=>{const p=translations.fr.placeNames[s]||('10^'+s); const word=s===1?'position':'positions'; return `\u00c9tape ${n} \u2014 multiplie par le chiffre des ${p} (${d}), puis d\u00e9cale de ${s} ${word} vers la gauche`;},
+    stepAdd:(n,count)=>`\u00c9tape ${n} \u2014 additionne les ${count} lignes ci-dessus`,
+    divStepLabel:(n,working,divisor)=>`Étape ${n} — divise ${working} par ${divisor}`,
+    streakInARow:(n)=>`${n} d'affil\u00e9e`,
+    progressText:(i,n,s)=>`Question ${i} sur ${n} \u00b7 Score ${s}`,
+    bestBadgeText:(op,pct)=>`Ton meilleur score en ${op}\u00a0: ${pct}%`,
+    summaryScoreLine:(op,score,total,pct)=>`${op}\u00a0: ${score} / ${total} (${pct}%)`,
+    printWorksheetTitle:(op,n)=>`Exercices de ${op} \u2014 ${n} exercices`
+  },
+  de: {
+    appTitle:'Rechenblock für Spaltenrechnen',
+    appSubtitle:'Übe schriftliche Addition, Subtraktion, Multiplikation und Division — zeige Überträge und Rechenwege, dann automatisch prüfen lassen.',
+    tabAdd:'Addition', tabSub:'Subtraktion', tabMul:'Multiplikation', tabDiv:'Division',
+    howtoSummary:"So geht's",
+    labelDigitsPerNumber:'Stellen pro Zahl', labelNumbersToAdd:'Anzahl der Summanden', labelDigits:'Stellen',
+    labelDigitsTop:'Stellen der oberen Zahl', labelDigitsBottom:'Stellen der unteren Zahl',
+    labelDigitsFirstNumber:'Stellen der ersten Zahl', labelDigitsMultiplier:'Stellen des Multiplikators',
+    labelMulMethod:'Rechenmethode', optMulSteps:'Schritte anzeigen', optMulWhole:'Ganze Aufgabe (selbst lösen)',
+    customSumSummary:'Eigene Aufgabe eingeben', customNumPlaceholder:'Zahl eingeben', btnAddNumber:'+ Weitere Zahl hinzufügen', btnUseSum:'Diese Aufgabe verwenden',
+    labelTopNumber:'Obere Zahl', labelBottomNumber:'Untere Zahl', labelFirstNumber:'Erste Zahl', labelSecondNumber:'Zweite Zahl',
+    labelDividendValue:'Dividende', labelDivisorValue:'Diviseur',
+    errInvalidNumber:'Bitte nur ganze Zahlen eingeben (maximal 8 Stellen).', errNeedTwo:'Gib mindestens zwei Zahlen ein.',
+    errSubOrder:'Die obere Zahl muss größer oder gleich der unteren sein.', errDivisorZero:'Der Divisor muss mindestens 1 sein.',
+    labelDigitsDividend:'Stellen des Dividenden', labelDigitsDivisor:'Stellen des Divisors', labelType:'Art',
+    optExact:'Geht genau auf', optRem:'Kann einen Rest haben',
+    btnNewProblem:'Neue Aufgabe', labelTestLength:'Testlänge',
+    opt5Questions:'5 Aufgaben', opt10Questions:'10 Aufgaben', opt15Questions:'15 Aufgaben',
+    btnStartTest:'Test starten', labelWorksheetSize:'Arbeitsblattgröße',
+    opt6Problems:'6 Aufgaben', opt10Problems:'10 Aufgaben', opt16Problems:'16 Aufgaben',
+    btnPrintWorksheet:'Arbeitsblatt drucken', labelPencilPad:'Schmierzettel — nutze diesen Platz für deinen Rechenweg',
+    btnErase:'Löschen', btnCheckAnswer:'Antwort prüfen', btnNextQuestion:'Nächste Aufgabe', btnQuitTest:'Test beenden', btnTryAgain:'Nochmal versuchen',
+    btnBackToPractice:'Zurück zum Üben', btnTakeAnotherTest:'Neuen Test starten',
+    msgAllCorrect:'Alles richtig — gut gemacht!', msgNotQuite:'Nicht ganz — sieh dir die markierten Felder an.',
+    msgFillAnswer:'Fülle zuerst die Antwortfelder aus (unter dem Strich) — die kleinen Felder über den Zahlen sind nur für Überträge.',
+    labelRemainder:'Rest', testCompleteTitle:'Test abgeschlossen', printAnswerKeyTitle:'Lösungen',
+    labelLanguage:'Sprache', summaryCorrect:'Richtig', summaryIncorrect:'Falsch',
+    howto:{
+      add:['Schreibe die Zahlen rechtsbündig untereinander, Einer unter Einer, Zehner unter Zehner.','Addiere zuerst die rechte Spalte (die Einer).','Ist die Summe 10 oder mehr, schreibe die Einerziffer in die Antwort und trage die Zehnerziffer als Übertrag in das kleine Kästchen über der nächsten Spalte ein.','Addiere die nächste Spalte samt Übertrag und mache so weiter, bis alle Spalten fertig sind.','Bleibt nach der letzten Spalte ein Übertrag übrig, wird er zur neuen ersten Ziffer der Antwort.'],
+      sub:['Schreibe die Zahlen rechtsbündig untereinander, Einer unter Einer, Zehner unter Zehner.','Subtrahiere zuerst die rechte Spalte.','Ist die obere Ziffer kleiner als die untere, leihe dir 1 von der Spalte links und addiere 10 zur Ziffer, von der du abziehst. In das kleine Kästchen über der Spalte, von der du geliehen hast, kannst du entweder eine kleine 1 schreiben oder die Ziffer durchstreichen und die neue, verringerte Ziffer notieren — beides zählt als richtig.','Arbeite dich Spalte für Spalte weiter, mit den Überträgen, sobald du sie brauchst.','Die Ziffern unten, von links nach rechts gelesen, sind deine Antwort.'],
+      mul:['Schreibe die größere Zahl oben und den Multiplikator darunter, rechtsbündig.','Hat der Multiplikator eine Stelle: multipliziere sie mit jeder Ziffer der oberen Zahl, beginnend von rechts, und trage Zehner als Übertrag in das Kästchen über der nächsten Spalte ein, genau wie bei der Addition.','Hat der Multiplikator mehrere Stellen: multipliziere zuerst mit der Einerziffer (Schritt 1), dann mit der Zehnerziffer, eine Stelle nach links verschoben (Schritt 2), dann mit der Hunderterziffer, zwei Stellen verschoben (Schritt 3), und so weiter — ein Schritt pro Stelle. Du kannst für jede Verschiebung eine 0 schreiben oder das Feld leer lassen, beides zählt als richtig.','Zum Schluss addierst du alle Zeilen der Schritte, um die Antwort zu erhalten (der letzte Schritt).'],
+      div:['Schreibe die Zahl, die du teilst (den Dividenden), unter den Divisionshaken, und den Divisor links davon.','Prüfe von links, wie oft der Divisor in die erste Ziffer (oder die ersten Ziffern) passt, ohne sie zu überschreiten.','Schreibe diese Zahl über den Haken — das ist eine Ziffer deiner Antwort (des Quotienten).','Nutze den Schmierzettel unten, um die Subtraktion durchzuführen und die nächste Ziffer herunterzuholen, genau wie auf Papier.','Mache so weiter, bis du jede Ziffer heruntergeholt hast. Was am Ende übrig bleibt, ist der Rest.']
+    },
+    placeNames:{1:'Zehner',2:'Hunderter',3:'Tausender'},
+    stepOnes:(n,d)=>`Schritt ${n} \u2014 multipliziere mit der Einerziffer (${d})`,
+    stepPlace:(n,s,d)=>{const p=translations.de.placeNames[s]||('10^'+s); const word=s===1?'Stelle':'Stellen'; return `Schritt ${n} \u2014 multipliziere mit der ${p}ziffer (${d}) und verschiebe dann ${s} ${word} nach links`;},
+    stepAdd:(n,count)=>`Schritt ${n} \u2014 addiere die ${count} Zeilen oben`,
+    divStepLabel:(n,working,divisor)=>`Schritt ${n} — teile ${working} durch ${divisor}`,
+    streakInARow:(n)=>`${n} in Folge`,
+    progressText:(i,n,s)=>`Aufgabe ${i} von ${n} \u00b7 Punkte ${s}`,
+    bestBadgeText:(op,pct)=>`Deine Bestleistung bei ${op}: ${pct}%`,
+    summaryScoreLine:(op,score,total,pct)=>`${op}: ${score} / ${total} (${pct}%)`,
+    printWorksheetTitle:(op,n)=>`${op} \u00fcben \u2014 ${n} Aufgaben`
+  },
+  es: {
+    appTitle:'Cuaderno de Cálculo en Columnas',
+    appSubtitle:'Practica la suma, resta, multiplicación y división en columnas — muestra tus llevadas y tu razonamiento, y corrígelo automáticamente.',
+    tabAdd:'Suma', tabSub:'Resta', tabMul:'Multiplicación', tabDiv:'División',
+    howtoSummary:'Cómo hacerlo',
+    labelDigitsPerNumber:'Cifras por número', labelNumbersToAdd:'Números a sumar', labelDigits:'Cifras',
+    labelDigitsTop:'Cifras del número de arriba', labelDigitsBottom:'Cifras del número de abajo',
+    labelDigitsFirstNumber:'Cifras del primer número', labelDigitsMultiplier:'Cifras del multiplicador',
+    labelMulMethod:'Método de trabajo', optMulSteps:'Mostrar los pasos', optMulWhole:'Cálculo completo (resuélvelo tú)',
+    customSumSummary:'Escribe tu propia operación', customNumPlaceholder:'Escribe un número', btnAddNumber:'+ Añadir otro número', btnUseSum:'Usar esta operación',
+    labelTopNumber:'Número de arriba', labelBottomNumber:'Número de abajo', labelFirstNumber:'Primer número', labelSecondNumber:'Segundo número',
+    labelDividendValue:'Dividendo', labelDivisorValue:'Diviseur',
+    errInvalidNumber:'Escribe solo números enteros (máximo 8 cifras).', errNeedTwo:'Escribe al menos dos números.',
+    errSubOrder:'El número de arriba debe ser mayor o igual que el de abajo.', errDivisorZero:'El divisor debe ser al menos 1.',
+    labelDigitsDividend:'Cifras del dividendo', labelDigitsDivisor:'Cifras del divisor', labelType:'Tipo',
+    optExact:'División exacta', optRem:'Puede tener resto',
+    btnNewProblem:'Nuevo ejercicio', labelTestLength:'Duración del test',
+    opt5Questions:'5 preguntas', opt10Questions:'10 preguntas', opt15Questions:'15 preguntas',
+    btnStartTest:'Empezar test', labelWorksheetSize:'Tamaño de la ficha',
+    opt6Problems:'6 ejercicios', opt10Problems:'10 ejercicios', opt16Problems:'16 ejercicios',
+    btnPrintWorksheet:'Imprimir ficha', labelPencilPad:'Borrador — usa este espacio para tus cálculos',
+    btnErase:'Borrar', btnCheckAnswer:'Comprobar respuesta', btnNextQuestion:'Siguiente pregunta', btnQuitTest:'Salir del test', btnTryAgain:'Inténtalo de nuevo',
+    btnBackToPractice:'Volver a practicar', btnTakeAnotherTest:'Hacer otro test',
+    msgAllCorrect:'Todo correcto — ¡muy bien!', msgNotQuite:'No del todo — revisa las casillas marcadas.',
+    msgFillAnswer:'Rellena las casillas de la respuesta (debajo de la línea) antes de comprobar — las casillas pequeñas encima de los números son solo para las llevadas.',
+    labelRemainder:'resto', testCompleteTitle:'Test completado', printAnswerKeyTitle:'Soluciones',
+    labelLanguage:'Idioma', summaryCorrect:'Correcto', summaryIncorrect:'Incorrecto',
+    howto:{
+      add:['Alinea los números a la derecha, unidades bajo unidades, decenas bajo decenas.','Suma primero la columna de la derecha (las unidades).','Si el total es 10 o más, escribe la cifra de las unidades en la respuesta y lleva la decena a la casilla pequeña encima de la siguiente columna.','Suma la siguiente columna, incluyendo cualquier llevada, y continúa hasta terminar todas las columnas.','Si queda una llevada después de la última columna, se convierte en una nueva cifra al principio de la respuesta.'],
+      sub:['Alinea los números a la derecha, unidades bajo unidades, decenas bajo decenas.','Resta primero la columna de la derecha.','Si la cifra de arriba es menor que la de abajo, pide prestado 1 a la columna de la izquierda y suma 10 a la cifra que estás restando. En la casilla pequeña encima de la columna a la que pediste prestado, puedes escribir un pequeño 1 o tachar y escribir la nueva cifra reducida — ambas se consideran correctas.','Continúa columna por columna, usando los préstamos según los necesites.','Las cifras que quedan abajo, leídas de izquierda a derecha, son tu respuesta.'],
+      mul:['Escribe el número más grande arriba y el multiplicador debajo, alineados a la derecha.','Si el multiplicador tiene una cifra: multiplícala por cada cifra del número de arriba, empezando por la derecha, llevando las decenas a la casilla encima de la siguiente columna, igual que en la suma.','Si el multiplicador tiene varias cifras: multiplica primero por su cifra de las unidades (Paso 1), luego por la de las decenas desplazada un lugar a la izquierda (Paso 2), luego por la de las centenas desplazada dos lugares (Paso 3), y así sucesivamente — un paso por cifra. Puedes escribir un 0 como marcador de cada desplazamiento o dejarlo en blanco, ambas opciones son correctas.','Por último, suma todas las filas de los pasos para obtener la respuesta (el último paso).'],
+      div:['Escribe el número que estás dividiendo (el dividendo) bajo la casita de dividir, y el divisor a la izquierda.','Empezando por la izquierda, mira cuántas veces cabe el divisor en la primera cifra (o primeras cifras) sin pasarse.','Escribe ese número encima de la casita — es una cifra de tu respuesta (el cociente).','Usa el borrador de abajo para hacer la resta y bajar la siguiente cifra, igual que en papel.','Continúa hasta bajar todas las cifras. Lo que quede al final es el resto.']
+    },
+    placeNames:{1:'decenas',2:'centenas',3:'millares'},
+    stepOnes:(n,d)=>`Paso ${n} \u2014 multiplica por la cifra de las unidades (${d})`,
+    stepPlace:(n,s,d)=>{const p=translations.es.placeNames[s]||('10^'+s); const word=s===1?'posición':'posiciones'; return `Paso ${n} \u2014 multiplica por la cifra de las ${p} (${d}), y desplaza ${s} ${word} a la izquierda`;},
+    stepAdd:(n,count)=>`Paso ${n} \u2014 suma las ${count} filas de arriba`,
+    divStepLabel:(n,working,divisor)=>`Paso ${n} — divide ${working} entre ${divisor}`,
+    streakInARow:(n)=>`${n} seguidas`,
+    progressText:(i,n,s)=>`Pregunta ${i} de ${n} \u00b7 Puntuaci\u00f3n ${s}`,
+    bestBadgeText:(op,pct)=>`Tu mejor resultado en ${op}: ${pct}%`,
+    summaryScoreLine:(op,score,total,pct)=>`${op}: ${score} / ${total} (${pct}%)`,
+    printWorksheetTitle:(op,n)=>`Pr\u00e1ctica de ${op} \u2014 ${n} ejercicios`
+  },
+  it: {
+    appTitle:'Quaderno di Calcolo in Colonna',
+    appSubtitle:'Esercitati con addizioni, sottrazioni, moltiplicazioni e divisioni in colonna — mostra i riporti e i calcoli, poi fai correggere automaticamente.',
+    tabAdd:'Addizione', tabSub:'Sottrazione', tabMul:'Moltiplicazione', tabDiv:'Divisione',
+    howtoSummary:'Come si fa',
+    labelDigitsPerNumber:'Cifre per numero', labelNumbersToAdd:'Numeri da sommare', labelDigits:'Cifre',
+    labelDigitsTop:'Cifre del numero sopra', labelDigitsBottom:'Cifre del numero sotto',
+    labelDigitsFirstNumber:'Cifre del primo numero', labelDigitsMultiplier:'Cifre del moltiplicatore',
+    labelMulMethod:'Metodo di lavoro', optMulSteps:'Mostra i passaggi', optMulWhole:'Calcolo completo (risolvilo da solo/a)',
+    customSumSummary:'Inserisci il tuo calcolo', customNumPlaceholder:'Inserisci un numero', btnAddNumber:'+ Aggiungi un altro numero', btnUseSum:'Usa questo calcolo',
+    labelTopNumber:'Numero sopra', labelBottomNumber:'Numero sotto', labelFirstNumber:'Primo numero', labelSecondNumber:'Secondo numero',
+    labelDividendValue:'Dividendo', labelDivisorValue:'Divisore',
+    errInvalidNumber:'Inserisci solo numeri interi (massimo 8 cifre).', errNeedTwo:'Inserisci almeno due numeri.',
+    errSubOrder:'Il numero sopra deve essere maggiore o uguale a quello sotto.', errDivisorZero:'Il divisore deve essere almeno 1.',
+    labelDigitsDividend:'Cifre del dividendo', labelDigitsDivisor:'Cifre del divisore', labelType:'Tipo',
+    optExact:'Divisione esatta', optRem:'Può avere resto',
+    btnNewProblem:'Nuovo esercizio', labelTestLength:'Lunghezza del test',
+    opt5Questions:'5 domande', opt10Questions:'10 domande', opt15Questions:'15 domande',
+    btnStartTest:'Inizia il test', labelWorksheetSize:'Dimensione della scheda',
+    opt6Problems:'6 esercizi', opt10Problems:'10 esercizi', opt16Problems:'16 esercizi',
+    btnPrintWorksheet:'Stampa scheda', labelPencilPad:'Brutta copia — usa questo spazio per i calcoli',
+    btnErase:'Cancella', btnCheckAnswer:'Controlla risposta', btnNextQuestion:'Domanda successiva', btnQuitTest:'Esci dal test', btnTryAgain:'Riprova',
+    btnBackToPractice:"Torna all'esercitazione", btnTakeAnotherTest:'Fai un altro test',
+    msgAllCorrect:'Tutto corretto — ottimo lavoro!', msgNotQuite:'Non proprio — controlla le celle evidenziate.',
+    msgFillAnswer:'Compila le caselle della risposta (sotto la riga) prima di controllare — le caselle piccole sopra i numeri servono solo per i riporti.',
+    labelRemainder:'resto', testCompleteTitle:'Test completato', printAnswerKeyTitle:'Soluzioni',
+    labelLanguage:'Lingua', summaryCorrect:'Corretto', summaryIncorrect:'Sbagliato',
+    howto:{
+      add:['Allinea i numeri a destra, unità sotto unità, decine sotto decine.','Somma prima la colonna di destra (le unità).','Se il totale è 10 o più, scrivi la cifra delle unità nella risposta e riporta la decina nella casella piccola sopra la colonna successiva.','Somma la colonna successiva, incluso ogni riporto, e continua finché tutte le colonne sono finite.','Se rimane un riporto dopo l’ultima colonna, diventa una nuova cifra all’inizio della risposta.'],
+      sub:['Allinea i numeri a destra, unità sotto unità, decine sotto decine.','Sottrai prima la colonna di destra.','Se la cifra sopra è più piccola di quella sotto, prendi in prestito 1 dalla colonna a sinistra e aggiungi 10 alla cifra da cui stai sottraendo. Nella casella piccola sopra la colonna da cui hai preso in prestito, puoi scrivere un piccolo 1 oppure cancellare e scrivere la nuova cifra ridotta — entrambe sono considerate corrette.','Continua colonna per colonna, usando i prestiti quando servono.','Le cifre rimaste in basso, lette da sinistra a destra, sono la tua risposta.'],
+      mul:['Scrivi il numero più grande sopra e il moltiplicatore sotto, allineati a destra.','Se il moltiplicatore ha una cifra: moltiplicala per ogni cifra del numero sopra, partendo da destra, riportando le decine nella casella sopra la colonna successiva, come nell’addizione.','Se il moltiplicatore ha più cifre: moltiplica prima per la cifra delle unità (Passo 1), poi per quella delle decine spostata di un posto a sinistra (Passo 2), poi per quella delle centinaia spostata di due posti (Passo 3), e così via — un passo per ogni cifra. Puoi scrivere uno 0 come segnaposto per ogni spostamento oppure lasciarlo vuoto, entrambi sono considerati corretti.','Infine, somma tutte le righe dei passaggi per ottenere la risposta (l’ultimo passaggio).'],
+      div:["Scrivi il numero che stai dividendo (il dividendo) sotto la 'casetta' della divisione, e il divisore a sinistra.",'Partendo da sinistra, guarda quante volte il divisore entra nella prima cifra (o nelle prime cifre) senza superarla.','Scrivi quel numero sopra la casetta — è una cifra della tua risposta (il quoziente).','Usa la brutta copia qui sotto per fare la sottrazione e abbassare la cifra successiva, come sulla carta.','Continua finché non hai abbassato tutte le cifre. Quello che resta alla fine è il resto.']
+    },
+    placeNames:{1:'decine',2:'centinaia',3:'migliaia'},
+    stepOnes:(n,d)=>`Passo ${n} \u2014 moltiplica per la cifra delle unit\u00e0 (${d})`,
+    stepPlace:(n,s,d)=>{const p=translations.it.placeNames[s]||('10^'+s); const word=s===1?'posizione':'posizioni'; return `Passo ${n} \u2014 moltiplica per la cifra delle ${p} (${d}), poi sposta di ${s} ${word} a sinistra`;},
+    stepAdd:(n,count)=>`Passo ${n} \u2014 somma le ${count} righe sopra`,
+    divStepLabel:(n,working,divisor)=>`Passo ${n} — dividi ${working} per ${divisor}`,
+    streakInARow:(n)=>`${n} di fila`,
+    progressText:(i,n,s)=>`Domanda ${i} di ${n} \u00b7 Punteggio ${s}`,
+    bestBadgeText:(op,pct)=>`Il tuo record in ${op}: ${pct}%`,
+    summaryScoreLine:(op,score,total,pct)=>`${op}: ${score} / ${total} (${pct}%)`,
+    printWorksheetTitle:(op,n)=>`Esercizi di ${op} \u2014 ${n} esercizi`
+  },
+  zh: {
+    appTitle:'竖式运算练习本',
+    appSubtitle:'练习竖式加法、减法、乘法和除法——写出进位、退位和演算过程，然后自动批改。',
+    tabAdd:'加法', tabSub:'减法', tabMul:'乘法', tabDiv:'除法',
+    howtoSummary:'怎么做',
+    labelDigitsPerNumber:'每个数的位数', labelNumbersToAdd:'相加的数字个数', labelDigits:'位数',
+    labelDigitsTop:'上面数字的位数', labelDigitsBottom:'下面数字的位数',
+    labelDigitsFirstNumber:'第一个数的位数', labelDigitsMultiplier:'乘数的位数',
+    labelMulMethod:'解题方式', optMulSteps:'显示分步过程', optMulWhole:'整体运算（自己算）',
+    customSumSummary:'输入你自己的算式', customNumPlaceholder:'输入一个数字', btnAddNumber:'+ 添加另一个数字', btnUseSum:'使用这个算式',
+    labelTopNumber:'上面的数字', labelBottomNumber:'下面的数字', labelFirstNumber:'第一个数字', labelSecondNumber:'第二个数字',
+    labelDividendValue:'被除数', labelDivisorValue:'除数',
+    errInvalidNumber:'请只输入整数（最多8位）。', errNeedTwo:'请至少输入两个数字。',
+    errSubOrder:'上面的数字必须大于或等于下面的数字。', errDivisorZero:'除数至少为1。',
+    labelDigitsDividend:'被除数的位数', labelDigitsDivisor:'除数的位数', labelType:'类型',
+    optExact:'整除', optRem:'可能有余数',
+    btnNewProblem:'新题目', labelTestLength:'测验题数',
+    opt5Questions:'5 \u9898', opt10Questions:'10 \u9898', opt15Questions:'15 \u9898',
+    btnStartTest:'开始测验', labelWorksheetSize:'练习题数量',
+    opt6Problems:'6 \u9898', opt10Problems:'10 \u9898', opt16Problems:'16 \u9898',
+    btnPrintWorksheet:'打印练习题', labelPencilPad:'草稿区 — 在这里写出你的演算过程',
+    btnErase:'清除', btnCheckAnswer:'检查答案', btnNextQuestion:'下一题', btnQuitTest:'退出测验', btnTryAgain:'再试一次',
+    btnBackToPractice:'返回练习', btnTakeAnotherTest:'再测一次',
+    msgAllCorrect:'全部正确——太棒了！', msgNotQuite:'还不太对——请检查标出的格子。',
+    msgFillAnswer:'请先填写答案格（横线下方）再检查——数字上方的小格子只是用来写进位/退位的。',
+    labelRemainder:'余数', testCompleteTitle:'测验完成', printAnswerKeyTitle:'答案',
+    labelLanguage:'语言', summaryCorrect:'正确', summaryIncorrect:'错误',
+    howto:{
+      add:['把数字靠右对齐，个位对个位，十位对十位。','先算最右边一列（个位）。','如果这一列的和是10或以上，把个位数字写在答案里，并把十位数字进位到下一列上方的小格子里。','继续算下一列，把进位也加进去，直到所有列都算完。','如果最后一列算完还有进位，它就成为答案最前面的新数字。'],
+      sub:['把数字靠右对齐，个位对个位，十位对十位。','先算最右边一列。','如果上面的数字比下面的小，就向左边一列借1，并在被减数上加10。在被借那一列上方的小格子里，你可以写一个小小的1（表示它借出了1），也可以划掉并写出减少后的新数字——两种写法都算对。','逐列往左算，遇到需要借位时就借。','最下面剩下的数字，从左到右读出来，就是答案。'],
+      mul:['把较大的数写在上面，乘数写在下面，靠右对齐。','如果乘数只有一位：从右边开始，用它乘上面数字的每一位，十位进位到下一列上方的小格子里，方法和加法一样。','如果乘数有多位：先乘个位数字（第1步），再乘十位数字并向左移一位（第2步），再乘百位数字并向左移两位（第3步），依此类推——每一位一个步骤。每次左移时可以写零占位，也可以留空，两种都算对。','最后，把所有步骤的结果加起来得到答案（最后一步）。'],
+      div:['把被除数写在除号下面，除数写在左边。','从左边开始，看除数能不超过地整除第一位（或前几位）多少次。','把这个数写在除号上方——这就是答案（商）的一位数字。','用下面的草稿区做减法，并把下一位数字移下来，就像在纸上一样。','一直做到把所有数字都移下来为止。最后剩下的就是余数。']
+    },
+    placeNames:{1:'十位',2:'百位',3:'千位'},
+    stepOnes:(n,d)=>`\u7b2c${n}\u6b65\u2014\u2014\u4e58\u4e2a\u4f4d\u6570\u5b57\uff08${d}\uff09`,
+    stepPlace:(n,s,d)=>{const p=translations.zh.placeNames[s]||('10^'+s); return `\u7b2c${n}\u6b65\u2014\u2014\u4e58${p}\u6570\u5b57\uff08${d}\uff09\uff0c\u7136\u540e\u5411\u5de6\u79fb${s}\u4f4d`;},
+    stepAdd:(n,count)=>`\u7b2c${n}\u6b65\u2014\u2014\u628a\u4e0a\u9762${count}\u884c\u52a0\u8d77\u6765`,
+    divStepLabel:(n,working,divisor)=>`第${n}步 — 用${divisor}去除${working}`,
+    streakInARow:(n)=>`\u8fde\u7eed${n}\u9898\u6b63\u786e`,
+    progressText:(i,n,s)=>`\u7b2c${i}\u9898\uff0c\u5171 ${n} \u9898 \u00b7 \u5f97\u5206 ${s}`,
+    bestBadgeText:(op,pct)=>`\u4f60\u5728${op}\u7684\u6700\u597d\u6210\u7ee9\uff1a${pct}%`,
+    summaryScoreLine:(op,score,total,pct)=>`${op}\uff1a${score} / ${total}\uff08${pct}%\uff09`,
+    printWorksheetTitle:(op,n)=>`${op}\u7ec3\u4e60 \u2014 ${n} \u9898`
+  },
+  ja: {
+    appTitle:'ひっ算れんしゅうノート',
+    appSubtitle:'たし算・ひき算・かけ算・わり算のひっ算を練習しよう。くり上がり・くり下がりと計算過程を書いて、自動採点で確認できます。',
+    tabAdd:'たし算', tabSub:'ひき算', tabMul:'かけ算', tabDiv:'わり算',
+    howtoSummary:'やり方',
+    labelDigitsPerNumber:'1つの数のけた数', labelNumbersToAdd:'たす数の個数', labelDigits:'けた数',
+    labelDigitsTop:'上の数のけた数', labelDigitsBottom:'下の数のけた数',
+    labelDigitsFirstNumber:'最初の数のけた数', labelDigitsMultiplier:'かける数のけた数',
+    labelMulMethod:'解き方', optMulSteps:'ステップを表示', optMulWhole:'通しで計算（自分で解こう）',
+    customSumSummary:'自分で問題を入力する', customNumPlaceholder:'数字を入力してね', btnAddNumber:'+ 数字をもう1つ追加', btnUseSum:'この問題を使う',
+    labelTopNumber:'上の数', labelBottomNumber:'下の数', labelFirstNumber:'1つ目の数', labelSecondNumber:'2つ目の数',
+    labelDividendValue:'わられる数', labelDivisorValue:'わる数',
+    errInvalidNumber:'整数だけを入力してね（8けたまで）。', errNeedTwo:'数字を2つ以上入力してね。',
+    errSubOrder:'上の数は下の数より大きいか同じにしてね。', errDivisorZero:'わる数は1以上にしてね。',
+    labelDigitsDividend:'わられる数のけた数', labelDigitsDivisor:'わる数のけた数', labelType:'タイプ',
+    optExact:'わり切れる', optRem:'あまりが出ることもある',
+    btnNewProblem:'新しい問題', labelTestLength:'テストの問題数',
+    opt5Questions:'5\u554f', opt10Questions:'10\u554f', opt15Questions:'15\u554f',
+    btnStartTest:'テスト開始', labelWorksheetSize:'プリントの問題数',
+    opt6Problems:'6\u554f', opt10Problems:'10\u554f', opt16Problems:'16\u554f',
+    btnPrintWorksheet:'プリントを印刷', labelPencilPad:'けいさん用紙 — ここに計算過程を書こう',
+    btnErase:'消す', btnCheckAnswer:'答えを確認', btnNextQuestion:'次の問題', btnQuitTest:'テストをやめる', btnTryAgain:'もう一度やる',
+    btnBackToPractice:'練習にもどる', btnTakeAnotherTest:'もう一度テストする',
+    msgAllCorrect:'全問正解 — よくできました！', msgNotQuite:'おしい — 色がついたマスを確認してね。',
+    msgFillAnswer:'確認する前に、線の下の答えのマスをうめてね — 数字の上の小さいマスはくり上がり・くり下がり用だよ。',
+    labelRemainder:'あまり', testCompleteTitle:'テストしゅうりょう', printAnswerKeyTitle:'答え',
+    labelLanguage:'言語', summaryCorrect:'正解', summaryIncorrect:'不正解',
+    howto:{
+      add:['数字を右にそろえて書こう。一の位は一の位の下に、十の位は十の位の下に。','まず一番右の列（一の位）から計算しよう。','合計が10以上になったら、一の位の数字を答えに書いて、十の位の数字を次の列の上の小さいマスにくり上げよう。','次の列を、くり上がった数字もたして計算し、最後の列まで続けよう。','最後の列を計算してもくり上がりが残ったら、それが答えの一番左の新しい数字になるよ。'],
+      sub:['数字を右にそろえて書こう。一の位は一の位の下に、十の位は十の位の下に。','まず一番右の列から計算しよう。','上の数字が下の数字より小さいときは、左の列から1くり下げて、引かれる数字に10をたしよう。くり下げた列の上の小さいマスには、小さい1と書いてもいいし、その数字を線で消して新しい（1減った）数字を書いてもいいよ。どちらも正解になるよ。','必要なときにくり下げながら、列ごとに計算を続けよう。','下に残った数字を左から右に読むと、それが答えだよ。'],
+      mul:['大きいほうの数を上に、かける数を下に、右にそろえて書こう。','かける数が1けたのときは、右から順に上の数字の各けたにかけて、十の位を次の列の上の小さいマスにくり上げよう。たし算のときと同じだよ。','かける数が2けた以上のときは、まず一の位の数字をかけて（1だんめ）、次に十の位の数字を左に1けたずらしてかけて（2だんめ）、次に百の位の数字を左に2けたずらしてかけて（3だんめ）…というように、けたの数だけ計算するよ。ずらした分は0を書いてもいいし、空らんのままでも正解になるよ。','最後に、すべての段を全部たし算すると答えになるよ（最後のステップ）。'],
+      div:['わられる数（割られる数）を筆算の記号の下に、わる数を左に書こう。','左から見て、わる数が最初の数字（または最初の数けた）に何回入るか、こえない範囲で考えよう。','その数を記号の上に書こう。それが答え（商）の1けただよ。','下のけいさん用紙を使って引き算をして、次の数字をおろそう。紙の上でやるのと同じだよ。','すべての数字をおろし終わるまで続けよう。最後に残った数があまりだよ。']
+    },
+    placeNames:{1:'十の位',2:'百の位',3:'千の位'},
+    stepOnes:(n,d)=>`${n}\u3060\u3093\u3081 \u2014 \u4e00\u306e\u4f4d\u306e\u6570\u5b57\uff08${d}\uff09\u3092\u304b\u3051\u3088\u3046`,
+    stepPlace:(n,s,d)=>{const p=translations.ja.placeNames[s]||('10^'+s); return `${n}\u3060\u3093\u3081 \u2014 ${p}\u306e\u6570\u5b57\uff08${d}\uff09\u3092\u304b\u3051\u3066\u3001\u5de6\u306b${s}\u3051\u305f\u305a\u3089\u305d\u3046`;},
+    stepAdd:(n,count)=>`${n}\u3060\u3093\u3081 \u2014 \u4e0a\u306e${count}\u3060\u3093\u3092\u305f\u3057\u7b97\u3057\u3088\u3046`,
+    divStepLabel:(n,working,divisor)=>`${n}だんめ — ${working}を${divisor}でわろう`,
+    streakInARow:(n)=>`${n}\u554f\u9023\u7d9a\u6b63\u89e3`,
+    progressText:(i,n,s)=>`${n}\u554f\u4e2d${i}\u554f\u76ee \u00b7 \u5f97\u70b9 ${s}`,
+    bestBadgeText:(op,pct)=>`${op}\u306e\u30d9\u30b9\u30c8\u30b9\u30b3\u30a2\uff1a${pct}%`,
+    summaryScoreLine:(op,score,total,pct)=>`${op}\uff1a${score} / ${total}\uff08${pct}%\uff09`,
+    printWorksheetTitle:(op,n)=>`${op}\u306e\u308c\u3093\u3057\u3085\u3046 \u2014 ${n}\u554f`
+  }
+};
+function opName(op){ return t(TAB_KEY[op]); }
+function stepOnesLabel(n,d){ const lang=state.lang||'en'; const fn=(translations[lang]&&translations[lang].stepOnes)||translations.en.stepOnes; return fn(n,d); }
+function stepPlaceLabel(n,s,d){ const lang=state.lang||'en'; const fn=(translations[lang]&&translations[lang].stepPlace)||translations.en.stepPlace; return fn(n,s,d); }
+function stepAddLabel(n,count){ const lang=state.lang||'en'; const fn=(translations[lang]&&translations[lang].stepAdd)||translations.en.stepAdd; return fn(n,count); }
+function divStepLabel(n,working,divisor){ const lang=state.lang||'en'; const fn=(translations[lang]&&translations[lang].divStepLabel)||translations.en.divStepLabel; return fn(n,working,divisor); }
+function howtoSteps(op){ const lang=state.lang||'en'; return (translations[lang]&&translations[lang].howto&&translations[lang].howto[op]) || translations.en.howto[op]; }
+function t(key){
+  const lang=(typeof state!=='undefined'&&state.lang) ? state.lang : 'en';
+  const v=(translations[lang]&&translations[lang][key]!==undefined) ? translations[lang][key] : translations.en[key];
+  return v;
+}
+
+
+const settings = {
+  add:{digits:3, addends:2},
+  sub:{topDigits:3, bottomDigits:3},
+  mul:{mcDigits:2, mrDigits:1, method:'steps'},
+  div:{dividendDigits:3, divisorDigits:1, exact:true, method:'whole'}
+};
+const settingFieldMap = {
+  'add-digits':['add','digits'], 'add-addends':['add','addends'],
+  'sub-top-digits':['sub','topDigits'], 'sub-bottom-digits':['sub','bottomDigits'],
+  'mul-mc':['mul','mcDigits'], 'mul-mr':['mul','mrDigits'], 'mul-method':['mul','method'],
+  'div-dd':['div','dividendDigits'], 'div-dr':['div','divisorDigits'], 'div-method':['div','method']
+};
+
+const state = { op:'add', mode:'practice', lang:'en', testTotal:10, testIndex:0, testScore:0, testResults:[], current:null, streak:0 };
+
+function storageGet(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+function storageSet(key,val){ try{ localStorage.setItem(key,val); }catch(e){} }
+
+function readSettingsFromUI(){
+  settings.add.digits=parseInt(document.getElementById('add-digits').value,10);
+  settings.add.addends=parseInt(document.getElementById('add-addends').value,10);
+  settings.sub.topDigits=parseInt(document.getElementById('sub-top-digits').value,10);
+  settings.sub.bottomDigits=parseInt(document.getElementById('sub-bottom-digits').value,10);
+  settings.mul.mcDigits=parseInt(document.getElementById('mul-mc').value,10);
+  settings.mul.mrDigits=parseInt(document.getElementById('mul-mr').value,10);
+  settings.mul.method=document.getElementById('mul-method').value;
+  settings.div.dividendDigits=parseInt(document.getElementById('div-dd').value,10);
+  settings.div.divisorDigits=parseInt(document.getElementById('div-dr').value,10);
+  settings.div.exact = document.getElementById('div-exact').value==='exact';
+  settings.div.method = document.getElementById('div-method').value;
+  storageSet('cwp-settings', JSON.stringify(settings));
+  storageSet('cwp-lastop', state.op);
+}
+
+function loadSavedSettings(){
+  const raw=storageGet('cwp-settings');
+  if(raw){
+    try{
+      const saved=JSON.parse(raw);
+      Object.keys(settingFieldMap).forEach(id=>{
+        const [op,key]=settingFieldMap[id];
+        if(saved[op] && saved[op][key]!==undefined){
+          const el=document.getElementById(id);
+          const val=String(saved[op][key]);
+          if(el && Array.from(el.options).some(o=>o.value===val)) el.value=val;
+        }
+      });
+      if(saved.div && saved.div.exact!==undefined){
+        document.getElementById('div-exact').value = saved.div.exact ? 'exact':'rem';
+      }
+    }catch(e){}
+  }
+}
+
+function updateBestBadge(){
+  const best=storageGet('cwp-best-'+state.op);
+  const badge=document.getElementById('bestBadge');
+  if(best){
+    badge.textContent=translations[state.lang||'en'].bestBadgeText(opName(state.op), best);
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+function setLocked(locked){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('locked', locked));
+  document.getElementById('settingsPanel').querySelectorAll('select, button').forEach(el=>{
+    if(el.id!=='startTestBtn') el.disabled = locked;
+  });
+  document.getElementById('startTestBtn').disabled = locked;
+  document.getElementById('langSelect').disabled = locked;
+  document.getElementById('quitTestBtn').classList.toggle('hidden', !locked);
+  document.getElementById('customSumPanel').classList.toggle('locked', locked);
+  document.getElementById('customSumPanel').querySelectorAll('input, button').forEach(el=>{ el.disabled = locked; });
+}
+
+function applyLanguage(lang){
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  storageSet('cwp-lang-fr', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    const txt = t(key);
+    if(txt!==undefined) el.textContent = txt;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-placeholder');
+    const txt = t(key);
+    if(txt!==undefined) el.placeholder = txt;
+  });
+  const list=document.getElementById('howtoList');
+  list.innerHTML='';
+  howtoSteps(state.op).forEach(step=>{ const li=document.createElement('li'); li.textContent=step; list.appendChild(li); });
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='feedback';
+}
+
+function switchOp(op, focus=true){
+  state.op=op;
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.op===op));
+  document.querySelectorAll('.settings-group').forEach(g=>g.classList.toggle('active', g.dataset.op===op));
+  document.querySelectorAll('.custom-sum-body').forEach(g=>g.classList.toggle('hidden', g.dataset.op!==op));
+  const list=document.getElementById('howtoList');
+  list.innerHTML='';
+  howtoSteps(op).forEach(step=>{ const li=document.createElement('li'); li.textContent=step; list.appendChild(li); });
+  updateBestBadge();
+  newProblem(focus);
+}
+
+function finalizeProblem(checks, inputs, result, focus){
+  state.current={checks, inputs, title:result.title, checked:false};
+  document.getElementById('problemTitle').textContent=result.title;
+  setupInputNav(inputs);
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('checkBtn').disabled=false;
+  document.getElementById('eraseBtn').disabled=false;
+  document.getElementById('tryAgainBtn').classList.add('hidden');
+  document.getElementById('nextBtn').textContent = state.mode==='test' ? t('btnNextQuestion') : t('btnNewProblem');
+  document.getElementById('nextBtn').disabled = state.mode==='test';
+  updateProgressUI();
+  if(focus){
+    const firstAnswer = checks.find(c=>c.group==='answer');
+    if(firstAnswer) firstAnswer.input.focus();
+    else if(inputs.length) inputs[0].focus();
+  }
+}
+function newProblem(focus=true){
+  readSettingsFromUI();
+  const container=document.getElementById('problemArea');
+  container.innerHTML='';
+  document.getElementById('scratchpad').value='';
+  const checks=[]; const inputs=[];
+  let result;
+  if(state.op==='add') result=renderAddition(container, settings.add, checks, inputs);
+  else if(state.op==='sub') result=renderSubtraction(container, settings.sub, checks, inputs);
+  else if(state.op==='mul') result=renderMultiplication(container, settings.mul, checks, inputs);
+  else if(state.op==='div') result=renderDivision(container, settings.div, checks, inputs);
+  finalizeProblem(checks, inputs, result, focus);
+}
+
+/* ---------------- custom (user-entered) sums ---------------- */
+const MAX_CUSTOM_DIGITS=8;
+function validNumStr(raw){ return /^\d+$/.test(raw) && raw.length<=MAX_CUSTOM_DIGITS; }
+function startCustomProblem(buildFn){
+  const container=document.getElementById('problemArea');
+  container.innerHTML='';
+  document.getElementById('scratchpad').value='';
+  const checks=[]; const inputs=[];
+  const result=buildFn(container, checks, inputs);
+  finalizeProblem(checks, inputs, result, true);
+}
+function useCustomAddition(){
+  const errEl=document.getElementById('customAddError'); errEl.textContent='';
+  const raws=Array.from(document.querySelectorAll('#customAddList .custom-num-input')).map(el=>el.value.trim()).filter(v=>v!=='');
+  for(const raw of raws){ if(!validNumStr(raw)){ errEl.textContent=t('errInvalidNumber'); return; } }
+  if(raws.length<2){ errEl.textContent=t('errNeedTwo'); return; }
+  const numbers=raws.map(r=>parseInt(r,10));
+  startCustomProblem((container,checks,inputs)=>{
+    const r=addBlock(container, checks, inputs, numbers);
+    return {title:numbers.join(' + ')+' = ?', answer:String(r.trueValue)};
+  });
+}
+function useCustomSubtraction(){
+  const errEl=document.getElementById('customSubError'); errEl.textContent='';
+  const topRaw=document.getElementById('customSubTop').value.trim();
+  const bottomRaw=document.getElementById('customSubBottom').value.trim();
+  if(!validNumStr(topRaw) || !validNumStr(bottomRaw)){ errEl.textContent=t('errInvalidNumber'); return; }
+  const top=parseInt(topRaw,10), bottom=parseInt(bottomRaw,10);
+  if(top<bottom){ errEl.textContent=t('errSubOrder'); return; }
+  startCustomProblem((container,checks,inputs)=>{
+    const r=subBlock(container, checks, inputs, top, bottom);
+    return {title:`${top} \u2212 ${bottom} = ?`, answer:String(r.trueValue)};
+  });
+}
+function useCustomMultiplication(){
+  const errEl=document.getElementById('customMulError'); errEl.textContent='';
+  const aRaw=document.getElementById('customMulA').value.trim();
+  const bRaw=document.getElementById('customMulB').value.trim();
+  if(!validNumStr(aRaw) || !validNumStr(bRaw)){ errEl.textContent=t('errInvalidNumber'); return; }
+  const a=parseInt(aRaw,10), b=parseInt(bRaw,10);
+  readSettingsFromUI();
+  startCustomProblem((container,checks,inputs)=>{
+    const r=buildMultiplication(container, checks, inputs, a, b, settings.mul.method);
+    return {title:`${a} \u00d7 ${b} = ?`, answer:String(r.finalAnswer)};
+  });
+}
+function useCustomDivision(){
+  const errEl=document.getElementById('customDivError'); errEl.textContent='';
+  const aRaw=document.getElementById('customDivA').value.trim();
+  const bRaw=document.getElementById('customDivB').value.trim();
+  if(!validNumStr(aRaw) || !validNumStr(bRaw)){ errEl.textContent=t('errInvalidNumber'); return; }
+  const dividend=parseInt(aRaw,10), divisor=parseInt(bRaw,10);
+  if(divisor<1){ errEl.textContent=t('errDivisorZero'); return; }
+  readSettingsFromUI();
+  startCustomProblem((container,checks,inputs)=>{
+    const r=buildDivision(container, checks, inputs, dividend, divisor, settings.div.method);
+    return {title:`${dividend} \u00f7 ${divisor} = ?`, answer: r.remainder? `${r.quotient} ${t('labelRemainder')} ${r.remainder}` : String(r.quotient)};
+  });
+}
+function addAnotherNumberInput(){
+  const list=document.getElementById('customAddList');
+  if(list.children.length>=6) return;
+  const inp=document.createElement('input');
+  inp.type='text'; inp.setAttribute('inputmode','numeric'); inp.className='custom-num-input';
+  inp.placeholder=t('customNumPlaceholder');
+  list.appendChild(inp);
+}
+
+function eraseInputs(){
+  if(!state.current || state.current.checked) return;
+  state.current.inputs.forEach(inp=>{ inp.value=''; inp.classList.remove('correct','incorrect'); });
+  document.getElementById('scratchpad').value='';
+}
+
+function retryProblem(){
+  if(!state.current || !state.current.checked) return;
+  state.current.checks.forEach(c=>{
+    if(!c.input.classList.contains('correct')){
+      c.input.value='';
+      c.input.classList.remove('correct','incorrect');
+      c.input.disabled=false;
+    }
+  });
+  state.current.checked=false;
+  document.getElementById('checkBtn').disabled=false;
+  document.getElementById('eraseBtn').disabled=false;
+  document.getElementById('tryAgainBtn').classList.add('hidden');
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='feedback';
+  const firstWrong = state.current.checks.find(c=>!c.input.disabled);
+  if(firstWrong) firstWrong.input.focus();
+}
+
+function updateStreakBadge(){
+  const el=document.getElementById('streakBadge');
+  if(state.streak>=2){
+    el.textContent = `\ud83d\udd25 ${translations[state.lang||'en'].streakInARow(state.streak)}`;
+    el.classList.add('show');
+  } else {
+    el.classList.remove('show');
+  }
+}
+
+function checkAnswer(){
+  if(!state.current || state.current.checked) return;
+  const answerChecks = state.current.checks.filter(c=>c.group==='answer');
+  const attempted = answerChecks.some(c=>c.input.value.trim()!=='');
+  if(!attempted){
+    const fb=document.getElementById('feedback');
+    fb.textContent = t('msgFillAnswer');
+    fb.className='feedback bad';
+    answerChecks.forEach(c=>{
+      c.input.classList.add('needs-answer');
+      setTimeout(()=>c.input.classList.remove('needs-answer'), 900);
+    });
+    if(answerChecks.length) answerChecks[0].input.focus();
+    return;
+  }
+  const allOk=gradeAll(state.current.checks);
+  state.current.checked=true;
+  document.getElementById('checkBtn').disabled=true;
+  document.getElementById('eraseBtn').disabled=true;
+  document.getElementById('nextBtn').disabled=false;
+  document.getElementById('tryAgainBtn').classList.toggle('hidden', allOk || state.mode==='test');
+  const fb=document.getElementById('feedback');
+  fb.textContent = allOk ? t('msgAllCorrect') : t('msgNotQuite');
+  fb.className='feedback '+(allOk?'ok':'bad');
+  state.streak = allOk ? state.streak+1 : 0;
+  updateStreakBadge();
+  if(state.mode==='test'){
+    state.testResults.push({title:state.current.title, correct:allOk});
+    if(allOk) state.testScore++;
+  }
+  updateProgressUI();
+}
+
+function nextProblem(){
+  if(state.mode==='test'){
+    state.testIndex++;
+    if(state.testIndex>=state.testTotal){ showSummary(); return; }
+  }
+  newProblem();
+}
+
+function updateProgressUI(){
+  const el=document.getElementById('progressInfo');
+  if(state.mode==='test'){
+    el.textContent=translations[state.lang||'en'].progressText(state.testIndex+1, state.testTotal, state.testScore);
+  } else {
+    el.textContent='';
+  }
+}
+
+function startTest(){
+  state.mode='test';
+  state.testTotal=parseInt(document.getElementById('testCount').value,10);
+  state.testIndex=0;
+  state.testScore=0;
+  state.testResults=[];
+  state.streak=0;
+  document.getElementById('summaryPanel').classList.add('hidden');
+  document.getElementById('practiceArea').classList.remove('hidden');
+  setLocked(true);
+  newProblem();
+}
+
+function launchConfetti(container){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors=['#C98A2B','#223046','#3C8D66','#C0453B'];
+  for(let i=0;i<24;i++){
+    const p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.left=(Math.random()*100)+'%';
+    p.style.background=colors[i%colors.length];
+    p.style.animationDelay=(Math.random()*.4)+'s';
+    p.style.transform=`rotate(${Math.random()*360}deg)`;
+    container.appendChild(p);
+    setTimeout(()=>p.remove(), 2200);
+  }
+}
+
+function showSummary(){
+  document.getElementById('practiceArea').classList.add('hidden');
+  setLocked(false);
+  const panel=document.getElementById('summaryPanel');
+  panel.classList.remove('hidden');
+  const pct=Math.round(100*state.testScore/state.testTotal);
+  document.getElementById('summaryScore').textContent=translations[state.lang||'en'].summaryScoreLine(opName(state.op), state.testScore, state.testTotal, pct);
+  const list=document.getElementById('summaryList'); list.innerHTML='';
+  state.testResults.forEach((r,i)=>{
+    const li=document.createElement('li');
+    li.textContent=`${i+1}. ${r.title} \u2014 ${r.correct? t('summaryCorrect') : t('summaryIncorrect')}`;
+    li.className=r.correct?'ok':'bad';
+    list.appendChild(li);
+  });
+  const prevBest=parseInt(storageGet('cwp-best-'+state.op)||'0',10);
+  if(pct>prevBest){ storageSet('cwp-best-'+state.op, String(pct)); }
+  updateBestBadge();
+  if(pct===100){ launchConfetti(panel); }
+}
+
+function quitTest(){
+  state.mode='practice';
+  setLocked(false);
+  newProblem();
+}
+
+function backToPractice(){
+  state.mode='practice';
+  document.getElementById('summaryPanel').classList.add('hidden');
+  document.getElementById('practiceArea').classList.remove('hidden');
+  newProblem();
+}
+
+function printWorksheet(){
+  readSettingsFromUI();
+  const n=parseInt(document.getElementById('printCount').value,10);
+  document.getElementById('printTitle').textContent = translations[state.lang||'en'].printWorksheetTitle(opName(state.op), n);
+  const container=document.getElementById('printProblems');
+  container.innerHTML='';
+  const keyList=document.getElementById('printAnswerKey');
+  keyList.innerHTML='';
+  for(let i=0;i<n;i++){
+    const wrap=document.createElement('div'); wrap.className='print-problem';
+    const num=document.createElement('div'); num.style.fontWeight='700'; num.style.minWidth='2em'; num.textContent=(i+1)+'.';
+    wrap.appendChild(num);
+    const inner=document.createElement('div');
+    const checks=[]; const inputs=[]; let result;
+    if(state.op==='add') result=renderAddition(inner, settings.add, checks, inputs);
+    else if(state.op==='sub') result=renderSubtraction(inner, settings.sub, checks, inputs);
+    else if(state.op==='mul') result=renderMultiplication(inner, settings.mul, checks, inputs);
+    else if(state.op==='div') result=renderDivision(inner, settings.div, checks, inputs);
+    inputs.forEach(inp=>{ inp.value=''; inp.disabled=true; });
+    wrap.appendChild(inner);
+    container.appendChild(wrap);
+    const keyItem=document.createElement('li');
+    keyItem.textContent=`${result.title.replace(' = ?','')} = ${result.answer}`;
+    keyList.appendChild(keyItem);
+  }
+  window.print();
+}
+
+document.getElementById('tabs').addEventListener('click', e=>{
+  const btn=e.target.closest('.tab-btn');
+  if(!btn || state.mode==='test') return;
+  switchOp(btn.dataset.op, false);
+});
+document.getElementById('newBtn').addEventListener('click', ()=>{ if(state.mode==='test') return; newProblem(); });
+document.getElementById('startTestBtn').addEventListener('click', startTest);
+document.getElementById('eraseBtn').addEventListener('click', eraseInputs);
+document.getElementById('tryAgainBtn').addEventListener('click', retryProblem);
+document.getElementById('addAnotherNumBtn').addEventListener('click', addAnotherNumberInput);
+document.getElementById('useCustomAddBtn').addEventListener('click', useCustomAddition);
+document.getElementById('useCustomSubBtn').addEventListener('click', useCustomSubtraction);
+document.getElementById('useCustomMulBtn').addEventListener('click', useCustomMultiplication);
+document.getElementById('useCustomDivBtn').addEventListener('click', useCustomDivision);
+document.getElementById('checkBtn').addEventListener('click', checkAnswer);
+document.getElementById('nextBtn').addEventListener('click', nextProblem);
+document.getElementById('quitTestBtn').addEventListener('click', quitTest);
+document.getElementById('backToPracticeBtn').addEventListener('click', backToPractice);
+document.getElementById('retryTestBtn').addEventListener('click', startTest);
+document.getElementById('printBtn').addEventListener('click', printWorksheet);
+Object.keys(settingFieldMap).forEach(id=>{
+  document.getElementById(id).addEventListener('change', ()=>{ if(state.mode==='practice') newProblem(false); });
+});
+document.getElementById('div-exact').addEventListener('change', ()=>{ if(state.mode==='practice') newProblem(false); });
+document.getElementById('langSelect').addEventListener('change', function(){
+  applyLanguage(this.value);
+  updateBestBadge();
+  if(state.mode==='practice') newProblem(false);
+});
+
+document.addEventListener('keydown', e=>{
+  if(e.target.tagName==='TEXTAREA') return;
+  if(e.key==='Enter'){
+    e.preventDefault();
+    if(state.current && !state.current.checked) checkAnswer();
+    else if(document.getElementById('nextBtn').disabled===false) nextProblem();
+  } else if(e.key==='Escape'){
+    eraseInputs();
+  }
+});
+
+loadSavedSettings();
+const supportedLangs = ['en','el','fr','de','es','it','zh','ja'];
+let initialLang = storageGet('cwp-lang-fr');
+if(!initialLang){
+  initialLang = 'fr';
+}
+document.getElementById('langSelect').value = initialLang;
+applyLanguage(initialLang);
+const savedOp = storageGet('cwp-lastop') || 'add';
+switchOp(savedOp, false);
+</script>
+</body>
+</html>
