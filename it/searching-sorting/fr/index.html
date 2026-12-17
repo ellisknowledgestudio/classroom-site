@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="fr; source d0dbc8adb2da">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algorithmes de recherche et de tri pour les enfants : recherche linéaire, recherche dichotomique et tri à bulles | Ellis Knowledge Studio</title>
+<meta name="description" content="Outil interactif gratuit sur la recherche et le tri, de 10 à 14 ans. Cherche dans des cartes une par une, trouve un nombre en quelques essais avec la recherche dichotomique, suis un tri à bulles pas à pas, fais la course entre le tri à bulles, le tri par insertion et le tri fusion, et réponds à un quiz corrigé automatiquement.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/fr/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.seg button:focus-visible,.cd:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--navy);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+
+/* ---------- cards (search) ---------- */
+.target{display:inline-block;background:var(--navy);border:2px solid var(--gold);border-radius:14px;padding:6px 16px;font:800 24px "Baloo 2",sans-serif;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:14px 0}
+.cards.small{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.cw{text-align:center}
+.cd{width:100%;aspect-ratio:3/4;border-radius:10px;border:2px solid #3B4F8F;background:repeating-linear-gradient(45deg,#24387A 0 8px,#2B4290 8px 16px);color:var(--ink);font:800 22px "Baloo 2",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.cards.small .cd{font-size:17px}
+.cd:hover:not(:disabled){transform:translateY(-3px)}
+.cd.up{background:#F5F7FF;color:#16213F;border-color:#F5F7FF}
+.cd.hit{background:var(--good);border-color:var(--good);color:#0B2A1C;transform:scale(1.08)}
+.cd.out{opacity:.28}
+.cd.mid{outline:3px dashed var(--gold);outline-offset:2px}
+.cd:disabled{cursor:default}
+.ix{font-size:11px;color:var(--muted)}
+.stat{font-weight:700;color:var(--gold)}
+table.cmp{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.cmp th,table.cmp td{padding:7px 10px;text-align:center;border-bottom:1px solid #2C3B72}
+table.cmp th{color:var(--gold);font-family:"Baloo 2",sans-serif;font-size:16px}
+table.cmp td.win{color:var(--good);font-weight:800}
+
+/* ---------- bars (sort) ---------- */
+.bars{display:flex;align-items:flex-end;gap:8px;height:220px;background:#0B1530;border-radius:14px;padding:12px 12px 0;margin:12px 0}
+.bb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;transition:transform .25s}
+.bb i{display:block;width:100%;border-radius:8px 8px 0 0;background:var(--hi);transition:height .25s,background .2s}
+.bb b{font:800 20px "Baloo 2",sans-serif;margin-bottom:2px}
+.bb.cmp i{background:var(--gold)}
+.bb.cmp b{color:var(--gold)}
+.bb.lock i{background:var(--good)}
+.bb.lock b{color:var(--good)}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.lane{background:var(--navy);border-radius:14px;padding:10px}
+.lane h3{font-size:18px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
+.lane .medal{font-size:24px}
+.lbars{display:flex;align-items:flex-end;gap:2px;height:130px;background:#0B1530;border-radius:10px;padding:6px 6px 0}
+.lbars i{flex:1;background:var(--hi);border-radius:3px 3px 0 0}
+.lbars i.c{background:var(--gold)}
+.lane.done .lbars i{background:var(--good)}
+.lane .cc{font-weight:700;color:var(--muted);font-size:14px;margin-top:4px}
+.lane .cc span{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ctl label{font-weight:700;color:var(--muted);margin-right:6px}
+@media (max-width:760px){.lanes{grid-template-columns:1fr}.bars{height:180px}.bb b{font-size:16px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lang{flex:0 0 auto;font-size:14px;font-weight:700;color:#F4B942;text-decoration:none;border:2px solid #2C3B72;border-radius:999px;padding:3px 12px}.lang:hover{border-color:#F4B942}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/fr/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a><span class="eksn-label eksn-push">Plus d&#x27;Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Boutique</a><a href="https://chess.ellisknowledgestudio.com/">Échecs</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Langue">&#127760; Français</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/el/" lang="el" hreflang="el">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matières</span><a href="https://classroom.ellisknowledgestudio.com/math/">Mathématiques</a><a href="https://classroom.ellisknowledgestudio.com/science/fr/">Sciences</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Géographie</a><a href="https://classroom.ellisknowledgestudio.com/space/">L&#x27;espace</a><a href="https://classroom.ellisknowledgestudio.com/it/fr/" aria-current="page">Informatique</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Électricité et électronique</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Téléphonie et voix</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Histoire</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <div class="top"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a> › <a href="https://classroom.ellisknowledgestudio.com/it/fr/">Informatique</a> › Recherche et tri</nav></div>
+  <h1>Les algorithmes de recherche et de tri 🔍</h1>
+  <p class="lead">Les ordinateurs passent leur temps à chercher dans des listes et à les trier, que ce soit pour trouver un contact dans ton téléphone ou pour classer les scores d'un jeu. Essaie les mêmes <b>algorithmes</b> qu'un ordinateur : cherche dans une rangée de cartes, trouve un nombre en quelques essais seulement, trie des nombres avec le <b>tri à bulles</b>, puis fais la course entre trois algorithmes de tri pour voir lequel est le plus rapide. <span style="white-space:nowrap">De 10 à 14 ans.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modes de l'outil de recherche et de tri">
+    <button class="tab" role="tab" id="t-lin" aria-controls="p-lin" aria-selected="true" data-p="p-lin">Recherche linéaire</button>
+    <button class="tab" role="tab" id="t-bin" aria-controls="p-bin" aria-selected="false" tabindex="-1" data-p="p-bin">Recherche dichotomique</button>
+    <button class="tab" role="tab" id="t-bub" aria-controls="p-bub" aria-selected="false" tabindex="-1" data-p="p-bub">Tri à bulles</button>
+    <button class="tab" role="tab" id="t-race" aria-controls="p-race" aria-selected="false" tabindex="-1" data-p="p-race">Course de tri</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <!-- ============ LINEAR SEARCH ============ -->
+  <section class="panel on" id="p-lin" role="tabpanel" aria-labelledby="t-lin">
+    <h2>La recherche linéaire 🃏</h2>
+    <p>Dans une <b>recherche linéaire</b>, tu vérifies les éléments <b>un par un</b>, du début à la fin, jusqu'à trouver ce que tu cherches. Ces cartes ne sont <b>dans aucun ordre particulier</b>. Touche les cartes pour les retourner et trouver la cible. Attention : parfois, le nombre n'est pas là du tout !</p>
+    <div class="row"><span class="target" id="lTarget"></span><span class="stat" id="lChecks"></span></div>
+    <div class="cards" id="lCards"></div>
+    <div class="fb" id="lFb" aria-live="polite"></div>
+    <div class="row"><button class="btn" id="lNot">Il n'est pas là !</button><button class="btn ghost" id="lWatch">Regarder l'ordinateur</button><button class="btn ghost" id="lNew">Nouvelles cartes</button></div>
+    <p class="score" id="lScore"></p>
+  </section>
+
+  <!-- ============ BINARY SEARCH ============ -->
+  <section class="panel" id="p-bin" role="tabpanel" aria-labelledby="t-bin">
+    <h2>La recherche dichotomique ✂️</h2>
+    <p>Ces cartes sont <b>triées</b> de la plus petite à la plus grande. Dans une <b>recherche dichotomique</b>, tu vérifies la carte du <b>milieu</b>. Si la cible est plus grande, élimine la moitié gauche. Si elle est plus petite, élimine la moitié droite. Chaque essai divise le nombre de cartes par deux !</p>
+    <div class="row"><span class="muted" style="font-weight:700">Cartes :</span><span class="seg" id="bSize"><button aria-pressed="true" data-n="15">15</button><button aria-pressed="false" data-n="31">31</button></span></div>
+    <div class="row"><span class="target" id="bTarget"></span><span class="stat" id="bGuesses"></span><span class="muted" id="bLeft"></span></div>
+    <div class="cards small" id="bCards"></div>
+    <div class="fb" id="bFb" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost" id="bWatch">Regarder l'ordinateur</button><button class="btn ghost" id="bNew">Nouvelles cartes</button></div>
+    <h3>Combien de vérifications dans le pire des cas ?</h3>
+    <table class="cmp"><thead><tr><th>Éléments dans la liste</th><th>Recherche linéaire</th><th>Recherche dichotomique</th></tr></thead>
+    <tbody><tr><td>10</td><td>10</td><td class="win">4</td></tr><tr><td>100</td><td>100</td><td class="win">7</td></tr><tr><td>1,000</td><td>1,000</td><td class="win">10</td></tr><tr><td>1,000,000</td><td>1,000,000</td><td class="win">20</td></tr></tbody></table>
+    <p class="tip"><b>La recherche dichotomique est bien plus rapide</b>, mais elle ne fonctionne que si la liste est d'abord <b>triée</b>. C'est l'une des grandes raisons pour lesquelles les ordinateurs trient les données !</p>
+  </section>
+
+  <!-- ============ BUBBLE SORT ============ -->
+  <section class="panel" id="p-bub" role="tabpanel" aria-labelledby="t-bub">
+    <h2>Le tri à bulles 🫧</h2>
+    <p>Le <b>tri à bulles</b> compare deux <b>voisins</b> à la fois. Si celui de gauche est <b>plus grand</b>, échange-les. Avance ensuite d'un rang vers la droite. Après chaque <b>passage</b> dans la liste, le plus grand nombre non trié est remonté jusqu'au bout, comme une bulle, et il y reste bloqué (en vert). Trie les nombres du plus petit au plus grand.</p>
+    <div class="row"><span class="muted" style="font-weight:700">Nombres :</span><span class="seg" id="uSize"><button aria-pressed="true" data-n="6">6</button><button aria-pressed="false" data-n="8">8</button></span><span class="stat" id="uStats"></span></div>
+    <div class="bars" id="uBars"></div>
+    <p class="q" id="uQ" style="font-size:20px"></p>
+    <div class="row"><button class="btn" id="uSwap">⇄ Échanger</button><button class="btn" id="uLeave">Ne pas toucher</button><button class="btn ghost" id="uWatch">Regarder l'ordinateur</button><button class="btn ghost" id="uNew">Nouveaux nombres</button></div>
+    <div class="fb" id="uFb" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ RACE ============ -->
+  <section class="panel" id="p-race" role="tabpanel" aria-labelledby="t-race">
+    <h2>La course de tri 🏁</h2>
+    <p>Trois algorithmes trient les mêmes nombres. À chaque top, chacun fait <b>une comparaison</b> : celui qui a besoin du moins de comparaisons gagne. Le <b>tri par insertion</b> prend chaque nombre tour à tour et le fait glisser vers l'arrière jusqu'à sa place. Le <b>tri fusion</b> découpe la liste en tout petits morceaux, puis les fusionne dans l'ordre. Essaie différents ordres de départ et regarde qui gagne !</p>
+    <div class="ctl">
+      <span><label>Nombres :</label><span class="seg" id="rSize"><button aria-pressed="false" data-n="8">8</button><button aria-pressed="true" data-n="16">16</button><button aria-pressed="false" data-n="32">32</button></span></span>
+      <span><label>Ordre de départ :</label><span class="seg" id="rOrder"><button aria-pressed="true" data-o="random">Au hasard</button><button aria-pressed="false" data-o="nearly">Presque trié</button><button aria-pressed="false" data-o="reversed">Inversé</button></span></span>
+    </div>
+    <div class="row"><button class="btn" id="rGo">▶ Lancer la course</button><button class="btn ghost" id="rReset">Réinitialiser</button></div>
+    <div class="lanes" id="rLanes"></div>
+    <div class="fb" id="rFb" aria-live="polite" style="margin-top:10px"></div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz sur la recherche et le tri</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Question suivante →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Rejouer</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Tu veux en savoir plus ?</b> Écris tes propres instructions pas à pas avec <a href="https://classroom.ellisknowledgestudio.com/it/robot-algorithms/fr/">Algorithmes : programme le robot</a>, puis découvre les variables, les conditions et les boucles avec <a href="https://classroom.ellisknowledgestudio.com/it/coding-basics/fr/">Les bases du code</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Découvrir les packs de fiches à imprimer dans la boutique (en anglais) →</a></p>
+</div>
+<script>
+(function(){
+  var T={"findTarget": "Trouve : {t}", "checked": "Cartes vérifiées : {n}", "cardAria": "Carte {n}", "solved": "Manches réussies : {n}", "checkWord": ["vérification", "vérifications"], "guessWord": ["essai", "essais"], "linStart": "Touche une carte pour la vérifier.", "linNo": "{v} n'est pas {t}. Continue à chercher !", "linFound": "✓ {t} trouvé ! Il a fallu {n} {w}. Avec {total} cartes, une recherche linéaire peut demander jusqu'à {total} vérifications.", "linNotSure": "✗ Tu ne peux pas encore en être sûr ! Il reste des cartes que tu n'as pas vérifiées. Une recherche linéaire doit regarder toutes les cartes avant de pouvoir dire « pas là ».", "linNotHereOk": "✓ Exact : {t} n'est pas dans la liste. Il a fallu vérifier les {total} cartes pour en être sûr. C'est le pire des cas pour une recherche linéaire.", "linWatch": "L'ordinateur vérifie la carte 1, puis la carte 2, puis la carte 3…", "linWatchEnd": "Un ordinateur fait exactement cela, mais des millions de fois plus vite.", "guesses": "Guesses: {n} (most ever needed: {max})", "binLeft": "Cartes encore possibles : {n}", "binStart": "Touche n'importe quelle carte. Le plus malin, c'est celle du milieu !", "binLow": "{v} est trop petit, donc {t} est forcément plus à droite. Les cartes de gauche sont éliminées.", "binHigh": "{v} est trop grand, donc {t} est forcément plus à gauche. Les cartes de droite sont éliminées.", "binFound": "✓ {t} trouvé en {n} {w} !", "binGood": "La recherche dichotomique n'a jamais besoin de plus de {max} essais pour {size} cartes.", "binSlow": "En choisissant toujours la carte du milieu, tu es sûr de trouver en {max} essais ou moins. Réessaie !", "binWatchNote": "L'ordinateur choisit le milieu des cartes {a} à {b} : la carte {m}.", "bubStats": "Pass {p} · Comparisons: {c} · Swaps: {s}", "bubCompare": "Compare {a} et {b}. Celui de gauche est-il plus grand ?", "bubShouldSwap": "✗ {a} est plus grand que {b}, il faut donc les échanger. Le plus grand nombre va à droite.", "bubShouldLeave": "✗ {a} est plus petit que {b}, ils sont donc déjà dans l'ordre. N'y touche pas.", "bubSwapped": "✓ Échangés : {a} était plus grand que {b}.", "bubLeft": "✓ Pas touchés : {a} est plus petit que {b}.", "bubPassEnd": "Fin du passage {p} : {v} est maintenant bloqué à sa place.", "bubDoneEarly": "🎉 C'est trié ! Le passage {p} n'a fait aucun échange, donc l'ordinateur sait que la liste est dans l'ordre. Total : {c} comparaisons et {s} échanges.", "bubDone": "🎉 C'est trié après {p} passages, avec {c} comparaisons et {s} échanges.", "alg": {"bubble": "Tri à bulles", "insertion": "Tri par insertion", "merge": "Tri fusion"}, "comps": "Comparisons: {n}", "raceReady": "Choisis combien de nombres trier et l'ordre de départ, puis appuie sur Lancer la course.", "raceGo": "C'est parti !", "raceWin": "{a} gagne avec {n} comparaisons !", "raceTie": "Égalité entre {a}, avec {n} comparaisons chacun !", "and": " et ", "raceTip": {"random": "Avec des nombres mélangés, le tri fusion est généralement le plus rapide, et son avance augmente quand la liste s'allonge. Essaie avec 32 nombres !", "nearly": "Quand la liste est presque triée, le tri par insertion n'a presque rien à déplacer : il gagne donc le plus souvent. Le tri à bulles peut aussi s'arrêter plus tôt.", "reversed": "Une liste inversée est le pire des cas pour le tri à bulles et le tri par insertion, car toutes les paires sont dans le mauvais ordre. Le tri fusion, lui, s'en moque !"}, "qCount": "Question {i} sur {n}", "qScore": "Score : {n}", "qRight": "✓ Correct !", "qWrong": "✗ Pas tout à fait. La réponse est : {a}", "qEnd": ["As des algorithmes !", "Excellent travail !", "Bel effort !", "Continue à t'entraîner !"], "qScored": "Tu as obtenu {r} sur {n}.", "bank": [{"q": "Qu'est-ce qu'une recherche linéaire ?", "a": "Vérifier les éléments un par un depuis le début", "w": ["Toujours vérifier l'élément du milieu", "Trier d'abord la liste", "Choisir un élément au hasard"], "why": "Une recherche linéaire parcourt la liste dans l'ordre jusqu'à trouver la cible ou arriver à la fin."}, {"q": "Une liste contient 50 éléments. Dans le pire des cas, combien de vérifications une recherche linéaire demande-t-elle ?", "a": "50", "w": ["1", "25", "6"], "why": "Si la cible est la dernière, ou si elle n'est pas là du tout, il faut vérifier tous les éléments."}, {"q": "Quelle condition faut-il remplir avant d'utiliser une recherche dichotomique ?", "a": "La liste doit être triée", "w": ["La liste doit être courte", "La liste ne doit contenir que des nombres pairs", "La cible doit être près du début"], "why": "La recherche dichotomique élimine la moitié de la liste à chaque fois, ce qui ne marche que si les éléments sont dans l'ordre."}, {"q": "Dans une recherche dichotomique, quel élément vérifies-tu en premier ?", "a": "Celui du milieu", "w": ["Le premier", "Le dernier", "Un élément au hasard"], "why": "En vérifiant celui du milieu, tu élimines tout de suite la moitié de la liste."}, {"q": "Recherche dichotomique : la cible est 40 et l'élément du milieu est 25. Que se passe-t-il ensuite ?", "a": "On élimine la moitié gauche et on cherche dans la moitié droite", "w": ["On élimine la moitié droite", "On recommence à partir du premier élément", "On s'arrête, car 40 n'est pas là"], "why": "40 est plus grand que 25 : dans une liste triée, il est donc forcément à droite."}, {"q": "Environ combien de vérifications une recherche dichotomique demande-t-elle pour 1 000 éléments triés, dans le pire des cas ?", "a": "10", "w": ["500", "1,000", "100"], "why": "En divisant 1 000 par deux encore et encore, on arrive à 1 élément en 10 étapes environ."}, {"q": "Que fait un algorithme de tri ?", "a": "Il met des éléments dans l'ordre", "w": ["Il trouve un élément", "Il supprime les éléments répétés", "Il additionne des nombres"], "why": "Trier, c'est ranger des éléments dans l'ordre, par exemple du plus petit au plus grand ou de A à Z."}, {"q": "Dans le tri à bulles, quels éléments compare-t-on ?", "a": "Deux éléments voisins", "w": ["Le premier et le dernier élément", "Chaque élément avec celui du milieu", "Seulement les éléments aux positions paires"], "why": "Le tri à bulles compare les voisins et les échange s'ils sont dans le mauvais ordre."}, {"q": "Le tri à bulles (du plus petit au plus grand) compare 9 et 4. Que se passe-t-il ?", "a": "Ils sont échangés", "w": ["Rien", "9 est supprimé", "Le tri s'arrête"], "why": "9 est plus grand que 4 et se trouve à gauche : ils sont dans le mauvais ordre, donc on les échange."}, {"q": "Après le premier passage du tri à bulles (du plus petit au plus grand), où se trouve le plus grand nombre ?", "a": "À la fin", "w": ["Au début", "Au milieu", "Il peut être n'importe où"], "why": "Le plus grand nombre gagne toutes ses comparaisons : il remonte donc jusqu'au bout, comme une bulle."}, {"q": "Comment le tri à bulles sait-il que la liste est triée ?", "a": "Un passage entier se fait sans aucun échange", "w": ["Il a fait 10 passages", "Le premier nombre est le plus petit", "Il vérifie l'élément du milieu"], "why": "Si rien n'a dû être échangé, tous les voisins sont déjà dans l'ordre."}, {"q": "Quel algorithme découpe la liste en tout petits morceaux, puis les fusionne dans l'ordre ?", "a": "Tri fusion", "w": ["Tri à bulles", "Recherche linéaire", "Tri par insertion"], "why": "Le tri fusion divise la liste, puis fusionne les morceaux triés."}, {"q": "Quel algorithme prend chaque élément tour à tour et le fait glisser vers l'arrière jusqu'à sa place ?", "a": "Tri par insertion", "w": ["Tri fusion", "Recherche dichotomique", "Tri à bulles"], "why": "Le tri par insertion construit une partie triée, un élément à la fois, un peu comme quand tu ranges les cartes dans ta main."}, {"q": "Lequel est généralement le plus rapide pour une longue liste mélangée ?", "a": "Tri fusion", "w": ["Tri à bulles", "Tri par insertion", "Ils sont tous pareils"], "why": "Le tri fusion demande beaucoup moins de comparaisons que le tri à bulles ou le tri par insertion sur de grandes listes aléatoires."}, {"q": "Trie 3, 1, 2 du plus petit au plus grand.", "a": "1, 2, 3", "w": ["3, 2, 1", "2, 1, 3", "1, 3, 2"], "why": "Du plus petit au plus grand, c'est l'ordre croissant : 1, 2, 3."}, {"q": "Pourquoi les ordinateurs gardent-ils souvent les données triées ?", "a": "Pour pouvoir utiliser des recherches rapides comme la recherche dichotomique", "w": ["Les données triées prennent moins de place", "Cela rend l'écran plus joli", "Les ordinateurs ne peuvent pas lire des données non triées"], "why": "Dans une liste triée, on peut utiliser la recherche dichotomique, bien plus rapide que de vérifier chaque élément."}]};
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function fmt(s,o){return String(s).replace(/\{(\w+)\}/g,function(m,k){return o[k]!==undefined?o[k]:m;});}
+  function pl(n,w){return n===1?w[0]:w[1];}
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function uniq(n,lo,hi){var pool=[];for(var i=lo;i<=hi;i++)pool.push(i);return shuffle(pool).slice(0,n);}
+  function segInit(id,cb){var bs=$(id).querySelectorAll("button");for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){for(var k=0;k<bs.length;k++)bs[k].setAttribute("aria-pressed",bs[k]===this?"true":"false");cb(this);});}
+  function setFb(id,html,cls){$(id).innerHTML=html;$(id).className="fb"+(cls?" "+cls:"");}
+
+  /* =================== LINEAR SEARCH =================== */
+  var LN=12,L={},lSolved=0,lTimer=null;
+  function newLinear(){
+    stopL();L.nums=uniq(LN,1,99);L.present=Math.random()<0.75;
+    if(L.present)L.target=L.nums[rnd(0,LN-1)];else{do{L.target=rnd(1,99);}while(L.nums.indexOf(L.target)>=0);}
+    L.up={};L.checks=0;L.done=false;drawL();setFb("lFb",T.linStart,"");
+  }
+  function drawL(){
+    $("lTarget").textContent=fmt(T.findTarget,{t:L.target});
+    $("lChecks").textContent=fmt(T.checked,{n:L.checks});
+    var h="";for(var i=0;i<LN;i++){var up=L.up[i],hit=up&&L.nums[i]===L.target;
+      h+='<div class="cw"><button class="cd'+(up?" up":"")+(hit?" hit":"")+'" data-i="'+i+'" aria-label="'+fmt(T.cardAria,{n:i+1})+(up?": "+L.nums[i]:"")+'"'+(up||L.done?" disabled":"")+'>'+(up?L.nums[i]:"?")+'</button><div class="ix">'+(i+1)+'</div></div>';}
+    $("lCards").innerHTML=h;
+    var bs=$("lCards").querySelectorAll(".cd");for(var k=0;k<bs.length;k++)bs[k].addEventListener("click",function(){stopL();flipL(+this.getAttribute("data-i"));});
+    $("lNot").disabled=L.done;$("lScore").textContent=fmt(T.solved,{n:lSolved});
+  }
+  function flipL(i){
+    if(L.done||L.up[i])return;L.up[i]=1;L.checks++;var v=L.nums[i];
+    if(v===L.target){L.done=true;lSolved++;setFb("lFb",fmt(T.linFound,{t:L.target,n:L.checks,w:pl(L.checks,T.checkWord),total:LN}),"ok");}
+    else if(Object.keys(L.up).length===LN){L.done=true;lSolved++;setFb("lFb",fmt(T.linNotHereOk,{t:L.target,total:LN}),"ok");}
+    else setFb("lFb",fmt(T.linNo,{v:v,t:L.target}),"");
+    drawL();
+  }
+  function stopL(){if(lTimer){clearInterval(lTimer);lTimer=null;}}
+  $("lNot").addEventListener("click",function(){stopL();if(L.done)return;setFb("lFb",T.linNotSure,"no");});
+  $("lNew").addEventListener("click",newLinear);
+  $("lWatch").addEventListener("click",function(){
+    stopL();L.up={};L.checks=0;if(L.done){L.done=false;lSolved=Math.max(0,lSolved-1);}drawL();setFb("lFb",T.linWatch,"");var i=0;
+    lTimer=setInterval(function(){if(L.done||i>=LN){stopL();return;}flipL(i);i++;if(L.done){stopL();$("lFb").innerHTML+=" "+T.linWatchEnd;}},550);
+  });
+
+  /* =================== BINARY SEARCH =================== */
+  var B={size:15},bTimer=null;
+  function newBinary(){
+    stopB();B.nums=uniq(B.size,1,B.size===15?60:99).sort(function(a,b){return a-b;});
+    B.target=B.nums[rnd(0,B.size-1)];B.lo=0;B.hi=B.size-1;B.up={};B.g=0;B.done=false;B.mid=-1;
+    B.max=Math.round(Math.log(B.size+1)/Math.LN2);drawB();setFb("bFb",T.binStart,"");
+  }
+  function drawB(){
+    $("bTarget").textContent=fmt(T.findTarget,{t:B.target});
+    $("bGuesses").textContent=fmt(T.guesses,{n:B.g,max:B.max});
+    $("bLeft").textContent=B.done?"":fmt(T.binLeft,{n:B.hi-B.lo+1});
+    var h="";for(var i=0;i<B.size;i++){var up=B.up[i],out=i<B.lo||i>B.hi,hit=up&&B.nums[i]===B.target;
+      h+='<div class="cw"><button class="cd'+(up?" up":"")+(hit?" hit":"")+(out&&!hit?" out":"")+(i===B.mid&&!up?" mid":"")+'" data-i="'+i+'" aria-label="'+fmt(T.cardAria,{n:i+1})+(up?": "+B.nums[i]:"")+'"'+(up||out||B.done?" disabled":"")+'>'+(up?B.nums[i]:"?")+'</button><div class="ix">'+(i+1)+'</div></div>';}
+    $("bCards").innerHTML=h;
+    var bs=$("bCards").querySelectorAll(".cd");for(var k=0;k<bs.length;k++)bs[k].addEventListener("click",function(){stopB();pickB(+this.getAttribute("data-i"));});
+  }
+  function pickB(i){
+    if(B.done||i<B.lo||i>B.hi||B.up[i])return;B.up[i]=1;B.g++;B.mid=-1;var v=B.nums[i];
+    if(v===B.target){B.done=true;setFb("bFb",fmt(T.binFound,{t:B.target,n:B.g,w:pl(B.g,T.guessWord)})+" "+fmt(B.g<=B.max?T.binGood:T.binSlow,{max:B.max,size:B.size}),B.g<=B.max?"ok":"");}
+    else if(v<B.target){B.lo=i+1;setFb("bFb",fmt(T.binLow,{v:v,t:B.target}),"");}
+    else{B.hi=i-1;setFb("bFb",fmt(T.binHigh,{v:v,t:B.target}),"");}
+    drawB();
+  }
+  function stopB(){if(bTimer){clearInterval(bTimer);bTimer=null;}}
+  $("bNew").addEventListener("click",newBinary);
+  segInit("bSize",function(b){B.size=+b.getAttribute("data-n");newBinary();});
+  $("bWatch").addEventListener("click",function(){
+    stopB();B.lo=0;B.hi=B.size-1;B.up={};B.g=0;B.done=false;B.mid=-1;drawB();var phase=0;
+    function tick(){if(B.done){stopB();return;}
+      if(phase===0){B.mid=Math.floor((B.lo+B.hi)/2);setFb("bFb",fmt(T.binWatchNote,{a:B.lo+1,b:B.hi+1,m:B.mid+1}),"");drawB();phase=1;}
+      else{var m=B.mid;phase=0;pickB(m);if(B.done)stopB();}}
+    tick();bTimer=setInterval(tick,900);
+  });
+
+  /* =================== BUBBLE SORT =================== */
+  var U={n:6},uTimer=null;
+  function newBubble(){
+    stopU();U.a=uniq(U.n,1,20);if(isSorted(U.a))U.a.reverse();
+    U.j=0;U.end=U.n;U.pass=1;U.sp=0;U.c=0;U.s=0;U.done=false;drawU();setFb("uFb","","");
+  }
+  function isSorted(a){for(var i=1;i<a.length;i++)if(a[i-1]>a[i])return false;return true;}
+  function drawU(){
+    var mx=20,h="";
+    for(var i=0;i<U.n;i++){var cls=U.done||i>=U.end?" lock":(!U.done&&(i===U.j||i===U.j+1)?" cmp":"");
+      h+='<div class="bb'+cls+'"><b>'+U.a[i]+'</b><i style="height:'+Math.round(U.a[i]/mx*82+8)+'%"></i></div>';}
+    $("uBars").innerHTML=h;
+    $("uStats").textContent=fmt(T.bubStats,{p:U.pass,c:U.c,s:U.s});
+    $("uQ").textContent=U.done?"":fmt(T.bubCompare,{a:U.a[U.j],b:U.a[U.j+1]});
+    $("uSwap").disabled=$("uLeave").disabled=U.done;
+  }
+  function decideU(swap){
+    if(U.done)return;var a=U.a[U.j],b=U.a[U.j+1],should=a>b;
+    if(swap!==should){setFb("uFb",fmt(should?T.bubShouldSwap:T.bubShouldLeave,{a:a,b:b}),"no");return;}
+    U.c++;var msg;
+    if(swap){U.a[U.j]=b;U.a[U.j+1]=a;U.s++;U.sp++;msg=fmt(T.bubSwapped,{a:a,b:b});}else msg=fmt(T.bubLeft,{a:a,b:b});
+    U.j++;
+    if(U.j>=U.end-1){
+      var locked=U.a[U.end-1];U.end--;
+      if(U.sp===0){U.done=true;msg=fmt(T.bubDoneEarly,{p:U.pass,c:U.c,s:U.s});}
+      else if(U.end<=1){U.done=true;msg=fmt(T.bubDone,{p:U.pass,c:U.c,s:U.s});}
+      else{msg+=" "+fmt(T.bubPassEnd,{p:U.pass,v:locked});U.pass++;U.j=0;U.sp=0;}
+    }
+    setFb("uFb",msg,U.done?"ok":"ok");drawU();
+  }
+  function stopU(){if(uTimer){clearInterval(uTimer);uTimer=null;}}
+  $("uSwap").addEventListener("click",function(){stopU();decideU(true);});
+  $("uLeave").addEventListener("click",function(){stopU();decideU(false);});
+  $("uNew").addEventListener("click",newBubble);
+  segInit("uSize",function(b){U.n=+b.getAttribute("data-n");newBubble();});
+  $("uWatch").addEventListener("click",function(){stopU();if(U.done)newBubble();uTimer=setInterval(function(){if(U.done){stopU();return;}decideU(U.a[U.j]>U.a[U.j+1]);},800);});
+
+  /* =================== RACE =================== */
+  function opsBubble(a){a=a.slice();var ops=[],n=a.length;
+    for(var end=n;end>1;end--){var sw=false;for(var j=0;j<end-1;j++){ops.push({c:[j,j+1]});if(a[j]>a[j+1]){var t=a[j];a[j]=a[j+1];a[j+1]=t;ops.push({s:[j,j+1]});sw=true;}}if(!sw)break;}return ops;}
+  function opsInsertion(a){a=a.slice();var ops=[];
+    for(var i=1;i<a.length;i++){for(var j=i;j>0;j--){ops.push({c:[j-1,j]});if(a[j-1]>a[j]){var t=a[j];a[j]=a[j-1];a[j-1]=t;ops.push({s:[j-1,j]});}else break;}}return ops;}
+  function opsMerge(a){a=a.slice();var ops=[];
+    function sort(lo,hi){if(hi<=lo)return;var mid=Math.floor((lo+hi)/2);sort(lo,mid);sort(mid+1,hi);
+      var aux=a.slice(lo,hi+1),i=lo,j=mid+1,k=lo;
+      while(i<=mid&&j<=hi){ops.push({c:[i,j]});if(aux[i-lo]<=aux[j-lo]){a[k]=aux[i-lo];i++;}else{a[k]=aux[j-lo];j++;}ops.push({w:[k,a[k]]});k++;}
+      while(i<=mid){a[k]=aux[i-lo];ops.push({w:[k,a[k]]});i++;k++;}
+      while(j<=hi){a[k]=aux[j-lo];ops.push({w:[k,a[k]]});j++;k++;}}
+    sort(0,a.length-1);return ops;}
+  var ALGS=[{k:"bubble",f:opsBubble},{k:"insertion",f:opsInsertion},{k:"merge",f:opsMerge}];
+  var R={n:16,order:"random"},rTimer=null;
+  function startArr(){var n=R.n,a=[];for(var i=1;i<=n;i++)a.push(i);
+    if(R.order==="random")return shuffle(a);
+    if(R.order==="reversed")return a.reverse();
+    var sw=Math.max(1,Math.round(n/8));for(var k=0;k<sw;k++){var p=rnd(0,n-2);var t=a[p];a[p]=a[p+1];a[p+1]=t;}return a;}
+  function resetRace(){
+    stopR();R.base=startArr();R.lanes=ALGS.map(function(al){return {k:al.k,a:R.base.slice(),ops:al.f(R.base),p:0,c:0,hl:[],done:false,rank:0};});R.finished=0;R.tick=0;
+    $("rLanes").innerHTML=R.lanes.map(function(l,i){return '<div class="lane" id="lane'+i+'"><h3>'+T.alg[l.k]+'<span class="medal"></span></h3><div class="lbars"></div><div class="cc">'+fmt(T.comps,{n:'<span>0</span>'})+'</div></div>';}).join("");
+    R.lanes.forEach(drawLane);setFb("rFb",T.raceReady,"");$("rGo").disabled=false;
+  }
+  function drawLane(l,i){if(i===undefined)i=R.lanes.indexOf(l);var el=$("lane"+i),h="";
+    for(var k=0;k<l.a.length;k++)h+='<i'+(l.hl.indexOf(k)>=0?' class="c"':'')+' style="height:'+Math.round(l.a[k]/R.n*92+6)+'%"></i>';
+    el.querySelector(".lbars").innerHTML=h;el.querySelector(".cc span").textContent=l.c;el.className="lane"+(l.done?" done":"");
+    el.querySelector(".medal").textContent=l.rank?["🥇","🥈","🥉"][l.rank-1]:"";}
+  function stepLane(l){
+    if(l.done)return false;var seen=false;l.hl=[];
+    while(l.p<l.ops.length){var o=l.ops[l.p];if(o.c){if(seen)break;seen=true;l.c++;l.hl=o.c.slice();}
+      else if(o.s){var t=l.a[o.s[0]];l.a[o.s[0]]=l.a[o.s[1]];l.a[o.s[1]]=t;}
+      else if(o.w){l.a[o.w[0]]=o.w[1];}
+      l.p++;}
+    if(l.p>=l.ops.length){l.done=true;l.hl=[];return true;}return false;}
+  function stopR(){if(rTimer){clearInterval(rTimer);rTimer=null;}}
+  function raceTick(){
+    R.tick++;var justDone=[];
+    R.lanes.forEach(function(l){if(stepLane(l))justDone.push(l);});
+    if(justDone.length){var rank=R.finished+1;justDone.forEach(function(l){l.rank=Math.min(rank,3);});R.finished+=justDone.length;}
+    R.lanes.forEach(function(l,i){drawLane(l,i);});
+    if(R.finished>=R.lanes.length){stopR();summary();}
+  }
+  function summary(){
+    var best=Math.min.apply(null,R.lanes.map(function(l){return l.c;}));
+    var winners=R.lanes.filter(function(l){return l.c===best;}).map(function(l){return (T.algS||T.alg)[l.k];});
+    var head=winners.length>1?fmt(T.raceTie,{a:winners.join(T.and),n:best}):fmt(T.raceWin,{a:winners[0],n:best});
+    var line=R.lanes.map(function(l){return T.alg[l.k]+": "+l.c;}).join(" · ");
+    setFb("rFb","🏁 "+head+" <span class='muted'>("+line+")</span><br>"+T.raceTip[R.order],"ok");
+  }
+  $("rGo").addEventListener("click",function(){
+    if(R.finished>=R.lanes.length||R.tick>0)resetRace();
+    $("rGo").disabled=true;setFb("rFb",T.raceGo,"");var sp=R.n===8?260:R.n===16?90:28;rTimer=setInterval(raceTick,sp);
+  });
+  $("rReset").addEventListener("click",resetRace);
+  segInit("rSize",function(b){R.n=+b.getAttribute("data-n");resetRace();});
+  segInit("rOrder",function(b){R.order=b.getAttribute("data-o");resetRace();});
+
+  /* =================== QUIZ =================== */
+  var BANK=T.bank,QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){var it=qList[qi];$("qCount").textContent=fmt(T.qCount,{i:qi+1,n:QN});$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent=T.qRight;$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent=fmt(T.qWrong,{a:it.a});$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent=fmt(T.qScore,{n:qRight});$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?T.qEnd[0]:qRight>=7?T.qEnd[1]:qRight>=4?T.qEnd[2]:T.qEnd[3])+" "+fmt(T.qScored,{r:qRight,n:QN})+" "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN);qi=0;qRight=0;$("qScore").textContent=fmt(T.qScore,{n:0});$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* =================== TABS =================== */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p!=="p-lin")stopL();if(p!=="p-bin")stopB();if(p!=="p-bub")stopU();if(p!=="p-race")stopR();
+    if(p==="p-bin"&&!started.b){started.b=1;newBinary();}
+    if(p==="p-bub"&&!started.u){started.u=1;newBubble();}
+    if(p==="p-race"&&!started.r){started.r=1;resetRace();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  newLinear();
+  window.__ss={L:L,B:B,U:U,R:R,ops:{bubble:opsBubble,insertion:opsInsertion,merge:opsMerge},flipL:flipL,pickB:pickB,decideU:decideU,newBinary:newBinary,newBubble:newBubble,resetRace:resetRace,raceTick:raceTick,BANK:BANK};
+})();
+</script>
+</body>
+</html>
