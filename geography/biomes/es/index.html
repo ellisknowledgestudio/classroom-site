@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 489bf12a0529">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorador de los biomas del mundo y cuestionario gratis para niños | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva y gratuita sobre los biomas del mundo para niños de 7 a 11 años. Viaja del ecuador a los polos para explorar selvas, desiertos, sabanas, bosques, taiga, tundra y hielo polar, aprende sobre su clima, sus plantas y sus animales y haz un cuestionario de biomas con corrección automática.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/geography/biomes/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/geography/biomes/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/geography/biomes/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/geography/biomes/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn:focus-visible,.tab:focus-visible,.bb:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.explore{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.dia{flex:1 1 300px;min-width:0;background:var(--navy);border-radius:16px;padding:8px}
+.dia svg{width:100%;height:auto;display:block}
+.dia .band{cursor:pointer}
+.side{flex:1 1 320px;min-width:0}
+.blist{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.bb{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:8px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer;text-align:left}
+.bb[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.info{background:var(--navy);border-radius:16px;padding:14px}
+.info h3{font-size:26px;color:var(--gold);margin-top:0}
+.info p{margin:6px 0}
+.meter{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.meter span.l{width:96px;color:var(--muted)}
+.dots{display:flex;gap:3px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#2C3B72;display:block}
+.dots.t i.f{background:#FF8A5C}.dots.r i.f{background:#5BB8FF}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/geography/biomes/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/geography/biomes/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/es/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/es/" aria-current="page">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/es/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/geography/es/">Geografía</a> › Biomas del mundo</nav>
+  <h1>Explorador de los biomas del mundo 🌳</h1>
+  <p class="lead">Un bioma es una zona enorme de la Tierra con su propio tipo de clima, plantas y animales. Viaja del ecuador al Polo Norte, explora siete biomas y luego ponte a prueba. De 7 a 11 años.</p>
+
+  <div class="tabs" role="tablist" aria-label="Modos del Explorador de los biomas del mundo">
+    <button class="tab" role="tab" id="t-explore" aria-controls="explore" aria-selected="true" data-p="explore">Explora los biomas</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario de biomas</button>
+  </div>
+
+  <section class="panel on" id="explore" role="tabpanel" aria-labelledby="t-explore">
+    <h2>Del ecuador al Polo Norte</h2>
+    <p>Cuanto más te alejas del ecuador, más frío hace. Toca una franja del dibujo, o un nombre de la lista, para visitar ese bioma.</p>
+    <div class="explore">
+      <div class="dia" id="strip"></div>
+      <div class="side">
+        <div class="info" aria-live="polite" id="info"></div>
+        <div class="blist" id="blist" role="group" aria-label="Biomas"></div>
+      </div>
+    </div>
+    <p class="tip"><b>Es solo una guía aproximada:</b> las montañas, los océanos y los vientos cambian el patrón, así que los biomas no forman franjas perfectas. El mismo patrón se repite si vas del ecuador hacia el sur, y por eso la Antártida está cubierta de hielo.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario de biomas</h2>
+    <p class="muted">10 preguntas. <span class="score" id="qScore">Puntuación: 0</span> · <span id="qCount">Pregunta 1 de 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Siguiente pregunta →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Jugar de nuevo</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Consigue los paquetes imprimibles de geografía en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  /* t = temperature 1-5 (5 hottest), r = rainfall 1-5 (5 wettest). Order: North Pole to Equator. */
+  var BIOMES=[
+    {id:"polar",n:"Hielo polar",e:"🧊",col:"#E8F1FA",t:1,r:1,
+     cl:"El bioma más frío. Hace un frío helado todo el año, con hielo y nieve que nunca se derriten, y cae muy poca lluvia o nieve.",
+     where:"La Antártida en el sur y el Ártico alrededor del Polo Norte.",
+     pl:"Casi ninguna planta puede crecer. Unos pocos musgos y líquenes se agarran a las rocas desnudas.",
+     an:["Oso polar","Pingüino","Morsa"],
+     fun:"La temperatura más fría jamás medida en la Tierra fue de menos 89.2 °C, en la Antártida, en 1983."},
+    {id:"tundra",n:"Tundra",e:"❄️",col:"#B9D3E4",t:1,r:2,
+     cl:"Muy fría y con mucho viento, con inviernos largos y oscuros y veranos cortos y frescos. Debajo de la capa superior, el suelo permanece congelado todo el año. Eso se llama permafrost.",
+     where:"El extremo norte de Canadá, Alaska, Escandinavia y Rusia, más allá de donde pueden crecer los árboles.",
+     pl:"No hay árboles. Plantas bajas, como musgos, líquenes, hierbas y arbustos diminutos, crecen pegadas al suelo para protegerse del viento.",
+     an:["Buey almizclero","Lemming","Liebre ártica"],
+     fun:"En verano se descongela la capa superior del suelo, pero el permafrost de abajo no deja que el agua se filtre, así que la tundra se llena de pantanos y charcas."},
+    {id:"taiga",n:"Taiga",e:"🌲",col:"#3E7D5A",t:2,r:3,
+     cl:"Inviernos largos, fríos y con mucha nieve, y veranos cortos y suaves. También se llama bosque boreal o bosque de coníferas.",
+     where:"Una franja ancha que cruza Canadá, Escandinavia y Rusia (Siberia).",
+     pl:"Coníferas de hoja perenne, como pinos, píceas y abetos. Sus hojas finas en forma de aguja y sus ramas inclinadas dejan que la nieve resbale.",
+     an:["Alce","Lince","Tigre siberiano"],
+     fun:"La taiga es el bioma terrestre más grande de la Tierra."},
+    {id:"temperate",n:"Bosque templado",e:"🍂",col:"#8DB35E",t:3,r:4,
+     cl:"Cuatro estaciones: veranos cálidos, inviernos frescos y lluvia todo el año. Ni demasiado calor ni demasiado frío.",
+     where:"Gran parte de Europa, incluido el Reino Unido, el este de Estados Unidos, China y Japón.",
+     pl:"Árboles de hoja caduca, como robles, hayas y arces. Pierden las hojas en otoño y les salen otras nuevas en primavera.",
+     an:["Tejón","Erizo","Lirón"],
+     fun:"Los erizos y los lirones hibernan. Pasan durmiendo el frío invierno, cuando es difícil encontrar comida."},
+    {id:"desert",n:"Desierto",e:"🌵",col:"#E8C27A",t:5,r:1,
+     cl:"Muy seco: caen menos de 250 mm de lluvia en todo un año. Los desiertos cálidos arden de día, pero pueden ser fríos de noche.",
+     where:"El Sahara en África, el desierto de Arabia y gran parte del centro de Australia.",
+     pl:"Pocas plantas. Los cactus guardan agua en sus tallos gruesos, y muchas plantas tienen raíces largas para llegar al agua que está muy por debajo del suelo.",
+     an:["Camello","Zorro fénec","Lagarto diablo espinoso"],
+     fun:"Un desierto no tiene por qué ser caluroso. La Antártida es tan seca que cuenta como el desierto más grande de la Tierra."},
+    {id:"savanna",n:"Sabana",e:"🦒",col:"#C9B03C",t:5,r:3,
+     cl:"Calor todo el año, con una estación húmeda en la que llueve mucho y una larga estación seca en la que casi no llueve.",
+     where:"Grandes zonas de África, como el Serengueti, además de partes de América del Sur y del norte de Australia.",
+     pl:"Hierbas altas con unos pocos árboles muy separados entre sí, como las acacias y los baobabs.",
+     an:["Cebra","Jirafa","León"],
+     fun:"Muchos animales de la sabana hacen viajes enormes llamados migraciones: siguen la lluvia para encontrar hierba fresca."},
+    {id:"rainforest",n:"Selva tropical",e:"🌴",col:"#1F6B3A",t:5,r:5,
+     cl:"Calurosa y húmeda todo el año, con lluvias fuertes casi todos los días. No hay inviernos fríos.",
+     where:"Cerca del ecuador: la Amazonía en América del Sur, el Congo en África y el sudeste asiático.",
+     pl:"Los árboles altos crecen en capas: arriba de todo está la capa emergente y después vienen el dosel, el sotobosque y el suelo de la selva. Por todas partes crecen lianas y orquídeas.",
+     an:["Jaguar","Tucán","Orangután","Perezoso"],
+     fun:"Cerca de la mitad de todos los tipos de plantas y animales terrestres viven en las selvas tropicales."}
+  ];
+  var ICON={"Polar bear":"🐻","Penguin":"🐧","Musk ox":"🐂","Lemming":"🐹","Arctic hare":"🐇","Moose":"🦌","Lynx":"🐈","Siberian tiger":"🐅","Badger":"🦡","Hedgehog":"🦔","Dormouse":"🐭","Camel":"🐪","Fennec fox":"🦊","Thorny devil lizard":"🦎","Zebra":"🦓","Giraffe":"🦒","Lion":"🦁","Jaguar":"🐆","Toucan":"🐦","Orangutan":"🦧","Sloth":"🦥"};
+  /* pairs never offered against each other: a cold desert, or animals that wander between them */
+  var CLOSE={"polar":["tundra","desert"],"tundra":["polar","desert"],"desert":["polar","tundra","savanna"],"savanna":["desert"],"taiga":["temperate"],"temperate":["taiga"]};
+  var CLUES=[
+    {b:"rainforest",c:"Soy caluroso y húmedo todo el año, con árboles altos que crecen en capas."},
+    {b:"desert",c:"En todo un año caen sobre mí menos de 250 mm de lluvia, y los cactus guardan agua para sobrevivir."},
+    {b:"savanna",c:"Tengo calor todo el año, con una estación húmeda y una estación seca. En mí crece hierba alta con árboles muy separados entre sí."},
+    {b:"temperate",c:"Tengo cuatro estaciones y mis árboles pierden las hojas en otoño."},
+    {b:"taiga",c:"Soy un bosque enorme de pinos, píceas y abetos, con inviernos largos y llenos de nieve."},
+    {b:"tundra",c:"En mí no crecen árboles, y debajo de mi capa superior el suelo está congelado todo el año."},
+    {b:"polar",c:"Estoy cubierto de hielo y nieve todo el año y casi ninguna planta crece en mí."}
+  ];
+  var PLACES=[
+    {p:"La Amazonía, en América del Sur",b:"rainforest"},
+    {p:"La cuenca del Congo, en África",b:"rainforest"},
+    {p:"El Sahara, en África",b:"desert"},
+    {p:"El Serengueti, en África",b:"savanna"},
+    {p:"La mayoría de los bosques naturales del Reino Unido",b:"temperate"},
+    {p:"Los enormes bosques de pinos de Siberia",b:"taiga"},
+    {p:"El extremo norte de Canadá, donde no hay árboles",b:"tundra"},
+    {p:"La capa de hielo que cubre la Antártida",b:"polar"}
+  ];
+  var FACTS=[
+    {q:"¿Cuál es el bioma terrestre más grande de la Tierra?",a:"Taiga",o:["Sabana","Selva tropical","Bosque templado"]},
+    {q:"¿Cuál es el desierto más grande de la Tierra?",a:"La Antártida",o:["El Sahara","El Gobi","El desierto de Arabia"]},
+    {q:"¿Cómo se llama el suelo que permanece congelado todo el año?",a:"Permafrost",o:["Glaciar","Iceberg","Mantillo"]},
+    {q:"Los árboles que pierden las hojas en otoño se llaman…",a:"De hoja caduca",o:["De hoja perenne","Coníferas","Tropicales"]},
+    {q:"¿Cómo se llama la capa más alta de la selva tropical, por encima del dosel?",a:"La capa emergente",o:["El suelo de la selva","El sotobosque","La capa de raíces"]},
+    {q:"¿Cerca de qué línea imaginaria crecen las selvas tropicales?",a:"El ecuador",o:["El círculo polar ártico","El meridiano de Greenwich","El círculo polar antártico"]},
+    {q:"¿Cómo sobrevive un cactus en el desierto?",a:"Guarda agua en su tallo grueso",o:["Bebe de los ríos","Solo crece en invierno","Tiene hojas grandes y planas"]},
+    {q:"¿Cómo se llama cuando los animales pasan el invierno durmiendo?",a:"Hibernación",o:["Migración","Polinización","Evaporación"]},
+    {q:"¿Por qué los árboles de la taiga tienen ramas inclinadas y hojas en forma de aguja?",a:"Para que resbale la nieve pesada",o:["Para atrapar más lluvia","Para que los animales puedan trepar","Para alejar a los insectos"]},
+    {q:"¿Qué es un bioma?",a:"Una zona grande con su propio clima, sus plantas y sus animales",o:["Un tipo de volcán","Una clase de mapa","Un río muy grande"]}
+  ];
+  function $(id){return document.getElementById(id);}
+  function byId(id){for(var i=0;i<BIOMES.length;i++){if(BIOMES[i].id===id){return BIOMES[i];}}return null;}
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+  /* ---------- strip diagram: North Pole at the top, Equator at the bottom ---------- */
+  var BANDH=[46,40,54,50,52,44,50];
+  function stripSVG(sel){
+    var W=320,y=26,s='<svg viewBox="0 0 '+W+' 400" role="img" aria-label="Franja desde el Polo Norte hasta el ecuador que muestra los siete biomas en orden. Seleccionado: '+byId(sel).n+'">';
+    s+='<text x="160" y="17" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="13" fill="#B8C2E0">Polo Norte · lo más frío<\/text>';
+    for(var i=0;i<BIOMES.length;i++){
+      var b=BIOMES[i],h=BANDH[i],on=b.id===sel,dark=(b.id==="taiga"||b.id==="rainforest");
+      s+='<g class="band" data-id="'+b.id+'"><rect x="20" y="'+y+'" width="280" height="'+h+'" fill="'+b.col+'"'+(on?' stroke="#F4B942" stroke-width="5"':' stroke="#0F1C3F" stroke-width="1"')+'/>';
+      s+='<text x="160" y="'+(y+h/2+6)+'" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="16" fill="'+(dark?'#FFFFFF':'#0F1C3F')+'">'+b.e+' '+esc(b.n)+'</text></g>';
+      y+=h;
+    }
+    s+='<line x1="10" y1="'+y+'" x2="310" y2="'+y+'" stroke="#FF6B6B" stroke-width="3" stroke-dasharray="8 5"/>';
+    s+='<text x="160" y="'+(y+24)+'" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="13" fill="#B8C2E0">Ecuador · lo más cálido<\/text>';
+    return s+'</svg>';
+  }
+  function dots(n,cls){var h='<span class="dots '+cls+'" aria-hidden="true">';for(var i=1;i<=5;i++){h+='<i'+(i<=n?' class="f"':'')+'></i>';}return h+'</span>';}
+  var TW=["","Helado","Frío","Templado","Cálido","Caluroso"],RW=["","Muy seco","Seco","Algo de lluvia","Húmedo","Muy húmedo"];
+  var bBtns=[];
+  function showBiome(id){
+    var b=byId(id),an=[];
+    for(var i=0;i<b.an.length;i++){an.push((ICON[b.an[i]]||"")+" "+b.an[i]);}
+    $("strip").innerHTML=stripSVG(id);
+    $("info").innerHTML='<h3>'+b.e+' '+esc(b.n)+'</h3>'+
+      '<div class="meter"><span class="l">Temperatura<\/span>'+dots(b.t,"t")+'<span>'+TW[b.t]+'</span></div>'+
+      '<div class="meter"><span class="l">Lluvia<\/span>'+dots(b.r,"r")+'<span>'+RW[b.r]+'</span></div>'+
+      '<p><b>Clima:<\/b> '+esc(b.cl)+'<\/p><p><b>Dónde:<\/b> '+esc(b.where)+'<\/p><p><b>Plantas:<\/b> '+esc(b.pl)+'</p>'+
+      '<p><b>Animales:<\/b> '+esc(an.join(", "))+'<\/p><p class="muted"><b>¿Sabías que…?<\/b> '+esc(b.fun)+'</p>';
+    for(var j=0;j<bBtns.length;j++){bBtns[j].setAttribute("aria-pressed",BIOMES[j].id===id?"true":"false");}
+  }
+  $("strip").addEventListener("click",function(e){
+    var t=e.target;
+    while(t&&t!==this){if(t.getAttribute&&t.getAttribute("data-id")){showBiome(t.getAttribute("data-id"));return;}t=t.parentNode;}
+  });
+  for(var i=0;i<BIOMES.length;i++){
+    (function(i){
+      var b=document.createElement("button");
+      b.className="bb";b.type="button";b.setAttribute("aria-pressed","false");
+      b.textContent=BIOMES[i].e+" "+BIOMES[i].n;
+      b.addEventListener("click",function(){showBiome(BIOMES[i].id);});
+      $("blist").appendChild(b);bBtns.push(b);
+    })(i);
+  }
+  showBiome("rainforest");
+
+  /* ---------- quiz ---------- */
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function wrongBiomes(id){
+    var bad=CLOSE[id]||[],u=[];
+    for(var i=0;i<BIOMES.length;i++){var o=BIOMES[i].id;if(o!==id&&bad.indexOf(o)<0){u.push(BIOMES[i].n);}}
+    return shuffle(u).slice(0,3);
+  }
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*4), q, b;
+    if(type===0){
+      b=pick(BIOMES);var a=pick(b.an);
+      q={text:"¿En qué bioma vive este animal: "+a.toLowerCase()+"? "+(ICON[a]||""),ans:b.n,opts:wrongBiomes(b.id),why:"Animal: "+a.toLowerCase()+" → vive en: "+b.n.toLowerCase()+" 🌍"};
+    } else if(type===1){
+      var c=pick(CLUES);b=byId(c.b);
+      q={text:"¿Qué bioma soy? "+c.c,ans:b.n,opts:wrongBiomes(b.id),why:"Es este bioma: "+b.n.toLowerCase()+"."};
+    } else if(type===2){
+      var p=pick(PLACES);b=byId(p.b);
+      q={text:p.p+" — ¿qué bioma es?",ans:b.n,opts:wrongBiomes(b.id),why:p.p+" → es este bioma: "+(b.id==="polar"?"hielo polar":b.n.toLowerCase())+"."};
+    } else {
+      var F=pick(FACTS);
+      q={text:F.q,ans:F.a,opts:F.o.slice(0),why:"La respuesta es: "+F.a+"."};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Pregunta "+(qi+1)+" de "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="¡Correcto! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Casi. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Puntuación: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"¡Explorador del mundo! ":qRight>=7?"¡Brillante en geografía! ":qRight>=4?"¡Buen trabajo! ":"¡Sigue explorando! ";
+      $("qEndText").textContent=msg+"Obtuviste "+qRight+" de "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Puntuación: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tabs .tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__biomes={BIOMES:BIOMES,CLUES:CLUES,PLACES:PLACES,FACTS:FACTS,makeQuestion:makeQuestion};
+})();
+</script>
+</body>
+</html>
