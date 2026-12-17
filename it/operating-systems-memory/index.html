@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Operating Systems and Memory Simulator | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive operating systems tool for ages 16-18 (A-level Computer Science). Run a CPU scheduler with round robin, FCFS, SJF and SRTF, translate logical addresses with a page table, watch virtual memory swap pages and take an auto-marked quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--deep:#0B1530;--line:#2C3B72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.part:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.okk{border-left:5px solid var(--good)}
+/* operating system */
+.part{background:var(--navy2);color:var(--ink);border:2px solid #4A5C9E;border-radius:12px;padding:8px;font:800 15px "Baloo 2",sans-serif;cursor:pointer;text-align:center;min-height:48px}
+.part.sel{border-color:var(--gold);color:var(--gold)}
+.layer{background:var(--navy);border-radius:12px;padding:8px;text-align:center;font-weight:700;margin:6px 0}
+.layer.os{border:3px solid var(--gold);background:var(--deep)}
+.layer.os h3{color:var(--gold);font-size:17px;margin:0 0 6px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:var(--navy);border-radius:14px;padding:14px;margin-top:12px;border-left:5px solid var(--gold)}
+.card h3{margin:0 0 4px;color:var(--gold)}
+.lab{font-weight:700;margin:14px 0 4px}
+.p0{background:#F4B942}.p1{background:#7FBDFF}.p2{background:#5FD39C}.p3{background:#FFA3A3}
+.gantt,.gscale{display:flex}
+.gantt .cell{flex:1 1 0;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--navy2);background-color:var(--deep);color:#0F1C3F;font:800 16px "Baloo 2",sans-serif;border-radius:5px}
+.gantt .cell.p0{background:#F4B942}.gantt .cell.p1{background:#7FBDFF}.gantt .cell.p2{background:#5FD39C}.gantt .cell.p3{background:#FFA3A3}
+.gscale span{flex:1 1 0;min-width:0;font-size:12px;color:var(--muted)}
+.queue{display:flex;flex-wrap:wrap;gap:8px;min-height:38px;align-items:center}
+.chip{display:inline-block;color:#0F1C3F;border-radius:9px;padding:3px 12px;font:800 16px "Baloo 2",sans-serif}
+.chip.pg{background:var(--navy2);color:var(--ink);border:2px solid #4A5C9E}
+.scroll{overflow-x:auto;margin:14px 0}
+table.dt{width:100%;border-collapse:collapse;text-align:center}
+table.dt th{font-size:14px;color:var(--muted);padding:5px}
+table.dt td{padding:6px;border-top:1px solid #3B4F8F;font-weight:700}
+table.dt tr.hit td{background:#3a3216;color:var(--gold)}
+.cmp{display:grid;grid-template-columns:230px 1fr 50px;gap:10px;align-items:center;margin:8px 0}
+.cmp i{display:block;height:16px;background:var(--deep);border-radius:8px;overflow:hidden}
+.cmp i b{display:block;height:100%;background:#5AA9FF}
+.cmp.on{color:var(--gold)}.cmp.on i b{background:var(--gold)}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.box{background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:12px}
+.box h3{font-size:16px;color:var(--gold);margin:0 0 6px}
+.work{padding-left:22px;margin:0}.work li{margin:8px 0}
+.reg{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:7px 10px;margin:6px 0}
+.reg .v{font:800 17px "Baloo 2",sans-serif}.reg small{color:var(--muted)}
+.reg.flash{border-color:var(--gold);background:#3a3216}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.ref{width:48px;text-align:center;border:2px solid #4A5C9E;border-radius:10px;padding:3px 0;font:800 18px/1.2 "Baloo 2",sans-serif}
+.ref small{display:block;font:700 12px "Nunito Sans",sans-serif;min-height:17px}
+.ref.flt{border-color:var(--bad)}.ref.flt small{color:#FF9B9B}.ref.ok{border-color:var(--good)}.ref.ok small{color:var(--good)}.ref.now{background:#3a3216}
+select,input[type=number]{background:var(--deep);color:var(--ink);border:2px solid #4A5C9E;border-radius:10px;padding:7px 10px;font:700 15px "Nunito Sans",sans-serif;max-width:100%}
+input[type=number]{width:120px}
+.outv{font:800 20px "Baloo 2",sans-serif;color:var(--good)}
+.big{font:800 28px "Baloo 2",sans-serif;color:var(--gold)}
+@media (max-width:700px){.sim{grid-template-columns:1fr}.jobs{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}.cmp{grid-template-columns:1fr 50px}.cmp span:first-child{grid-column:1 / -1}.gantt .cell{font-size:12px;height:38px}.gscale span{font-size:10px}table.dt th{font-size:12px;padding:3px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/" aria-current="page">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a> › Operating Systems and Memory</nav>
+  <h1>Operating Systems and Memory 🖥️</h1>
+  <p class="lead">The <b>operating system</b> (OS) shares one computer between dozens of programs. Find out what it manages, run a <b>CPU scheduler</b> one tick at a time, turn <b>logical addresses</b> into physical ones, watch <b>virtual memory</b> swap pages in and out of RAM, then test yourself. <span style="white-space:nowrap">Ages 16-18.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Operating system modes">
+    <button class="tab" role="tab" id="t-jobs" aria-controls="p-jobs" aria-selected="true" data-p="p-jobs">What an OS Does</button>
+    <button class="tab" role="tab" id="t-sch" aria-controls="p-sch" aria-selected="false" tabindex="-1" data-p="p-sch">CPU Scheduling</button>
+    <button class="tab" role="tab" id="t-addr" aria-controls="p-addr" aria-selected="false" tabindex="-1" data-p="p-addr">Paging</button>
+    <button class="tab" role="tab" id="t-vm" aria-controls="p-vm" aria-selected="false" tabindex="-1" data-p="p-vm">Virtual Memory</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-jobs" role="tabpanel" aria-labelledby="t-jobs">
+    <h2>The jobs of an operating system</h2>
+    <p class="muted">The OS sits between the programs you use and the hardware. Tap a job to see what it involves.</p>
+    <div class="stack"><div class="layer">You and your applications</div><div class="layer os"><h3>Operating system</h3><div class="jobs" id="jobs"></div></div><div class="layer">Hardware: CPU, RAM, storage, devices</div></div>
+    <div class="card" id="jobCard" aria-live="polite"></div>
+    <h3 style="margin-top:20px">The life of a process</h3>
+    <p class="muted">A <b>process</b> is a program that is running. Tap a state to see when a process is in it.</p>
+    <div class="states" id="states"></div>
+    <div class="card" id="stateCard" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="p-sch" role="tabpanel" aria-labelledby="t-sch">
+    <h2>Who gets the CPU next?</h2>
+    <p class="muted">One CPU core can only run one process at a time, so the <b>scheduler</b> decides who goes next. Pick an algorithm and press <b>Next tick</b>.</p>
+    <div class="row"><label for="alg"><b>Algorithm:</b></label><select id="alg"><option value="FCFS">First come, first served</option><option value="SJF">Shortest job first</option><option value="SRTF">Shortest remaining time</option><option value="RR" selected>Round robin</option></select><span id="qWrap"><label for="quant"><b>Time slice:</b></label> <select id="quant"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></span><button class="btn ghost sm" id="newProc">New processes</button></div>
+    <p class="tip" id="algTip"></p>
+    <div class="row"><button class="btn" id="sStep">Next tick →</button><button class="btn ghost sm" id="sRun">Run to the end</button><button class="btn ghost sm" id="sReset">Reset</button></div>
+    <div class="msg" id="sMsg" aria-live="polite"></div>
+    <p class="lab">CPU timeline</p>
+    <div class="gantt" id="gantt"></div><div class="gscale" id="gscale"></div>
+    <p class="lab">Ready queue</p>
+    <div class="queue" id="queue"></div>
+    <div class="scroll"><table class="dt" id="pTable"></table></div>
+    <h3>Compare all four</h3>
+    <p class="muted" style="margin-top:0">Average waiting time for these same four processes. Lower is better, but it is not the whole story: round robin often waits longer on average, yet every program gets a turn quickly.</p>
+    <div id="cmp"></div>
+    <p class="tip"><b>Rules used here:</b> turnaround = finish − arrival. Waiting = turnaround − burst. Ties go to the process that arrived first. In round robin, a process arriving at the end of a time slice joins the queue ahead of the one that has just been stopped. The small cost of each context switch is ignored.</p>
+  </section>
+
+  <section class="panel" id="p-addr" role="tabpanel" aria-labelledby="t-addr">
+    <h2>From logical to physical address</h2>
+    <p class="muted"><b>Paging</b> splits a program into fixed-size <b>pages</b> and RAM into <b>frames</b> of the same size. Pages can go in any free frame, so a program does not need one continuous block of RAM. The <b>page table</b> records which frame each page is in.</p>
+    <div class="row"><label for="psize"><b>Page size:</b></label><select id="psize"><option value="1024">1 KiB (1,024 bytes)</option><option value="2048">2 KiB (2,048 bytes)</option><option value="4096" selected>4 KiB (4,096 bytes)</option></select><label for="laddr"><b>Logical address:</b></label><input type="number" id="laddr" min="0" inputmode="numeric"><button class="btn sm" id="aGo">Translate</button><button class="btn ghost sm" id="aNew">Random address</button></div>
+    <div class="sim"><div class="box"><h3>Page table</h3><table class="dt" id="ptab"></table></div><div class="box"><h3>Working</h3><ol class="work" id="aWork" aria-live="polite"></ol></div></div>
+    <p class="tip"><b>Segmentation</b> is the other way to divide memory. Segments are <b>different sizes</b> and follow the logical structure of the program, such as one segment per function. Pages are all the <b>same size</b> and are physical divisions that ignore what is inside them.</p>
+  </section>
+
+  <section class="panel" id="p-vm" role="tabpanel" aria-labelledby="t-vm">
+    <h2>When RAM is full</h2>
+    <p class="muted"><b>Virtual memory</b> uses part of the hard drive or SSD as an extension of RAM. If a program needs a page that is not in RAM, a <b>page fault</b> happens and the OS swaps it in. Press <b>Next request</b>.</p>
+    <div class="row"><label for="frames"><b>Frames of RAM:</b></label><select id="frames"><option>3</option><option>4</option></select><label for="repl"><b>Which page leaves?</b></label><select id="repl"><option value="FIFO">First in, first out (FIFO)</option><option value="LRU">Least recently used (LRU)</option></select></div>
+    <div class="row"><button class="btn" id="vStep">Next request →</button><button class="btn ghost sm" id="vRun">Run to the end</button><button class="btn ghost sm" id="vReset">Reset</button><button class="btn ghost sm" id="vNew">New sequence</button><button class="btn ghost sm" id="vBel">Puzzle sequence</button></div>
+    <p class="lab">Pages requested</p>
+    <div class="refs" id="refs"></div>
+    <div class="msg" id="vMsg" aria-live="polite"></div>
+    <div class="sim"><div class="box"><h3>RAM</h3><div id="ram"></div></div><div class="box"><h3>On the drive (swap space)</h3><div class="queue" id="disk"></div><p style="margin:12px 0 0">Page faults: <span class="big" id="faults">0</span></p></div></div>
+    <p class="tip"><b>Puzzle:</b> press <b>Puzzle sequence</b> and run it with FIFO using 3 frames, then 4. More RAM should mean fewer page faults. Does it? This surprise is called <b>Bélády's anomaly</b>. Now try LRU.</p>
+    <p class="tip"><b>Disk thrashing:</b> drives are far slower than RAM. If the computer is so short of RAM that it spends more time swapping pages than running programs, everything slows to a crawl. Closing programs or adding RAM fixes it.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Operating Systems Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Next question →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Play again</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Want to know more?</b> See what the CPU does with its turn in <a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/">The CPU and Fetch-Decode-Execute</a>, compare RAM and storage in <a href="https://classroom.ellisknowledgestudio.com/it/data-storage/">Data Storage</a>, find out why updates matter in <a href="https://classroom.ellisknowledgestudio.com/it/cyber-threats/">Cyber Threats</a> and study more algorithms in <a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/">Searching and Sorting</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function commas(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+
+  /* ---------- JOBS AND STATES ---------- */
+  var JOBS={
+    proc:{n:"Process management",t:"Decides which process runs on the CPU and for how long (scheduling). It switches between processes so quickly that they seem to run at the same time. This is called multitasking."},
+    mem:{n:"Memory management",t:"Gives each process its own area of RAM, keeps processes from reading or changing each other's memory, and uses paging, segmentation and virtual memory to make the best use of the space."},
+    file:{n:"File management",t:"Organises files into folders, records where each file is stored on the drive, and controls who may read, write or delete it."},
+    dev:{n:"Devices and drivers",t:"Talks to hardware such as printers, keyboards and graphics cards through device drivers. A driver is software that translates general OS commands into instructions for one particular device."},
+    intr:{n:"Interrupts",t:"An interrupt is a signal telling the CPU that something needs attention, such as a key press, a printer running out of paper or a timer ending. If it has a high enough priority, the CPU saves its registers on a stack, runs the interrupt service routine (ISR), then restores the registers and carries on."},
+    ui:{n:"User interface",t:"Lets people control the computer. A graphical user interface (GUI) uses windows, icons and menus. A command line interface (CLI) uses typed commands."},
+    sec:{n:"Security and users",t:"Manages user accounts, passwords and permissions, and installs updates that fix security holes."},
+    util:{n:"Utility software",t:"Small programs that maintain the computer, such as backup, compression, encryption and disk defragmentation. They usually come with the OS."}
+  };
+  var STATES={
+    ready:{n:"Ready",t:"In RAM and able to run, but waiting in the ready queue for its turn on the CPU."},
+    run:{n:"Running",t:"Its instructions are being carried out by the CPU now. It goes back to Ready if its time slice ends, or to Blocked if it has to wait for something."},
+    block:{n:"Blocked",t:"Waiting for something slow, such as a file to load or a key to be pressed. It cannot use the CPU until that finishes, and then it goes back to Ready (not straight to Running)."}
+  };
+  function wire(boxId,cardId,data,first){
+    var h="",k;for(k in data)h+='<button class="part" data-k="'+k+'">'+data[k].n+'</button>';
+    $(boxId).innerHTML=h;var ps=$(boxId).children;
+    function show(key){for(var i=0;i<ps.length;i++){var on=ps[i].getAttribute("data-k")===key;ps[i].className="part"+(on?" sel":"");ps[i].setAttribute("aria-pressed",on?"true":"false");}
+      $(cardId).innerHTML='<h3></h3><p style="margin:0"></p>';$(cardId).firstChild.textContent=data[key].n;$(cardId).lastChild.textContent=data[key].t;}
+    for(var i=0;i<ps.length;i++)ps[i].addEventListener("click",function(){show(this.getAttribute("data-k"));});
+    show(first);
+  }
+  wire("jobs","jobCard",JOBS,"proc");wire("states","stateCard",STATES,"ready");
+
+  /* ---------- SCHEDULER ENGINE ---------- */
+  var PN=["A","B","C","D"];
+  function schedule(ps,alg,q){
+    var rem=[],fin=[],queue=[],ticks=[],cur=-1,used=0,done=0,t=0,i;
+    for(i=0;i<ps.length;i++){rem.push(ps[i].b);fin.push(0);}
+    function better(x,y){ /* true if x should run before y */
+      var kx=alg==="SRTF"?rem[x]:ps[x].b,ky=alg==="SRTF"?rem[y]:ps[y].b;
+      if(kx!==ky)return kx<ky;if(ps[x].a!==ps[y].a)return ps[x].a<ps[y].a;return x<y;}
+    while(done<ps.length&&t<500){
+      for(i=0;i<ps.length;i++)if(ps[i].a===t)queue.push(i);
+      if(alg==="RR"&&cur>=0&&used===q){queue.push(cur);cur=-1;}
+      if(alg==="SRTF"&&cur>=0){for(i=0;i<queue.length;i++)if(rem[queue[i]]<rem[cur]){queue.push(cur);cur=-1;break;}}
+      if(cur<0&&queue.length){var bi=0;if(alg==="SJF"||alg==="SRTF")for(i=1;i<queue.length;i++)if(better(queue[i],queue[bi]))bi=i;cur=queue.splice(bi,1)[0];used=0;}
+      var tk={t:t,run:cur,ready:queue.slice(),fin:-1};
+      if(cur>=0){rem[cur]--;used++;if(rem[cur]===0){fin[cur]=t+1;tk.fin=cur;done++;cur=-1;}}
+      tk.rem=rem.slice();ticks.push(tk);t++;
+    }
+    var stats=[],sum=0;for(i=0;i<ps.length;i++){var ta=fin[i]-ps[i].a;stats.push({fin:fin[i],turn:ta,wait:ta-ps[i].b});sum+=ta-ps[i].b;}
+    return {ticks:ticks,stats:stats,total:t,avg:sum/ps.length};
+  }
+  function makeProcs(n){var ps=[{a:0,b:rnd(3,7)}],at=0;for(var i=1;i<n;i++){at=Math.min(at+rnd(0,2),ps[0].b-1);ps.push({a:at,b:rnd(1,6)});}return ps;}
+  var ALG={FCFS:["First come, first served","Processes run in the order they arrive, each one until it finishes. Simple, but a long job holds everyone else up."],
+    SJF:["Shortest job first","When the CPU is free, the waiting process with the shortest total time goes next and runs until it finishes. Good average waiting time, but the OS must know the times and long jobs may wait for ages (starvation)."],
+    SRTF:["Shortest remaining time","Like shortest job first, but pre-emptive: if a new process arrives needing less time than the running one has left, it takes over."],
+    RR:["Round robin","Each process gets an equal time slice. If it has not finished, it goes to the back of the queue. Fair, and quick to respond."]};
+  var AK=["FCFS","SJF","SRTF","RR"];
+  var S={ps:[{a:0,b:5},{a:1,b:3},{a:2,b:1},{a:3,b:4}],r:null,t:0};
+  function chip(i,x){return '<span class="chip p'+i+'">'+PN[i]+(x||"")+'</span>';}
+  function resetS(){S.r=schedule(S.ps,$("alg").value,+$("quant").value);S.t=0;drawS();}
+  function drawS(){
+    var a=$("alg").value,q=+$("quant").value,r=S.r,i,h="",end=S.t>=r.total,tk=S.t?r.ticks[S.t-1]:null;
+    $("qWrap").style.display=a==="RR"?"":"none";$("algTip").innerHTML="<b>"+ALG[a][0]+":</b> "+ALG[a][1];
+    for(i=0;i<r.total;i++)h+='<span class="cell'+(i<S.t?(r.ticks[i].run>=0?" p"+r.ticks[i].run:" idle"):"")+'">'+(i<S.t&&r.ticks[i].run>=0?PN[r.ticks[i].run]:"")+'</span>';
+    $("gantt").innerHTML=h;h="";for(i=0;i<r.total;i++)h+="<span>"+i+"</span>";$("gscale").innerHTML=h;
+    h="";if(tk)for(i=0;i<tk.ready.length;i++)h+=chip(tk.ready[i]);$("queue").innerHTML=h||'<span class="muted">Empty</span>';
+    h="<tr><th>Process</th><th>Arrives</th><th>Burst</th><th>Left</th><th>Finish</th><th>Turnaround</th><th>Waiting</th></tr>";
+    for(i=0;i<S.ps.length;i++){var left=tk?tk.rem[i]:S.ps[i].b,d=left===0,st=r.stats[i];h+="<tr><td>"+chip(i)+"</td><td>"+S.ps[i].a+"</td><td>"+S.ps[i].b+"</td><td>"+left+"</td><td>"+(d?st.fin:"–")+"</td><td>"+(d?st.turn:"–")+"</td><td>"+(d?st.wait:"–")+"</td></tr>";}
+    $("pTable").innerHTML=h;
+    var m;if(!tk)m="Press Next tick to start the clock at time 0.";
+    else{m="Time "+tk.t+" to "+(tk.t+1)+": "+(tk.run<0?"nothing is ready, so the CPU is idle.":"process "+PN[tk.run]+" is running.");if(tk.fin>=0)m+=" It finishes at time "+(tk.t+1)+".";if(end)m+=" All done. Average waiting time: "+r.avg.toFixed(2)+".";}
+    $("sMsg").textContent=m;$("sMsg").className="msg"+(end?" okk":"");
+    $("sStep").disabled=end;$("sRun").disabled=end;
+    var mx=0,v=[];for(i=0;i<4;i++){v.push(schedule(S.ps,AK[i],q).avg);mx=Math.max(mx,v[i]);}
+    h="";for(i=0;i<4;i++)h+='<div class="cmp'+(AK[i]===a?" on":"")+'"><span>'+ALG[AK[i]][0]+(AK[i]==="RR"?" (slice "+q+")":"")+'</span><i><b style="width:'+(mx?v[i]/mx*100:0)+'%"></b></i><span class="mono">'+v[i].toFixed(2)+'</span></div>';
+    $("cmp").innerHTML=h;
+  }
+  $("sStep").addEventListener("click",function(){if(S.t<S.r.total){S.t++;drawS();}});
+  $("sRun").addEventListener("click",function(){S.t=S.r.total;drawS();});
+  $("sReset").addEventListener("click",resetS);
+  $("alg").addEventListener("change",resetS);$("quant").addEventListener("change",resetS);
+  $("newProc").addEventListener("click",function(){S.ps=makeProcs(4);resetS();});
+
+  /* ---------- PAGING ---------- */
+  var NP=6,A={map:[5,2,7,-1,0,9]};
+  function translate(addr,size,map){var p=Math.floor(addr/size),o=addr%size;if(p>=map.length)return {page:p,off:o,bad:true};var f=map[p];return {page:p,off:o,frame:f,fault:f<0,phys:f<0?null:f*size+o};}
+  function drawA(){
+    var size=+$("psize").value,max=NP*size-1,raw=$("laddr").value,ad=parseInt(raw,10),i,h="";
+    $("laddr").max=max;
+    var ok=raw!==""&&!isNaN(ad)&&ad>=0&&ad<=max&&String(ad)===String(raw).trim(),r=ok?translate(ad,size,A.map):null;
+    h="<tr><th>Page</th><th>Frame</th><th>In RAM?</th></tr>";for(i=0;i<NP;i++)h+='<tr class="'+(r&&r.page===i?"hit":"")+'"><td>'+i+'</td><td>'+(A.map[i]<0?"–":A.map[i])+'</td><td>'+(A.map[i]<0?"No, on drive":"Yes")+'</td></tr>';
+    $("ptab").innerHTML=h;
+    if(!ok){$("aWork").innerHTML="<li>Type a whole number from 0 to "+commas(max)+". This program has "+NP+" pages of "+commas(size)+" bytes.</li>";return;}
+    h="<li>Page = "+commas(ad)+" ÷ "+commas(size)+", rounded down = <b>"+r.page+"</b></li><li>Offset = the remainder = "+commas(ad)+" − "+r.page+" × "+commas(size)+" = <b>"+commas(r.off)+"</b></li>";
+    if(r.fault)h+="<li>Page "+r.page+" is <b>not in RAM</b>. This causes a <b>page fault</b>: the OS loads the page from the drive into a frame, updates the page table, and the instruction runs again.</li>";
+    else h+="<li>The page table says page "+r.page+" is in frame <b>"+r.frame+"</b></li><li>Physical address = "+r.frame+" × "+commas(size)+" + "+commas(r.off)+" = <b class=\"outv\">"+commas(r.phys)+"</b></li>";
+    $("aWork").innerHTML=h;
+  }
+  $("aGo").addEventListener("click",drawA);$("laddr").addEventListener("input",drawA);
+  $("psize").addEventListener("change",drawA);
+  $("aNew").addEventListener("click",function(){$("laddr").value=rnd(0,NP*(+$("psize").value)-1);drawA();});
+
+  /* ---------- VIRTUAL MEMORY ---------- */
+  function pageRun(refs,nf,alg){
+    var fr=[],inAt=[],useAt=[],steps=[],faults=0,i,j;for(i=0;i<nf;i++){fr.push(null);inAt.push(-1);useAt.push(-1);}
+    for(i=0;i<refs.length;i++){
+      var slot=fr.indexOf(refs[i]),out=null,fault=slot<0;
+      if(fault){faults++;slot=fr.indexOf(null);if(slot<0){var key=alg==="LRU"?useAt:inAt;slot=0;for(j=1;j<nf;j++)if(key[j]<key[slot])slot=j;out=fr[slot];}fr[slot]=refs[i];inAt[slot]=i;}
+      useAt[slot]=i;steps.push({page:refs[i],fault:fault,out:out,slot:slot,fr:fr.slice(),inAt:inAt.slice(),useAt:useAt.slice(),faults:faults});
+    }
+    return {steps:steps,faults:faults};
+  }
+  function makeRefs(n,k){var r=[],p;while(r.length<n){p=rnd(1,k);if(!r.length||r[r.length-1]!==p)r.push(p);}return r;}
+  var BEL=[1,2,3,4,1,2,5,1,2,3,4,5];
+  var V={refs:[1,2,3,1,4,1,2,5,1,3],t:0,r:null};
+  function resetV(){V.r=pageRun(V.refs,+$("frames").value,$("repl").value);V.t=0;drawV();}
+  function drawV(){
+    var nf=+$("frames").value,alg=$("repl").value,st=V.t?V.r.steps[V.t-1]:null,end=V.t>=V.refs.length,i,h="";
+    for(i=0;i<V.refs.length;i++)h+='<span class="ref'+(i<V.t?(V.r.steps[i].fault?" flt":" ok"):"")+(i===V.t-1?" now":"")+'">'+V.refs[i]+'<small>'+(i<V.t?(V.r.steps[i].fault?"fault":"hit"):"")+'</small></span>';
+    $("refs").innerHTML=h;h="";
+    for(i=0;i<nf;i++){var p=st?st.fr[i]:null;h+='<div class="reg'+(st&&st.slot===i?" flash":"")+'"><span>Frame '+i+'</span><span class="v">'+(p===null?"empty":"Page "+p)+'</span><small>'+(p===null?"":alg==="LRU"?"used at request "+(st.useAt[i]+1):"loaded at request "+(st.inAt[i]+1))+'</small></div>';}
+    $("ram").innerHTML=h;
+    var all=V.refs.filter(function(x,j){return V.refs.indexOf(x)===j;}).sort(function(a,b){return a-b;});
+    h="";for(i=0;i<all.length;i++)if(!st||st.fr.indexOf(all[i])<0)h+='<span class="chip pg">Page '+all[i]+'</span>';$("disk").innerHTML=h||'<span class="muted">Every page is in RAM</span>';
+    $("faults").textContent=st?st.faults:0;
+    var m;if(!st)m="RAM starts empty, so the first request is bound to cause a page fault.";
+    else if(!st.fault)m="Page "+st.page+" is already in RAM. No page fault, so the program carries on at full speed.";
+    else if(st.out===null)m="Page fault! Page "+st.page+" is loaded from the drive into an empty frame.";
+    else m="Page fault! RAM is full, so page "+st.out+" is swapped out ("+(alg==="LRU"?"it was used least recently":"it has been in RAM the longest")+") and page "+st.page+" is loaded.";
+    if(end)m+=" Finished: "+V.r.faults+" page faults in "+V.refs.length+" requests.";
+    $("vMsg").textContent=m;$("vMsg").className="msg"+(end?" okk":"");$("vStep").disabled=end;$("vRun").disabled=end;
+  }
+  $("vStep").addEventListener("click",function(){if(V.t<V.refs.length){V.t++;drawV();}});
+  $("vRun").addEventListener("click",function(){V.t=V.refs.length;drawV();});
+  $("vReset").addEventListener("click",resetV);$("frames").addEventListener("change",resetV);$("repl").addEventListener("change",resetV);
+  $("vNew").addEventListener("click",function(){V.refs=makeRefs(10,5);resetV();});
+  $("vBel").addEventListener("click",function(){V.refs=BEL.slice();resetV();});
+
+  /* ---------- QUIZ ---------- */
+  function opts(ans,cands){var out=[],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<3;i++){var c=cands[i];if(!seen[c]){seen[c]=1;out.push(c);}}return out.length===3?out:null;}
+  function near(n,lo){var c=[n+1,n-1,n+2,n-2,n+3,n+4].filter(function(x){return x>=lo;});return shuffle(c.slice(0,4)).map(String).concat(c.slice(4).map(String));}
+  function plist(ps){return ps.map(function(p,i){return PN[i]+" (arrives "+p.a+", burst "+p.b+")";}).join(", ");}
+  var GEN={
+    wait:function(){var ps=makeProcs(3),alg=["FCFS","SJF"][rnd(0,1)],k=rnd(1,2),s=schedule(ps,alg,1).stats[k];
+      return {q:plist(ps)+". With "+ALG[alg][0].toLowerCase()+", how long does process "+PN[k]+" wait?",a:String(s.wait),w:opts(String(s.wait),[String(s.turn),String(s.fin)].concat(near(s.wait,0))),why:PN[k]+" finishes at time "+s.fin+". Turnaround = "+s.fin+" − "+ps[k].a+" = "+s.turn+". Waiting = "+s.turn+" − "+ps[k].b+" = "+s.wait+".",d:{ps:ps,alg:alg,q:1,k:k}};},
+    rr:function(){var ps=makeProcs(3).map(function(p){return {a:0,b:p.b};}),q=rnd(1,3),k=rnd(0,2),s=schedule(ps,"RR",q).stats[k];
+      return {q:"A, B and C all arrive at time 0, in that order, with bursts of "+ps[0].b+", "+ps[1].b+" and "+ps[2].b+". With round robin and a time slice of "+q+", when does "+PN[k]+" finish?",a:String(s.fin),w:opts(String(s.fin),near(s.fin,1)),why:"Take turns in the order A, B, C, with up to "+q+" time unit"+(q>1?"s":"")+" each, skipping any that have finished. "+PN[k]+" finishes at time "+s.fin+".",d:{ps:ps,alg:"RR",q:q,k:k}};},
+    addr:function(){var size=[1024,2048,4096][rnd(0,2)],p=rnd(1,4),o=rnd(1,90)*10,f=rnd(5,9),ad=p*size+o,ph=f*size+o;
+      return {q:"Pages are "+commas(size)+" bytes. Logical address "+commas(ad)+" is in page "+p+", which is stored in frame "+f+". What is the physical address?",a:commas(ph),w:opts(commas(ph),shuffle([commas(f*size),commas(ad+f),commas((f+1)*size+o),commas((f-1)*size+o)])),why:"Offset = "+commas(ad)+" − "+p+" × "+commas(size)+" = "+o+". Physical = "+f+" × "+commas(size)+" + "+o+" = "+commas(ph)+".",d:{size:size,ad:ad,f:f}};},
+    pages:function(){var kb=[2,4,8][rnd(0,2)],n=rnd(3,12),x=rnd(1,kb-1),tot=(n-1)*kb+x;
+      return {q:"A program is "+tot+" KiB. Pages are "+kb+" KiB each. How many pages does it need?",a:String(n),w:opts(String(n),[String(n-1),String(n+1),String(n*2),String(n+3)]),why:tot+" ÷ "+kb+" = "+(tot/kb)+", and part of a page still needs a whole one, so round up to "+n+".",d:{tot:tot,kb:kb}};},
+    faults:function(){var refs=makeRefs(7,4),alg=["FIFO","LRU"][rnd(0,1)],r=pageRun(refs,3,alg).faults;
+      return {q:"RAM has 3 empty frames. Pages are requested in the order "+refs.join(", ")+". How many page faults happen with "+(alg==="LRU"?"least recently used":"first in, first out")+" replacement?",a:String(r),w:opts(String(r),near(r,1).filter(function(x){return +x<=7;})),why:"Every request for a page that is not in RAM is a fault, including the first time each page is loaded. That happens "+r+" times here.",d:{refs:refs,alg:alg}};}
+  };
+  var GKEYS=["wait","rr","addr","pages","faults"];
+  function genQuestion(type){var q=null,n=0;while((!q||!q.w)&&n<80){n++;q=GEN[type]();}q.type=type;return q;}
+  var BANK=[
+    {q:"What is a process?",a:"A program that is currently running",w:["A file stored on the drive","A type of device driver","A fixed-size block of RAM"],why:"A program on the drive becomes a process when it is loaded into memory and run."},
+    {q:"What is a page fault?",a:"A program needs a page that is not in RAM",w:["A page contains a programming error","The page table has been deleted","A page is larger than its frame"],why:"The OS then fetches the page from the drive."},
+    {q:"What is virtual memory?",a:"Part of the drive used as an extension of RAM",w:["Extra cache inside the CPU","RAM inside a graphics card","Memory that only stores the BIOS"],why:"It lets programs run when there is not enough free RAM, but it is much slower."},
+    {q:"What is disk thrashing?",a:"Spending more time swapping pages than running programs",w:["Deleting files to free up space","Physically damaging a hard drive","Copying files to a backup drive"],why:"It happens when RAM is so short that pages are swapped all the time."},
+    {q:"How do segments differ from pages?",a:"Segments vary in size and follow the program's structure",w:["Segments are always 4 KiB","Segments can only be stored on a drive","Segments are always smaller than pages"],why:"Pages are fixed-size physical divisions. Segments are logical divisions of different sizes."},
+    {q:"What does the CPU do straight before it runs an interrupt service routine?",a:"Saves the contents of its registers on a stack",w:["Deletes the current process","Restarts the operating system","Clears all of RAM"],why:"Saving the registers means the interrupted program can carry on from the same place afterwards."},
+    {q:"A process is waiting for a file to load from the drive. Which state is it in?",a:"Blocked",w:["Running","Ready","Finished"],why:"It cannot use the CPU until the file has loaded. Then it becomes Ready."},
+    {q:"Which scheduling algorithm gives each process an equal time slice in turn?",a:"Round robin",w:["First come, first served","Shortest job first","Shortest remaining time"],why:"If a process has not finished at the end of its slice, it joins the back of the queue."},
+    {q:"What is a weakness of shortest job first scheduling?",a:"Long processes may wait for a very long time",w:["Short processes always finish last","It needs more than one CPU","It only works with one process"],why:"If short jobs keep arriving, a long one can be starved of CPU time."},
+    {q:"What does a device driver do?",a:"Lets the OS communicate with a particular piece of hardware",w:["Chooses which process runs next","Stores files in folders","Splits programs into pages"],why:"Each device needs a driver that understands its own commands."},
+    {q:"What does the page table store?",a:"Which frame each page is in",w:["The time each process arrived","The files in each folder","The password for each user"],why:"The OS and hardware use it to turn logical addresses into physical ones."},
+    {q:"What is a good reason for using paging?",a:"A program can be loaded into RAM that is not in one continuous block",w:["It makes the drive as fast as RAM","It stops the need for an operating system","It increases the clock speed"],why:"Any free frame will do, wherever it is in RAM."}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,5)));qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" of "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Correct!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Not quite. The answer is: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Operating system expert!":qRight>=7?"Brilliant work!":qRight>=4?"Good effort!":"Keep practising!")+" You scored "+qRight+" out of "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    if(t.getAttribute("data-p")==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  $("laddr").value=9000;resetS();drawA();resetV();
+  window.__os={GEN:GEN,GKEYS:GKEYS,genQuestion:genQuestion,BANK:BANK,schedule:schedule,pageRun:pageRun,translate:translate,makeProcs:makeProcs,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
