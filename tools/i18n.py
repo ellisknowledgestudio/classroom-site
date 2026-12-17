@@ -805,16 +805,12 @@ def cmd_plan(budget):
     pages = work_items()
     states = {c: {p: page_state(p, c) for p in pages} for c in CODES}
     current = next((c for c in CODES if "missing" in states[c].values()), None)
-    started = [c for c in CODES if c != current and exists(lang_rel("index.html", c))]
-    todo = []
-    for c in started:                        # keep finished languages up to date first
-        for p in pages:
-            if states[c][p] != "done":
-                todo.append((c, p, states[c][p]))
-    if current:
-        for p in pages:
-            if states[current][p] != "done":
-                todo.append((current, p, states[current][p]))
+    # Work in CODES order: every language already begun (its homepage exists), then the next
+    # one to begin. So a finished language's catch-up pages come before the one in progress.
+    begun = [c for c in CODES if exists(lang_rel("index.html", c))]
+    upcoming = next((c for c in CODES if c not in begun and "missing" in states[c].values()), None)
+    todo = [(c, p, states[c][p]) for c in CODES if c in begun or c == upcoming
+            for p in pages if states[c][p] != "done"]
     batch, total = [], 0
     for c, p, st in todo:
         w = words(p)
