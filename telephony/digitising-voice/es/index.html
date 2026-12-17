@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 956d95d18777">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digitalizar la voz: laboratorio interactivo de muestreo, cuantización y PCM | Ellis Knowledge Studio</title>
+<meta name="description" content="Laboratorio interactivo y gratuito para mayores de 16 años: graba tu voz, cambia la frecuencia de muestreo y la profundidad de bits y escucha el resultado. Observa el aliasing y el límite de Nyquist, compara la compansión de ley A con los 8 bits simples y practica cálculos de tasa de bits.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/digitising-voice/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/telephony/digitising-voice/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/telephony/digitising-voice/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/telephony/digitising-voice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/digitising-voice/es/">
+<meta property="og:title" content="Digitalizar la voz: muestreo, cuantización y PCM">
+<meta property="og:description" content="Graba tu voz, cambia la frecuencia de muestreo y la profundidad de bits, escucha el aliasing y calcula tasas de bits.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Digitalizar la voz",
+  "description": "Laboratorio interactivo y gratuito para mayores de 16 años: graba tu voz, cambia la frecuencia de muestreo y la profundidad de bits y escucha el resultado. Observa el aliasing y el límite de Nyquist, compara la compansión de ley A con los 8 bits simples y practica cálculos de tasa de bits.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/digitising-voice/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "Sampling, the Nyquist limit, aliasing, quantisation, companding (A-law and mu-law), pulse code modulation and bit rate",
+  "keywords": "sampling and quantisation, Nyquist theorem, aliasing, PCM, pulse code modulation, G.711, A-law, mu-law, bit rate calculation, analogue to digital conversion, A-level Computer Science sound, T Level Digital",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Telefonía y voz",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/telephony/digitising-voice/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/telephony/digitising-voice/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/es/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/es/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/es/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/" aria-current="page">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a> › Digitalizar la voz</nav>
+  <h1>Digitalizar la voz</h1>
+  <p class="lead">Una red telefónica digital no puede transportar una onda sonora, solo números. Descubre cómo se mide tu voz 8,000 veces por segundo, se comprime en 8 bits y se reconstruye en el otro extremo, y escucha lo que se pierde en el camino.</p>
+  <div class="tp-level"><span class="tp-age">Mayores de 16 años</span><span class="tp-age">Educación media superior</span><span class="tp-age">Educación técnica</span><span class="tp-age">Formación profesional</span><span class="tp-age">Educación superior</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-sample" type="button">1. Muestreo</button>
+    <button class="tp-tab" data-panel="p-quant" type="button">2. Cuantización</button>
+    <button class="tp-tab" data-panel="p-lab" type="button">3. Laboratorio de voz</button>
+    <button class="tp-tab" data-panel="p-rate" type="button">4. Tasa de bits</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Cuestionario</button>
+  </div>
+
+  <section class="tp-panel" id="p-sample">
+    <h2>De una onda a una lista de números</h2>
+    <p>Un micrófono convierte el sonido en un voltaje que sube y baja con suavidad: una señal <span class="tp-term">analógica</span>. Las redes digitales la envían mediante <span class="tp-term">modulación por impulsos codificados (PCM)</span>, inventada por el ingeniero británico Alec Reeves en 1937. Recorre la cadena paso a paso.</p>
+    <div id="chain"></div>
+
+    <h3>Pruébalo: ¿cada cuánto hay que medir?</h3>
+    <p>La línea gris es el tono real. Los puntos son las muestras. La línea dorada es el tono que un receptor reconstruiría solo con esos puntos.</p>
+    <canvas class="tp-canvas" id="sCanvas" style="height:220px" aria-label="Una onda senoidal con puntos de muestreo y la onda reconstruida a partir de ellos"></canvas>
+    <div class="tp-legend"><span style="--c:#8C9BD1">Tono real</span><span style="--c:#fff">Muestras</span><span style="--c:#F4B942">Tono reconstruido</span></div>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="sFreq">Frecuencia del tono <output id="sFreqOut"></output></label><input type="range" id="sFreq" min="100" max="7000" step="50" value="1000"></div>
+      <div class="tp-ctrl"><label for="sRate">Frecuencia de muestreo <output id="sRateOut"></output></label>
+        <select id="sRate"><option value="2000">2,000 Hz</option><option value="4000">4,000 Hz</option><option value="8000" selected>8,000 Hz (teléfono)</option><option value="16000">16,000 Hz (voz HD)</option></select></div>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="sNyq"></b><span>Límite de Nyquist</span></div>
+      <div class="tp-stat"><b id="sPer"></b><span>Muestras por ciclo</span></div>
+      <div class="tp-stat" id="sHeardBox"><b id="sHeard"></b><span>El receptor oye</span></div>
+    </div>
+    <p class="tp-status" id="sVerdict" aria-live="polite"></p>
+    <div class="tp-row">
+      <button class="tp-btn ghost" id="sPlayReal" type="button">▶ Tono real</button>
+      <button class="tp-btn" id="sPlaySampled" type="button">▶ Después del muestreo</button>
+    </div>
+    <div class="tp-explain"><strong>La regla de Nyquist.</strong> Para captar una frecuencia necesitas más de dos muestras por ciclo, así que la frecuencia de muestreo debe ser más del doble de la frecuencia más alta. Todo lo que esté por encima sale como un tono falso y más grave llamado <span class="tp-term">alias</span>. Por eso un <span class="tp-term">filtro antialiasing</span> elimina las frecuencias altas antes del muestreo. Un teléfono conserva aproximadamente de 300 a 3,400 Hz, así que 8,000 muestras por segundo son suficientes.</div>
+  </section>
+
+  <section class="tp-panel" id="p-quant">
+    <h2>Redondear cada muestra a un nivel</h2>
+    <p>Cada muestra debe guardarse en un número fijo de bits. Con <em>n</em> bits hay 2<sup>n</sup> niveles, y cada muestra se redondea al más cercano. El error de redondeo se oye como un siseo llamado <span class="tp-term">ruido de cuantización</span>.</p>
+    <canvas class="tp-canvas" id="qCanvas" style="height:260px" aria-label="Una onda, su escalera cuantizada y el error de redondeo"></canvas>
+    <div class="tp-legend"><span style="--c:#8C9BD1">Original</span><span style="--c:#F4B942">Cuantizada</span><span style="--c:#FF6B6B">Error (×4)</span></div>
+    <div class="tp-row">
+      <span class="tp-lbl">Codificación</span>
+      <div class="tp-seg" role="group" aria-label="Codificación">
+        <button type="button" id="qUni" aria-pressed="true">Pasos uniformes</button>
+        <button type="button" id="qAlaw" aria-pressed="false">Ley A (8 bits)</button>
+      </div>
+    </div>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="qBits">Bits por muestra <output id="qBitsOut"></output></label><input type="range" id="qBits" min="1" max="12" step="1" value="3"></div>
+      <div class="tp-ctrl"><label for="qAmp">Volumen de quien habla <output id="qAmpOut"></output></label><input type="range" id="qAmp" min="1" max="100" step="1" value="90"></div>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="qLevels"></b><span>Niveles</span></div>
+      <div class="tp-stat"><b id="qSnr"></b><span>Relación señal-ruido</span></div>
+      <div class="tp-stat"><b id="qRule"></b><span>Regla práctica</span></div>
+    </div>
+    <div class="tp-explain"><strong>Por qué los teléfonos usan la compansión.</strong> Baja el volumen al 2% con pasos uniformes de 8 bits: una persona que habla bajito solo alcanza unos pocos niveles y la relación señal-ruido se desploma. Ahora cambia a la ley A. Coloca pasos pequeños cerca del cero y pasos grandes en la parte de arriba, así que las voces bajas y las fuertes suenan aceptables con 8 bits. La ley A se usa en Europa y en la mayor parte del mundo; América del Norte y Japón usan la <span class="tp-term">ley μ</span>, que es parecida. Las dos están definidas en el estándar G.711 y dan más o menos la calidad de 13 o 14 bits uniformes.</div>
+  </section>
+
+  <section class="tp-panel" id="p-lab">
+    <h2>Digitaliza tu propia voz</h2>
+    <p>Graba una frase y luego elige cómo se muestrea y se cuantiza. Compara la original con la versión digitalizada.</p>
+    <div id="src"></div>
+    <div id="labBody" hidden>
+      <canvas class="tp-wave" id="lWave" aria-label="Forma de onda de toda la grabación"></canvas>
+      <div class="tp-row">
+        <span class="tp-lbl">Ajustes predefinidos</span>
+        <button class="tp-btn small ghost" type="button" data-preset="48000,16,none">Estudio</button>
+        <button class="tp-btn small ghost" type="button" data-preset="16000,16,none">Voz HD</button>
+        <button class="tp-btn small ghost" type="button" data-preset="8000,8,a">Teléfono (G.711)</button>
+        <button class="tp-btn small ghost" type="button" data-preset="8000,4,none">8 kHz, 4 bits</button>
+        <button class="tp-btn small ghost" type="button" data-preset="2000,8,none">Bajo el agua</button>
+      </div>
+      <div class="tp-ctrls">
+        <div class="tp-ctrl"><label for="lRate">Frecuencia de muestreo <output id="lRateOut"></output></label>
+          <select id="lRate"><option value="48000">48,000 Hz</option><option value="16000">16,000 Hz</option><option value="8000" selected>8,000 Hz</option><option value="4000">4,000 Hz</option><option value="2000">2,000 Hz</option></select></div>
+        <div class="tp-ctrl"><label for="lBits">Bits por muestra <output id="lBitsOut"></output></label><input type="range" id="lBits" min="1" max="16" step="1" value="8"></div>
+        <div class="tp-ctrl"><label for="lLaw">Codificación <output id="lLawOut"></output></label>
+          <select id="lLaw"><option value="none">Pasos uniformes</option><option value="a" selected>Ley A (G.711, 8 bits)</option><option value="mu">Ley μ (G.711, 8 bits)</option></select></div>
+        <div class="tp-ctrl"><span class="tp-lbl">Filtro</span><label class="tp-check"><input type="checkbox" id="lAA" checked> Filtro antialiasing</label></div>
+      </div>
+      <div class="tp-row">
+        <button class="tp-btn ghost" id="lPlayO" type="button">▶ Original</button>
+        <button class="tp-btn" id="lPlayD" type="button">▶ Digitalizada</button>
+        <button class="tp-btn ghost small" id="lSave" type="button">Descargar WAV</button>
+      </div>
+      <div class="tp-stats">
+        <div class="tp-stat"><b id="lBitrate"></b><span>Tasa de bits</span></div>
+        <div class="tp-stat"><b id="lSize"></b><span>Un minuto</span></div>
+        <div class="tp-stat"><b id="lBand"></b><span>Frecuencia más alta conservada</span></div>
+        <div class="tp-stat"><b id="lSnr"></b><span>Relación señal-ruido</span></div>
+      </div>
+      <h3>Acercamiento: 12 milisegundos</h3>
+      <canvas class="tp-wave tall" id="lZoom" aria-label="Acercamiento a las formas de onda original y digitalizada"></canvas>
+      <div class="tp-legend"><span style="--c:#8C9BD1">Original</span><span style="--c:#F4B942">Digitalizada</span></div>
+      <div class="tp-explain" id="lTip"></div>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-rate">
+    <h2>Tasa de bits</h2>
+    <div class="tp-formula">tasa de bits = <em>frecuencia de muestreo</em> × <em>bits por muestra</em> × <em>canales</em></div>
+    <div class="tp-tablewrap"><table class="tp-table">
+      <tr><th>Sistema</th><th class="num">Frecuencia de muestreo</th><th class="num">Bits</th><th class="num">Canales</th><th class="num">Tasa de bits</th></tr>
+      <tr><td>Llamada telefónica (G.711)</td><td class="num">8,000 Hz</td><td class="num">8</td><td class="num">1</td><td class="num">64 kbit/s</td></tr>
+      <tr><td>Voz HD, sin comprimir</td><td class="num">16,000 Hz</td><td class="num">16</td><td class="num">1</td><td class="num">256 kbit/s</td></tr>
+      <tr><td>CD de audio</td><td class="num">44,100 Hz</td><td class="num">16</td><td class="num">2</td><td class="num">1,411.2 kbit/s</td></tr>
+    </table></div>
+    <p class="tp-small">El canal de voz de 64 kbit/s se convirtió en la pieza básica de las redes telefónicas digitales. Una línea E1 europea transporta 32 (30 para llamadas y 2 para sincronización y señalización): 32 × 64 = 2,048 kbit/s.</p>
+    <div class="tp-box">
+      <h3>Práctica</h3>
+      <p class="tp-q" id="cQ"></p>
+      <div class="tp-ans"><input class="tp-in" id="cIn" inputmode="decimal" autocomplete="off" aria-label="Tu respuesta"><span class="unit" id="cUnit"></span>
+        <button class="tp-btn" id="cCheck" type="button">Comprobar</button><button class="tp-btn ghost" id="cNext" type="button">Nueva pregunta</button></div>
+      <p class="tp-status" id="cFb" aria-live="polite"></p>
+      <p class="tp-score" id="cScore"></p>
+      <p class="tp-small">Usa 1 kbit = 1,000 bits y 1 MB = 1,000,000 bytes.</p>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-quiz"><h2>Cuestionario</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="https://classroom.ellisknowledgestudio.com/telephony/">← Todas las herramientas de Telefonía y voz</a></p>
+</div>
+<script src="/telephony/assets/es/voice-engine.js"></script>
+<script src="/telephony/assets/es/voice-ui.js"></script>
+<script src="/telephony/assets/es/diagram.js"></script>
+<script>
+/* Digitising Voice. All the maths is in /telephony/assets/voice-engine.js (VoiceEngine); this file only wires it to the page. */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'digitising-voice';
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { if (id === 'p-sample') { drawSampling(); } if (id === 'p-quant') { drawQuant(); } if (id === 'p-lab') { drawLab(); } } });
+
+  /* ------------------------------------------------------------ 1. sampling */
+  TPDiagram.signalPath($('chain'), { stages: [
+    { icon: '🎙️', label: 'Micrófono', sub: 'voltaje analógico', text: 'La presión del sonido mueve un diafragma y produce un voltaje que copia la forma de la onda sonora. Puede tomar cualquier valor en cualquier instante.' },
+    { icon: '🎚️', label: 'Filtro antialiasing', sub: 'quita los agudos', text: 'Un filtro pasabajos elimina todas las frecuencias por encima de la mitad de la frecuencia de muestreo. En un teléfono, eso es todo lo que pasa de unos 3,400 Hz.' },
+    { icon: '📍', label: 'Muestreador', sub: '8,000 por segundo', text: 'El voltaje se mide a intervalos regulares: 8,000 veces por segundo, es decir, una vez cada 125 microsegundos. Entre una muestra y otra, la señal se ignora.' },
+    { icon: '📶', label: 'Cuantizador', sub: 'redondea a un nivel', text: 'Cada medición se redondea al más cercano de un conjunto fijo de niveles. Con 8 bits hay 256 niveles.' },
+    { icon: '🔢', label: 'Codificador', sub: 'códigos de 8 bits', text: 'El número de nivel se escribe en binario. 8,000 muestras × 8 bits dan un flujo de 64,000 bits cada segundo: un canal telefónico digital.' }
+  ] });
+
+  function aliasOf(f, fs) { return f - Math.round(f / fs) * fs; }          /* signed: a negative value means the phase is flipped */
+  function drawSampling() {
+    var f = Number($('sFreq').value), fs = Number($('sRate').value), fa = aliasOf(f, fs), ok = f < fs / 2;
+    var c = TP.fitCanvas($('sCanvas')), g = c.g, w = c.w, h = c.h, mid = h / 2, amp = h / 2 - 16, T = 0.004;
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = '#26356b'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, mid); g.lineTo(w, mid); g.stroke();
+    function curve(freq, colour, width, dash) {
+      g.strokeStyle = colour; g.lineWidth = width; g.setLineDash(dash || []); g.beginPath();
+      for (var x = 0; x <= w; x++) { var y = mid - Math.sin(2 * Math.PI * freq * (x / w) * T) * amp; if (x === 0) { g.moveTo(x, y); } else { g.lineTo(x, y); } }
+      g.stroke(); g.setLineDash([]);
+    }
+    curve(f, '#8C9BD1', 2);
+    curve(fa, '#F4B942', 2.5, ok ? [] : [8, 5]);
+    g.fillStyle = '#fff'; g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1;
+    for (var k = 0; k / fs <= T; k++) {
+      var x = k / fs / T * w, y = mid - Math.sin(2 * Math.PI * f * k / fs) * amp;
+      g.beginPath(); g.moveTo(x, mid); g.lineTo(x, y); g.stroke();
+      g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = 'rgba(10,19,48,.85)'; g.fillRect(w - 104, h - 22, 100, 18);
+    g.fillStyle = '#C7D2EE'; g.font = '12px Nunito Sans, sans-serif'; g.fillText('4 milisegundos', w - 96, h - 9);
+    $('sNyq').textContent = fmt(fs / 2) + ' Hz';
+    $('sPer').textContent = fmt(fs / f, 2);
+    $('sHeard').textContent = fmt(Math.abs(fa)) + ' Hz';
+    $('sHeardBox').className = 'tp-stat ' + (ok ? 'good' : 'bad');
+    $('sVerdict').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+    $('sVerdict').textContent = ok ? '✓ ' + fmt(f) + ' Hz está por debajo del límite de Nyquist, así que las muestras lo describen correctamente.'
+      : (Math.abs(fa) < 1 ? '✗ Todas las muestras caen en el mismo punto de la onda, así que el tono desaparece por completo.'
+        : '✗ ' + fmt(f) + ' Hz está por encima del límite de Nyquist. Los mismos puntos encajan con un tono de ' + fmt(Math.abs(fa)) + ' Hz, y ese alias es lo que sale.');
+    return { f: f, fs: fs, alias: Math.abs(fa), ok: ok };
+  }
+  TP.bind('sFreq', drawSampling, function (v) { return fmt(v) + ' Hz'; });
+  TP.bind('sRate', drawSampling, function (v) { return fmt(v) + ' Hz'; });
+  $('sPlayReal').addEventListener('click', function () { TP.play(VE.tone(Number($('sFreq').value), 1, 48000, 0.5), 48000); });
+  $('sPlaySampled').addEventListener('click', function () {
+    var fs = Number($('sRate').value), tone = VE.tone(Number($('sFreq').value), 1, 48000, 0.5);
+    var sampled = VE.resample(tone, 48000, fs, { antiAlias: false });
+    TP.play(VE.resample(sampled, fs, 48000), 48000);
+    TP.track('alias_play', { tool: TOOL, f: Number($('sFreq').value), fs: fs });
+  });
+
+  /* ---------------------------------------------------------- 2. quantising */
+  var qMode = 'none';
+  function qSource(amp) {
+    var n = 600, out = new Float32Array(n);
+    for (var i = 0; i < n; i++) { var t = i / n; out[i] = amp * (0.62 * Math.sin(2 * Math.PI * 2 * t) + 0.28 * Math.sin(2 * Math.PI * 5 * t + 0.6) + 0.1 * Math.sin(2 * Math.PI * 11 * t + 1.3)); }
+    return out;
+  }
+  function drawQuant() {
+    var bits = qMode === 'a' ? 8 : Number($('qBits').value), amp = Number($('qAmp').value) / 100;
+    var src = qSource(amp), q = qMode === 'a' ? VE.compand(src, 'a') : VE.quantise(src, bits);
+    var c = TP.fitCanvas($('qCanvas')), g = c.g, w = c.w, h = c.h, top = h * 0.68, mid = top / 2, zoom = 1 / Math.max(amp, 0.01), a = (top / 2 - 10) * zoom, i;
+    g.clearRect(0, 0, w, h);
+    /* level lines, when there are few enough to see */
+    var levels = [];
+    if (qMode === 'a') { for (i = 0; i < 256; i++) { levels.push(VE.aLawDecode(i) / 32768); } }
+    else if (bits <= 8) { var L = Math.pow(2, bits); for (i = 0; i < L; i++) { levels.push((i + 0.5) / L * 2 - 1); } }
+    g.strokeStyle = 'rgba(111,183,255,.28)'; g.lineWidth = 1; var drawn = 0;
+    for (i = 0; i < levels.length && drawn < 80; i++) {
+      var ly = mid - levels[i] * a;
+      if (ly < 2 || ly > top - 2) { continue; }
+      g.beginPath(); g.moveTo(0, ly); g.lineTo(w, ly); g.stroke(); drawn++;
+    }
+    function line(arr, colour, width, steps, y0, gain) {
+      g.strokeStyle = colour; g.lineWidth = width; g.beginPath();
+      for (var k = 0; k < arr.length; k++) {
+        var x = k / (arr.length - 1) * w, y = y0 - arr[k] * gain;
+        if (k === 0) { g.moveTo(x, y); } else if (steps) { g.lineTo(x, y0 - arr[k - 1] * gain); g.lineTo(x, y); } else { g.lineTo(x, y); }
+      }
+      g.stroke();
+    }
+    line(src, '#8C9BD1', 2, false, mid, a);
+    line(q, '#F4B942', 2, true, mid, a);
+    var err = new Float32Array(src.length);
+    for (i = 0; i < src.length; i++) { err[i] = q[i] - src[i]; }
+    var ey = top + (h - top) / 2;
+    g.strokeStyle = '#26356b'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, top); g.lineTo(w, top); g.moveTo(0, ey); g.lineTo(w, ey); g.stroke();
+    line(err, '#FF6B6B', 1.5, false, ey, a * 4);
+    var snr = VE.snr(src, q), used = {};
+    for (i = 0; i < q.length; i++) { used[q[i]] = 1; }
+    $('qLevels').textContent = fmt(Math.pow(2, bits)) + ' (' + Object.keys(used).length + ' usados)';
+    $('qSnr').textContent = fmt(snr, 1) + ' dB';
+    $('qRule').textContent = qMode === 'a' ? 'unos 38 dB con cualquier volumen' : '≈ 6 dB por bit';
+    $('qBits').disabled = qMode === 'a';
+    $('qBitsOut').textContent = bits + (qMode === 'a' ? ' (fijo)' : '');
+    return { bits: bits, snr: snr, used: Object.keys(used).length };
+  }
+  TP.bind('qBits', drawQuant);
+  TP.bind('qAmp', drawQuant, function (v) { return v + '%'; });
+  function setQMode(m) { qMode = m; $('qUni').setAttribute('aria-pressed', m === 'none'); $('qAlaw').setAttribute('aria-pressed', m === 'a'); drawQuant(); }
+  $('qUni').addEventListener('click', function () { setQMode('none'); });
+  $('qAlaw').addEventListener('click', function () { setQMode('a'); });
+
+  /* ------------------------------------------------------------ 3. voice lab */
+  var clip = null, result = null, timer = null;
+  function labOpts() { return { rate: Number($('lRate').value), bits: Number($('lBits').value), law: $('lLaw').value, antiAlias: $('lAA').checked }; }
+  function compute() {
+    if (!clip) { return null; }
+    var o = labOpts();
+    if (o.rate > clip.rate) { o.rate = clip.rate; }
+    result = VE.digitise(clip.samples, clip.rate, o);
+    result.opts = o;
+    drawLab();
+    return result;
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(compute, 120); syncLab(); }
+  function syncLab() {
+    var law = $('lLaw').value;
+    $('lBits').disabled = law !== 'none';
+    $('lBitsOut').textContent = law !== 'none' ? '8 (fijo)' : $('lBits').value;
+    $('lRateOut').textContent = ''; $('lLawOut').textContent = '';
+  }
+  function drawLab() {
+    if (!clip || !result) { return; }
+    TP.wave($('lWave'), clip.samples, { color: '#8C9BD1' });
+    /* close-up around the loudest moment */
+    var peak = 0, at = 0, i;
+    for (i = 0; i < clip.samples.length; i++) { if (Math.abs(clip.samples[i]) > peak) { peak = Math.abs(clip.samples[i]); at = i; } }
+    var half = Math.round(clip.rate * 0.006), s0 = Math.max(0, Math.min(clip.samples.length - 2 * half, at - half)), s1 = s0 + 2 * half;
+    TP.wave($('lZoom'), clip.samples, { color: '#8C9BD1', start: s0, end: s1, width: 2 });
+    var k = result.rate / clip.rate;
+    TP.wave($('lZoom'), result.samples, { color: '#F4B942', start: Math.round(s0 * k), end: Math.round(s1 * k) + 1, steps: true, clear: false, width: 2 });
+    var o = result.opts;
+    $('lBitrate').textContent = fmt(result.bitrate / 1000, 1) + ' kbit/s';
+    $('lSize').textContent = fmt(VE.storageBytes(result.bitrate, 60) / 1000) + ' kB';
+    $('lBand').textContent = fmt(result.rate / 2) + ' Hz';
+    $('lSnr').textContent = fmt(result.snr, 1) + ' dB';
+    var tip = result.rate <= 4000 ? 'Las consonantes como la s, la f y la t están por encima de los 2,000 Hz. Con esta frecuencia de muestreo se filtran, así que el habla suena apagada y cuesta distinguir las palabras.'
+      : !o.antiAlias && result.rate < clip.rate ? 'Con el filtro antialiasing apagado, las frecuencias altas regresan como tonos falsos. Busca un filo áspero y metálico en los sonidos de la s y la t.'
+      : o.law === 'none' && result.bits <= 5 ? 'Con solo ' + Math.pow(2, result.bits) + ' niveles, el error de redondeo se oye mucho. Fíjate en que el siseo solo está ahí mientras hablas: el ruido de cuantización sigue a la señal.'
+      : o.law !== 'none' && result.rate === 8000 ? 'Esto es exactamente lo que transporta una llamada telefónica tradicional: 8,000 muestras por segundo, 8 bits cada una, 64 kbit/s. Se entiende bien, pero suena más pobre que la original.'
+      : result.rate >= 16000 && result.bits >= 12 ? 'Es difícil distinguirla de la original. Las llamadas de banda ancha con "voz HD" se muestrean a 16,000 Hz, lo que conserva la banda de 3,400 a 7,000 Hz que las llamadas comunes desechan.'
+      : 'Cambia un ajuste a la vez y escucha qué cambia: la frecuencia de muestreo afecta lo brillante que suena la voz; la profundidad de bits afecta cuánto ruido tiene.';
+    $('lTip').textContent = tip;
+  }
+  TP.voiceSource($('src'), { seconds: 5, tool: TOOL, onClip: function (c) { clip = c; $('labBody').hidden = false; syncLab(); compute(); } });
+  ['lRate', 'lBits', 'lLaw', 'lAA'].forEach(function (id) { $(id).addEventListener('input', later); $(id).addEventListener('change', later); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-preset').split(',');
+      $('lRate').value = p[0]; $('lBits').value = p[1]; $('lLaw').value = p[2]; $('lAA').checked = true;
+      syncLab(); compute();
+      TP.play(result.samples, result.rate);
+      TP.track('lab_preset', { tool: TOOL, preset: b.textContent });
+    });
+  });
+  $('lPlayO').addEventListener('click', function () { if (clip) { TP.play(clip.samples, clip.rate); } });
+  $('lPlayD').addEventListener('click', function () { if (compute()) { TP.play(result.samples, result.rate); TP.track('lab_play', { tool: TOOL, rate: result.rate, bits: result.bits, law: result.law }); } });
+  $('lSave').addEventListener('click', function () { if (compute()) { TP.download(result.samples, result.rate, 'digitalizada-' + result.rate + 'Hz-' + result.bits + 'bit.wav'); } });
+
+  /* ------------------------------------------------------------- 4. bit rate */
+  var cq = null, cRight = 0, cDone = 0;
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function makeCalc(type) {
+    type = type || pick(['rate', 'rate', 'size', 'nyquist', 'niveles', 'calls']);
+    var fs = pick([8000, 16000, 22050, 44100, 48000]), bits = pick([8, 12, 16, 24]), ch = pick([1, 1, 2]), mins = pick([1, 2, 5, 10, 30]);
+    if (type === 'rate') { return { type: type, q: 'Una grabación usa una frecuencia de muestreo de ' + fmt(fs) + ' Hz, ' + bits + ' bits por muestra y ' + (ch === 1 ? '1 canal (mono)' : '2 canales (estéreo)') + '. ¿Cuál es su tasa de bits?', unit: 'kbit/s', ans: fs * bits * ch / 1000, why: fmt(fs) + ' × ' + bits + ' × ' + ch + ' = ' + fmt(fs * bits * ch) + ' bit/s' }; }
+    if (type === 'size') { var kb = pick([64, 128, 256, 1411.2]); return { type: type, q: '¿Cuánto almacenamiento necesita una grabación de ' + mins + ' minutos a ' + fmt(kb, 1) + ' kbit/s?', unit: 'MB', ans: kb * 1000 * mins * 60 / 8 / 1e6, why: fmt(kb, 1) + ' kbit/s × ' + (mins * 60) + ' s = ' + fmt(kb * mins * 60) + ' kbit; ÷ 8 = ' + fmt(kb * mins * 60 / 8) + ' kB' }; }
+    if (type === 'nyquist') { var top = pick([3400, 4000, 7000, 15000, 20000]); return { type: type, q: 'Una señal contiene frecuencias de hasta ' + fmt(top) + ' Hz. ¿Qué frecuencia de muestreo hay que superar para captarla sin aliasing?', unit: 'Hz', ans: top * 2, why: '2 × ' + fmt(top) + ' Hz' }; }
+    if (type === 'levels') { var b = pick([3, 4, 6, 8, 10, 12]); return { type: type, q: '¿Cuántos niveles de cuantización hay con ' + b + ' bits por muestra?', unit: 'niveles', ans: Math.pow(2, b), why: '2 elevado a ' + b }; }
+    var link = pick([512, 1024, 2048, 10000]);
+    return { type: 'calls', q: '¿Cuántos canales de voz de 64 kbit/s sin comprimir caben en un enlace de ' + fmt(link) + ' kbit/s? (Ignora los datos adicionales de control).', unit: 'canales', ans: Math.floor(link / 64), why: fmt(link) + ' ÷ 64 = ' + fmt(link / 64, 2) + ', redondeado hacia abajo' };
+  }
+  function parseAns(s) { return Number(String(s).replace(/,/g, '').replace(/[^0-9.\-]/g, '')); }
+  function isRight(v, q) { return isFinite(v) && String(v) !== '' && Math.abs(v - q.ans) <= Math.max(Math.abs(q.ans) * 0.02, 0.005); }
+  function nextCalc(type) { cq = makeCalc(typeof type === 'string' ? type : null); $('cQ').textContent = cq.q; $('cUnit').textContent = cq.unit; $('cIn').value = ''; $('cFb').textContent = ''; $('cFb').className = 'tp-status'; $('cCheck').disabled = false; }
+  function checkCalc() {
+    if ($('cIn').value.trim() === '') { $('cFb').textContent = 'Primero escribe tu respuesta.'; return; }
+    var ok = isRight(parseAns($('cIn').value), cq);
+    cDone++; if (ok) { cRight++; }
+    $('cFb').textContent = (ok ? '✓ Correcto. ' : '✗ La respuesta es ' + fmt(cq.ans, 2) + ' ' + cq.unit + '. ') + cq.why + '.';
+    $('cFb').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+    $('cScore').textContent = cRight + ' correctas de ' + cDone;
+    $('cCheck').disabled = true;
+    if (cDone % 10 === 0) { TP.track('calc_round', { tool: TOOL, score: cRight, total: cDone }); }
+  }
+  $('cCheck').addEventListener('click', checkCalc);
+  $('cNext').addEventListener('click', nextCalc);
+  $('cIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { if ($('cCheck').disabled) { nextCalc(); } else { checkCalc(); } } });
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['¿Qué le hace el muestreo a una señal analógica?', ['La mide a intervalos regulares de tiempo', 'La redondea al nivel más cercano', 'Elimina sus frecuencias altas', 'Le sube el volumen'], 'El muestreo mide la señal a intervalos regulares. El redondeo es la cuantización.'],
+    ['Un canal telefónico se muestrea 8,000 veces por segundo. ¿Cuál es, en teoría, la frecuencia más alta que puede transportar?', ['4,000 Hz', '8,000 Hz', '16,000 Hz', '3,000 Hz'], 'El límite de Nyquist es la mitad de la frecuencia de muestreo: 8,000 ÷ 2 = 4,000 Hz.'],
+    ['¿Qué es el aliasing?', ['Una frecuencia por encima del límite de Nyquist que aparece como una frecuencia falsa más baja', 'Ruido causado por redondear las muestras', 'Un eco en una línea de larga distancia', 'Dos llamadas en un mismo cable'], 'Las frecuencias por encima de la mitad de la frecuencia de muestreo se pliegan y aparecen como tonos más graves.'],
+    ['¿Cuál es la función de un filtro antialiasing?', ['Eliminar las frecuencias por encima de la mitad de la frecuencia de muestreo antes de muestrear', 'Eliminar el ruido de cuantización después de decodificar', 'Comprimir el flujo de bits', 'Reforzar a quienes hablan bajito'], 'Es un filtro pasabajos que se coloca antes del muestreador.'],
+    ['¿Cuántos niveles puede representar una muestra de 8 bits?', ['256', '8', '64', '1,024'], '2 elevado a 8 es 256.'],
+    ['¿Qué es el ruido de cuantización?', ['El error de redondear cada muestra al nivel más cercano', 'El siseo que capta el micrófono', 'La interferencia de otras llamadas', 'El clic cuando se conecta una llamada'], 'El redondeo introduce un pequeño error en cada muestra, que se oye como ruido.'],
+    ['Aproximadamente, ¿cuánto mejora cada bit extra la relación señal-ruido de la PCM uniforme?', ['6 dB', '1 dB', '3 dB', '20 dB'], 'Cada bit duplica el número de niveles y reduce el error a la mitad: unos 6 dB.'],
+    ['¿Cuál es la tasa de bits de un canal telefónico G.711 estándar?', ['64 kbit/s', '8 kbit/s', '128 kbit/s', '1,411 kbit/s'], '8,000 muestras × 8 bits = 64,000 bit/s.'],
+    ['¿Por qué usan la compansión (ley A o ley μ) las redes telefónicas?', ['Para dar pasos más finos a los sonidos bajos, de modo que basten 8 bits', 'Para cifrar la llamada', 'Para aumentar la frecuencia de muestreo', 'Para eliminar el eco'], 'La compansión usa pasos pequeños para los sonidos bajos y pasos grandes para los fuertes.'],
+    ['¿Qué ley de compansión se usa en las redes telefónicas de Europa?', ['Ley A', 'Ley μ', 'Ley de Ohm', 'Ley de Moore'], 'La ley A se usa en Europa y en la mayor parte del mundo; la ley μ, en América del Norte y Japón.'],
+    ['¿Quién inventó la modulación por impulsos codificados en 1937?', ['Alec Reeves', 'Alexander Graham Bell', 'Almon Strowger', 'Claude Shannon'], 'Alec Reeves, un ingeniero británico, patentó la PCM mientras trabajaba en París.'],
+    ['Un CD de audio usa 44,100 Hz, 16 bits y 2 canales. ¿Cuál es su tasa de bits?', ['1,411.2 kbit/s', '705.6 kbit/s', '64 kbit/s', '2,822.4 kbit/s'], '44,100 × 16 × 2 = 1,411,200 bit/s.'],
+    ['Un tono de 6,000 Hz se muestrea a 8,000 Hz sin filtro antialiasing. ¿Qué frecuencia se oye?', ['2,000 Hz', '6,000 Hz', '4,000 Hz', '14,000 Hz'], 'Se pliega alrededor de la frecuencia de muestreo: 8,000 − 6,000 = 2,000 Hz.'],
+    ['¿Por qué suena apagada el habla muestreada a 2,000 Hz?', ['Solo sobreviven las frecuencias por debajo de 1,000 Hz, así que se pierde la mayoría de los sonidos consonánticos', 'La profundidad de bits es demasiado baja', 'Se reduce el volumen', 'El habla se reproduce más despacio'], 'La mitad de 2,000 Hz es 1,000 Hz, y las consonantes necesitan frecuencias mucho más altas.']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  drawSampling(); drawQuant(); nextCalc();
+  window.addEventListener('resize', function () { drawSampling(); drawQuant(); drawLab(); });
+  /* test hooks */
+  window.__dv = { showTab: showTab, drawSampling: drawSampling, drawQuant: drawQuant, setQMode: setQMode, aliasOf: aliasOf, makeCalc: makeCalc, isRight: isRight, parseAns: parseAns, checkCalc: checkCalc,
+    cur: function () { return cq; }, nextCalc: nextCalc, compute: compute, result: function () { return result; }, setClip: function (c) { clip = c; $('labBody').hidden = false; syncLab(); return compute(); }, BANK: BANK, quiz: quiz };
+})();
+</script>
+<script src="/electricity/assets/es/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 1.5, click: '#chain .tp-btn:nth-of-type(2)' },
+  { at: 4,   click: '#chain .tp-btn:nth-of-type(2)' },
+  { at: 7,   scroll: '#sCanvas' },
+  { at: 8.5, run: function () { var s = TP.$('sFreq'); s.value = 3000; s.dispatchEvent(new Event('input')); } },
+  { at: 11,  run: function () { var s = TP.$('sFreq'); s.value = 6000; s.dispatchEvent(new Event('input')); } },
+  { at: 13,  click: '#sPlaySampled' },
+  { at: 16,  scrollTop: true },
+  { at: 17,  click: '[data-panel="p-quant"]' },
+  { at: 19,  run: function () { var s = TP.$('qBits'); s.value = 5; s.dispatchEvent(new Event('input')); } },
+  { at: 21,  run: function () { var s = TP.$('qAmp'); s.value = 3; s.dispatchEvent(new Event('input')); } },
+  { at: 23,  click: '#qAlaw' },
+  { at: 26,  click: '[data-panel="p-lab"]' },
+  { at: 28,  click: '#src .tp-btn.ghost' },
+  { at: 31,  click: '[data-preset="8000,8,a"]' },
+  { at: 37,  click: '[data-preset="8000,4,none"]' },
+  { at: 43,  click: '[data-preset="2000,8,none"]' },
+  { at: 49,  click: '[data-panel="p-rate"]' },
+  { at: 53,  click: '[data-panel="p-quiz"]' },
+  { at: 56,  hide: true }
+]);
+</script>
+</body>
+</html>

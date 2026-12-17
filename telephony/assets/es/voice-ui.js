@@ -327,7 +327,7 @@
     VE.DTMF.keys.forEach(function (rowKeys) {
       rowKeys.split('').forEach(function (k, col) {
         if (col === 3 && !opts.wide) { return; }
-        var b = TP.el('button', 'tp-key'); b.type = 'button'; b.setAttribute('aria-label', 'Key ' + (k === '*' ? 'star' : k === '#' ? 'hash' : k));
+        var b = TP.el('button', 'tp-key'); b.type = 'button'; b.setAttribute('aria-label', 'Tecla ' + (k === '*' ? 'asterisco' : k === '#' ? 'numeral' : k));
         b.appendChild(document.createTextNode(k));
         if (LETTERS[k]) { b.appendChild(TP.el('small', '', LETTERS[k])); }
         b.addEventListener('click', function () {
