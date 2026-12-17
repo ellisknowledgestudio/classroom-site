@@ -34,7 +34,9 @@ const SUN_CENTRED = {
   ceres:   [[2461485.5, -2.152443419989545E+08, 3.144139019798586E+08, 4.959862834652954E+07],
             [2463285.5, -3.389512459033035E+08, 1.610342607012596E+08, 6.754276222474299E+07]],
   jupiter: [[2461485.5, -6.536278146350691E+08, 4.639346615983577E+08, 1.269690846213579E+07],
-            [2463285.5, 1.926441407216513E+08, -7.522266841367245E+08, -1.183050808210135E+06]]
+            [2463285.5, 1.926441407216513E+08, -7.522266841367245E+08, -1.183050808210135E+06]],
+  saturn:  [[2461485.5, 1.343385712756356E+09, 4.024911150477033E+08, -6.048502654513031E+07],
+            [2463285.5, 1.923752964587033E+08, 1.335653427381011E+09, -3.088708101773220E+07]]
 };
 /* Moons from their planet's centre. These two dates are the ones tools/space/make-moon-orbits.js leaves out of its fit. */
 const HELD_OUT = {
@@ -191,7 +193,7 @@ test('julianDay turns a clock time into a Julian day', () => {
 
 test('destinations lists every other world, each planet followed by its moons', () => {
   loadAll();
-  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io', 'europa', 'ganymede', 'callisto']);
+  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io', 'europa', 'ganymede', 'callisto', 'saturn']);
   assert.equal(E.destinations('phobos').indexOf('phobos'), -1);
-  assert.equal(E.destinations('phobos').length, 13);
+  assert.equal(E.destinations('phobos').length, 14);
 });
