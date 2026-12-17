@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 12455690461e">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La red eléctrica nacional y los transformadores: simulación interactiva de física de 13 a 16 años | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva y gratuita de física: sigue la electricidad desde la central eléctrica hasta tu casa, sube y baja voltajes con un transformador, mira por qué el alto voltaje desperdicia menos energía y practica cálculos. De 13 a 16 años.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/electricity/national-grid/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/electricity/national-grid/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/electricity/national-grid/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/electricity/national-grid/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/electricity/national-grid/es/">
+<meta property="og:title" content="La red eléctrica nacional y los transformadores: simulación interactiva">
+<meta property="og:description" content="Sigue la electricidad por la red eléctrica nacional, construye transformadores elevadores y reductores, y mira por qué el alto voltaje reduce las pérdidas de energía.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  /* Tabs */
+  .wi-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .wi-tab{font:800 16px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .wi-tab[aria-selected="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .wi-tab:focus-visible,.wi-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .wi-panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:20px;margin-top:14px}
+  .wi-panel[hidden]{display:none}
+  .wi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .wi-card{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px}
+  .wi-card h3{margin:0 0 4px;font-size:18px}
+  .wi-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .wi-emoji{font-size:30px;line-height:1}
+  .wi-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:6px}
+  .wi-tag.ren{background:#1d4a3a;color:#4CC38A}.wi-tag.non{background:#4a3a1d;color:#F4B942}
+  .wi-btn{font:800 16px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+  .wi-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .wi-btn[disabled]{opacity:.45;cursor:default}
+  .wi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .wi-status{font-weight:700;margin:10px 0 0;min-height:1.5em}
+  .wi-ok{color:#4CC38A}.wi-no{color:#FF6B6B}
+  /* Journey */
+  .wi-journey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+  .wi-step{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:8px 12px;text-align:center;opacity:.4;transition:opacity .3s,border-color .3s}
+  .wi-step.on{opacity:1;border-color:#F4B942}
+  .wi-step .wi-emoji{display:block}
+  .wi-arrow{color:#C7D2EE;font-weight:800}
+  .wi-explain{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:12px 14px;min-height:3em}
+  /* Sort + safety games */
+  .wi-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px}
+  .wi-item .wi-name{flex:1 1 140px;font-weight:700}
+  .wi-item.right{border-color:#4CC38A}.wi-item.wrong{border-color:#FF6B6B}
+  .wi-item .wi-fb{flex-basis:100%;font-size:14px;color:#C7D2EE;margin:0}
+  .wi-list{display:grid;gap:10px;margin-top:12px}
+  .wi-score{font:800 20px 'Baloo 2',sans-serif}
+  /* Quiz */
+  .wi-q{font-weight:700;font-size:18px;margin:6px 0 10px}
+  .wi-opts{display:grid;gap:8px}
+  .wi-opt{text-align:left;font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .wi-opt.right{border-color:#4CC38A;background:#1d4a3a}.wi-opt.wrong{border-color:#FF6B6B;background:#4a1d27}
+  .wi-opt[disabled]{cursor:default}
+  .wi-progress{color:#C7D2EE;font-size:14px}
+  .wi-facts{margin:14px 0 0;padding-left:20px;color:#C7D2EE}
+</style>
+<style>
+  .cb-chal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .cb-chal .wi-btn{font-size:15px;padding:6px 12px}
+  .cb-chal .wi-btn.done::after{content:" ✓"}
+  .cb-task{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+  .cb-hint{color:#C7D2EE;font-size:15px;margin:8px 0 0}
+  .cb-count{font:800 20px 'Baloo 2',sans-serif;min-width:1.5em;text-align:center}
+  .cb-ctrl{display:flex;align-items:center;gap:8px;background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:6px 10px}
+  .cb-ctrl span.lbl{font-weight:700;color:#C7D2EE}
+  .cb-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+  .cb-table th,.cb-table td{padding:6px 10px;border-bottom:1px solid #26356b;text-align:left}
+  .cb-table th{color:#F4B942;font-family:'Baloo 2',sans-serif}
+</style>
+<style>
+  [hidden]{display:none !important}
+  .ng-stage{background:#0F1C3F;border:1px solid #26356b;border-radius:14px;padding:10px}
+  .ng-stage svg{width:100%;height:auto;display:block}
+  .ng-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+  @media (max-width:700px){.ng-wrap{grid-template-columns:1fr}}
+  .ng-ctrls{display:grid;gap:10px}
+  .ng-ctrl{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:8px 12px}
+  .ng-ctrl label,.ng-ctrl .lbl{font-weight:700;color:#C7D2EE;display:block;margin-bottom:4px}
+  .ng-ctrl input[type=range]{width:100%;accent-color:#F4B942}
+  .ng-seg{display:flex;flex-wrap:wrap;gap:6px}
+  .ng-seg .wi-btn{font-size:14px;padding:5px 11px}
+  .ng-read{font:800 22px 'Baloo 2',sans-serif;color:#F4B942;margin:6px 0 0}
+  .ng-sub{color:#C7D2EE;font-size:14px;margin:2px 0 0}
+  .ng-steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .ng-steps .wi-btn{font-size:14px;padding:5px 11px}
+  .ng-bar{height:26px;background:#0F1C3F;border:1px solid #26356b;border-radius:8px;overflow:hidden;margin-top:6px}
+  .ng-bar i{display:block;height:100%;background:#FF6B6B;transition:width .4s}
+  .ng-bar.ok i{background:#4CC38A}
+  .eb-ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+  .eb-in{font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:10px;padding:6px 8px;width:140px}
+  .eb-in.ok{border-color:#4CC38A}.eb-in.bad{border-color:#FF6B6B}
+  .eb-unit{font-weight:700;color:#C7D2EE}
+  .eb-work{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:10px 0}
+  .eb-work p{margin:2px 0}
+  .eb-qcard{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px;margin-top:10px}
+  .ng-flow{stroke-dasharray:10 12;animation:ngflow 1.2s linear infinite}
+  @keyframes ngflow{to{stroke-dashoffset:-22}}
+  @media (prefers-reduced-motion: reduce){.ng-flow{animation:none}}
+</style>
+<link rel="stylesheet" href="/electricity/assets/electricity.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "La red eléctrica nacional y los transformadores",
+  "description": "Simulación interactiva de la red eléctrica nacional: sigue la electricidad desde la central eléctrica hasta las casas, construye transformadores elevadores y reductores, compara las pérdidas de energía con distintos voltajes y practica cálculos con transformadores.",
+  "url": "https://classroom.ellisknowledgestudio.com/electricity/national-grid/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "13-16",
+  "educationalLevel": "GCSE",
+  "teaches": "The National Grid and step-up and step-down transformers",
+  "keywords": "National Grid simulation, step-up transformer, step-down transformer, transformer equation, why high voltage transmission, power loss I squared R, GCSE physics National Grid",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "CollectionPage", "name": "Electricidad y electrónica", "url": "https://classroom.ellisknowledgestudio.com/electricity/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/electricity/national-grid/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/electricity/national-grid/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/es/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/es/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/es/" aria-current="page">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/electricity/es/">Electricidad y electrónica</a> › La red eléctrica nacional y los transformadores</nav>
+  <h1>La red eléctrica nacional y los transformadores</h1>
+  <p class="lead">¿Cómo llega la electricidad desde una central eléctrica hasta tu enchufe? Síguela por la <strong>red eléctrica nacional</strong>, construye <strong>transformadores elevadores y reductores</strong> y descubre por qué la red usa <strong>cientos de miles de voltios</strong>. <span class="ek-ages">De 13 a 16 años.</span></p>
+
+  <div class="wi-tabs" role="tablist" aria-label="Secciones de La red eléctrica nacional">
+    <button class="wi-tab" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="true">1. El viaje</button>
+    <button class="wi-tab" role="tab" id="t-tr" aria-controls="p-tr" aria-selected="false" tabindex="-1">2. Laboratorio de transformadores</button>
+    <button class="wi-tab" role="tab" id="t-loss" aria-controls="p-loss" aria-selected="false" tabindex="-1">3. ¿Por qué alto voltaje?</button>
+    <button class="wi-tab" role="tab" id="t-calc" aria-controls="p-calc" aria-selected="false" tabindex="-1">4. Calcula</button>
+    <button class="wi-tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">5. Cuestionario</button>
+  </div>
+
+  <!-- 1. JOURNEY -->
+  <section class="wi-panel" role="tabpanel" id="p-learn" aria-labelledby="t-learn">
+    <h2>De la central eléctrica al enchufe</h2>
+    <p>La <strong>red eléctrica nacional</strong> es la red de cables, torres y transformadores que conecta las centrales eléctricas con casas, escuelas y fábricas. Aquí verás la de Gran Bretaña, que se llama National Grid. Recorre el viaje paso a paso.</p>
+    <div class="ng-stage" id="gridSvg"></div>
+    <div class="ng-steps" role="group" aria-label="Pasos del viaje" id="jSteps"></div>
+    <div class="wi-explain" id="jText" aria-live="polite"></div>
+    <div class="wi-row"><button class="wi-btn ghost" id="jPrev" type="button">← Atrás</button><button class="wi-btn" id="jNext" type="button">Siguiente paso →</button></div>
+    <h3 style="margin-top:14px">Datos clave</h3>
+    <ul class="wi-facts">
+      <li>Un <strong>transformador elevador</strong> aumenta la diferencia de potencial (y baja la corriente). Un <strong>transformador reductor</strong> la disminuye.</li>
+      <li>Los transformadores solo funcionan con <strong>corriente alterna (CA)</strong>, por eso la electricidad de la red es de CA.</li>
+      <li>Transmitir con una <strong>diferencia de potencial alta</strong> significa una <strong>corriente baja</strong>, así que se desperdicia menos energía calentando los cables. Eso hace que la red sea eficiente.</li>
+      <li>Las casas del Reino Unido reciben <strong>230 V de CA a 50 Hz</strong>. En otros países el voltaje y la frecuencia pueden ser distintos.</li>
+    </ul>
+  </section>
+
+  <!-- 2. TRANSFORMER LAB -->
+  <section class="wi-panel" role="tabpanel" id="p-tr" aria-labelledby="t-tr" hidden>
+    <h2>Laboratorio de transformadores</h2>
+    <p>Un transformador tiene dos bobinas enrolladas en un núcleo de hierro. La relación entre las <strong>vueltas</strong> de las bobinas determina la relación entre los <strong>voltajes</strong>: <strong>Vp ÷ Vs = Np ÷ Ns</strong>.</p>
+    <div class="ng-wrap">
+      <div>
+        <div class="ng-stage" id="trSvg"></div>
+        <p class="ng-read" id="trRead" aria-live="polite"></p>
+        <p class="ng-sub" id="trWork"></p>
+        <p class="ng-sub" id="trCur"></p>
+      </div>
+      <div class="ng-ctrls">
+        <div class="ng-ctrl"><span class="lbl">Voltaje del primario (entrada), Vp</span><div class="ng-seg" role="group" aria-label="Voltaje del primario" id="trVp">
+          <button class="wi-btn ghost" type="button" data-v="12" aria-pressed="false">12 V</button><button class="wi-btn" type="button" data-v="230" aria-pressed="true">230 V</button><button class="wi-btn ghost" type="button" data-v="11000" aria-pressed="false">11 kV</button><button class="wi-btn ghost" type="button" data-v="25000" aria-pressed="false">25 kV</button><button class="wi-btn ghost" type="button" data-v="400000" aria-pressed="false">400 kV</button></div></div>
+        <div class="ng-ctrl"><label for="trNp">Vueltas del primario, Np: <span id="trNpv">1000</span></label><input type="range" id="trNp" min="10" max="5000" step="10" value="1000"></div>
+        <div class="ng-ctrl"><label for="trNs">Vueltas del secundario, Ns: <span id="trNsv">500</span></label><input type="range" id="trNs" min="10" max="5000" step="10" value="500"></div>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">Desafíos con transformadores</h3>
+    <div class="cb-chal" id="trChal" role="group" aria-label="Desafíos con transformadores"></div>
+    <div class="cb-task" id="trTask"></div>
+    <p class="wi-status" id="trFb" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 3. WHY HIGH VOLTAGE -->
+  <section class="wi-panel" role="tabpanel" id="p-loss" aria-labelledby="t-loss" hidden>
+    <h2>¿Por qué usar un voltaje tan alto?</h2>
+    <p>Una central eléctrica envía <strong>100 MW</strong> (100,000,000 W) por la red. La corriente necesaria es <strong>I = P ÷ V</strong>. Los cables tienen resistencia, así que desperdician potencia al calentarse: <strong>potencia perdida = I² × R</strong>. Elige un voltaje de transmisión y mira qué pasa.</p>
+    <div class="ng-wrap">
+      <div class="ng-ctrls">
+        <div class="ng-ctrl"><span class="lbl">Voltaje de transmisión</span><div class="ng-seg" role="group" aria-label="Voltaje de transmisión" id="lV">
+          <button class="wi-btn ghost" type="button" data-v="230" aria-pressed="false">230 V</button><button class="wi-btn ghost" type="button" data-v="25000" aria-pressed="false">25 kV</button><button class="wi-btn ghost" type="button" data-v="132000" aria-pressed="false">132 kV</button><button class="wi-btn ghost" type="button" data-v="275000" aria-pressed="false">275 kV</button><button class="wi-btn" type="button" data-v="400000" aria-pressed="true">400 kV</button></div></div>
+        <div class="ng-ctrl"><label for="lR">Resistencia de los cables: <span id="lRv">2</span> Ω</label><input type="range" id="lR" min="1" max="10" step="1" value="2"></div>
+      </div>
+      <div class="ng-stage" id="lossSvg"></div>
+    </div>
+    <div class="eb-work" id="lWork"></div>
+    <p class="ng-sub" style="font-weight:700">Potencia desperdiciada en los cables:</p>
+    <div class="ng-bar" id="lBar"><i></i></div>
+    <p class="ng-read" id="lRead" aria-live="polite"></p>
+    <p class="cb-hint">Al duplicar el voltaje, la corriente se reduce a la mitad y, como la pérdida depende de la <strong>corriente al cuadrado</strong>, la potencia desperdiciada baja a la <strong>cuarta parte</strong>.</p>
+  </section>
+
+  <!-- 4. CALCULATE -->
+  <section class="wi-panel" role="tabpanel" id="p-calc" aria-labelledby="t-calc" hidden>
+    <h2>Calcula</h2>
+    <div class="cb-chal" role="group" aria-label="Tipo de pregunta">
+      <button class="wi-btn" type="button" data-kind="mix" aria-pressed="true">Mixto</button>
+      <button class="wi-btn ghost" type="button" data-kind="ratio" aria-pressed="false">Vueltas y voltaje</button>
+      <button class="wi-btn ghost" type="button" data-kind="power" aria-pressed="false">Vp × Ip = Vs × Is</button>
+      <button class="wi-btn ghost" type="button" data-kind="loss" aria-pressed="false">Corriente y potencia perdida</button>
+    </div>
+    <div class="eb-qcard">
+      <p class="wi-progress" id="cProgress"></p>
+      <p class="wi-q" id="cQ"></p>
+      <div class="eb-ans">
+        <label for="cIn" class="eb-unit">Respuesta:</label>
+        <input class="eb-in" id="cIn" type="text" inputmode="decimal" autocomplete="off">
+        <span class="eb-unit" id="cUnit"></span>
+        <button class="wi-btn" id="cCheck" type="button">Comprobar</button>
+        <button class="wi-btn ghost" id="cShow" type="button">Muéstrame cómo</button>
+      </div>
+      <p class="wi-status" id="cFb" role="status" aria-live="polite"></p>
+      <div class="eb-work" id="cWork" hidden></div>
+      <div class="wi-row"><button class="wi-btn" id="cNext" type="button">Nueva pregunta →</button><span class="wi-score" id="cScore"></span></div>
+    </div>
+  </section>
+
+  <!-- 5. QUIZ -->
+  <section class="wi-panel" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
+    <h2>Cuestionario</h2>
+    <p class="wi-progress" id="qProgress"></p>
+    <div id="qBox">
+      <p class="wi-q" id="qText"></p>
+      <div class="wi-opts" id="qOpts"></div>
+      <p class="wi-status" id="qFeedback" role="status" aria-live="polite"></p>
+      <div class="wi-row"><button class="wi-btn" id="qNext" type="button" hidden>Siguiente pregunta →</button></div>
+    </div>
+    <div id="qDone" hidden>
+      <p class="wi-score" id="qScore"></p>
+      <div class="wi-row"><button class="wi-btn" id="qAgain" type="button">Intentar de nuevo</button></div>
+    </div>
+  </section>
+
+  <aside class="ek-safety" role="note" aria-label="Seguridad eléctrica">
+    <span class="ek-safety-icon" aria-hidden="true">⚠</span>
+    <p style="margin:0"><strong>Cuídate.</strong> Las líneas eléctricas aéreas y las subestaciones tienen voltajes mortales. Nunca trepes a torres ni vallas, y nunca vueles cometas ni drones cerca de líneas eléctricas.</p>
+  </aside>
+
+  <section class="ek-also" aria-labelledby="ekNext">
+    <h2 id="ekNext">Prueba esto después</h2>
+    <div class="ek-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px">
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">De 13 a 16 años</span></div>
+        <h3 style="margin:0 0 6px"><a href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/es/">Motores, generadores y CA/CC</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Mira cómo los generadores de las centrales eléctricas producen la CA.</p>
+      </article>
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">De 11 a 16 años</span></div>
+        <h3 style="margin:0 0 6px"><a href="https://classroom.ellisknowledgestudio.com/electricity/energy-bills/es/">Potencia y recibos de luz</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">La red la entrega y tú la pagas: calcula el costo en kWh.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="ek-shop"><a href="https://ellisknowledgestudio.com/educational-resources">Explora los paquetes de hojas de trabajo imprimibles en la tienda (en inglés) →</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function r(x, dp) { var f = Math.pow(10, dp); return Math.round(x * f) / f; }
+  function sig(x, n) { if (x === 0) { return 0; } var d = Math.ceil(Math.log10(Math.abs(x))), p = n - d, f = Math.pow(10, p); return Math.round(x * f) / f; }
+  function num(x) { var s = String(sig(x, 6)); if (/e/.test(s)) { return s; } var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return parts.join('.'); }
+  function volts(v) { if (v >= 1000) { return num(sig(v / 1000, 4)) + ' kV'; } return num(sig(v, 4)) + ' V'; }
+  function watts(w) { if (w >= 1e9) { return num(sig(w / 1e9, 3)) + ' GW'; } if (w >= 1e6) { return num(sig(w / 1e6, 3)) + ' MW'; } if (w >= 1e3) { return num(sig(w / 1e3, 3)) + ' kW'; } return num(sig(w, 3)) + ' W'; }
+  function amps(a) { return num(sig(a, 4)) + ' A'; }
+  function parseNum(s) { s = String(s).replace(/[,\s]/g, '').replace(/[a-zA-Z]+$/, ''); if (s === '' || isNaN(Number(s))) { return null; } return Number(s); }
+  function close(v, ans) { return v !== null && Math.abs(v - ans) <= Math.max(Math.abs(ans) * 0.01, 0.005); }
+
+  /* ---------------- Tabs ---------------- */
+  var tabs = [].slice.call(document.querySelectorAll('.wi-tab'));
+  function showTab(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) { tab.focus(); }
+    track('tool_tab', { tool: 'national-grid', tab: tab.id });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
+      if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+      if (e.key === 'Home') { j = 0; }
+      if (e.key === 'End') { j = tabs.length - 1; }
+      if (j !== null) { e.preventDefault(); showTab(tabs[j], true); }
+    });
+  });
+  function segGroup(id, onChange) {
+    var btns = [].slice.call($(id).querySelectorAll('button'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('ghost', !on); });
+        onChange(b.getAttribute('data-v'));
+      });
+    });
+    return btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0].getAttribute('data-v');
+  }
+  function setSeg(id, v) { var b = [].slice.call($(id).querySelectorAll('button')).filter(function (x) { return x.getAttribute('data-v') === String(v); })[0]; if (b) { b.click(); } }
+
+  /* ---------------- 1. Journey ---------------- */
+  var STEPS = [
+    { n: 'Central eléctrica', v: '25 kV', t: 'Un <strong>generador<\/strong> de la central eléctrica (o de un parque eólico) produce corriente alterna a unos <strong>25,000 V<\/strong>. Los generadores hacen girar una bobina en un campo magnético, como en la herramienta Motores, generadores y CA/CC.' },
+    { n: 'Transformador elevador', v: '400 kV', t: 'Un <strong>transformador elevador<\/strong> sube la diferencia de potencial hasta <strong>400,000 V<\/strong>. Como potencia = voltaje × corriente, subir el voltaje <strong>baja la corriente<\/strong> para la misma potencia.' },
+    { n: 'Torres y cables', v: '400 kV', t: 'Los cables aéreos que cuelgan de las <strong>torres<\/strong> llevan la electricidad por todo el país. Una <strong>corriente baja<\/strong> significa que los cables desperdician mucha menos energía al calentarse. Por eso la red es tan eficiente.' },
+    { n: 'Transformador reductor', v: '11 kV → 230 V', t: 'Cerca de las ciudades, los <strong>transformadores reductores<\/strong> de las subestaciones bajan la diferencia de potencial por etapas, a unos 11,000 V para las líneas locales y luego a <strong>230 V<\/strong> para las casas.' },
+    { n: 'Tu casa', v: '230 V', t: 'Las casas reciben <strong>230 V de CA a 50 Hz<\/strong>, que es mucho más seguro de usar que el voltaje de la red. Tu medidor registra cuántos kilovatios-hora usas.' }
+  ];
+  var js = 0;
+  function gridSVG(step) {
+    var hi = function (i) { return i === step ? '#F4B942' : '#26356b'; }, s = '';
+    var xs = [70, 205, 380, 555, 690];
+    /* cables */
+    s += '<path d="M105 120 L175 120" stroke="#5B6FA8" stroke-width="4" fill="none"/>';
+    s += '<path d="M235 120 L300 80 L380 80 L460 80 L525 120" stroke="' + (step >= 2 ? '#F4B942' : '#5B6FA8') + '" stroke-width="4" fill="none"/>';
+    s += '<path d="M585 120 L655 120" stroke="#5B6FA8" stroke-width="4" fill="none"/>';
+    s += '<path class="ng-flow" d="M105 120 L175 120 M235 120 L300 80 L460 80 L525 120 M585 120 L655 120" stroke="#F7F9FC" stroke-width="2" fill="none" opacity=".7"/>';
+    /* power station */
+    s += '<rect x="35" y="90" width="70" height="60" fill="#3B4F8F" stroke="' + hi(0) + '" stroke-width="3"/><rect x="50" y="55" width="16" height="35" fill="#5B6FA8"/><rect x="74" y="65" width="16" height="25" fill="#5B6FA8"/>';
+    /* step-up */
+    s += '<rect x="175" y="95" width="60" height="50" rx="6" fill="#1d4a3a" stroke="' + hi(1) + '" stroke-width="3"/><text x="205" y="126" font-size="20" font-weight="800" fill="#4CC38A" text-anchor="middle" font-family="Baloo 2,sans-serif">SUBE<\/text>';
+    /* pylons */
+    [300, 380, 460].forEach(function (x) { s += '<path d="M' + (x - 14) + ' 150 L' + x + ' 72 L' + (x + 14) + ' 150 M' + (x - 22) + ' 82 L' + (x + 22) + ' 82 M' + (x - 9) + ' 120 L' + (x + 9) + ' 120" stroke="' + (step === 2 ? '#F4B942' : '#C7D2EE') + '" stroke-width="3" fill="none"/>'; });
+    /* step-down */
+    s += '<rect x="525" y="95" width="60" height="50" rx="6" fill="#4a3a1d" stroke="' + hi(3) + '" stroke-width="3"/><text x="555" y="126" font-size="17" font-weight="800" fill="#F4B942" text-anchor="middle" font-family="Baloo 2,sans-serif">BAJA<\/text>';
+    /* house */
+    s += '<path d="M655 150 L655 108 L690 82 L725 108 L725 150 Z" fill="#3B4F8F" stroke="' + hi(4) + '" stroke-width="3"/><rect x="682" y="124" width="16" height="26" fill="#F4B942"/>';
+    STEPS.forEach(function (st, i) {
+      s += '<text x="' + xs[i] + '" y="178" font-size="13" font-weight="700" fill="' + (i === step ? '#F4B942' : '#C7D2EE') + '" text-anchor="middle" font-family="Nunito Sans,sans-serif">' + st.n + '</text>';
+      s += '<text x="' + xs[i] + '" y="198" font-size="13" fill="' + (i === step ? '#F7F9FC' : '#8c98bf') + '" text-anchor="middle" font-family="Nunito Sans,sans-serif">' + st.v + '</text>';
+    });
+    return '<svg viewBox="0 0 760 210" role="img" aria-label="La red eléctrica nacional: central eléctrica, transformador elevador, torres, transformador reductor y una casa. Paso ' + (step + 1) + ': ' + STEPS[step].n + '">' + s + '</svg>';
+  }
+  var jBtns = STEPS.map(function (st, i) {
+    var b = el('button', 'wi-btn ghost', (i + 1) + '. ' + st.n); b.type = 'button';
+    b.addEventListener('click', function () { setJourney(i); });
+    $('jSteps').appendChild(b); return b;
+  });
+  function setJourney(i) {
+    js = Math.max(0, Math.min(STEPS.length - 1, i));
+    $('gridSvg').innerHTML = gridSVG(js);
+    $('jText').innerHTML = '<strong>' + (js + 1) + '. ' + STEPS[js].n + ' (' + STEPS[js].v + ').</strong> ' + STEPS[js].t;
+    jBtns.forEach(function (b, k) { b.classList.toggle('ghost', k !== js); b.setAttribute('aria-pressed', k === js ? 'true' : 'false'); });
+    $('jPrev').disabled = js === 0; $('jNext').disabled = js === STEPS.length - 1;
+    return js;
+  }
+  $('jPrev').addEventListener('click', function () { setJourney(js - 1); });
+  $('jNext').addEventListener('click', function () { setJourney(js + 1); if (js === STEPS.length - 1) { track('journey_complete', { tool: 'national-grid' }); } });
+  setJourney(0);
+
+  /* ---------------- 2. Transformer Lab ---------------- */
+  var T = { Vp: Number(segGroup('trVp', function (v) { T.Vp = Number(v); updTr(); })), Np: 1000, Ns: 500 };
+  var LOAD = 1000;
+  function vs() { return T.Vp * T.Ns / T.Np; }
+  function coil(x, n, col) {
+    var loops = Math.max(2, Math.min(18, Math.round(n / 250))), s = '', top = 60, bot = 200, gap = (bot - top) / loops;
+    for (var i = 0; i < loops; i++) { var y = top + gap * (i + 0.5); s += '<ellipse cx="' + x + '" cy="' + y + '" rx="34" ry="' + Math.max(3, gap * 0.45) + '" fill="none" stroke="' + col + '" stroke-width="3"/>'; }
+    return s;
+  }
+  function trSVG() {
+    var s = '<rect x="80" y="40" width="240" height="180" rx="8" fill="none" stroke="#8C8C8C" stroke-width="26"/>';
+    s += coil(80, T.Np, '#F4B942') + coil(320, T.Ns, '#4CC38A');
+    s += '<line x1="-20" y1="90" x2="46" y2="90" stroke="#F4B942" stroke-width="3"/><line x1="-20" y1="170" x2="46" y2="170" stroke="#F4B942" stroke-width="3"/>';
+    s += '<line x1="354" y1="90" x2="420" y2="90" stroke="#4CC38A" stroke-width="3"/><line x1="354" y1="170" x2="420" y2="170" stroke="#4CC38A" stroke-width="3"/>';
+    s += '<text x="80" y="250" font-size="15" font-weight="700" fill="#F4B942" text-anchor="middle" font-family="Nunito Sans,sans-serif">Primario: ' + num(T.Np) + ' vueltas<\/text>';
+    s += '<text x="320" y="250" font-size="15" font-weight="700" fill="#4CC38A" text-anchor="middle" font-family="Nunito Sans,sans-serif">Secundario: ' + num(T.Ns) + ' vueltas<\/text>';
+    s += '<text x="200" y="135" font-size="14" fill="#C7D2EE" text-anchor="middle" font-family="Nunito Sans,sans-serif">núcleo de hierro<\/text>';
+    s += '<text x="-58" y="135" font-size="15" font-weight="700" fill="#F7F9FC" font-family="Nunito Sans,sans-serif">' + volts(T.Vp) + '</text>';
+    s += '<text x="458" y="135" font-size="15" font-weight="700" fill="#F7F9FC" text-anchor="end" font-family="Nunito Sans,sans-serif">' + volts(vs()) + '</text>';
+    return '<svg viewBox="-60 0 520 265" role="img" aria-label="Transformador con ' + T.Np + ' vueltas en el primario y ' + T.Ns + ' vueltas en el secundario">' + s + '</svg>';
+  }
+  function trType() { return T.Ns > T.Np ? 'Transformador elevador' : T.Ns < T.Np ? 'Transformador reductor' : 'Mismo voltaje (las vueltas son iguales)'; }
+  function updTr() {
+    var V = vs();
+    $('trNpv').textContent = num(T.Np); $('trNsv').textContent = num(T.Ns);
+    $('trSvg').innerHTML = trSVG();
+    $('trRead').textContent = 'Salida: ' + volts(V) + ' · ' + trType();
+    $('trWork').textContent = 'Vs = Vp × Ns ÷ Np = ' + num(T.Vp) + ' × ' + num(T.Ns) + ' ÷ ' + num(T.Np) + ' = ' + num(sig(V, 5)) + ' V';
+    $('trCur').textContent = 'Si es 100% eficiente y entrega ' + LOAD + ' W: Ip = ' + amps(LOAD / T.Vp) + ', Is = ' + amps(LOAD / V) + ' (Vp × Ip = Vs × Is). Más voltaje de salida significa menos corriente de salida.';
+    checkTrChal();
+    return V;
+  }
+  $('trNp').addEventListener('input', function () { T.Np = Number($('trNp').value); updTr(); });
+  $('trNs').addEventListener('input', function () { T.Ns = Number($('trNs').value); updTr(); });
+  var CHAL = [
+    { name: 'Cargador de celular', vp: 230, target: 12, text: 'Baja 230 V a 12 V para un cargador de celular.' },
+    { name: 'Central eléctrica', vp: 25000, target: 400000, text: 'Sube los 25 kV de una central eléctrica a 400 kV para la red.' },
+    { name: 'Subestación local', vp: 11000, target: 230, text: 'Baja 11 kV a 230 V para las casas.' },
+    { name: 'Duplicador', vp: 230, target: 460, text: 'Haz un transformador que duplique exactamente 230 V.' }
+  ];
+  var chal = null, chalDone = {};
+  var chalBtns = CHAL.map(function (c, i) {
+    var b = el('button', 'wi-btn ghost', c.name); b.type = 'button';
+    b.addEventListener('click', function () { setChal(i); });
+    $('trChal').appendChild(b); return b;
+  });
+  function setChal(i) {
+    chal = i; chalBtns.forEach(function (b, k) { b.classList.toggle('ghost', k !== i); });
+    setSeg('trVp', CHAL[i].vp);
+    $('trTask').textContent = CHAL[i].text + ' Ajusta las vueltas para que la salida se acerque, con un margen del 1%, a ' + volts(CHAL[i].target) + '.';
+    updTr();
+  }
+  function checkTrChal() {
+    if (chal === null) { $('trTask').textContent = 'Elige un desafío y luego ajusta las vueltas para obtener la salida correcta.'; $('trFb').textContent = ''; return false; }
+    var c = CHAL[chal], ok = T.Vp === c.vp && Math.abs(vs() - c.target) <= c.target * 0.01;
+    if (ok) {
+      $('trFb').textContent = '✓ ¡Listo! La relación Np : Ns = ' + num(T.Np) + ' : ' + num(T.Ns) + ' da ' + volts(vs()) + '.'; $('trFb').className = 'wi-status wi-ok';
+      if (!chalDone[chal]) { chalDone[chal] = true; chalBtns[chal].classList.add('done'); track('transformer_challenge', { tool: 'national-grid', challenge: c.name }); }
+    } else {
+      var need = c.target / c.vp;
+      $('trFb').textContent = 'Salida actual: ' + volts(vs()) + '. Necesitas Ns ÷ Np = ' + num(sig(need, 4)) + (need > 1 ? ' (más vueltas en el secundario).' : ' (menos vueltas en el secundario).'); $('trFb').className = 'wi-status';
+    }
+    return ok;
+  }
+  updTr();
+
+  /* ---------------- 3. Why high voltage ---------------- */
+  var P_SENT = 100e6;
+  var Lz = { V: Number(segGroup('lV', function (v) { Lz.V = Number(v); updLoss(); track('loss_voltage', { tool: 'national-grid', v: v }); })), R: 2 };
+  function lossCalc(V, R) { var I = P_SENT / V, loss = I * I * R; return { I: I, loss: loss, pct: loss / P_SENT * 100 }; }
+  function lossSVG(c) {
+    var w = Math.max(3, Math.min(60, Math.log10(c.I) * 9)), glow = Math.min(1, c.pct / 20);
+    var col = c.pct > 100 ? '#FF6B6B' : 'rgb(' + Math.round(76 + glow * 179) + ',' + Math.round(195 - glow * 88) + ',' + Math.round(138 - glow * 31) + ')';
+    var s = '<rect x="10" y="60" width="60" height="70" fill="#3B4F8F"/><text x="40" y="150" font-size="12" fill="#C7D2EE" text-anchor="middle" font-family="Nunito Sans,sans-serif">Central<\/text>';
+    s += '<line x1="70" y1="95" x2="330" y2="95" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"/>';
+    s += '<path d="M330 130 L330 80 L360 60 L390 80 L390 130 Z" fill="#3B4F8F"/><text x="360" y="150" font-size="12" fill="#C7D2EE" text-anchor="middle" font-family="Nunito Sans,sans-serif">Ciudad<\/text>';
+    s += '<text x="200" y="40" font-size="15" font-weight="700" fill="#F7F9FC" text-anchor="middle" font-family="Nunito Sans,sans-serif">Corriente: ' + amps(c.I) + '</text>';
+    return '<svg viewBox="0 0 400 165" role="img" aria-label="Cable que lleva ' + amps(c.I) + '; más grueso y más rojo significa más corriente y más calentamiento">' + s + '</svg>';
+  }
+  function updLoss() {
+    var c = lossCalc(Lz.V, Lz.R);
+    $('lRv').textContent = Lz.R;
+    $('lossSvg').innerHTML = lossSVG(c);
+    $('lWork').innerHTML = '<p>Corriente: I = P ÷ V = ' + num(P_SENT) + ' ÷ ' + num(Lz.V) + ' = <strong>' + amps(c.I) + '<\/strong><\/p><p>Potencia perdida: I² × R = ' + num(sig(c.I, 4)) + '² × ' + Lz.R + ' = <strong>' + watts(c.loss) + '</strong></p>';
+    var bar = $('lBar'); bar.querySelector('i').style.width = Math.min(100, c.pct) + '%'; bar.classList.toggle('ok', c.pct < 1);
+    $('lRead').textContent = c.pct > 100 ? 'Los cables tendrían que desperdiciar más potencia de la que produce la central. ¡Simplemente no podría funcionar!' : num(sig(c.pct, 3)) + '% de la potencia se desperdicia calentando los cables.';
+    return c;
+  }
+  $('lR').addEventListener('input', function () { Lz.R = Number($('lR').value); updLoss(); });
+  updLoss();
+
+  /* ---------------- 4. Calculate ---------------- */
+  var NPS = [100, 200, 250, 400, 500, 1000, 2000], KS = [2, 4, 5, 10, 20, 25];
+  var GEN = {
+    ratio: [
+      function () { var Np = pick(NPS), k = pick(KS), up = Math.random() < 0.5, Ns = up ? Np * k : Np / k; if (Ns !== Math.round(Ns)) { Ns = Np * k; up = true; } var Vp = pick([12, 230, 400, 11000, 25000]), V = Vp * Ns / Np;
+        return { q: 'Un transformador tiene ' + num(Np) + ' vueltas en el primario y ' + num(Ns) + ' vueltas en el secundario. La entrada es de ' + num(Vp) + ' V. Calcula el voltaje de salida.', ans: V, unit: 'V', work: ['Vs = Vp × Ns ÷ Np', 'Vs = ' + num(Vp) + ' × ' + num(Ns) + ' ÷ ' + num(Np), 'Vs = ' + num(V) + ' V (' + (up ? 'step-up' : 'step-down') + ')'] }; },
+      function () { var Np = pick(NPS), k = pick(KS), Vp = pick([230, 400, 1000, 11000]), Vs = Vp / k, Ns = Np / k; if (Ns !== Math.round(Ns)) { Np = Np * k; Ns = Np / k; }
+        return { q: 'Un transformador reductor cambia ' + num(Vp) + ' V a ' + num(Vs) + ' V. La bobina del primario tiene ' + num(Np) + ' vueltas. ¿Cuántas vueltas hay en el secundario?', ans: Ns, unit: 'vueltas', work: ['Ns = Np × Vs ÷ Vp', 'Ns = ' + num(Np) + ' × ' + num(Vs) + ' ÷ ' + num(Vp), 'Ns = ' + num(Ns) + ' vueltas'] }; },
+      function () { var Ns = pick(NPS), k = pick(KS), Vp = pick([230, 25000, 11000]), Np = Ns * k, Vs = Vp / k;
+        return { q: 'Un transformador da una salida de ' + num(Vs) + ' V en su secundario (vueltas: ' + num(Ns) + '). El primario tiene ' + num(Np) + ' vueltas. ¿Cuál es el voltaje de entrada?', ans: Vp, unit: 'V', work: ['Vp = Vs × Np ÷ Ns', 'Vp = ' + num(Vs) + ' × ' + num(Np) + ' ÷ ' + num(Ns), 'Vp = ' + num(Vp) + ' V'] }; }
+    ],
+    power: [
+      function () { var Vp = pick([230, 400, 11000]), k = pick([2, 5, 10, 20]), Vs = Vp / k, Ip = pick([0.5, 1, 2, 4, 5]), Is = Ip * k;
+        return { q: 'Un transformador 100% eficiente tiene Vp = ' + num(Vp) + ' V e Ip = ' + num(Ip) + ' A. La salida es de ' + num(Vs) + ' V. Calcula la corriente de salida Is.', ans: Is, unit: 'A', work: ['Vp × Ip = Vs × Is', 'Is = Vp × Ip ÷ Vs = ' + num(Vp) + ' × ' + num(Ip) + ' ÷ ' + num(Vs), 'Is = ' + num(Is) + ' A'] }; },
+      function () { var Vs = pick([25000, 132000, 400000]), Vp = 25000, Is = pick([100, 200, 250, 500]), Ip = Vs * Is / Vp;
+        if (Vs === Vp) { Vs = 400000; Ip = Vs * Is / Vp; }
+        return { q: 'El transformador de una central eléctrica sube ' + num(Vp) + ' V a ' + num(Vs) + ' V. La corriente de salida es de ' + num(Is) + ' A. Suponiendo una eficiencia del 100%, calcula la corriente de entrada.', ans: Ip, unit: 'A', work: ['Vp × Ip = Vs × Is', 'Ip = Vs × Is ÷ Vp = ' + num(Vs) + ' × ' + num(Is) + ' ÷ ' + num(Vp), 'Ip = ' + num(Ip) + ' A'] }; },
+      function () { var Vp = pick([230, 12, 400]), Ip = pick([2, 3, 5, 10]), P = Vp * Ip;
+        return { q: 'La bobina del primario de un transformador tiene ' + num(Vp) + ' V entre sus extremos y pasan ' + num(Ip) + ' A por ella. Si el transformador es 100% eficiente, ¿cuál es la potencia de salida?', ans: P, unit: 'W', work: ['Potencia de entrada = potencia de salida', 'P = Vp × Ip = ' + num(Vp) + ' × ' + num(Ip), 'P = ' + num(P) + ' W'] }; }
+    ],
+    loss: [
+      function () { var P = pick([10, 50, 100, 200]) * 1e6, V = pick([25000, 100000, 200000, 400000]), I = P / V;
+        return { q: 'Una central eléctrica envía ' + num(P / 1e6) + ' MW por un cable a ' + num(V / 1000) + ' kV. ¿Qué corriente circula?', ans: I, unit: 'A', work: ['I = P ÷ V', 'I = ' + num(P) + ' ÷ ' + num(V), 'I = ' + num(I) + ' A'] }; },
+      function () { var I = pick([50, 100, 200, 250, 500]), R = pick([1, 2, 4, 5, 10]), L = I * I * R;
+        return { q: 'Una corriente de ' + num(I) + ' A circula por cables con una resistencia total de ' + num(R) + ' Ω. ¿Cuánta potencia se desperdicia calentando los cables?', ans: L, unit: 'W', work: ['P = I² × R', 'P = ' + num(I) + '² × ' + num(R), 'P = ' + num(L) + ' W'] }; },
+      function () { var I = pick([100, 200, 400]), R = pick([2, 5]), L1 = I * I * R, L2 = (I / 2) * (I / 2) * R;
+        return { q: 'Unos cables con una resistencia de ' + R + ' Ω llevan ' + I + ' A. Se duplica el voltaje, así que la corriente se reduce a la mitad: ' + (I / 2) + ' A. ¿Cuál es la nueva potencia perdida?', ans: L2, unit: 'W', work: ['Antes: ' + I + '² × ' + R + ' = ' + num(L1) + ' W', 'Después: ' + (I / 2) + '² × ' + R + ' = ' + num(L2) + ' W', 'La pérdida es la cuarta parte de lo que era.'] }; }
+    ]
+  };
+  var cKind = 'mix', cq, cDone = 0, cRight = 0, cAnswered = false;
+  function makeCalc(kind) { var k = kind === 'mix' ? pick(['ratio', 'ratio', 'power', 'loss']) : kind; var q = pick(GEN[k])(); q.kind = k; return q; }
+  function withUnit(v, u) { return num(v) + ' ' + u; }
+  function nextCalc() {
+    cq = makeCalc(cKind); cAnswered = false;
+    $('cProgress').textContent = 'Pregunta ' + (cDone + 1); $('cQ').textContent = cq.q; $('cUnit').textContent = cq.unit;
+    $('cIn').value = ''; $('cIn').className = 'eb-in'; $('cFb').textContent = ''; $('cFb').className = 'wi-status'; $('cWork').hidden = true;
+    return cq;
+  }
+  function showWork() { $('cWork').innerHTML = cq.work.map(function (w) { return '<p>' + w + '</p>'; }).join(''); $('cWork').hidden = false; }
+  function checkCalc() {
+    var v = parseNum($('cIn').value);
+    if (v === null) { $('cFb').textContent = 'Primero escribe un número.'; $('cFb').className = 'wi-status wi-no'; return null; }
+    var ok = close(v, cq.ans);
+    if (!cAnswered) { cAnswered = true; cDone++; if (ok) { cRight++; } $('cScore').textContent = cRight + ' correctas de ' + cDone; }
+    $('cIn').className = 'eb-in ' + (ok ? 'ok' : 'bad');
+    $('cFb').textContent = ok ? '✓ ¡Correcto! ' + withUnit(cq.ans, cq.unit) : '✗ Casi. Revisa tus cálculos o presiona Muéstrame cómo.';
+    $('cFb').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+    if (ok) { showWork(); }
+    return ok;
+  }
+  $('cCheck').addEventListener('click', checkCalc);
+  $('cIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { checkCalc(); } });
+  $('cShow').addEventListener('click', function () { if (!cAnswered) { cAnswered = true; cDone++; $('cScore').textContent = cRight + ' correctas de ' + cDone; } $('cFb').textContent = 'La respuesta es ' + withUnit(cq.ans, cq.unit) + '.'; $('cFb').className = 'wi-status'; showWork(); });
+  $('cNext').addEventListener('click', nextCalc);
+  [].slice.call(document.querySelectorAll('[data-kind]')).forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      cKind = b.getAttribute('data-kind');
+      all.forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('ghost', !on); });
+      nextCalc();
+    });
+  });
+
+  /* ---------------- 5. Quiz (first option is the answer) ---------------- */
+  var BANK = [
+    ['¿Qué es la red eléctrica nacional?', ['La red de cables y transformadores que conecta las centrales eléctricas con los consumidores', 'Un tipo de central eléctrica', 'El cableado dentro de una casa', 'Un mapa de los precios de la electricidad'], 'Conecta las centrales eléctricas con casas, escuelas y empresas.'],
+    ['¿Qué hace un transformador elevador?', ['Aumenta la diferencia de potencial', 'Disminuye la diferencia de potencial', 'Convierte la CA en CC', 'Almacena energía eléctrica'], 'Los transformadores elevadores suben el voltaje (y bajan la corriente).'],
+    ['¿Dónde se usan los transformadores reductores?', ['Cerca de casas y ciudades, para bajar el voltaje', 'En las centrales eléctricas, para subir el voltaje', 'Dentro de las baterías', 'En los cables entre las torres'], 'Los transformadores reductores bajan el voltaje a un nivel más seguro antes de que llegue a las casas.'],
+    ['¿Por qué se transmite la electricidad a un voltaje muy alto?', ['Con una corriente más baja se desperdicia menos energía calentando los cables', 'Hace que la electricidad viaje más rápido', 'Las casas necesitan un voltaje alto', 'Hace más ligeros los cables'], 'Para la misma potencia, un voltaje alto significa una corriente baja y menos calentamiento en los cables.'],
+    ['¿Qué voltaje de la red llega a las casas del Reino Unido?', ['230 V', '400,000 V', '12 V', '11,000 V'], 'Las casas del Reino Unido reciben unos 230 V de CA a 50 Hz.'],
+    ['¿Por qué los transformadores solo funcionan con CA?', ['Hace falta una corriente que cambie para crear un campo magnético que cambie', 'La CC es demasiado peligrosa', 'La CC no puede circular por un cable', 'La CA tiene un voltaje más alto'], 'Solo un campo magnético que cambia en el núcleo induce un voltaje en la bobina del secundario.'],
+    ['Un transformador tiene 100 vueltas en el primario y 2000 en el secundario. ¿De qué tipo es?', ['Elevador', 'Reductor', 'Ninguno de los dos', 'No puede funcionar'], 'Más vueltas en el secundario significan un voltaje de salida más alto: es elevador.'],
+    ['Un transformador tiene Np = 1000, Ns = 50 y Vp = 230 V. ¿Cuánto vale Vs?', ['11.5 V', '4600 V', '230 V', '50 V'], 'Vs = 230 × 50 ÷ 1000 = 11.5 V.'],
+    ['¿De qué suele ser el núcleo de un transformador?', ['Hierro', 'Cobre', 'Plástico', 'Madera'], 'El hierro se magnetiza con facilidad, así que conduce el campo magnético variable entre las bobinas.'],
+    ['Un transformador 100% eficiente tiene Vp × Ip = 2300 W. ¿Cuánto vale Vs × Is?', ['2300 W', '0 W', '4600 W', '1150 W'], 'En un transformador 100% eficiente, potencia de entrada = potencia de salida.'],
+    ['Si la corriente de un cable se duplica, ¿qué pasa con la potencia que se desperdicia calentándolo?', ['Se vuelve cuatro veces mayor', 'Se duplica', 'Se reduce a la mitad', 'Sigue igual'], 'Potencia perdida = I² × R, así que duplicar I multiplica la pérdida por 4.'],
+    ['Una central eléctrica envía 100 MW a 400 kV. ¿Qué corriente circula?', ['250 A', '4 A', '4000 A', '40,000 A'], 'I = P ÷ V = 100,000,000 ÷ 400,000 = 250 A.'],
+    ['¿Qué lleva la electricidad por todo el país en la red eléctrica nacional?', ['Cables aéreos en torres (y algunos cables subterráneos)', 'Tuberías de agua', 'Tuberías de gas', 'Ondas de radio'], 'Los cables de alto voltaje que cuelgan de las torres llevan la electricidad.'],
+    ['¿Cuál es el orden correcto?', ['Central eléctrica, elevador, cables, reductor, casa', 'Central eléctrica, reductor, cables, elevador, casa', 'Casa, cables, central eléctrica, elevador', 'Elevador, casa, central eléctrica, cables'], 'Sube para el largo viaje y luego baja antes de llegar a las casas.'],
+    ['¿Por qué es eficiente una red de alto voltaje?', ['Se pierde poca energía en forma de calor en los cables', 'No se pierde nada de energía', 'Produce más energía que la central eléctrica', 'Usa CC'], 'Una corriente baja mantiene pequeñas las pérdidas por calor, así que la mayor parte de la energía llega a los consumidores.']
+  ];
+  var QN = 10, quiz, qi, qRight;
+  function startQuiz() { quiz = shuffle(BANK).slice(0, QN); qi = 0; qRight = 0; $('qDone').hidden = true; $('qBox').hidden = false; showQ(); }
+  function showQ() {
+    var q = quiz[qi];
+    $('qProgress').textContent = 'Pregunta ' + (qi + 1) + ' de ' + QN; $('qText').textContent = q[0];
+    $('qFeedback').textContent = ''; $('qFeedback').className = 'wi-status'; $('qNext').hidden = true;
+    var box = $('qOpts'); box.innerHTML = '';
+    var btns = shuffle(q[1]).map(function (o) {
+      var b = el('button', 'wi-opt', o); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = o === q[1][0]; if (ok) { qRight++; }
+        btns.forEach(function (x) { x.disabled = true; if (x.textContent === q[1][0]) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('qFeedback').textContent = (ok ? '✓ ¡Correcto! ' : '✗ Casi. ') + q[2]; $('qFeedback').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        $('qNext').textContent = qi === QN - 1 ? 'Ver mi puntuación →' : 'Siguiente pregunta →'; $('qNext').hidden = false; $('qNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('qNext').addEventListener('click', function () {
+    qi++;
+    if (qi < QN) { showQ(); return; }
+    $('qBox').hidden = true; $('qDone').hidden = false; $('qProgress').textContent = '';
+    $('qScore').textContent = 'Obtuviste ' + qRight + ' de ' + QN + '. ' + (qRight === QN ? '¡Maestro de la red eléctrica!' : qRight >= 7 ? '¡Muy buen trabajo!' : 'Repasa El viaje e inténtalo de nuevo.');
+    track('quiz_complete', { tool: 'national-grid', score: qRight, total: QN });
+  });
+  $('qAgain').addEventListener('click', startQuiz);
+
+  nextCalc(); startQuiz();
+  window.__ng = { STEPS: STEPS, setJourney: setJourney, T: T, vs: vs, trType: trType, updTr: updTr, CHAL: CHAL, setChal: setChal, checkTrChal: checkTrChal,
+    lossCalc: lossCalc, Lz: Lz, updLoss: updLoss, makeCalc: makeCalc, GEN: GEN, calcCur: function () { return cq; }, checkCalc: checkCalc, nextCalc: nextCalc,
+    BANK: BANK, showTab: showTab, quizCur: function () { return quiz[qi]; }, setTurns: function (np, ns) { $('trNp').value = np; $('trNp').dispatchEvent(new Event('input')); $('trNs').value = ns; $('trNs').dispatchEvent(new Event('input')); return vs(); } };
+})();
+</script>
+<script src="/electricity/assets/es/demo.js"></script>
+</body>
+</html>

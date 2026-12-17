@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 9ed4f62fdb0a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estados de la materia: herramienta interactiva gratis para niños | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva y gratuita de los estados de la materia para niños de 7 a 11 años. Calienta y enfría agua para observar sus partículas, clasifica sólidos, líquidos y gases, aprende qué son la fusión, la solidificación, la evaporación y la condensación, haz el cuestionario e imprime una hoja de trabajo.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/science/states-of-matter/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/science/states-of-matter/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/science/states-of-matter/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/science/states-of-matter/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--ice:#9ED8FF;--water:#3D8BFF;--steam:#E4ECFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:15px}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.sbtn:focus-visible,.cbtn:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.big{font-size:20px;font-weight:700}
+.score{color:var(--gold);font-weight:700}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+/* explore */
+.lab{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.beaker{flex:0 0 auto;width:100%;max-width:300px;background:var(--navy);border-radius:16px;padding:10px}
+.beaker svg{display:block;width:100%;height:auto}
+.ctrl{flex:1;min-width:240px}
+.temp{font:800 34px "Baloo 2",sans-serif;color:var(--gold);line-height:1.1}
+.state{display:inline-block;border-radius:999px;padding:2px 14px;font-weight:700;color:var(--navy);background:var(--gold);margin:6px 0}
+input[type=range]{width:100%;accent-color:#F4B942;height:30px}
+.scale-l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.props{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.prop{background:var(--navy);border-radius:10px;padding:8px 10px;font-size:15px}
+.prop b{display:block;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.cmap{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;margin:12px 0;text-align:center}
+.cbox{background:var(--navy);border-radius:12px;padding:10px 4px;font:800 18px "Baloo 2",sans-serif}
+.arrows{display:flex;flex-direction:column;gap:6px}
+.cbtn{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:10px;padding:4px 8px;font:700 13px "Nunito Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.cbtn.hot{border-color:#FF9F6B}
+.cbtn.cold{border-color:var(--ice)}
+.cbtn[aria-pressed="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.cinfo{min-height:48px}
+.av{display:none}
+/* sort */
+.item{display:flex;align-items:center;gap:14px;background:var(--navy);border-radius:16px;padding:14px 18px;margin:12px 0}
+.item .em{font-size:52px;line-height:1}
+.item .nm{font:800 clamp(22px,5vw,28px) "Baloo 2",sans-serif;line-height:1.2}
+.sbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.sbtn{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px 6px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:64px}
+.sbtn small{display:block;font:400 12px "Nunito Sans",sans-serif;color:var(--muted)}
+.sbtn.ok{border-color:var(--good);background:#1d4a3a}
+.sbtn.no{border-color:var(--bad);background:#4a1d27}
+.sbtn:disabled{cursor:default}
+/* quiz */
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+/* worksheet */
+.ws-head{display:none}
+.wsbox{background:var(--navy);border-radius:12px;padding:14px;margin-top:12px}
+.bank{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700;margin:6px 0}
+.wsl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 20px}
+.wsl div,.wsq{padding:6px 0;border-bottom:1px solid rgba(184,194,224,.25)}
+.ans{display:inline-block;min-width:110px;border-bottom:2px dashed var(--muted);font:800 17px "Baloo 2",sans-serif;color:var(--gold);margin-left:6px;min-height:24px;vertical-align:bottom}
+.draw{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.draw div{text-align:center;font-weight:700}
+.draw span{display:block;height:120px;border:2px solid var(--muted);border-radius:8px;margin-top:4px}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:620px){.wsl{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.cmap{grid-template-columns:1fr;}.arrows{flex-direction:row;justify-content:center;flex-wrap:wrap}.ah{display:none}.av{display:inline}.draw span{height:90px}}
+@media print{
+  body{background:#fff;color:#000}
+  .tabs,.crumbs,.shop,.btn,.noprint,h1,.lead{display:none!important}
+  .panel{display:none!important}
+  .panel.on{display:block!important;background:#fff;color:#000;padding:0}
+  .wsbox{background:#fff;border:1px solid #999;break-inside:avoid}
+  .ans{color:#000;border-color:#000}
+  .draw span{border-color:#000}
+  .ws-head{display:block;margin-bottom:8px}
+  .muted{color:#333}
+}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/science/states-of-matter/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/science/states-of-matter/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/es/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/" aria-current="page">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/es/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/es/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Historia</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a> › Laboratorio de los estados de la materia</nav>
+  <h1>Laboratorio de los estados de la materia 🧊💧♨️</h1>
+  <p class="lead">Todo lo que nos rodea es un sólido, un líquido o un gas. Calienta y enfría agua para observar sus partículas, clasifica materiales, aprende los cambios de estado y ponte a prueba. De 7 a 11 años.</p>
+
+  <div class="tabs" role="tablist" aria-label="Modos del laboratorio de los estados de la materia">
+    <button class="tab" role="tab" id="t-explore" aria-controls="explore" aria-selected="true" data-p="explore">Laboratorio de partículas</button>
+    <button class="tab" role="tab" id="t-sort" aria-controls="sort" aria-selected="false" tabindex="-1" data-p="sort">Clasifícalo</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+    <button class="tab" role="tab" id="t-ws" aria-controls="ws" aria-selected="false" tabindex="-1" data-p="ws">Hoja de trabajo</button>
+  </div>
+
+  <section class="panel on" id="explore" role="tabpanel" aria-labelledby="t-explore">
+    <h2>Caliéntala, enfríala</h2>
+    <p>Mueve el termómetro para cambiar la temperatura del agua. Observa qué hacen sus diminutas partículas.</p>
+    <div class="lab">
+      <div class="beaker"><svg id="box" viewBox="0 0 260 200" role="img" aria-label="Partículas de agua"></svg></div>
+      <div class="ctrl">
+        <div class="temp" id="tempOut">20 °C</div>
+        <div><span class="state" id="stateOut">Líquido: agua</span></div>
+        <label for="tempIn" class="muted">Temperatura</label>
+        <input type="range" id="tempIn" min="-30" max="130" step="1" value="20" aria-describedby="stateOut">
+        <div class="scale-l" aria-hidden="true"><span>-30 °C</span><span>0 °C</span><span>100 °C</span><span>130 °C</span></div>
+        <div class="row">
+          <button class="btn sm" id="tIce">❄️ Congelador (-18 °C)</button>
+          <button class="btn sm" id="tRoom">🏠 Habitación (20 °C)</button>
+          <button class="btn sm" id="tBoil">🔥 Ebullición (110 °C)</button>
+        </div>
+        <p id="stateTxt" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="props" id="props"></div>
+
+    <h2>Cambios de estado</h2>
+    <p>Toca un cambio para saber más sobre él.</p>
+    <div class="cmap">
+      <div class="cbox">🧊 Sólido</div>
+      <div class="arrows">
+        <button class="cbtn hot" data-c="0" aria-pressed="false">Fusión <span class="ah">→</span><span class="av">↓</span></button>
+        <button class="cbtn cold" data-c="1" aria-pressed="false"><span class="ah">←</span><span class="av">↑</span> Solidificación</button>
+      </div>
+      <div class="cbox">💧 Líquido</div>
+      <div class="arrows">
+        <button class="cbtn hot" data-c="2" aria-pressed="false">Evaporación <span class="ah">→</span><span class="av">↓</span></button>
+        <button class="cbtn cold" data-c="3" aria-pressed="false"><span class="ah">←</span><span class="av">↑</span> Condensación</button>
+      </div>
+      <div class="cbox">♨️ Gas</div>
+    </div>
+    <p class="tip cinfo" id="cInfo" aria-live="polite">Al calentarlas, las partículas se mueven más rápido (flechas naranjas). Al enfriarlas, se mueven más despacio (flechas azules).</p>
+    <p class="tip"><b>El ciclo del agua:</b> el Sol calienta el agua de los mares y los lagos, y el agua se <b>evapora</b> y se convierte en vapor de agua. En lo alto del cielo, el vapor se enfría y se <b>condensa</b> en gotas diminutas que forman las nubes. Cuando las gotas pesan mucho, caen en forma de lluvia, nieve o granizo (<b>precipitación</b>), y el agua se <b>acumula</b> en los ríos y los mares, lista para dar otra vuelta.</p>
+  </section>
+
+  <section class="panel" id="sort" role="tabpanel" aria-labelledby="t-sort">
+    <h2>¿Sólido, líquido o gas?</h2>
+    <div class="row"><span class="score" id="sScore">Puntos: 0 / 0</span><span class="muted" id="sNum">Objeto 1 de 12</span></div>
+    <div class="bar" aria-hidden="true"><i id="sBar"></i></div>
+    <div id="sBox">
+      <div class="item"><span class="em" id="sEm" aria-hidden="true"></span><span class="nm" id="sName"></span></div>
+      <div class="sbtns" role="group" aria-label="Elige sólido, líquido o gas">
+        <button class="sbtn" data-s="Sólido">Sólido<small>tecla S</small></button>
+        <button class="sbtn" data-s="Líquido">Líquido<small>tecla L</small></button>
+        <button class="sbtn" data-s="Gas">Gas<small>tecla G</small></button>
+      </div>
+      <div class="fb" id="sFb" aria-live="polite"></div>
+      <button class="btn ghost" id="sNext">Siguiente objeto</button>
+    </div>
+    <div id="sEnd" style="display:none">
+      <p class="q" id="sEndText"></p>
+      <button class="btn" id="sAgain">Jugar otra vez</button>
+    </div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario de los estados de la materia</h2>
+    <div class="row"><span class="score" id="qScore">Puntos: 0 / 0</span><span class="muted" id="qNum">Pregunta 1 de 10</span></div>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn ghost" id="qNext">Siguiente pregunta</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Jugar otra vez</button>
+    </div>
+  </section>
+
+  <section class="panel" id="ws" role="tabpanel" aria-labelledby="t-ws">
+    <h2>Hoja de trabajo imprimible de los estados de la materia</h2>
+    <div class="ws-head"><b>Nombre:</b> ______________________ <b>Fecha:</b> ____________</div>
+    <div class="row noprint">
+      <button class="btn" id="wsNew">Nueva hoja de trabajo</button>
+      <button class="btn ghost" id="wsKey" aria-pressed="false">Mostrar respuestas</button>
+      <button class="btn ghost" id="wsPrint">Imprimir</button>
+    </div>
+    <div class="wsbox">
+      <h3>A. ¿Es un sólido, un líquido o un gas?</h3>
+      <div class="wsl" id="wsSort"></div>
+    </div>
+    <div class="wsbox">
+      <h3>B. Nombra el cambio de estado</h3>
+      <div class="bank"><span class="muted">Banco de palabras:</span><span>fusión</span><span>solidificación</span><span>evaporación</span><span>condensación</span></div>
+      <div id="wsChg"></div>
+    </div>
+    <div class="wsbox">
+      <h3>C. Dibuja las partículas</h3>
+      <p class="muted">Dibuja círculos para mostrar cómo están ordenadas las partículas en cada estado.</p>
+      <div class="draw"><div>Sólido<span></span></div><div>Líquido<span></span></div><div>Gas<span></span></div></div>
+      <p class="muted" id="wsDrawKey"></p>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Encuentra paquetes imprimibles de ciencias en la tienda (en inglés) →</a></p>
+</div>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function pick(arr){return arr[rnd(0,arr.length-1)];}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i);var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  /* ---------- Data ---------- */
+  var ITEMS=[
+    {n:"Cubo de hielo",a:"un ",e:"🧊",s:"Sólido",why:"Un cubo de hielo conserva su propia forma. Es agua congelada."},
+    {n:"Lápiz",a:"un ",e:"✏️",s:"Sólido",why:"Un lápiz conserva su propia forma y no se puede verter."},
+    {n:"Llave",a:"una ",e:"🔑",s:"Sólido",why:"Las llaves de metal son sólidas: conservan su forma."},
+    {n:"Cuchara",a:"una ",e:"🥄",s:"Sólido",why:"Una cuchara conserva su forma, así que es un sólido."},
+    {n:"Ladrillo",a:"un ",e:"🧱",s:"Sólido",why:"Un ladrillo es duro y conserva su forma."},
+    {n:"Arena",a:"la ",e:"🏖️",s:"Sólido",why:"La arena se puede verter, pero cada granito conserva su propia forma, así que la arena es un sólido."},
+    {n:"Sal",a:"la ",e:"🧂",s:"Sólido",why:"La sal es un polvo hecho de diminutos cristales sólidos. Cada grano conserva su forma."},
+    {n:"Barra de chocolate",a:"una ",e:"🍫",s:"Sólido",why:"El chocolate es un sólido a temperatura ambiente. Si lo calientas, se derrite y se convierte en un líquido."},
+    {n:"Libro",a:"un ",e:"📕",s:"Sólido",why:"Un libro conserva su propia forma, así que es un sólido."},
+    {n:"Manzana",a:"una ",e:"🍎",s:"Sólido",why:"Una manzana conserva su propia forma, así que es un sólido."},
+    {n:"Agua",a:"el ",e:"💧",s:"Líquido",why:"El agua fluye y toma la forma de su recipiente."},
+    {n:"Leche",a:"la ",e:"🥛",s:"Líquido",why:"La leche se puede verter y toma la forma del vaso."},
+    {n:"Miel",a:"la ",e:"🍯",s:"Líquido",why:"La miel fluye despacio, pero se puede verter y toma la forma de su frasco, así que es un líquido."},
+    {n:"Jugo de naranja",a:"el ",e:"🍊",s:"Líquido",why:"El jugo se puede verter y toma la forma de su recipiente."},
+    {n:"Champú",a:"el ",e:"🧴",s:"Líquido",why:"El champú es espeso, pero fluye y se puede verter, así que es un líquido."},
+    {n:"Taza de té",a:"una ",e:"☕",s:"Líquido",why:"El té es casi todo agua, así que es un líquido."},
+    {n:"Limonada con gas",a:"la ",e:"🍋",s:"Líquido",why:"La limonada se puede verter y toma la forma del vaso. ¡Las burbujas que tiene son un gas!"},
+    {n:"Aceite de cocina",a:"el ",e:"🍳",s:"Líquido",why:"El aceite fluye y se puede verter, así que es un líquido."},
+    {n:"Aire",a:"el ",e:"💨",s:"Gas",why:"El aire es una mezcla de gases. Se expande hasta llenar cualquier espacio."},
+    {n:"Helio de un globo de fiesta",a:"el ",e:"🎈",s:"Gas",why:"El helio es un gas más ligero que el aire, por eso el globo flota."},
+    {n:"Vapor de agua",a:"el ",e:"♨️",s:"Gas",why:"El vapor de agua es agua en forma de gas. Se forma cuando el agua se evapora o hierve."},
+    {n:"Dióxido de carbono (las burbujas de los refrescos)",a:"el ",e:"🥤",s:"Gas",why:"Las burbujas de los refrescos son gas dióxido de carbono."},
+    {n:"Oxígeno (el gas que respiramos)",a:"el ",e:"🌳",s:"Gas",why:"El oxígeno es un gas. Las plantas lo liberan y nosotros lo necesitamos para respirar."},
+    {n:"Neón (en letreros)",a:"el ",e:"💡",s:"Gas",why:"El neón es un gas que brilla cuando la electricidad pasa por él."}
+  ];
+  var CHANGES=[
+    {n:"Fusión",from:"sólido",to:"líquido",how:"calentamiento",ex:"Una paleta helada se derrite al sol. El calor hace que las partículas vibren tanto que se salen de su patrón y empiezan a deslizarse unas sobre otras."},
+    {n:"Solidificación",from:"líquido",to:"sólido",how:"enfriamiento",ex:"El agua del congelador se convierte en hielo. Al enfriarse, las partículas se mueven más despacio hasta que quedan fijas en un patrón regular. (Cuando un líquido se solidifica por el frío, también decimos que se congela.)"},
+    {n:"Evaporación",from:"líquido",to:"gas",how:"calentamiento",ex:"Los charcos se secan en un día soleado. Las partículas de la superficie escapan al aire en forma de gas. La ebullición es una evaporación muy rápida que ocurre en todo el líquido."},
+    {n:"Condensación",from:"gas",to:"líquido",how:"enfriamiento",ex:"Aparecen gotas de agua en el espejo frío del baño. El vapor de agua del aire se enfría y vuelve a ser agua líquida."}
+  ];
+  var EXAMPLES=[
+    {t:"Una paleta helada que gotea en un día caluroso",a:"Fusión"},
+    {t:"Mantequilla que se vuelve líquida en una sartén caliente",a:"Fusión"},
+    {t:"Nieve que se vuelve blanda y aguada cuando sale el sol",a:"Fusión"},
+    {t:"Chocolate que se ablanda y se derrite en tu mano tibia",a:"Fusión"},
+    {t:"Agua que se convierte en cubos de hielo en el congelador",a:"Solidificación"},
+    {t:"Un estanque que se convierte en hielo en una noche muy fría",a:"Solidificación"},
+    {t:"Chocolate derretido que se endurece en el refrigerador",a:"Solidificación"},
+    {t:"Cera de vela caliente y líquida que se endurece al enfriarse",a:"Solidificación"},
+    {t:"Charcos que se secan en un día soleado",a:"Evaporación"},
+    {t:"Ropa mojada que se seca en un tendedero",a:"Evaporación"},
+    {t:"El nivel del agua de una olla que baja mientras hierve",a:"Evaporación"},
+    {t:"Cabello mojado que se seca con un secador",a:"Evaporación"},
+    {t:"Gotas de agua que se forman en el espejo frío del baño después de una ducha",a:"Condensación"},
+    {t:"Gotitas de agua en el exterior de una lata fría recién sacada del refrigerador",a:"Condensación"},
+    {t:"Rocío que se forma sobre la hierba en una mañana fresca",a:"Condensación"},
+    {t:"La ventana de un auto que se empaña en un día frío",a:"Condensación"}
+  ];
+  var PROPS=[
+    {t:"conserva su propia forma",a:"Sólido"},
+    {t:"no se puede verter (a menos que sea un polvo de granos diminutos)",a:"Sólido"},
+    {t:"tiene partículas muy juntas en un patrón regular",a:"Sólido"},
+    {t:"tiene partículas que solo vibran en su sitio",a:"Sólido"},
+    {t:"toma la forma de su recipiente pero conserva el mismo volumen",a:"Líquido"},
+    {t:"tiene partículas cercanas que pueden deslizarse unas sobre otras",a:"Líquido"},
+    {t:"se vierte con facilidad y forma un charco cuando se derrama",a:"Líquido"},
+    {t:"se expande hasta llenar por completo cualquier recipiente",a:"Gas"},
+    {t:"se puede comprimir en un espacio más pequeño",a:"Gas"},
+    {t:"tiene partículas muy separadas que se mueven a toda velocidad en todas las direcciones",a:"Gas"}
+  ];
+  var CYCLE=[
+    {t:"El Sol calienta el agua del mar y esta se convierte en vapor de agua.",a:"Evaporación"},
+    {t:"El vapor de agua se enfría en lo alto del cielo y se convierte en gotas diminutas que forman las nubes.",a:"Condensación"},
+    {t:"El agua cae de las nubes en forma de lluvia, nieve o granizo.",a:"Precipitación"},
+    {t:"El agua de lluvia se junta en los ríos, los lagos y el mar.",a:"Acumulación"}
+  ];
+  var STATES=["Sólido","Líquido","Gas"];
+  var STATE_INFO={
+    "Sólido":{e:"🧊",shape:"Conserva su propia forma",vol:"No cambia",flow:"No fluye",part:"Muy juntas en un patrón regular. Vibran en su sitio."},
+    "Líquido":{e:"💧",shape:"Toma la forma de su recipiente",vol:"No cambia",flow:"Fluye y se puede verter",part:"Juntas pero desordenadas. Se deslizan unas sobre otras."},
+    Gas:{e:"♨️",shape:"Se expande hasta llenar cualquier recipiente",vol:"Cambia: un gas se puede comprimir",flow:"Fluye y se extiende por todas partes",part:"Muy separadas. Se mueven a toda velocidad en todas las direcciones."}
+  };
+
+  /* ---------- Tabs with arrow-key support ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function showTab(tab){
+    for(var k=0;k<tabs.length;k++){tabs[k].setAttribute("aria-selected","false");tabs[k].setAttribute("tabindex","-1");$(tabs[k].getAttribute("data-p")).className="panel";}
+    tab.setAttribute("aria-selected","true");tab.removeAttribute("tabindex");$(tab.getAttribute("data-p")).className="panel on";
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){showTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=0;for(var q=0;q<tabs.length;q++)if(tabs[q]===this)idx=q;
+      var nx=-1;
+      if(e.key==="ArrowRight")nx=(idx+1)%tabs.length;
+      else if(e.key==="ArrowLeft")nx=(idx-1+tabs.length)%tabs.length;
+      else if(e.key==="Home")nx=0;
+      else if(e.key==="End")nx=tabs.length-1;
+      if(nx>=0){e.preventDefault();showTab(tabs[nx]);tabs[nx].focus();}
+    });
+  }
+
+  /* ---------- Particle lab ---------- */
+  var NS="http://www.w3.org/2000/svg",W=260,H=200,R=8,N=40,MIN=2*R-1;
+  var L=12,RT=W-12,BOT=H-10,LIQTOP=BOT-44;
+  var box=$("box"),dots=[],px=[],py=[],vx=[],vy=[],hx=[],hy=[];
+  var temp=20,mode="";
+  function el(name,attrs){var e=document.createElementNS(NS,name);for(var k in attrs)if(attrs.hasOwnProperty(k))e.setAttribute(k,attrs[k]);return e;}
+  box.appendChild(el("rect",{x:2,y:2,width:W-4,height:H-4,rx:14,fill:"#0B1530"}));
+  var cont=el("path",{d:"M6 6 V"+(H-4)+" H"+(W-6)+" V6",fill:"none",stroke:"#B8C2E0","stroke-width":3,"stroke-linejoin":"round"});
+  box.appendChild(cont);
+  var tint=el("rect",{x:8,y:LIQTOP-R-2,width:W-16,height:BOT-LIQTOP+R+6,fill:"#3D8BFF",opacity:"0"});
+  box.appendChild(tint);
+  for(var d=0;d<N;d++){var c=el("circle",{r:R,cx:W/2,cy:H/2,fill:"#3D8BFF",stroke:"#0F1C3F","stroke-width":1.5});box.appendChild(c);dots.push(c);px.push(0);py.push(0);vx.push(0);vy.push(0);hx.push(0);hy.push(0);}
+  function stateOf(t){return t<=0?"Sólido":(t<=100?"Líquido":"Gas");}
+  function layout(m){
+    var i,col,row;
+    if(m==="Sólido"){
+      var cols=8,sp=17,x0=(W-(cols-1)*sp)/2;
+      for(i=0;i<N;i++){col=i%cols;row=Math.floor(i/cols);hx[i]=x0+col*sp;hy[i]=BOT-row*sp;px[i]=hx[i];py[i]=hy[i];}
+    }else if(m==="Líquido"){
+      /* rows of 14, 13, 13 particles in a staggered, touching pattern */
+      var sp2=(RT-L)/13;
+      for(i=0;i<N;i++){
+        if(i<14){row=0;col=i;}else if(i<27){row=1;col=i-14;}else{row=2;col=i-27;}
+        px[i]=L+col*sp2+(row===1?sp2/2:0)+(row===2?sp2/2:0);py[i]=BOT-row*17;
+      }
+    }else{
+      for(i=0;i<N;i++){px[i]=L+Math.random()*(RT-L);py[i]=L+Math.random()*(BOT-L);var a=Math.random()*Math.PI*2;vx[i]=Math.cos(a);vy[i]=Math.sin(a);}
+    }
+  }
+  function clash(i,x,y){for(var j=0;j<N;j++){if(j===i)continue;var dx=px[j]-x,dy=py[j]-y;if(dx*dx+dy*dy<MIN*MIN)return true;}return false;}
+  function step(){
+    var i;
+    if(mode==="Sólido"){
+      var amp=0.6+(temp+30)/30*1.4;
+      for(i=0;i<N;i++){px[i]=hx[i]+(Math.random()*2-1)*amp;py[i]=hy[i]+(Math.random()*2-1)*amp;}
+    }else if(mode==="Líquido"){
+      var st=1.5+temp/100*3.5;
+      for(var k=0;k<N*2;k++){
+        i=rnd(0,N-1);
+        var nx=px[i]+(Math.random()*2-1)*st,ny=py[i]+(Math.random()*2-1)*st+0.6;
+        if(nx<L)nx=L;if(nx>RT)nx=RT;if(ny>BOT)ny=BOT;if(ny<LIQTOP)ny=LIQTOP;
+        if(!clash(i,nx,ny)){px[i]=nx;py[i]=ny;}
+      }
+    }else{
+      var sp=3+(temp-100)/30*3;
+      for(i=0;i<N;i++){
+        px[i]+=vx[i]*sp;py[i]+=vy[i]*sp;
+        if(px[i]<L){px[i]=L;vx[i]=Math.abs(vx[i]);}
+        if(px[i]>RT){px[i]=RT;vx[i]=-Math.abs(vx[i]);}
+        if(py[i]<L){py[i]=L;vy[i]=Math.abs(vy[i]);}
+        if(py[i]>BOT){py[i]=BOT;vy[i]=-Math.abs(vy[i]);}
+        if(Math.random()<0.03){var a=Math.random()*Math.PI*2;vx[i]=Math.cos(a);vy[i]=Math.sin(a);}
+      }
+    }
+    for(i=0;i<N;i++){dots[i].setAttribute("cx",px[i].toFixed(1));dots[i].setAttribute("cy",py[i].toFixed(1));}
+  }
+  function propHTML(s){
+    var p=STATE_INFO[s];
+    return "<div class=\"prop\"><b>Forma<\/b>"+p.shape+"<\/div><div class=\"prop\"><b>Volumen<\/b>"+p.vol+"<\/div><div class=\"prop\"><b>Flujo<\/b>"+p.flow+"<\/div><div class=\"prop\"><b>Partículas<\/b>"+p.part+"</div>";
+  }
+  function setTemp(t){
+    t=Math.max(-30,Math.min(130,Math.round(t)));
+    temp=t;$("tempIn").value=t;
+    var s=stateOf(t),name=s==="Sólido"?"hielo":(s==="Líquido"?"agua":"vapor de agua");
+    $("tempOut").textContent=(t<0?"menos "+(-t):t)+" °C";
+    $("stateOut").textContent=s+": "+name;
+    var col=s==="Sólido"?"#9ED8FF":(s==="Líquido"?"#3D8BFF":"#E4ECFF");
+    for(var i=0;i<N;i++)dots[i].setAttribute("fill",col);
+    tint.setAttribute("opacity",s==="Líquido"?"0.15":"0");
+    var txt;
+    if(t===0)txt="0 °C es el punto de fusión del hielo y el punto de congelación del agua. Caliéntalo un poco más y el hielo se derrite.";
+    else if(t===100)txt="100 °C es el punto de ebullición del agua. Caliéntala un poco más y toda el agua se convierte en un gas.";
+    else if(s==="Sólido")txt="Por debajo de 0 °C el agua es hielo sólido. Las partículas están fijas en un patrón y solo vibran. Cuanto más frío hace, menos se mueven.";
+    else if(s==="Líquido")txt="Entre 0 °C y 100 °C el agua es un líquido. Las partículas se tocan pero se deslizan unas sobre otras, así que el agua fluye. Algunas partículas de la superficie escapan en forma de gas: eso es la evaporación.";
+    else txt="Por encima de 100 °C el agua es un gas llamado vapor de agua. Las partículas están muy separadas y se mueven a toda velocidad, llenando todo el recipiente.";
+    $("stateTxt").textContent=txt;
+    $("props").innerHTML=propHTML(s);
+    if(s!==mode){mode=s;layout(s);}
+    step();
+  }
+  $("tempIn").addEventListener("input",function(){setTemp(+this.value);});
+  $("tempIn").addEventListener("change",function(){setTemp(+this.value);});
+  $("tIce").onclick=function(){setTemp(-18);};
+  $("tRoom").onclick=function(){setTemp(20);};
+  $("tBoil").onclick=function(){setTemp(110);};
+  setTemp(20);
+  var timer=setInterval(function(){if(!document.hidden&&$("explore").className.indexOf("on")>=0)step();},50);
+
+  var cbtns=document.querySelectorAll(".cbtn");
+  for(var cb=0;cb<cbtns.length;cb++){
+    cbtns[cb].addEventListener("click",function(){
+      var c=CHANGES[+this.getAttribute("data-c")];
+      for(var k=0;k<cbtns.length;k++)cbtns[k].setAttribute("aria-pressed",cbtns[k]===this?"true":"false");
+      $("cInfo").innerHTML="<b>"+c.n+"</b>: un "+c.from+" se convierte en un "+c.to+" por "+c.how+". "+c.ex;
+    });
+  }
+
+  /* ---------- Sort it ---------- */
+  var SN=12,sList=[],si=0,sRight=0,sDone=false;
+  var sBtns=document.querySelectorAll(".sbtn");
+  function sRender(){
+    var it=sList[si];sDone=false;
+    $("sEm").textContent=it.e;$("sName").textContent=it.n;
+    $("sNum").textContent="Objeto "+(si+1)+" de "+SN;
+    $("sFb").textContent="";$("sFb").className="fb";
+    $("sNext").style.display="none";
+    for(var k=0;k<sBtns.length;k++){sBtns[k].disabled=false;sBtns[k].className="sbtn";}
+  }
+  function sPick(s){
+    if(sDone||si>=SN)return;sDone=true;
+    var it=sList[si],ok=s===it.s;
+    for(var k=0;k<sBtns.length;k++){sBtns[k].disabled=true;var bs=sBtns[k].getAttribute("data-s");if(bs===it.s)sBtns[k].className="sbtn ok";else if(bs===s)sBtns[k].className="sbtn no";}
+    if(ok)sRight++;
+    si++;
+    $("sScore").textContent="Puntos: "+sRight+" / "+si;
+    $("sBar").style.width=(si*100/SN)+"%";
+    $("sFb").className=ok?"fb ok":"fb no";
+    $("sFb").textContent=(ok?"¡Correcto! ":"No del todo. Es un "+it.s.toLowerCase()+". ")+it.why;
+    $("sNext").style.display="";
+    $("sNext").textContent=si>=SN?"Ver mi puntuación":"Siguiente objeto";
+  }
+  function sStart(){
+    sList=shuffle(ITEMS.slice()).slice(0,SN);si=0;sRight=0;
+    $("sScore").textContent="Puntos: 0 / 0";$("sBar").style.width="0%";
+    $("sBox").style.display="";$("sEnd").style.display="none";sRender();
+  }
+  for(var sb=0;sb<sBtns.length;sb++)sBtns[sb].addEventListener("click",function(){sPick(this.getAttribute("data-s"));});
+  $("sNext").onclick=function(){
+    if(!sDone)return;
+    if(si>=SN){
+      $("sBox").style.display="none";$("sEnd").style.display="";
+      var msg=sRight===SN?"¡Clasificación perfecta! ":sRight>=9?"¡Gran trabajo científico! ":sRight>=6?"¡Buen trabajo! ":"¡Sigue practicando! ";
+      $("sEndText").textContent=msg+"Clasificaste "+sRight+" de "+SN+" correctamente.";
+      $("sAgain").focus();
+    }else sRender();
+  };
+  $("sAgain").onclick=sStart;
+  document.addEventListener("keydown",function(e){
+    if($("sort").className.indexOf("on")<0||e.ctrlKey||e.metaKey||e.altKey)return;
+    var tg=e.target&&e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return;
+    var k=(e.key||"").toLowerCase();
+    if(k==="s")sPick("Sólido");else if(k==="l")sPick("Líquido");else if(k==="g")sPick("Gas");
+  });
+  sStart();
+
+  /* ---------- Quiz question generator ---------- */
+  var CHG=["Fusión","Solidificación","Evaporación","Condensación"];
+  function makeQ(){
+    var kind=rnd(0,6),q={},x,c,t;
+    if(kind===0){ /* name the change from an everyday example */
+      x=pick(EXAMPLES);q.text="¿Qué cambio de estado es este? "+x.t+".";q.answer=x.a;q.opts=shuffle(CHG.slice());
+      for(var k=0;k<CHANGES.length;k++)if(CHANGES[k].n===x.a)c=CHANGES[k];
+      q.why=c.n+" significa que un "+c.from+" se convierte en un "+c.to+".";
+    }else if(kind===1){ /* name the change from the direction */
+      c=pick(CHANGES);q.text="¿Cómo se llama el cambio cuando un "+c.from+" se convierte en un "+c.to+"?";q.answer=c.n;q.opts=shuffle(CHG.slice());
+      q.why=c.n+" significa que un "+c.from+" se "+(c.how==="calentamiento"?"calienta":"enfría")+" y se convierte en un "+c.to+".";
+    }else if(kind===2){ /* classify a material */
+      x=pick(ITEMS);q.text="¿Qué es "+(x.a||"")+lowerFirst(x.n)+": un sólido, un líquido o un gas?";
+      q.answer=x.s;q.opts=STATES.slice();q.why=x.why;
+    }else if(kind===3){ /* properties */
+      x=pick(PROPS);q.text="¿Qué estado de la materia "+x.t+"?";q.answer=x.a;q.opts=STATES.slice();
+      q.why="Un "+x.a.toLowerCase()+" "+x.t+".";
+    }else if(kind===4){ /* key temperatures */
+      if(Math.random()<0.5){q.text="¿A qué temperatura se congela el agua pura y se convierte en hielo?";q.answer="0 °C";q.why="El agua pura se congela a 0 °C, y el hielo también se derrite a 0 °C.";}
+      else{q.text="¿A qué temperatura hierve el agua pura?";q.answer="100 °C";q.why="El agua pura hierve a 100 °C (al nivel del mar).";}
+      q.opts=shuffle(["0 °C","100 °C","37 °C","50 °C"]);
+    }else if(kind===5){ /* state of water at a temperature */
+      var band=rnd(0,2);
+      t=band===0?rnd(-25,-1):(band===1?rnd(1,99):rnd(101,130));
+      var tt=t<0?"menos "+(-t):String(t);
+      q.text="El agua pura está a "+tt+" °C. ¿En qué estado se encuentra?";q.answer=stateOf(t);q.opts=STATES.slice();
+      q.why=q.answer==="Sólido"?"Por debajo de 0 °C el agua es hielo sólido.":(q.answer==="Líquido"?"Entre 0 °C y 100 °C el agua es un líquido.":"Por encima de 100 °C el agua es un gas (vapor de agua).");
+      q.temp=t;
+    }else{ /* water cycle */
+      x=pick(CYCLE);q.text="Ciclo del agua: “"+x.t+"” ¿Cómo se llama esta etapa?";q.answer=x.a;q.opts=shuffle(["Evaporación","Condensación","Precipitación","Acumulación"]);
+      q.why="Esta etapa se llama "+x.a.toLowerCase()+".";
+    }
+    q.kind=kind;return q;
+  }
+  function lowerFirst(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+
+  /* ---------- Quiz ---------- */
+  var QN=10,qi=0,qRight=0,qCur=null,qDone=false,qLast="";
+  function qRender(){
+    var tries=0;
+    do{qCur=makeQ();tries++;}while(qCur.text===qLast&&tries<20);
+    qLast=qCur.text;qDone=false;
+    $("qText").textContent=qCur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNum").textContent="Pregunta "+(qi+1)+" de "+QN;
+    $("qNext").style.display="none";
+    var box2=$("qChoices");box2.innerHTML="";var btns=[];
+    for(var k=0;k<qCur.opts.length;k++){
+      var b=document.createElement("button");b.type="button";b.className="choice";b.textContent=qCur.opts[k];
+      b.addEventListener("click",function(){qPick(this,btns);});
+      box2.appendChild(b);btns.push(b);
+    }
+  }
+  function qPick(btn,btns){
+    if(qDone)return;qDone=true;
+    var ok=btn.textContent===qCur.answer;
+    for(var k=0;k<btns.length;k++){btns[k].disabled=true;if(btns[k].textContent===qCur.answer)btns[k].className="choice ok";}
+    if(!ok)btn.className="choice no";
+    if(ok)qRight++;
+    qi++;
+    $("qScore").textContent="Puntos: "+qRight+" / "+qi;
+    $("qBar").style.width=(qi*100/QN)+"%";
+    var fb=$("qFb");fb.className=ok?"fb ok":"fb no";
+    fb.textContent=(ok?"¡Correcto! ":"No del todo. La respuesta es "+qCur.answer+". ")+qCur.why;
+    $("qNext").style.display="";
+    $("qNext").textContent=qi>=QN?"Ver mi puntuación":"Siguiente pregunta";
+  }
+  function qStart(){qi=0;qRight=0;qLast="";$("qScore").textContent="Puntos: 0 / 0";$("qBar").style.width="0%";$("qBox").style.display="";$("qEnd").style.display="none";qRender();}
+  $("qNext").onclick=function(){
+    if(!qDone)return;
+    if(qi>=QN){
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"¡Supercientífico! ":qRight>=7?"¡Excelente trabajo! ":qRight>=4?"¡Buen intento! ":"¡Sigue explorando! ";
+      $("qEndText").textContent=msg+"Obtuviste "+qRight+" de "+QN+". "+stars;
+      $("qAgain").focus();
+    }else qRender();
+  };
+  $("qAgain").onclick=qStart;
+  qStart();
+
+  /* ---------- Worksheet ---------- */
+  var wsShow=false,wsSortItems=[],wsChgItems=[];
+  function itemsOf(s){var a=[];for(var k=0;k<ITEMS.length;k++)if(ITEMS[k].s===s&&ITEMS[k].n.length<26)a.push(ITEMS[k]);return a;}
+  function newWs(){
+    var pool=shuffle(itemsOf("Sólido")).slice(0,3).concat(shuffle(itemsOf("Líquido")).slice(0,3),shuffle(itemsOf("Gas")).slice(0,3));
+    wsSortItems=shuffle(pool);
+    var h="",k;
+    for(k=0;k<wsSortItems.length;k++)h+="<div>"+(k+1)+". "+wsSortItems[k].n+" <span class=\"ans\" data-a=\""+wsSortItems[k].s+"\"></span></div>";
+    $("wsSort").innerHTML=h;
+    /* one or two of each change, 6 in total, no repeats */
+    var byC={},picks=[];
+    for(k=0;k<EXAMPLES.length;k++){(byC[EXAMPLES[k].a]=byC[EXAMPLES[k].a]||[]).push(EXAMPLES[k]);}
+    for(k=0;k<CHG.length;k++){picks.push(shuffle(byC[CHG[k]].slice())[0]);}
+    var rest=[];for(k=0;k<EXAMPLES.length;k++)if(picks.indexOf(EXAMPLES[k])<0)rest.push(EXAMPLES[k]);
+    picks=picks.concat(shuffle(rest).slice(0,2));
+    wsChgItems=shuffle(picks);
+    h="";for(k=0;k<wsChgItems.length;k++)h+="<div class=\"wsq\">"+(k+1)+". "+wsChgItems[k].t+". <span class=\"ans\" data-a=\""+wsChgItems[k].a.toLowerCase()+"\"></span></div>";
+    $("wsChg").innerHTML=h;
+    renderKey();
+  }
+  function renderKey(){
+    var a=document.querySelectorAll("#ws .ans");
+    for(var k=0;k<a.length;k++)a[k].textContent=wsShow?a[k].getAttribute("data-a"):"";
+    $("wsDrawKey").textContent=wsShow?"Respuestas: sólido = círculos que se tocan en filas ordenadas; líquido = círculos que se tocan pero desordenados, llenando el fondo; gas = unos pocos círculos muy separados.":"";
+    $("wsKey").textContent=wsShow?"Ocultar respuestas":"Mostrar respuestas";
+    $("wsKey").setAttribute("aria-pressed",wsShow?"true":"false");
+  }
+  $("wsNew").onclick=newWs;
+  $("wsKey").onclick=function(){wsShow=!wsShow;renderKey();};
+  $("wsPrint").onclick=function(){window.print();};
+  newWs();
+
+  /* exposed for checking */
+  window.MatterLab={ITEMS:ITEMS,EXAMPLES:EXAMPLES,PROPS:PROPS,CYCLE:CYCLE,CHANGES:CHANGES,makeQ:makeQ,stateOf:stateOf,setTemp:setTemp,step:step,
+    pos:function(){return {x:px.slice(),y:py.slice(),mode:mode,temp:temp};},
+    state:function(){return {si:si,sRight:sRight,sList:sList,qi:qi,qRight:qRight,qCur:qCur,wsSort:wsSortItems,wsChg:wsChgItems};},
+    stop:function(){clearInterval(timer);}};
+})();
+</script>
+</body>
+</html>
