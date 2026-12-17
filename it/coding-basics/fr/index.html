@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="fr; source 9e23e38b76f9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les bases du code pour les enfants&nbsp;: variables, conditions et boucles (outil gratuit) | Ellis Knowledge Studio</title>
+<meta name="description" content="Outil interactif gratuit de programmation pour les 9-13 ans. Prédis ce que font des programmes en blocs, exécute-les pas à pas pour voir les variables changer, découvre «&nbsp;si… sinon&nbsp;» et les boucles, trouve et corrige les bugs et réponds à un quiz corrigé automatiquement.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/coding-basics/fr/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/coding-basics/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/coding-basics/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/coding-basics/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/coding-basics/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/coding-basics/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.seg button:focus-visible,input:focus-visible,textarea:focus-visible,.fbar:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.mono{font-family:"DejaVu Sans Mono",Consolas,monospace}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--navy);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+textarea,input[type=text]{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:12px;padding:10px 14px;font:700 18px "DejaVu Sans Mono",Consolas,monospace;width:100%}
+textarea{min-height:76px;resize:vertical;text-transform:uppercase}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+
+.btn:focus-visible,.blk:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input.ans{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:12px;padding:10px 14px;font:700 20px "DejaVu Sans Mono",Consolas,monospace;width:100%;max-width:220px}
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.prog{background:#0B1530;border-radius:14px;padding:12px;min-height:120px}
+.blk{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:7px 12px;margin:4px 0;font:800 16px "Nunito Sans",sans-serif;color:#fff;cursor:default;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.blk .v{background:rgba(255,255,255,.92);color:#16213F;border-radius:999px;padding:1px 9px;font:800 15px "DejaVu Sans Mono",Consolas,monospace;margin:0 3px}
+.blk .c{background:rgba(0,0,0,.25);border-radius:6px;padding:1px 8px;font:800 15px "DejaVu Sans Mono",Consolas,monospace;margin:0 3px}
+.b-set,.b-change{background:#E8803A}
+.b-say{background:#8E6CE0}
+.b-if,.b-repeat,.b-else,.b-end{background:#E0A82E;color:#1A1A1A}
+.b-else,.b-end{padding:4px 12px;font-size:14px}
+.nest{margin-left:22px;border-left:4px solid #E0A82E;padding-left:8px}
+.blk.cur{outline:4px solid #fff;outline-offset:1px;filter:brightness(1.15)}
+.dbg .blk{cursor:pointer}
+.dbg .blk:hover{filter:brightness(1.1)}
+.blk.bug{outline:4px solid var(--bad)}
+.blk.fixed{outline:4px solid var(--good)}
+.blk.wrongpick{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.side{display:grid;gap:10px}
+.vars{display:flex;flex-wrap:wrap;gap:8px}
+.var{background:var(--navy);border:2px solid #E8803A;border-radius:12px;padding:6px 12px;min-width:90px;text-align:center}
+.var b{display:block;color:#E8803A;font-size:13px}
+.var span{font:800 24px "DejaVu Sans Mono",Consolas,monospace}
+.var.flash{animation:fl .5s}
+@keyframes fl{0%{background:#5a3a1a}100%{background:var(--navy)}}
+.says{background:#fff;color:#16213F;border-radius:16px;padding:10px 14px;font:800 20px "Nunito Sans",sans-serif;min-height:48px;position:relative}
+.says:after{content:"";position:absolute;left:24px;bottom:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+.sprite{font-size:34px;margin-top:6px}
+.note{background:var(--navy);border-radius:12px;padding:8px 12px;color:var(--muted);font-size:15px;min-height:44px}
+.note b{color:var(--ink)}
+.outlog{font:700 14px "DejaVu Sans Mono",Consolas,monospace;color:var(--muted)}
+.goal{background:#1d4a3a;border:2px solid var(--good);border-radius:12px;padding:8px 12px;font-weight:700}
+.navrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lang{flex:0 0 auto;font-size:14px;font-weight:700;color:#F4B942;text-decoration:none;border:2px solid #2C3B72;border-radius:999px;padding:3px 12px}.lang:hover{border-color:#F4B942}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/fr/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a><span class="eksn-label eksn-push">Plus d&#x27;Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Boutique</a><a href="https://chess.ellisknowledgestudio.com/">Échecs</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Langue">&#127760; Français</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/coding-basics/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/coding-basics/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/coding-basics/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/coding-basics/el/" lang="el" hreflang="el">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matières</span><a href="https://classroom.ellisknowledgestudio.com/math/">Mathématiques</a><a href="https://classroom.ellisknowledgestudio.com/science/">Sciences</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Géographie</a><a href="https://classroom.ellisknowledgestudio.com/space/">L&#x27;espace</a><a href="https://classroom.ellisknowledgestudio.com/it/fr/" aria-current="page">Informatique</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Électricité et électronique</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Téléphonie et voix</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Histoire</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <div class="top"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a> › <a href="https://classroom.ellisknowledgestudio.com/it/fr/">Informatique</a> › Les bases du code</nav></div>
+  <h1>Les bases du code&nbsp;: variables, conditions et boucles 🧩</h1>
+  <p class="lead">Les programmes reposent sur quelques grandes idées&nbsp;: les <b>variables</b> retiennent des valeurs, les blocs <b>si</b> prennent des décisions et les <b>boucles</b> répètent des actions. Prédis ce que chaque programme en blocs va faire, puis exécute-le pas à pas et regarde les variables changer. Pour finir, pars à la chasse aux bugs&nbsp;! <span style="white-space:nowrap">De 9 à 13 ans.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modes de programmation">
+    <button class="tab" role="tab" id="t-var" aria-controls="p-var" aria-selected="true" data-p="p-var">Variables</button>
+    <button class="tab" role="tab" id="t-if" aria-controls="p-if" aria-selected="false" tabindex="-1" data-p="p-if">Si / Sinon</button>
+    <button class="tab" role="tab" id="t-loop" aria-controls="p-loop" aria-selected="false" tabindex="-1" data-p="p-loop">Boucles</button>
+    <button class="tab" role="tab" id="t-dbg" aria-controls="p-dbg" aria-selected="false" tabindex="-1" data-p="p-dbg">Débogue</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-var" role="tabpanel" aria-labelledby="t-var" data-set="var"></section>
+  <section class="panel" id="p-if" role="tabpanel" aria-labelledby="t-if" data-set="if"></section>
+  <section class="panel" id="p-loop" role="tabpanel" aria-labelledby="t-loop" data-set="loop"></section>
+
+  <!-- ============ DEBUG ============ -->
+  <section class="panel" id="p-dbg" role="tabpanel" aria-labelledby="t-dbg">
+    <h2>Débogue 🐞</h2>
+    <p>Chaque programme contient <b>un bug</b>&nbsp;: un bloc qui l'empêche de faire ce qu'il doit faire. Lis l'objectif, lance le programme pour voir ce qui ne va pas, puis touche le bloc qui contient le bug. <span class="score" id="dScore"></span></p>
+    <div class="navrow"><span class="q" id="dTitle" style="margin:0"></span><span><button class="btn ghost sm" id="dPrev">← Retour</button> <button class="btn sm" id="dNext">Bug suivant →</button></span></div>
+    <div class="goal" id="dGoal"></div>
+    <div class="lab" style="margin-top:10px">
+      <div class="prog dbg" id="dProg"></div>
+      <div class="side">
+        <div class="row" style="margin:0"><button class="btn sm" id="dRun">▶ Lancer</button></div>
+        <div class="vars" id="dVars"></div>
+        <div><div class="says" id="dSays" aria-live="polite"></div><div class="sprite">🐱</div></div>
+        <div class="fb" id="dFb" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz sur les bases du code</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score&nbsp;: 0</span> · <span id="qCount">Question 1 sur 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Question suivante →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Rejouer</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Tu veux en savoir plus&nbsp;?</b> Entraîne-toi à écrire des instructions pas à pas avec <a href="https://classroom.ellisknowledgestudio.com/it/robot-algorithms/">Algorithmes&nbsp;: programme le robot</a>, puis découvre comment les circuits d'un ordinateur prennent des décisions avec <a href="https://classroom.ellisknowledgestudio.com/it/logic-gates/">Les portes logiques</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Découvrir les packs de fiches à imprimer dans la boutique (en anglais) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  /* ---------- block shorthands ---------- */
+  function S(v,e){return {t:"set",v:v,e:e};}
+  function C(v,e){return {t:"change",v:v,e:e};}
+  function SAY(e){return {t:"say",e:e};}
+  function IF(c,th,el){return {t:"if",c:c,th:th,el:el||null};}
+  function REP(n,b){return {t:"repeat",n:n,b:b};}
+
+  /* ---------- evaluator (expressions are fixed strings written in this page) ---------- */
+  function ev(expr,v){
+    expr=String(expr).trim();
+    if(/^".*"$/.test(expr))return expr.slice(1,-1);
+    var js=expr.replace(/ = /g," == ").replace(/[A-Za-z_][A-Za-z_0-9]*/g,function(w){return "v."+w;});
+    return Function("v","return ("+js+");")(v);
+  }
+  /* ---------- run a program into a trace of steps ---------- */
+  function trace(prog){
+    var v={},out=[],steps=[];
+    function snap(id,note){steps.push({id:id,v:JSON.parse(JSON.stringify(v)),out:out.slice(),note:note});}
+    function run(list,path){
+      list.forEach(function(b,i){
+        var id=path+"."+i;
+        if(b.t==="set"){v[b.v]=ev(b.e,v);snap(id,"On met <b>"+b.v+"<\/b> à <b>"+v[b.v]+"</b>.");}
+        else if(b.t==="change"){var old=v[b.v],d=ev(b.e,v);v[b.v]=old+d;snap(id,"On ajoute à <b>"+b.v+"<\/b> la valeur "+d+": "+old+(d<0?" − "+(-d):" + "+d)+" = <b>"+v[b.v]+"</b>.");}
+        else if(b.t==="say"){var s=ev(b.e,v);out.push(s);snap(id,"Le chat dit <b>"+esc(s)+"</b>.");}
+        else if(b.t==="if"){var c=!!ev(b.c,v);snap(id,"Condition : <b>"+esc(b.c)+"</b>? "+esc(showCond(b.c,v))+" est <b>"+(c?"vrai":"faux")+"<\/b>, donc "+(c?"on exécute les blocs à l'intérieur du « si ».":(b.el?"on exécute les blocs à l'intérieur du « sinon ».":"on saute les blocs à l'intérieur."))+"");
+          if(c)run(b.th,id+".t");else if(b.el)run(b.el,id+".e");}
+        else if(b.t==="repeat"){var n=ev(b.n,v);for(var k=1;k<=n;k++){snap(id,"Répétition : tour <b>"+k+"<\/b> sur "+n+".");run(b.b,id+".b");}snap(id+"#end","La boucle est terminée. Nombre de tours : "+n+" .");}
+      });
+    }
+    run(prog,"r");
+    return {steps:steps,v:v,out:out};
+  }
+  function showCond(c,v){return c.replace(/[A-Za-z_][A-Za-z_0-9]*/g,function(w){return v[w]!==undefined?(typeof v[w]==="string"?'"'+v[w]+'"':v[w]):w;});}
+  function fmtE(e){return /^".*"$/.test(String(e))?esc(e):esc(e);}
+  /* ---------- render blocks ---------- */
+  function render(list,path){
+    var h="";
+    list.forEach(function(b,i){
+      var id=path+"."+i;
+      if(b.t==="set")h+='<button class="blk b-set" data-id="'+id+'">mettre <span class="c">'+b.v+'<\/span> à <span class="v">'+fmtE(b.e)+'</span></button>';
+      else if(b.t==="change")h+='<button class="blk b-change" data-id="'+id+'">ajouter à <span class="c">'+b.v+'<\/span> : <span class="v">'+fmtE(b.e)+'</span></button>';
+      else if(b.t==="say")h+='<button class="blk b-say" data-id="'+id+'">dire <span class="v">'+fmtE(b.e)+'</span></button>';
+      else if(b.t==="if"){h+='<button class="blk b-if" data-id="'+id+'">si <span class="c">'+esc(b.c)+'<\/span> alors<\/button><div class="nest">'+render(b.th,id+".t")+'</div>';
+        if(b.el)h+='<div class="blk b-else">sinon<\/div><div class="nest">'+render(b.el,id+".e")+'</div>';h+='<div class="blk b-end">fin si<\/div>';}
+      else if(b.t==="repeat")h+='<button class="blk b-repeat" data-id="'+id+'">répéter <span class="v">'+fmtE(b.n)+'<\/span> fois<\/button><div class="nest">'+render(b.b,id+".b")+'</div><div class="blk b-end" data-id="'+id+'#end">end repeat</div>';
+    });
+    return h;
+  }
+  function blockAt(prog,id){var parts=id.replace(/#end$/,"").split(".").slice(1),list=prog,b=null;
+    for(var i=0;i<parts.length;i++){var p=parts[i];if(p==="t")list=b.th;else if(p==="e")list=b.el;else if(p==="b")list=b.b;else{b=list[+p];}}return b;}
+
+  /* ---------- program sets ---------- */
+  var SETS={
+    var:{title:"Variables",intro:"Une <b>variable<\/b> est une boîte avec un nom qui contient une valeur, comme un score ou un nombre de vies. <b>mettre<\/b> place une nouvelle valeur dans la boîte. <b>ajouter à<\/b> ajoute un nombre à ce qui s'y trouve déjà (un nombre négatif enlève). Dans ces programmes, les noms des variables sont en anglais, comme souvent en programmation : lives = vies, coins = pièces, age = âge, count = compteur, stars = étoiles.",
+      list:[
+        {p:[S("score","0"),C("score","10"),C("score","5"),SAY("score")],q:"Que va dire le chat ?",a:15},
+        {p:[S("lives","3"),C("lives","-1"),C("lives","-1"),C("lives","2"),SAY("lives")],q:"Que va dire le chat ?",a:3},
+        {p:[S("coins","20"),C("coins","-8"),S("coins","coins * 2"),SAY("coins")],q:"Que va dire le chat ?",a:24},
+        {p:[S("a","3"),S("b","4"),S("a","a + b"),S("b","a - b"),SAY("a"),SAY("b")],q:"Quelle est la dernière chose que dit le chat ?",a:3},
+        {p:[S("x","5"),S("y","x"),C("x","10"),SAY("y")],q:"Que va dire le chat ? (Attention !)",a:5,tip:"y a pris la valeur de x à ce moment-là (5). Changer x ensuite ne change pas y."}
+      ]},
+    if:{title:"Si / Sinon",intro:"Un bloc <b>si<\/b> vérifie une <b>condition<\/b>. Si elle est vraie, les blocs à l'intérieur s'exécutent. Si elle est fausse, ce sont les blocs du <b>sinon<\/b> qui s'exécutent (ou rien du tout, s'il n'y a pas de sinon).",
+      list:[
+        {p:[S("temp","30"),IF("temp > 25",[SAY('"Chaud !"')],[SAY('"Pas chaud"')])],q:"Que va dire le chat ?",opts:["Chaud !","Pas chaud"],a:"Chaud !"},
+        {p:[S("score","45"),IF("score > 50",[SAY('"Réussi"')],[SAY('"Réessaie"')])],q:"Que va dire le chat ?",opts:["Réussi","Réessaie"],a:"Réessaie"},
+        {p:[S("age","12"),IF("age < 13",[SAY('"Trop jeune pour cette appli"')],[SAY('"Bienvenue !"')])],q:"Que va dire le chat ?",opts:["Trop jeune pour cette appli","Bienvenue !"],a:"Trop jeune pour cette appli"},
+        {p:[S("coins","15"),IF("coins = 15",[C("coins","5")]),SAY("coins")],q:"Que va dire le chat ?",a:20},
+        {p:[S("x","7"),IF("x > 5",[IF("x > 10",[SAY('"Grand"')],[SAY('"Moyen"')])],[SAY('"Petit"')])],q:"Que va dire le chat ?",opts:["Grand","Moyen","Petit"],a:"Moyen"},
+        {p:[S("points","0"),S("answer","12"),IF("answer = 3 * 4",[C("points","10")],[C("points","-5")]),SAY("points")],q:"Que va dire le chat ?",a:10}
+      ]},
+    loop:{title:"Boucles",intro:"Une <b>boucle<\/b> répète les blocs qu'elle contient. <b>répéter 4 fois<\/b> exécute quatre fois tout ce qui est à l'intérieur : plus besoin d'écrire encore et encore les mêmes blocs.",
+      list:[
+        {p:[S("count","0"),REP("4",[C("count","1")]),SAY("count")],q:"Que va dire le chat ?",a:4},
+        {p:[S("total","0"),REP("3",[C("total","5")]),SAY("total")],q:"Que va dire le chat ?",a:15},
+        {p:[S("x","10"),REP("3",[C("x","-3")]),SAY("x")],q:"Que va dire le chat ?",a:1},
+        {p:[S("n","1"),REP("4",[S("n","n * 2")]),SAY("n")],q:"Que va dire le chat ?",a:16},
+        {p:[S("i","1"),REP("3",[SAY("i"),C("i","1")])],q:"Combien de fois le chat parle-t-il ?",a:3},
+        {p:[S("stars","0"),REP("3",[REP("2",[C("stars","1")])]),SAY("stars")],q:"Que va dire le chat ? (Une boucle dans une boucle !)",a:6}
+      ]}
+  };
+
+  /* ---------- lab (one per set) ---------- */
+  var LABS={};
+  function makeLab(sec){
+    var key=sec.getAttribute("data-set"),S0=SETS[key],st={i:0,done:{},trace:null,step:-1,timer:null,answered:false};
+    sec.innerHTML='<h2>'+S0.title+'</h2><p>'+S0.intro+'</p>'+
+      '<div class="navrow"><span class="q" style="margin:0" data-r="title"><\/span><span><button class="btn ghost sm" data-r="prev">← Retour<\/button> <button class="btn sm" data-r="next">Programme suivant →<\/button><\/span><\/div>'+
+      '<div class="lab" style="margin-top:10px"><div class="prog" data-r="prog"></div><div class="side">'+
+      '<div><p class="q" style="font-size:20px;margin:0 0 6px" data-r="q"></p><div data-r="ans"></div><div class="fb" data-r="fb" aria-live="polite"></div></div>'+
+      '<div class="row" style="margin:0"><button class="btn sm" data-r="run">▶ Lancer<\/button><button class="btn ghost sm" data-r="step">Pas à pas ⏭<\/button><button class="btn ghost sm" data-r="reset">Réinitialiser<\/button><\/div>'+
+      '<div class="vars" data-r="vars"></div><div><div class="says" data-r="says" aria-live="polite"></div><div class="sprite">🐱</div></div>'+
+      '<div class="note" data-r="note" aria-live="polite"></div><div class="outlog" data-r="log"></div></div></div>'+
+      '<p class="score" data-r="score" style="margin-top:10px"></p>';
+    function r(n){return sec.querySelector('[data-r="'+n+'"]');}
+    function cur(){return S0.list[st.i];}
+    function paint(){
+      var bl=sec.querySelectorAll(".blk");for(var k=0;k<bl.length;k++)bl[k].classList.remove("cur");
+      var vars=r("vars"),s=st.step>=0?st.trace.steps[st.step]:null,v=s?s.v:{};
+      var names=[];(function walk(l){l.forEach(function(b){if(b.v&&names.indexOf(b.v)<0)names.push(b.v);if(b.th)walk(b.th);if(b.el)walk(b.el);if(b.b)walk(b.b);});})(cur().p);
+      vars.innerHTML=names.map(function(nm){return '<div class="var" data-n="'+nm+'"><b>'+nm+'</b><span>'+(v[nm]===undefined?"?":esc(v[nm]))+'</span></div>';}).join("");
+      if(s){var el=sec.querySelector('.blk[data-id="'+s.id+'"]');if(el)el.classList.add("cur");
+        var prev=st.step>0?st.trace.steps[st.step-1].v:{};names.forEach(function(nm){if(prev[nm]!==v[nm]){var x=vars.querySelector('[data-n="'+nm+'"]');if(x)x.classList.add("flash");}});}
+      r("says").textContent=s&&s.out.length?s.out[s.out.length-1]:"";
+      r("note").innerHTML=s?s.note:"Appuie sur <b>Lancer<\/b> pour regarder le programme, ou sur <b>Pas à pas<\/b> pour avancer d'un bloc à la fois.";
+      r("log").textContent=s&&s.out.length>1?"Déjà dit : "+s.out.join(", "):"";
+      r("step").disabled=!!(st.trace&&st.step>=st.trace.steps.length-1);
+    }
+    function stop(){if(st.timer){clearInterval(st.timer);st.timer=null;}r("run").textContent="▶ Lancer";}
+    function stepF(){if(st.step<st.trace.steps.length-1){st.step++;paint();}if(st.step>=st.trace.steps.length-1)stop();}
+    function show(){
+      stop();var P=cur();st.trace=trace(P.p);st.step=-1;st.answered=!!st.done[st.i];
+      r("title").textContent="Programme "+(st.i+1)+" sur "+S0.list.length;
+      r("prog").innerHTML=render(P.p,"r");r("q").textContent=P.q;
+      var ans=r("ans");
+      if(P.opts){ans.innerHTML='<div class="choices" style="margin:6px 0">'+P.opts.map(function(o){return '<button class="choice" data-o="'+esc(o)+'">'+esc(o)+'</button>';}).join("")+'</div>';
+        ans.querySelectorAll(".choice").forEach(function(b){b.addEventListener("click",function(){check(b.getAttribute("data-o"),b);});});}
+      else{ans.innerHTML='<div class="row" style="margin:6px 0"><input class="ans" type="text" inputmode="numeric" aria-label="Ta prédiction" placeholder="Ta prédiction"><button class="btn" data-r="chk">Vérifier<\/button><\/div>';
+        var inp=ans.querySelector("input");ans.querySelector('[data-r="chk"]').addEventListener("click",function(){check(inp.value,null);});
+        inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check(inp.value,null);}});}
+      r("fb").textContent=st.done[st.i]?"✓ Tu as déjà fait ta prédiction pour celui-ci.":"Prédis d'abord, puis lance le programme pour vérifier !";r("fb").className="fb"+(st.done[st.i]?" ok":"");
+      r("prev").disabled=st.i===0;r("next").textContent=st.i===S0.list.length-1?"Retour au programme 1 ↺":"Programme suivant →";
+      r("score").textContent="Prédictions correctes : "+Object.keys(st.done).length+" sur "+S0.list.length;
+      paint();
+    }
+    function check(g,btn){
+      if(st.answered&&!st.done[st.i]){}
+      var P=cur(),ok=String(g).trim().toLowerCase()===String(P.a).toLowerCase();
+      if(String(g).trim()===""){r("fb").textContent="Tape d'abord une prédiction.";r("fb").className="fb";return;}
+      st.answered=true;
+      if(btn){r("ans").querySelectorAll(".choice").forEach(function(b){b.disabled=true;if(b.getAttribute("data-o")===String(P.a))b.className="choice ok";});if(!ok)btn.className="choice no";}
+      else{var inp=r("ans").querySelector("input");inp.disabled=true;r("ans").querySelector("button").disabled=true;}
+      if(ok)st.done[st.i]=1;
+      r("fb").innerHTML=(ok?"✓ Correct ! ":"✗ Pas tout à fait. La réponse est <b>"+esc(P.a)+"</b>. ")+(P.tip?P.tip+" ":"")+"Regarde le programme tourner…";r("fb").className="fb "+(ok?"ok":"no");
+      r("score").textContent="Prédictions correctes : "+Object.keys(st.done).length+" sur "+S0.list.length;
+      st.step=-1;run();
+    }
+    function run(){stop();if(st.step>=st.trace.steps.length-1)st.step=-1;r("run").textContent="⏸ Pause";st.timer=setInterval(stepF,LAB_SPEED);}
+    r("run").addEventListener("click",function(){if(st.timer)stop();else run();});
+    r("step").addEventListener("click",function(){stop();stepF();});
+    r("reset").addEventListener("click",function(){stop();st.step=-1;paint();});
+    r("next").addEventListener("click",function(){st.i=(st.i+1)%S0.list.length;show();});
+    r("prev").addEventListener("click",function(){if(st.i>0){st.i--;show();}});
+    LABS[key]={show:show,st:st,set:S0,trace:function(){return st.trace;},finish:function(){stop();st.step=st.trace.steps.length-1;paint();}};
+    show();
+  }
+  var LAB_SPEED=750;
+
+  /* ---------- debug ---------- */
+  var BUGS=[
+    {goal:"Le chat doit dire 10.",p:[S("score","0"),C("score","5"),C("score","4"),SAY("score")],bug:"r.2",fix:C("score","5"),why:"Il faut ajouter 5 à score, pas 4. 0 + 5 + 5 = 10."},
+    {goal:"Compter jusqu'à 5. Le chat doit dire 5.",p:[S("count","0"),REP("4",[C("count","1")]),SAY("count")],bug:"r.1",fix:REP("5",[C("count","1")]),why:"La boucle doit se répéter 5 fois, pas 4."},
+    {goal:"Quand la température est de 30, le chat doit dire \"Chaud !\".",p:[S("temp","30"),IF("temp < 25",[SAY('"Chaud !"')],[SAY('"Froid"')])],bug:"r.1",fix:IF("temp > 25",[SAY('"Chaud !"')],[SAY('"Froid"')]),why:"La condition doit être temp > 25 (plus grand que), pas temp < 25."},
+    {goal:"Commencer à 1 et doubler trois fois. Le chat doit dire 8.",p:[S("n","2"),REP("3",[S("n","n * 2")]),SAY("n")],bug:"r.0",fix:S("n","1"),why:"n doit commencer à 1 : 1 → 2 → 4 → 8. En commençant à 2, on obtient 16."},
+    {goal:"Le joueur perd une vie. Le chat doit dire 2.",p:[S("lives","3"),C("lives","1"),SAY("lives")],bug:"r.1",fix:C("lives","-1"),why:"Pour perdre une vie, il faut ajouter -1 à lives. Ajouter 1 donne une vie de plus."},
+    {goal:"Avec un score de 80, le chat doit dire \"Bravo\".",p:[S("score","80"),IF("score > 50",[SAY('"Réessaie"')],[SAY('"Bravo"')])],bug:"r.1.t.0",fix:SAY('"Bravo"'),fixElse:true,why:"Les messages sont inversés. \"Bravo\" doit être dans le si, et \"Réessaie\" dans le sinon."},
+    {goal:"Le chat doit dire 1, 2, 3 (un nombre à chaque tour de boucle).",p:[S("i","1"),REP("3",[C("i","1"),SAY("i")])],bug:"r.1.b.0",fix:null,swap:true,why:"Les blocs dans la boucle sont dans le mauvais ordre. Il faut d'abord dire i, puis ajouter 1 à i. Sinon, le chat dit 2, 3, 4."}
+  ];
+  var di=0,dSolved={},dTimer=null;
+  function fixed(B){
+    var p=JSON.parse(JSON.stringify(B.p));
+    if(B.swap){var rep=p[1];rep.b=[rep.b[1],rep.b[0]];return p;}
+    if(B.fixElse){p[1].th=[SAY('"Bravo"')];p[1].el=[SAY('"Réessaie"')];return p;}
+    var parts=B.bug.split(".").slice(1),list=p;for(var i=0;i<parts.length-1;i++){var x=parts[i];if(x==="t")list=list.th;else if(x==="b")list=list.b;else if(x==="e")list=list.el;else list=list[+x];}
+    list[+parts[parts.length-1]]=JSON.parse(JSON.stringify(B.fix));return p;
+  }
+  function showD(){
+    if(dTimer){clearInterval(dTimer);dTimer=null;}
+    var B=BUGS[di];$("dTitle").textContent="Bug "+(di+1)+" sur "+BUGS.length;$("dGoal").textContent="🎯 Objectif : "+B.goal;
+    drawD(B.p,false);$("dFb").textContent=dSolved[di]?"✓ Déjà corrigé !":"Lance le programme, puis touche le bloc qui contient le bug.";$("dFb").className="fb"+(dSolved[di]?" ok":"");
+    $("dPrev").disabled=di===0;$("dNext").textContent=di===BUGS.length-1?"Retour au bug 1 ↺":"Bug suivant →";
+    $("dScore").textContent="Bugs corrigés : "+Object.keys(dSolved).length+" sur "+BUGS.length;
+  }
+  function drawD(p,isFixed){
+    $("dProg").innerHTML=render(p,"r");$("dVars").innerHTML="";$("dSays").textContent="";
+    var bl=$("dProg").querySelectorAll(".blk");
+    for(var i=0;i<bl.length;i++)(function(b){b.addEventListener("click",function(){if(!isFixed)pickD(b);});})(bl[i]);
+    $("dProg").setAttribute("data-fixed",isFixed?"1":"");
+  }
+  function runD(p){
+    if(dTimer)clearInterval(dTimer);var t=trace(p),k=-1;
+    dTimer=setInterval(function(){k++;var s=t.steps[k];
+      var bl=$("dProg").querySelectorAll(".blk");for(var i=0;i<bl.length;i++)bl[i].classList.remove("cur");
+      var el=$("dProg").querySelector('.blk[data-id="'+s.id+'"]');if(el)el.classList.add("cur");
+      $("dVars").innerHTML=Object.keys(s.v).map(function(n){return '<div class="var"><b>'+n+'</b><span>'+esc(s.v[n])+'</span></div>';}).join("");
+      $("dSays").textContent=s.out.join(", ");
+      if(k>=t.steps.length-1){clearInterval(dTimer);dTimer=null;}},LAB_SPEED*0.7);
+    return t;
+  }
+  $("dRun").addEventListener("click",function(){var B=BUGS[di];runD($("dProg").getAttribute("data-fixed")?fixed(B):B.p);});
+  function pickD(b){
+    var B=BUGS[di],id=b.getAttribute("data-id");
+    var ok=id===B.bug||(B.fixElse&&(id==="r.1.e.0"))||(B.swap&&(id==="r.1.b.1"));
+    if(!id){return;}
+    if(ok){dSolved[di]=1;b.classList.add("bug");$("dFb").innerHTML="✓ Trouvé ! "+B.why+" Voici le programme corrigé. Appuie sur Lancer pour vérifier qu'il marche.";$("dFb").className="fb ok";
+      setTimeout(function(){drawD(fixed(B),true);var bl=$("dProg").querySelectorAll(".blk");},900);
+      $("dScore").textContent="Bugs corrigés : "+Object.keys(dSolved).length+" sur "+BUGS.length;}
+    else{b.classList.add("wrongpick");setTimeout(function(){b.classList.remove("wrongpick");},400);$("dFb").textContent="✗ Ce bloc est correct. Lance le programme et regarde à quel moment ça se passe mal.";$("dFb").className="fb no";}
+  }
+  $("dNext").addEventListener("click",function(){di=(di+1)%BUGS.length;showD();});
+  $("dPrev").addEventListener("click",function(){if(di>0){di--;showD();}});
+
+  /* ---------- quiz ---------- */
+  var BANK=[
+    {q:"Qu'est-ce qu'une variable ?",a:"Une boîte avec un nom qui contient une valeur",w:["Un type de boucle","Une erreur dans un programme","Une image sur l'écran"],why:"Les variables retiennent des valeurs, comme un score ou un nombre de vies."},
+    {q:"score vaut 10. Ensuite : ajouter à score : 5. Combien vaut score maintenant ?",a:"15",w:["5","10","105"],why:"« Ajouter à » s'additionne à la valeur : 10 + 5 = 15."},
+    {q:"score vaut 10. Ensuite : mettre score à 5. Combien vaut score maintenant ?",a:"5",w:["15","10","50"],why:"« Mettre » remplace complètement l'ancienne valeur."},
+    {q:"lives vaut 3. Ensuite : ajouter à lives : -1. Combien vaut lives maintenant ?",a:"2",w:["4","-1","3"],why:"Ajouter un nombre négatif revient à enlever : 3 − 1 = 2."},
+    {q:"Que fait un bloc si ?",a:"Il exécute des blocs seulement quand une condition est vraie",w:["Il répète des blocs sans fin","Il retient un nombre","Il supprime le programme"],why:"Les blocs si prennent des décisions."},
+    {q:"temp vaut 18. Que se passe-t-il ? si temp > 25 alors dire Chaud, sinon dire Frais",a:"dire Frais",w:["dire Chaud","Les deux","Aucun des deux"],why:"18 > 25 est faux, donc ce sont les blocs du sinon qui s'exécutent."},
+    {q:"Qu'est-ce qu'une condition ?",a:"Une question dont la réponse est soit vrai, soit faux",w:["Une sorte de variable","Une boucle qui ne s'arrête jamais","Un bloc de son"],why:"Par exemple : score > 50."},
+    {q:"Que fait une boucle ?",a:"Elle répète des blocs",w:["Elle prend une décision","Elle retient une valeur","Elle corrige les bugs"],why:"Les boucles évitent d'écrire encore et encore les mêmes blocs."},
+    {q:"count vaut 0. répéter 6 fois : ajouter à count : 1. Combien vaut count ?",a:"6",w:["1","7","0"],why:"On ajoute 1 six fois."},
+    {q:"total vaut 0. répéter 4 fois : ajouter à total : 3. Combien vaut total ?",a:"12",w:["7","4","3"],why:"3 + 3 + 3 + 3 = 12."},
+    {q:"n vaut 1. répéter 3 fois : mettre n à n * 2. Combien vaut n ?",a:"8",w:["6","3","2"],why:"1 → 2 → 4 → 8."},
+    {q:"Une boucle dans une boucle : répéter 3 fois (répéter 4 fois (ajouter à x : 1)). x commence à 0. Combien vaut x ?",a:"12",w:["7","4","3"],why:"La boucle intérieure tourne 4 fois, et le tout se produit 3 fois : 3 × 4 = 12."},
+    {q:"Qu'est-ce qu'un bug ?",a:"Une erreur dans un programme",w:["Un type de variable","Une boucle rapide","Seulement un virus informatique"],why:"À cause des bugs, les programmes ne font pas ce qu'il faut."},
+    {q:"Qu'est-ce que le débogage ?",a:"Trouver et corriger les erreurs d'un programme",w:["Écrire un nouveau programme","Supprimer des variables","Faire tourner un programme plus vite"],why:"Déboguer, c'est traquer les bugs et les corriger."},
+    {q:"Quel symbole veut dire « plus grand que » ?",a:">",w:["<","=","+"],why:"5 > 3 veut dire que 5 est plus grand que 3."},
+    {q:"Pourquoi utiliser une boucle au lieu de copier 10 fois le même bloc ?",a:"C'est plus court et plus facile à modifier",w:["Les boucles marchent sans ordinateur","Il est interdit de copier des blocs","Les boucles ralentissent les programmes"],why:"Une seule boucle avec un nombre, c'est plus court, plus clair et rapide à modifier."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" sur "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Correct !";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Pas tout à fait. La réponse est : "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score : "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";$("qEndText").textContent=(qRight===QN?"Champion du code ! ":qRight>=7?"Excellent travail ! ":qRight>=4?"Bel effort ! ":"Continue à coder ! ")+"Ton score : "+qRight+" sur "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN);qi=0;qRight=0;$("qScore").textContent="Score : 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if((p==="p-if"||p==="p-loop")&&!started[p]){started[p]=1;makeLab($(p));}
+    if(p==="p-dbg"&&!started.d){started.d=1;showD();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  makeLab($("p-var"));
+  window.__cb={SETS:SETS,BUGS:BUGS,trace:trace,fixed:fixed,LABS:LABS,BANK:BANK,speed:function(ms){LAB_SPEED=ms;},di:function(){return di;}};
+})();
+</script>
+</body>
+</html>
