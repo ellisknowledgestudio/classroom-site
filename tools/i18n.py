@@ -30,8 +30,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://classroom.ellisknowledgestudio.com"
 
 # Order = the order languages are rolled out in.
-LANGS = [("es", "Español"), ("fr", "Français"), ("pl", "Polski"), ("el", "Ελληνικά"),
-         ("de", "Deutsch"), ("it", "Italiano"), ("nl", "Nederlands"), ("pt", "Português")]
+LANGS = [("es", "Español"), ("fr", "Français"), ("el", "Ελληνικά"),
+         ("de", "Deutsch"), ("it", "Italiano"), ("nl", "Nederlands"), ("pt", "Português"),
+         ("pl", "Polski")]
 LANG_NAMES = dict(LANGS + [("en", "English")])
 CODES = [c for c, _ in LANGS]
 HOME_SEG = {"it": "italiano"}          # /it/ is already the IT & Computing section
