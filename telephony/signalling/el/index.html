@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source 198e7f6de85b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Τηλεφωνική Σηματοδοσία: Παλμική Κλήση, Τόνοι DTMF και SS7 με Απλά Λόγια | Ellis Knowledge Studio</title>
+<meta name="description" content="Δωρεάν διαδραστικό εργαλείο τηλεφωνικής σηματοδοσίας για ηλικίες 16+: γύρισε ένα περιστροφικό καντράν και δες τους παλμούς στον βρόχο, πάτησε ένα πληκτρολόγιο που παίζει αληθινά ζεύγη τόνων DTMF και φωτίζει τον πίνακα συχνοτήτων, παίξε το παιχνίδι με τον μυστηριώδη τόνο και δες βήμα βήμα μια κλήση SS7 από το IAM ως το RLC.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/el/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/signalling/el/">
+<meta property="og:title" content="Σηματοδοσία: πώς μαθαίνει το δίκτυο ποιον αριθμό θέλεις">
+<meta property="og:description" content="Κάλεσε με παλμούς, πάτησε πλήκτρα που παίζουν δύο τόνους μαζί και δες τα κέντρα να μιλούν μεταξύ τους μέσω SS7.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  .sg-dialwrap{display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:16px;align-items:center}
+  .sg-dial{position:relative;width:260px;height:260px;margin:0 auto;border-radius:50%;background:#0A1330;border:3px solid #2C3B72}
+  .sg-plate{position:absolute;inset:0;border-radius:50%;transition:transform .25s ease-out}
+  .sg-hole{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #F4B942;background:#16234E;color:#F7F9FC;font:800 18px 'Baloo 2',sans-serif;cursor:pointer}
+  .sg-hole:hover{background:#26356b}
+  .sg-hole:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .sg-hole[disabled]{cursor:default}
+  .sg-stop{position:absolute;right:20px;bottom:46px;width:30px;height:8px;border-radius:4px;background:#C7D2EE;transform:rotate(-35deg)}
+  .sg-centre{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#16234E;border:2px solid #2C3B72;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .sg-centre b{font:800 22px 'Baloo 2',sans-serif;color:#F4B942;letter-spacing:.05em;min-height:1.2em}
+  .sg-centre span{font-size:11px;color:#8C9BD1}
+  @media (prefers-reduced-motion:reduce){.sg-plate{transition:none}}
+  .sg-dtmf{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  .sg-grid{border-collapse:separate;border-spacing:4px;font:700 14px 'Nunito Sans',sans-serif;margin:0 auto}
+  .sg-grid th{color:#8C9BD1;font-size:12px;padding:2px 6px;transition:color .15s}
+  .sg-grid td{width:44px;height:36px;text-align:center;background:#0A1330;border:1px solid #26356b;border-radius:8px;transition:background .15s}
+  .sg-grid th.lit{color:#F4B942}
+  .sg-grid td.lit{background:#F4B942;color:#0A1330}
+  .sg-grid td.row,.sg-grid td.col{background:#26356b}
+  @media (max-width:620px){.sg-dialwrap,.sg-dtmf{grid-template-columns:1fr}}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Σηματοδοσία: Παλμοί, DTMF και SS7",
+  "description": "Δωρεάν διαδραστικό εργαλείο τηλεφωνικής σηματοδοσίας για ηλικίες 16+: γύρισε ένα περιστροφικό καντράν και δες τους παλμούς στον βρόχο, πάτησε ένα πληκτρολόγιο που παίζει αληθινά ζεύγη τόνων DTMF και φωτίζει τον πίνακα συχνοτήτων, παίξε το παιχνίδι με τον μυστηριώδη τόνο και δες βήμα βήμα μια κλήση SS7 από το IAM ως το RLC.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/signalling/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "Telephone signalling: loop-disconnect pulse dialling, dual-tone multi-frequency (DTMF), in-band and common-channel signalling, and SS7 ISUP call set-up messages",
+  "keywords": "pulse dialling, rotary dial, loop disconnect, 10 pulses per second, DTMF, touch tone frequencies, 697 1209 Hz, DTMF keypad grid, in-band signalling, blue box 2600 Hz, common channel signalling, SS7, C7, ISUP, IAM ACM ANM REL RLC, A-level computing networks, BTEC telecommunications",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Τηλεφωνία και Φωνή",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Ιστότοπος">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/el/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a><span class="eksn-label eksn-push">Περισσότερα από την Ellis</span><a href="https://ellisknowledgestudio.com/">Κεντρικός ιστότοπος</a><a href="https://ellisknowledgestudio.com/educational-resources">Κατάστημα</a><a href="https://chess.ellisknowledgestudio.com/">Σκάκι</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Γλώσσα">&#127760; Ελληνικά</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/telephony/signalling/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/telephony/signalling/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/telephony/signalling/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/telephony/signalling/el/" lang="el" hreflang="el" aria-current="true">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Μαθήματα</span><a href="https://classroom.ellisknowledgestudio.com/math/el/">Μαθηματικά</a><a href="https://classroom.ellisknowledgestudio.com/science/el/">Φυσικές Επιστήμες</a><a href="https://classroom.ellisknowledgestudio.com/geography/el/">Γεωγραφία</a><a href="https://classroom.ellisknowledgestudio.com/space/el/">Διάστημα</a><a href="https://classroom.ellisknowledgestudio.com/it/el/">Πληροφορική</a><a href="https://classroom.ellisknowledgestudio.com/electricity/el/">Ηλεκτρισμός και Ηλεκτρονική</a><a href="https://classroom.ellisknowledgestudio.com/telephony/el/" aria-current="page">Τηλεφωνία και Φωνή</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Ιστορία</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Διαδρομή πλοήγησης"><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a> › <a href="https://classroom.ellisknowledgestudio.com/telephony/el/">Τηλεφωνία και Φωνή</a> › Σηματοδοσία</nav>
+  <h1>Σηματοδοσία: Παλμοί, DTMF και SS7</h1>
+  <p class="lead">Πριν ακουστεί έστω και μία λέξη, το δίκτυο πρέπει να μάθει ποιον θέλεις και να ενημερώσει κάθε κέντρο στη διαδρομή. Αυτή η συζήτηση ανάμεσα στις μηχανές είναι η σηματοδοσία.</p>
+  <div class="tp-level"><span class="tp-age">Ηλικίες 16+</span><span class="tp-age">Γενικό Λύκειο</span><span class="tp-age">Επαγγελματικό Λύκειο</span><span class="tp-age">Τεχνική εκπαίδευση</span><span class="tp-age">Κολέγιο</span><span class="tp-age">Επαγγελματική κατάρτιση</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-pulse" type="button">1. Παλμική κλήση</button>
+    <button class="tp-tab" data-panel="p-dtmf" type="button">2. DTMF</button>
+    <button class="tp-tab" data-panel="p-ss7" type="button">3. Ανάμεσα στα κέντρα</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Κουίζ</button>
+  </div>
+
+  <section class="tp-panel" id="p-pulse">
+    <h2>Το περιστροφικό καντράν: μέτρημα με το ρεύμα του βρόχου</h2>
+    <p>Το περιστροφικό καντράν στέλνει ένα ψηφίο διακόπτοντας για λίγο το ρεύμα του βρόχου: μία διακοπή για το 1, δύο για το 2, ως και δέκα για το 0. Στο Ηνωμένο Βασίλειο το καντράν στέλνει 10 παλμούς το δευτερόλεπτο· στα δύο τρίτα του παλμού ο βρόχος είναι ανοιχτός και στο ένα τρίτο κλειστός. Κάνε κλικ σε μια τρύπα για να καλέσεις.</p>
+    <div class="sg-dialwrap">
+      <div class="sg-dial" id="dial">
+        <div class="sg-plate" id="plate"></div>
+        <div class="sg-stop" aria-hidden="true"></div>
+        <div class="sg-centre"><b id="dNum"></b><span>αριθμός που κάλεσες</span></div>
+      </div>
+      <div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="dPulses">0</b><span>Παλμοί που στάλθηκαν</span></div>
+          <div class="tp-stat"><b id="dTime">0 s</b><span>Χρόνος στη γραμμή</span></div>
+          <div class="tp-stat"><b id="dTone">0 s</b><span>Ο ίδιος αριθμός με DTMF</span></div>
+        </div>
+        <div class="tp-row"><button class="tp-btn ghost" id="d999" type="button">Κάλεσε 999</button><button class="tp-btn ghost" id="dClear" type="button">Κλείσε και καθάρισε</button></div>
+        <p class="tp-status" id="dStatus" aria-live="polite"></p>
+      </div>
+    </div>
+    <h3>Το ρεύμα του βρόχου όσο καλείς</h3>
+    <canvas class="tp-canvas" id="dCanvas" style="height:130px" aria-label="Τετραγωνική κυματομορφή του ρεύματος στον βρόχο: ψηλά όσο ο βρόχος είναι κλειστός, χαμηλά σε κάθε διακοπή"></canvas>
+    <p class="tp-small">Ψηλά = κλειστός βρόχος (περνά ρεύμα). Χαμηλά = διακοπή. Το κέντρο μετρά τις διακοπές, και ένα μεγαλύτερο κενό σημαίνει ότι άρχισε το επόμενο ψηφίο. Οι χρόνοι είναι ιδανικοί· το κέντρο δέχεται ένα εύρος τιμών.</p>
+  </section>
+
+  <section class="tp-panel" id="p-dtmf">
+    <h2>DTMF: δύο τόνοι σε κάθε πλήκτρο</h2>
+    <p>Στη σηματοδοσία <span class="tp-term">DTMF (dual-tone multi-frequency, πολυσυχνική διπλού τόνου)</span> κάθε πλήκτρο έχει έναν χαμηλό τόνο (τη γραμμή του) και έναν υψηλό τόνο (τη στήλη του), που στέλνονται μαζί. Οι συχνότητες επιλέχθηκαν ώστε κανένας τόνος να μην είναι απλό πολλαπλάσιο κάποιου άλλου, οπότε η ομιλία δύσκολα μιμείται ένα ζεύγος.</p>
+    <div class="sg-dtmf">
+      <div id="pad"></div>
+      <div>
+        <table class="sg-grid" id="grid" aria-label="Πίνακας συχνοτήτων DTMF"></table>
+        <p class="tp-status" id="kStatus" aria-live="polite"></p>
+      </div>
+    </div>
+    <h3>Τι μεταφέρει η γραμμή (τα πρώτα 20 ms)</h3>
+    <p class="tp-small">Ο χαμηλός τόνος με μπλε, ο υψηλός με βιολετί και το άθροισμα που φτάνει στην πραγματικότητα στο κέντρο με χρυσό.</p>
+    <canvas class="tp-canvas" id="wLow" style="height:70px" aria-label="Κυματομορφή του χαμηλού τόνου"></canvas>
+    <canvas class="tp-canvas" id="wHigh" style="height:70px" aria-label="Κυματομορφή του υψηλού τόνου"></canvas>
+    <canvas class="tp-canvas" id="wSum" style="height:110px" aria-label="Άθροισμα των δύο τόνων"></canvas>
+    <div class="tp-box">
+      <h3>Μυστηριώδης τόνος</h3>
+      <p class="tp-small">Άκουσε έναν τόνο και μετά πάτησε το πλήκτρο που νομίζεις ότι τον έκανε. Η σελίδα ελέγχει την απάντησή σου αποκωδικοποιώντας τον τόνο, όπως ακριβώς θα έκανε ένα κέντρο ή ένα μενού IVR.</p>
+      <div class="tp-row"><button class="tp-btn" id="mPlay" type="button">▶ Παίξε έναν μυστηριώδη τόνο</button><button class="tp-btn ghost" id="mAgain" type="button" disabled>Παίξ' τον ξανά</button></div>
+      <p class="tp-status" id="mFb" aria-live="polite"></p>
+      <p class="tp-score" id="mScore"></p>
+    </div>
+    <div class="tp-explain"><strong>Γιατί άντεξε το DTMF.</strong> Οι παλμοί σταματούν στο τοπικό κέντρο, όμως οι τόνοι είναι ήχος και ταξιδεύουν σε όλη την κλήση. Έτσι μπορείς να πληκτρολογήσεις ένα PIN ή να «πατήσεις 1 για πωλήσεις» στο μενού ενός κέντρου κλήσεων. Τα κινητά και το VoIP στέλνουν συνήθως τα ψηφία ως δεδομένα, αλλά και πάλι μετατρέπουν σε συμβάντα DTMF τα πλήκτρα που πατάς μέσα σε μια κλήση.</div>
+  </section>
+
+  <section class="tp-panel" id="p-ss7">
+    <h2>Πώς μιλούν τα κέντρα μεταξύ τους</h2>
+    <div class="tp-cols">
+      <div class="tp-box"><h3>Σηματοδοσία εντός ζώνης (ο παλιός τρόπος)</h3><p class="tp-small">Τα κέντρα έστελναν το ένα στο άλλο τόνους ελέγχου μέσα από το ίδιο κανάλι με την ομιλία. Στη Βόρεια Αμερική μια ελεύθερη γραμμή ανάμεσα σε κέντρα είχε έναν τόνο 2600 Hz· οι βρετανικές γραμμές χρησιμοποιούσαν άλλους τόνους, όπως 2280 Hz. Όποιος μπορούσε να παίξει τους σωστούς τόνους στη γραμμή μπορούσε και να την ελέγξει. Αυτό ακριβώς έκαναν οι phone phreaks με το «μπλε κουτί» (blue box), για να τηλεφωνούν δωρεάν.</p></div>
+      <div class="tp-box"><h3>Σηματοδοσία κοινού καναλιού (SS7)</h3><p class="tp-small">Το Signalling System No. 7 μεταφέρει όλα τα μηνύματα ελέγχου σε ένα ξεχωριστό δίκτυο δεδομένων, κοινό για πολλές κλήσεις. Οι καλούντες δεν έχουν πια πρόσβαση σε αυτό, οι κλήσεις συνδέονται πιο γρήγορα και τα μηνύματα μεταφέρουν πολύ περισσότερα: τον αριθμό του καλούντος και τις πληροφορίες πίσω από υπηρεσίες όπως η φορητότητα αριθμών και η περιαγωγή κινητών. Στο Ηνωμένο Βασίλειο λέγεται συχνά C7.</p></div>
+    </div>
+    <h3>Μια κλήση SS7, βήμα βήμα</h3>
+    <p class="tp-small">Πάτησε Επόμενο για να δεις κάθε μήνυμα. Τα μηνύματα ανάμεσα στα κέντρα (ISUP) ταξιδεύουν στο δίκτυο σηματοδοσίας, όχι στη διαδρομή της ομιλίας.</p>
+    <div id="ladder"></div>
+    <div class="tp-tablewrap"><table class="tp-table">
+      <tr><th>Μήνυμα</th><th>Πλήρες όνομα</th><th>Τι λέει</th></tr>
+      <tr><td>IAM</td><td>Initial Address Message (αρχικό μήνυμα διεύθυνσης)</td><td>«Σύνδεσε, παρακαλώ, μια κλήση με αυτόν τον αριθμό.» Μεταφέρει τον αριθμό του καλουμένου και του καλούντος.</td></tr>
+      <tr><td>ACM</td><td>Address Complete Message (μήνυμα πλήρους διεύθυνσης)</td><td>«Το έλαβα. Η γραμμή είναι ελεύθερη και τη χτυπάω.»</td></tr>
+      <tr><td>ANM</td><td>Answer Message (μήνυμα απάντησης)</td><td>«Απάντησαν.» Εδώ αρχίζει η χρέωση.</td></tr>
+      <tr><td>REL</td><td>Release (αποδέσμευση)</td><td>«Από εδώ έκλεισαν. Ελευθέρωσε το κύκλωμα.»</td></tr>
+      <tr><td>RLC</td><td>Release Complete (η αποδέσμευση ολοκληρώθηκε)</td><td>«Έγινε. Το κύκλωμα είναι ελεύθερο για την επόμενη κλήση.»</td></tr>
+    </table></div>
+  </section>
+  <section class="tp-panel" id="p-quiz"><h2>Κουίζ</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="https://classroom.ellisknowledgestudio.com/telephony/el/">← Όλα τα εργαλεία για την Τηλεφωνία και τη Φωνή</a></p>
+</div>
+<script src="/telephony/assets/el/voice-engine.js"></script>
+<script src="/telephony/assets/el/voice-ui.js"></script>
+<script src="/telephony/assets/el/diagram.js"></script>
+<script>
+/* Signalling: a rotary dial with loop-current pulses, a DTMF keypad and grid with a mystery-tone game, and an SS7 ladder. */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'signalling';
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { if (id === 'p-pulse') { drawPulses(); } if (id === 'p-dtmf') { drawKey(lastKey); } } });
+  var demo = function () { return window.EKDemo && window.EKDemo.active; };
+
+  /* --------------------------------------------------------- 1. pulse dialling */
+  var number = '', dialling = false, queue = [], holes = [];
+  /* Finger holes from 1 (nearest the finger stop, at about 2 o'clock) round anticlockwise to 0 (furthest round), as on a real dial. */
+  var DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+  DIGITS.forEach(function (d, i) {
+    var ang = (-30 - i * 28) * Math.PI / 180, r = 98;
+    var b = TP.el('button', 'sg-hole', d); b.type = 'button'; b.setAttribute('aria-label', 'Dial ' + d);
+    b.style.left = (130 + r * Math.cos(ang)) + 'px'; b.style.top = (130 + r * Math.sin(ang)) + 'px';
+    b.addEventListener('click', function () { dialDigit(d); });
+    $('plate').appendChild(b); holes.push(b);
+  });
+  function dtmfSeconds(n) { return n.length ? n.length * 0.1 + (n.length - 1) * 0.1 : 0; }   /* 100 ms tone + 100 ms gap per key, a typical rate */
+  function renderDial() {
+    var t = VE.pulseTrain(number);
+    $('dNum').textContent = number; $('dPulses').textContent = t.pulses;
+    $('dTime').textContent = fmt(t.seconds, 1) + ' s'; $('dTone').textContent = fmt(dtmfSeconds(number), 1) + ' s';
+    drawPulses();
+  }
+  function pulseSamples(num) {
+    var t = VE.pulseTrain(num), rate = 500, lead = 0.3, n = Math.max(1, Math.round((t.seconds + lead * 2) * rate)), out = new Float32Array(n);
+    for (var i = 0; i < n; i++) { out[i] = 0.8; }
+    t.segments.forEach(function (s) { if (s[2] === 'break') { for (var k = Math.round((s[0] + lead) * rate); k < Math.round((s[1] + lead) * rate); k++) { out[k] = -0.8; } } });
+    return out;
+  }
+  function drawPulses() { if ($('p-pulse').hidden) { return; } TP.wave($('dCanvas'), pulseSamples(number), { color: '#4CC38A', width: 2 }); }
+  function dialDigit(d) {
+    if (dialling) { queue.push(d); return false; }
+    if (number.length >= 11) { $('dStatus').textContent = 'Αυτά τα ψηφία αρκούν για έναν βρετανικό αριθμό. Κλείσε και καθάρισε για να ξεκινήσεις από την αρχή.'; return false; }
+    TP.ctx(); dialling = true;
+    var n = VE.pulseCount(d), i = DIGITS.indexOf(d), plate = $('plate');
+    holes.forEach(function (h) { h.disabled = true; });
+    /* wind the dial round to the finger stop, then let it run back while the pulses go out */
+    plate.style.transition = 'transform .35s ease-out'; plate.style.transform = 'rotate(' + (90 + i * 28) + 'deg)';
+    $('dStatus').className = 'tp-status'; $('dStatus').textContent = 'Κλήση του ' + d + ': ' + n + (n === 1 ? ' διακοπή' : ' διακοπές') + ' στον βρόχο…';
+    setTimeout(function () {
+      plate.style.transition = 'transform ' + (n * 0.1) + 's linear'; plate.style.transform = 'rotate(0deg)';
+      for (var k = 0; k < n; k++) { setTimeout(function () { if (!demo()) { TP.playTone(700, 0.015, { mix: true, gain: 0.35 }); } }, k * 100); }
+      setTimeout(function () {
+        number += d; dialling = false; holes.forEach(function (h) { h.disabled = false; }); renderDial();
+        $('dStatus').className = 'tp-status tp-ok'; $('dStatus').textContent = '✓ Το κέντρο μέτρησε ' + n + ' και αποθήκευσε το ψηφίο ' + d + '.';
+        if (queue.length) { setTimeout(function () { dialDigit(queue.shift()); }, 300); }
+        else if (number.length === 3 && number === '999') { $('dStatus').textContent = '✓ 999: 27 παλμοί και ' + fmt(VE.pulseTrain('999').seconds, 1) + ' s στη γραμμή, ενώ με τόνους θα έφτανε πολύ λιγότερο από ένα δευτερόλεπτο.'; }
+        TP.track('pulse_dial', { tool: TOOL, digit: d });
+      }, n * 100 + 150);
+    }, 400);
+    return true;
+  }
+  $('d999').addEventListener('click', function () { clearDial(); dialDigit('9'); queue = ['9', '9']; });
+  function clearDial() { queue = []; number = ''; renderDial(); $('dStatus').textContent = ''; }
+  $('dClear').addEventListener('click', function () { if (!dialling) { clearDial(); } });
+
+  /* ------------------------------------------------------------------ 2. DTMF */
+  var cells = {}, rowTh = [], colTh = [], lastKey = '5';
+  (function buildGrid() {
+    var t = $('grid'), head = TP.el('tr'); head.appendChild(TP.el('th', '', ''));
+    VE.DTMF.cols.forEach(function (f) { var th = TP.el('th', '', f + ' Hz'); head.appendChild(th); colTh.push(th); });
+    t.appendChild(head);
+    VE.DTMF.keys.forEach(function (row, r) {
+      var tr = TP.el('tr'), th = TP.el('th', '', VE.DTMF.rows[r] + ' Hz'); tr.appendChild(th); rowTh.push(th);
+      row.split('').forEach(function (k) { var td = TP.el('td', '', k); tr.appendChild(td); cells[k] = td; });
+      t.appendChild(tr);
+    });
+  })();
+  function lightKey(k) {
+    var f = VE.dtmfFreqs(k); if (!f) { return null; }
+    var r = VE.DTMF.rows.indexOf(f[0]), c = VE.DTMF.cols.indexOf(f[1]);
+    Object.keys(cells).forEach(function (key) {
+      var kf = VE.dtmfFreqs(key);
+      cells[key].className = key === k ? 'lit' : kf[0] === f[0] ? 'row' : kf[1] === f[1] ? 'col' : '';
+    });
+    rowTh.forEach(function (th, i) { th.className = i === r ? 'lit' : ''; });
+    colTh.forEach(function (th, i) { th.className = i === c ? 'lit' : ''; });
+    return f;
+  }
+  function drawKey(k) {
+    if ($('p-dtmf').hidden) { return; }
+    var f = VE.dtmfFreqs(k), n = 160;
+    TP.wave($('wLow'), VE.tone([f[0]], 0.03, 8000, 0.9), { color: '#6FB7FF', start: 40, end: 40 + n });
+    TP.wave($('wHigh'), VE.tone([f[1]], 0.03, 8000, 0.9), { color: '#B79CFF', start: 40, end: 40 + n });
+    TP.wave($('wSum'), VE.dtmf(k, 0.03, 8000), { color: '#F4B942', start: 40, end: 40 + n, gain: 1.1 });
+  }
+  /* mystery tone game */
+  var mystery = null, mRight = 0, mDone = 0;
+  var MKEYS = '0123456789*#'.split('');
+  function playMystery(again) {
+    TP.ctx();
+    if (!again || !mystery) { var k = MKEYS[Math.floor(Math.random() * MKEYS.length)]; mystery = { key: k, samples: VE.dtmf(k, 0.4, 8000) }; }
+    TP.play(mystery.samples, 8000, { gain: 0.6 });
+    $('mAgain').disabled = false; $('mFb').className = 'tp-status'; $('mFb').textContent = 'Ποιο πλήκτρο ήταν; Πάτησέ το στο πληκτρολόγιο.';
+    return mystery.key;
+  }
+  function answerMystery(k) {
+    if (!mystery) { return null; }
+    var heard = VE.detectDtmf(mystery.samples, 8000), ok = k === heard, f = VE.dtmfFreqs(heard);
+    mDone++; if (ok) { mRight++; }
+    $('mFb').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+    $('mFb').textContent = (ok ? '✓ Ναι: ' : '✗ Ήταν το ') + heard + ' (' + f[0] + ' Hz + ' + f[1] + ' Hz). Ο αποκωδικοποιητής βρήκε αυτές τις δύο συχνότητες στον τόνο.';
+    $('mScore').textContent = mRight + ' σωστές από τις ' + mDone; $('mAgain').disabled = true;
+    TP.track('mystery_tone', { tool: TOOL, correct: ok });
+    mystery = null; return ok;
+  }
+  function onKey(k) {
+    lastKey = k; var f = lightKey(k); drawKey(k);
+    $('kStatus').textContent = 'Πλήκτρο ' + k + ': ' + f[0] + ' Hz (γραμμή) + ' + f[1] + ' Hz (στήλη)' + ('ABCD'.indexOf(k) >= 0 ? '. Η στήλη A ως D υπάρχει στο πρότυπο αλλά λείπει από τα περισσότερα τηλέφωνα· τη χρησιμοποιούσαν δίκτυα και ορισμένα στρατιωτικά τηλέφωνα.' : '.');
+    if (mystery) { answerMystery(k); }
+  }
+  var pad = TP.keypad($('pad'), { wide: true, onKey: onKey });
+  $('mPlay').addEventListener('click', function () { playMystery(false); });
+  $('mAgain').addEventListener('click', function () { playMystery(true); });
+
+  /* ------------------------------------------------------------------- 3. SS7 */
+  var ladder = TPDiagram.ladder($('ladder'), { parties: ['Καλών', 'Κέντρο Α', 'Κέντρο Β', 'Καλούμενος'], messages: [
+    { from: 0, to: 1, label: 'Ψηφία', kind: 'info', text: 'Ο καλών σχηματίζει τον αριθμό. Οι παλμοί ή οι τόνοι DTMF φτάνουν στο τοπικό κέντρο μέσα από τον τοπικό βρόχο. Αυτό το κομμάτι λέγεται «σηματοδοσία πρόσβασης».' },
+    { from: 1, to: 2, label: 'IAM', kind: '', text: 'Το Κέντρο Α δεσμεύει ένα κύκλωμα στη διαδρομή και στέλνει ένα Initial Address Message μέσα από το δίκτυο SS7: «σύνδεσε μια κλήση με αυτόν τον αριθμό, από αυτόν τον αριθμό, σε αυτό το κύκλωμα».' },
+    { from: 2, to: 3, label: 'Κουδούνισμα', kind: 'info', text: 'Το Κέντρο Β ελέγχει ότι η γραμμή του καλουμένου είναι ελεύθερη και της στέλνει ρεύμα κουδουνισμού.' },
+    { from: 2, to: 1, label: 'ACM', kind: 'ok', text: 'Address Complete Message: «ο αριθμός είναι πλήρης και η γραμμή χτυπά». Το Κέντρο Α παίζει στον καλούντα τον τόνο κλήσης.' },
+    { from: 3, to: 2, label: 'Απαντά', kind: 'info', text: 'Ο καλούμενος σηκώνει το ακουστικό. Περνά ρεύμα στον βρόχο και το Κέντρο Β σταματά το κουδούνισμα.' },
+    { from: 2, to: 1, label: 'ANM', kind: 'ok', text: 'Answer Message. Τα δύο κέντρα συνδέουν τη διαδρομή της ομιλίας και αρχίζει η χρέωση.' },
+    { from: 0, to: 3, label: 'Ομιλία', kind: 'media', text: 'Η συνομιλία κυλά μέσα από το δεσμευμένο κύκλωμα. Όσο μιλούν οι άνθρωποι, δεν χρειάζονται μηνύματα σηματοδοσίας.' },
+    { from: 0, to: 1, label: 'Κλείνει', kind: 'info', text: 'Ο καλών κλείνει το τηλέφωνο. Ο βρόχος ανοίγει και το Κέντρο Α το αντιλαμβάνεται.' },
+    { from: 1, to: 2, label: 'REL', kind: 'bad', text: 'Release: «η δική μου πλευρά έκλεισε, ελευθέρωσε το κύκλωμα». Η χρέωση σταματά.' },
+    { from: 2, to: 1, label: 'RLC', kind: 'ok', text: 'Release Complete. Το κύκλωμα ανάμεσα στα κέντρα είναι ελεύθερο για την επόμενη κλήση.' }
+  ], onStep: function (i) { if (i === 10) { TP.track('ss7_done', { tool: TOOL }); } } });
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['Πώς στέλνει ένα περιστροφικό καντράν το ψηφίο 4;', ['Διακόπτει το ρεύμα του βρόχου τέσσερις φορές', 'Στέλνει έναν τόνο 400 Hz', 'Στέλνει δύο τόνους μαζί', 'Στέλνει ένα μήνυμα δεδομένων'], 'Παλμική κλήση με διακοπή του βρόχου: μία διακοπή για κάθε μονάδα.'],
+    ['Πόσους παλμούς στέλνει το ψηφίο 0;', ['10', '0', '1', '11'], 'Μηδέν διακοπές δεν θα μπορούσαν να εντοπιστούν, οπότε το 0 στέλνει δέκα.'],
+    ['Με τι ρυθμό στέλνει παλμούς ένα βρετανικό περιστροφικό καντράν;', ['10 παλμούς το δευτερόλεπτο', '1 παλμό το δευτερόλεπτο', '100 παλμούς το δευτερόλεπτο', '8,000 παλμούς το δευτερόλεπτο'], 'Σε κάθε παλμό των 100 ms, ο βρόχος είναι ανοιχτός περίπου στα δύο τρίτα και κλειστός στο ένα τρίτο.'],
+    ['Πώς καταλαβαίνει το κέντρο πού τελειώνει ένα ψηφίο και πού αρχίζει το επόμενο;', ['Από μια μεγαλύτερη παύση ανάμεσα στις σειρές παλμών', 'Από έναν ειδικό τόνο τέλους', 'Ο καλών πατά #', 'Κάθε ψηφίο χρησιμοποιεί διαφορετική τάση'], 'Η παύση ανάμεσα στα ψηφία είναι πολύ μεγαλύτερη από το κενό ανάμεσα στους παλμούς.'],
+    ['Τι σημαίνουν τα αρχικά DTMF;', ['Dual-tone multi-frequency (πολυσυχνικός διπλός τόνος)', 'Digital telephone message format (μορφή ψηφιακού τηλεφωνικού μηνύματος)', 'Direct trunk multiplex frame (πλαίσιο άμεσης πολυπλεξίας)', 'Dial tone measurement factor (συντελεστής μέτρησης τόνου)'], 'Κάθε πλήκτρο στέλνει δύο συχνότητες ταυτόχρονα.'],
+    ['Ποιες δύο συχνότητες έχει το πλήκτρο 5;', ['770 Hz και 1336 Hz', '697 Hz και 1209 Hz', '350 Hz και 450 Hz', '941 Hz και 1477 Hz'], 'Η 2η γραμμή είναι 770 Hz και η μεσαία στήλη 1336 Hz.'],
+    ['Γιατί μπορούμε με το DTMF να «πατήσουμε 1» μέσα σε μια κλήση, ενώ με τους παλμούς όχι;', ['Οι τόνοι είναι ήχος, οπότε ταξιδεύουν μέσα στην κλήση ως την άλλη άκρη', 'Οι παλμοί είναι πολύ αργοί', 'Το DTMF είναι πιο δυνατό', 'Οι παλμοί λειτουργούν μόνο στα κινητά'], 'Οι παλμοί του βρόχου σταματούν στο τοπικό κέντρο· οι τόνοι περνούν από τη διαδρομή της ομιλίας.'],
+    ['Γιατί οι συχνότητες DTMF επιλέχθηκαν ώστε καμία να μην είναι απλό πολλαπλάσιο κάποιας άλλης;', ['Για να είναι απίθανο η ομιλία και οι αρμονικές να μιμηθούν ένα έγκυρο ζεύγος', 'Για να ακούγονται οι τόνοι μελωδικοί', 'Για εξοικονόμηση εύρους ζώνης', 'Λόγω των κανόνων για τις πατέντες'], 'Αν οι αρμονικές ενός τόνου έπεφταν πάνω σε άλλον, θα προκαλούσαν λανθασμένες ανιχνεύσεις.'],
+    ['Τι είναι η σηματοδοσία εντός ζώνης;', ['Τόνοι ελέγχου που στέλνονται από το ίδιο κανάλι με την ομιλία', 'Σηματοδοσία μέσα από ξεχωριστό δίκτυο δεδομένων', 'Σηματοδοσία μέσω ραδιοκυμάτων', 'Σηματοδοσία ανάμεσα σε δύο κινητά τηλέφωνα'], 'Γι\' αυτό μια σφυρίχτρα ή ένα μπλε κουτί μπορούσε να ελέγξει τις παλιές γραμμές ανάμεσα στα κέντρα.'],
+    ['Τι έκανε ένα «μπλε κουτί» (blue box);', ['Έπαιζε τόνους σηματοδοσίας για να ελέγχει το δίκτυο και να κάνει δωρεάν κλήσεις', 'Κατέγραφε τηλεφωνικές κλήσεις', 'Μπλόκαρε ενοχλητικές κλήσεις', 'Ενίσχυε ένα αδύναμο σήμα'], 'Με τη σηματοδοσία εντός ζώνης, ο καλών είχε πρόσβαση στο κανάλι ελέγχου.'],
+    ['Ποιο είναι το βασικό πλεονέκτημα της σηματοδοσίας κοινού καναλιού, όπως το SS7;', ['Η σηματοδοσία περνά από ξεχωριστό δίκτυο όπου οι καλούντες δεν έχουν πρόσβαση, και είναι ταχύτερη και πλουσιότερη', 'Καταργεί την ανάγκη για κέντρα', 'Κάνει τις κλήσεις να ακούγονται καλύτερα', 'Λειτουργεί χωρίς ηλεκτρικό ρεύμα'], 'Μεταφέρει και επιπλέον πληροφορίες, όπως τον αριθμό του καλούντος.'],
+    ['Ποιο μήνυμα SS7 ξεκινά τη σύνδεση μιας κλήσης ανάμεσα σε κέντρα;', ['IAM (Initial Address Message)', 'ANM', 'RLC', 'ACM'], 'Το IAM μεταφέρει τον αριθμό του καλουμένου και του καλούντος.'],
+    ['Τι σημαίνει το ANM (Answer Message);', ['Ο καλούμενος απάντησε και αρχίζει η χρέωση', 'Ο αριθμός είναι λάθος', 'Το κύκλωμα είναι ελεύθερο', 'Ο καλών έκλεισε το τηλέφωνο'], 'Το ACM σημαίνει ότι η γραμμή χτυπά· το ANM σημαίνει ότι απαντήθηκε.'],
+    ['Ποιο ζεύγος μηνυμάτων τερματίζει μια κλήση ανάμεσα σε κέντρα;', ['REL και μετά RLC', 'IAM και μετά ACM', 'ACM και μετά ANM', 'INVITE και μετά BYE'], 'Release και μετά Release Complete. (Τα INVITE και BYE ανήκουν στο SIP, που χρησιμοποιείται στο VoIP.)']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  renderDial(); lightKey('5');
+  window.__sg = { showTab: showTab, dialDigit: dialDigit, clearDial: clearDial, number: function () { return number; }, busy: function () { return dialling || queue.length > 0; }, pulseSamples: pulseSamples,
+    press: function (k) { pad.press(k); }, playMystery: playMystery, answerMystery: answerMystery, mystery: function () { return mystery; }, ladder: ladder, BANK: BANK, quiz: quiz };
+})();
+</script>
+<script src="/electricity/assets/el/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 2,   click: function () { return document.querySelectorAll('#plate .sg-hole')[3]; } },
+  { at: 5,   click: function () { return document.querySelectorAll('#plate .sg-hole')[6]; } },
+  { at: 8.5, click: function () { return document.querySelectorAll('#plate .sg-hole')[9]; } },
+  { at: 12,  scroll: '#dCanvas' },
+  { at: 15,  scrollTop: true },
+  { at: 16,  click: '[data-panel="p-dtmf"]' },
+  { at: 18,  click: function () { return document.querySelector('#pad .tp-key'); } },
+  { at: 20,  click: function () { return document.querySelectorAll('#pad .tp-key')[5]; } },
+  { at: 22,  click: function () { return document.querySelectorAll('#pad .tp-key')[14]; } },
+  { at: 24,  scroll: '#wSum' },
+  { at: 27,  click: '#mPlay' },
+  { at: 30,  click: function () { var m = window.__sg.mystery(), ks = document.querySelectorAll('#pad .tp-key'); for (var i = 0; i < ks.length; i++) { if (m && ks[i].firstChild.nodeValue === m.key) { return ks[i]; } } return null; } },
+  { at: 33,  scrollTop: true },
+  { at: 34,  click: '[data-panel="p-ss7"]' },
+  { at: 36,  scroll: '#ladder' },
+  { at: 37,  click: function () { return nextBtn(); } },
+  { at: 39,  click: function () { return nextBtn(); } },
+  { at: 41,  click: function () { return nextBtn(); } },
+  { at: 43,  click: function () { return nextBtn(); } },
+  { at: 45,  click: function () { return nextBtn(); } },
+  { at: 47,  click: function () { return nextBtn(); } },
+  { at: 49,  click: function () { return nextBtn(); } },
+  { at: 51,  click: function () { return nextBtn(); } },
+  { at: 55,  hide: true }
+]);
+function nextBtn() { var bs = document.querySelectorAll('#ladder button'); for (var i = 0; i < bs.length; i++) { if (/Next/.test(bs[i].textContent)) { return bs[i]; } } return null; }
+</script>
+</body>
+</html>
