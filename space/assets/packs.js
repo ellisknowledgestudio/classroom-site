@@ -58,6 +58,10 @@
     io: {
       tes: 'https://www.tes.com/teaching-resource/io-fact-file-and-worksheets-space-moons-13733664',
       tpt: 'https://www.teacherspayteachers.com/Product/Io-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18786137'
+    },
+    europa: {
+      tes: 'https://www.tes.com/teaching-resource/europa-fact-file-and-worksheets-space-13743003',
+      tpt: null
     }
   };
   if (typeof module === 'object' && module.exports) { module.exports = PACKS; }
