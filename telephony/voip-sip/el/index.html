@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source fc727b0577d1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoIP και SIP με απλά λόγια: διαδραστικό jitter, απώλεια πακέτων και ροή κλήσης SIP | Ellis Knowledge Studio</title>
+<meta name="description" content="Δωρεάν διαδραστικό εργαστήριο VoIP για ηλικίες 16+: στείλε τη φωνή σου μέσα από ένα προσομοιωμένο ίντερνετ, πρόσθεσε καθυστέρηση, jitter και απώλεια πακέτων, ρύθμισε το jitter buffer, δες βήμα βήμα μια κλήση SIP από το INVITE ως το BYE και υπολόγισε το εύρος ζώνης του VoIP.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/el/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/el/">
+<meta property="og:title" content="VoIP και SIP: άκουσε το jitter και την απώλεια πακέτων, δες μια κλήση SIP βήμα βήμα">
+<meta property="og:description" content="Στείλε τη φωνή σου μέσα από ένα προσομοιωμένο ίντερνετ, ρύθμισε το jitter buffer και ακολούθησε μια κλήση SIP από το INVITE ως το BYE.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "VoIP και SIP",
+  "description": "Δωρεάν διαδραστικό εργαστήριο VoIP για ηλικίες 16+: στείλε τη φωνή σου μέσα από ένα προσομοιωμένο ίντερνετ, πρόσθεσε καθυστέρηση, jitter και απώλεια πακέτων, ρύθμισε το jitter buffer, δες βήμα βήμα μια κλήση SIP από το INVITE ως το BYE και υπολόγισε το εύρος ζώνης του VoIP.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/voip-sip/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "Voice over IP: packet switching, RTP, latency, jitter, packet loss, jitter buffers, SIP call set-up and VoIP bandwidth",
+  "keywords": "VoIP explained, SIP call flow, INVITE 180 Ringing 200 OK ACK BYE, RTP, jitter buffer, packet loss, latency, MOS, VoIP bandwidth calculator, G.711, circuit switching vs packet switching, PSTN switch-off, T Level Digital, BTEC IT networking",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Τηλεφωνία και Φωνή",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Ιστότοπος">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/el/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a><span class="eksn-label eksn-push">Περισσότερα από την Ellis</span><a href="https://ellisknowledgestudio.com/">Κεντρικός ιστότοπος</a><a href="https://ellisknowledgestudio.com/educational-resources">Κατάστημα</a><a href="https://chess.ellisknowledgestudio.com/">Σκάκι</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Γλώσσα">&#127760; Ελληνικά</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/el/" lang="el" hreflang="el" aria-current="true">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Μαθήματα</span><a href="https://classroom.ellisknowledgestudio.com/math/el/">Μαθηματικά</a><a href="https://classroom.ellisknowledgestudio.com/science/el/">Φυσικές Επιστήμες</a><a href="https://classroom.ellisknowledgestudio.com/geography/el/">Γεωγραφία</a><a href="https://classroom.ellisknowledgestudio.com/space/el/">Διάστημα</a><a href="https://classroom.ellisknowledgestudio.com/it/el/">Πληροφορική</a><a href="https://classroom.ellisknowledgestudio.com/electricity/el/">Ηλεκτρισμός και Ηλεκτρονική</a><a href="https://classroom.ellisknowledgestudio.com/telephony/el/" aria-current="page">Τηλεφωνία και Φωνή</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Ιστορία</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Διαδρομή πλοήγησης"><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a> › <a href="https://classroom.ellisknowledgestudio.com/telephony/el/">Τηλεφωνία και Φωνή</a> › VoIP και SIP</nav>
+  <h1>VoIP και SIP</h1>
+  <p class="lead">Οι τηλεφωνικές κλήσεις δεν χρειάζονται πια δικό τους καλώδιο. Η φωνή σου κόβεται σε πακέτα και ταξιδεύει στο ίντερνετ μαζί με όλα τα άλλα. Άκουσε τι κάνουν σε μια κλήση η καθυστέρηση, το jitter και η απώλεια πακέτων, και ακολούθησε τα μηνύματα που στήνουν μια κλήση.</p>
+  <div class="tp-level"><span class="tp-age">Ηλικίες 16+</span><span class="tp-age">Γενικό Λύκειο</span><span class="tp-age">Επαγγελματικό Λύκειο</span><span class="tp-age">Τεχνική εκπαίδευση</span><span class="tp-age">Κολέγιο</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-net" type="button">1. Κυκλώματα ή πακέτα</button>
+    <button class="tp-tab" data-panel="p-lab" type="button">2. Εργαστήριο δικτύου</button>
+    <button class="tp-tab" data-panel="p-sip" type="button">3. Μια κλήση SIP</button>
+    <button class="tp-tab" data-panel="p-bw" type="button">4. Εύρος ζώνης</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Κουίζ</button>
+  </div>
+
+  <section class="tp-panel" id="p-net">
+    <h2>Δύο τρόποι να μεταφέρεις μια κλήση</h2>
+    <p>Το παλιό τηλεφωνικό δίκτυο λειτουργεί με <span class="tp-term">μεταγωγή κυκλώματος</span>: δεσμεύει μία διαδρομή για την κλήση σου και την κρατά μέχρι να κλείσεις. Η <span class="tp-term">φωνή μέσω IP (VoIP)</span> λειτουργεί με <span class="tp-term">μεταγωγή πακέτων</span>: η φωνή σου κόβεται σε μικρά πακέτα που μοιράζονται το δίκτυο με τα δεδομένα όλων των άλλων.</p>
+    <div id="netMap"></div>
+    <div class="tp-row">
+      <button class="tp-btn ghost" id="nCircuit" type="button">Κάνε μια κλήση με μεταγωγή κυκλώματος</button>
+      <button class="tp-btn" id="nPackets" type="button">Στείλε μια κλήση VoIP</button>
+    </div>
+    <p class="tp-status" id="nStatus" aria-live="polite"></p>
+    <div class="tp-cols">
+      <div class="tp-box"><h3>Μεταγωγή κυκλώματος (PSTN)</h3><p class="tp-small">Μία δεσμευμένη διαδρομή για όλη την κλήση. Κάθε δείγμα φτάνει στη σειρά του, με την ίδια καθυστέρηση. Αξιόπιστο, αλλά η διαδρομή μένει δεσμευμένη ακόμα και στη σιωπή, και το δίκτυο δεν μπορεί να κάνει πολλά άλλα.</p></div>
+      <div class="tp-box"><h3>Μεταγωγή πακέτων (VoIP)</h3><p class="tp-small">Καμία δεσμευμένη διαδρομή. Τα πακέτα μπορεί να πάρουν διαφορετικούς δρόμους, να φτάσουν αργά, εκτός σειράς ή και καθόλου. Φθηνό και ευέλικτο, αλλά ο δέκτης πρέπει να τακτοποιήσει τη ροή πριν την ακούσεις.</p></div>
+    </div>
+    <div class="tp-explain"><strong>Συμβαίνει τώρα στο Ηνωμένο Βασίλειο.</strong> Το αναλογικό δημόσιο τηλεφωνικό δίκτυο (PSTN) αποσύρεται, και η διακοπή του έχει οριστεί για τις 31 Ιανουαρίου 2027. Τα σταθερά τηλέφωνα περνούν σε υπηρεσίες VoIP, όπως το Digital Voice της BT, όπου η συσκευή συνδέεται στο ρούτερ και όχι στην πρίζα του τηλεφώνου.</div>
+    <h3>Τι συμβαίνει στη φωνή σου</h3>
+    <div id="chain"></div>
+  </section>
+
+  <section class="tp-panel" id="p-lab">
+    <h2>Χάλασε το δίκτυο, άκουσε την κλήση</h2>
+    <p>Ηχογράφησε μια πρόταση και μετά στείλε την μέσα από ένα δίκτυο που ελέγχεις εσύ.</p>
+    <div id="src"></div>
+    <div id="labBody" hidden>
+      <div class="tp-row">
+        <span class="tp-lbl">Δίκτυα</span>
+        <button class="tp-btn small ghost" type="button" data-net="10,2,0,20">LAN γραφείου</button>
+        <button class="tp-btn small ghost" type="button" data-net="40,8,0.5,40">Wi-Fi σπιτιού</button>
+        <button class="tp-btn small ghost" type="button" data-net="90,25,2,60">Φορτωμένο 4G</button>
+        <button class="tp-btn small ghost" type="button" data-net="280,5,0.5,40">Δορυφόρος</button>
+        <button class="tp-btn small ghost" type="button" data-net="150,60,8,40">Wi-Fi ξενοδοχείου</button>
+      </div>
+      <div class="tp-ctrls">
+        <div class="tp-ctrl"><label for="vDelay">Καθυστέρηση δικτύου <output id="vDelayOut"></output></label><input type="range" id="vDelay" min="0" max="700" step="10" value="40"></div>
+        <div class="tp-ctrl"><label for="vJit">Jitter (μέσος όρος) <output id="vJitOut"></output></label><input type="range" id="vJit" min="0" max="120" step="1" value="10"></div>
+        <div class="tp-ctrl"><label for="vLoss">Απώλεια πακέτων <output id="vLossOut"></output></label><input type="range" id="vLoss" min="0" max="30" step="0.5" value="1"></div>
+        <div class="tp-ctrl"><label for="vBuf">Jitter buffer <output id="vBufOut"></output></label><input type="range" id="vBuf" min="0" max="250" step="5" value="40"></div>
+      </div>
+      <label class="tp-check"><input type="checkbox" id="vPlc" checked> Κάλυψη απώλειας πακέτων (ξαναπαίζει το τελευταίο πακέτο για να κρύψει το κενό)</label>
+      <div class="tp-row">
+        <button class="tp-btn ghost" id="vPlayO" type="button">▶ Αρχικό</button>
+        <button class="tp-btn" id="vPlayN" type="button">▶ Άκουσε την κλήση</button>
+        <button class="tp-btn ghost" id="vPing" type="button">Νιώσε την καθυστέρηση</button>
+      </div>
+      <div class="tp-stats">
+        <div class="tp-stat" id="vM2eBox"><b id="vM2e"></b><span>Καθυστέρηση από στόμα σε αυτί</span></div>
+        <div class="tp-stat"><b id="vLost"></b><span>Χάθηκαν στο δίκτυο</span></div>
+        <div class="tp-stat"><b id="vLate"></b><span>Έφτασαν πολύ αργά</span></div>
+        <div class="tp-stat" id="vMosBox"><b id="vMos"></b><span>Εκτίμηση ποιότητας (MOS)</span></div>
+      </div>
+      <div class="tp-meter" aria-hidden="true"><i id="vMeter"></i></div>
+      <h3>Όλα τα πακέτα της κλήσης</h3>
+      <canvas class="tp-canvas" id="vStrip" style="height:74px" aria-label="Ένα τετραγωνάκι για κάθε πακέτο, με χρώμα ανάλογα με το τι του συνέβη"></canvas>
+      <div class="tp-legend"><span style="--c:#4CC38A">Ακούστηκε</span><span style="--c:#FF6B6B">Χάθηκε</span><span style="--c:#F4B942">Άργησε για το buffer</span></div>
+      <div class="tp-explain" id="vTip"></div>
+    </div>
+    <div class="tp-cards">
+      <div class="tp-card"><h3>Καθυστέρηση (latency)</h3><p>Ο χρόνος που χρειάζεται ένα πακέτο για να διασχίσει το δίκτυο. Κάτω από περίπου 150 ms από στόμα σε αυτί, η συζήτηση μοιάζει φυσική. Πάνω από 400 ms, οι άνθρωποι μιλούν ο ένας πάνω στον άλλον.</p></div>
+      <div class="tp-card"><h3>Jitter</h3><p>Η διακύμανση αυτής της καθυστέρησης. Πακέτα που στέλνονται κάθε 20 ms φτάνουν μαζεμένα ή αραιωμένα, οπότε ο δέκτης δεν μπορεί απλώς να τα παίζει όπως έρχονται.</p></div>
+      <div class="tp-card"><h3>Jitter buffer</h3><p>Ο δέκτης κρατά για λίγο τα πακέτα σε μια ενδιάμεση μνήμη και τα παίζει με σταθερό ρυθμό. Ένα μεγαλύτερο buffer σώζει περισσότερα αργοπορημένα πακέτα, αλλά προσθέτει καθυστέρηση.</p></div>
+      <div class="tp-card"><h3>Απώλεια πακέτων</h3><p>Η φωνή χρησιμοποιεί το UDP, που δεν ξαναστέλνει ποτέ. Ένα πακέτο που ξαναστέλνεται θα έφτανε πολύ αργά για να χρησιμεύσει, οπότε ένα χαμένο πακέτο είναι ένα κενό 20 ms.</p></div>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-sip">
+    <h2>Πώς στήνεται μια κλήση με SIP</h2>
+    <p>Πριν αρχίσει να ταξιδεύει η φωνή, τα δύο τηλέφωνα πρέπει να βρουν το ένα το άλλο και να συμφωνήσουν πώς θα μιλήσουν. Αυτό το κάνει το <span class="tp-term">Session Initiation Protocol (SIP)</span>, το πρωτόκολλο έναρξης συνόδου, με μηνύματα απλού κειμένου. Η Αλίκη καλεί τον Μπομπ:</p>
+    <div id="ladder"></div>
+    <div class="tp-cols">
+      <div class="tp-box"><h3>Πώς μοιάζει ένα INVITE (συντομευμένο)</h3>
+<pre><b>INVITE</b> sip:bob@example.org SIP/2.0
+<b>From:</b> Alice &lt;sip:alice@example.com&gt;
+<b>To:</b> Bob &lt;sip:bob@example.org&gt;
+<b>Call-ID:</b> a84b4c76e66710
+<b>CSeq:</b> 1 INVITE
+<b>Content-Type:</b> application/sdp
+
+m=audio 49170 RTP/AVP 8 0
+a=rtpmap:8 PCMA/8000
+a=rtpmap:0 PCMU/8000</pre>
+        <p class="tp-small">Οι τρεις τελευταίες γραμμές είναι η προσφορά <span class="tp-term">SDP</span>: «στείλε μου ήχο στη θύρα 49170. Μπορώ να χρησιμοποιήσω A-law (PCMA) ή μ-law (PCMU) στα 8,000 Hz».</p>
+      </div>
+      <div class="tp-box"><h3>Κωδικοί απόκρισης</h3>
+        <div class="tp-tablewrap"><table class="tp-table">
+          <tr><th>Κατηγορία</th><th>Σημασία</th><th>Παράδειγμα</th></tr>
+          <tr><td>1xx</td><td>Σε εξέλιξη</td><td>180 Ringing (χτυπά)</td></tr>
+          <tr><td>2xx</td><td>Επιτυχία</td><td>200 OK</td></tr>
+          <tr><td>3xx</td><td>Δοκίμασε αλλού</td><td>302 Moved Temporarily (μετακινήθηκε προσωρινά)</td></tr>
+          <tr><td>4xx</td><td>Το αίτημα απέτυχε</td><td>404 Not Found (δεν βρέθηκε), 486 Busy Here (κατειλημμένο)</td></tr>
+          <tr><td>5xx</td><td>Ο διακομιστής απέτυχε</td><td>503 Service Unavailable (υπηρεσία μη διαθέσιμη)</td></tr>
+          <tr><td>6xx</td><td>Απορρίφθηκε παντού</td><td>603 Decline (απόρριψη)</td></tr>
+        </table></div>
+        <p class="tp-small">Μοιάζουν με τους κωδικούς κατάστασης του ιστού, γιατί το SIP σχεδιάστηκε με πρότυπο το HTTP.</p>
+      </div>
+    </div>
+    <div class="tp-box">
+      <h3>Βάλε την κλήση στη σειρά</h3>
+      <p>Πάτησε τα μηνύματα με τη σειρά που εμφανίζονται σε μια επιτυχημένη κλήση.</p>
+      <div class="tp-row" id="oPool"></div>
+      <div class="tp-display" id="oSeq" aria-live="polite"></div>
+      <p class="tp-status" id="oFb" aria-live="polite"></p>
+      <button class="tp-btn ghost small" id="oReset" type="button">Ανακάτεψε και ξεκίνα πάλι</button>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-bw">
+    <h2>Πόσο εύρος ζώνης χρειάζεται μια κλήση;</h2>
+    <p>Κάθε πακέτο μεταφέρει κεφαλίδες μαζί με την ομιλία: 12 byte για το RTP, 8 για το UDP και 20 για το IP. Με μικρά πακέτα φωνής, αυτή η επιβάρυνση είναι μεγάλο μέρος του συνόλου.</p>
+    <div class="tp-formula">εύρος ζώνης = (<em>byte ομιλίας</em> + <em>byte κεφαλίδων</em>) × 8 × <em>πακέτα ανά δευτερόλεπτο</em></div>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="bCodec">Κωδικοποιητής</label>
+        <select id="bCodec"><option value="64">G.711 (64 kbit/s, ποιότητα τηλεφώνου)</option><option value="64">G.722 (64 kbit/s, φωνή HD)</option><option value="24">Opus (περίπου 24 kbit/s, φωνή HD)</option><option value="8">G.729 (8 kbit/s, ποιότητα τηλεφώνου)</option></select></div>
+      <div class="tp-ctrl"><label for="bPtime">Ομιλία ανά πακέτο</label>
+        <select id="bPtime"><option value="10">10 ms</option><option value="20" selected>20 ms</option><option value="30">30 ms</option><option value="40">40 ms</option></select></div>
+      <div class="tp-ctrl"><span class="tp-lbl">Επίπεδο ζεύξης</span><label class="tp-check"><input type="checkbox" id="bEth"> Πρόσθεσε το πλαίσιο Ethernet (18 byte)</label></div>
+      <div class="tp-ctrl"><label for="bLink">Ταχύτητα αποστολής της γραμμής (kbit/s)</label><input type="number" id="bLink" min="50" max="1000000" step="50" value="1000"></div>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="bPay"></b><span>Ομιλία ανά πακέτο</span></div>
+      <div class="tp-stat"><b id="bPkt"></b><span>Ολόκληρο το πακέτο</span></div>
+      <div class="tp-stat"><b id="bPps"></b><span>Πακέτα ανά δευτερόλεπτο</span></div>
+      <div class="tp-stat"><b id="bKbps"></b><span>Προς κάθε κατεύθυνση</span></div>
+      <div class="tp-stat"><b id="bOver"></b><span>Επιβάρυνση</span></div>
+      <div class="tp-stat good"><b id="bCalls"></b><span>Κλήσεις που χωρούν</span></div>
+    </div>
+    <canvas class="tp-canvas" id="bBar" style="height:54px" aria-label="Μπάρα που δείχνει πόσο μέρος κάθε πακέτου είναι κεφαλίδες και πόσο είναι ομιλία"></canvas>
+    <div class="tp-legend"><span style="--c:#6FB7FF">Κεφαλίδες</span><span style="--c:#F4B942">Ομιλία</span></div>
+    <div class="tp-explain"><strong>Ο συμβιβασμός.</strong> Ένας κωδικοποιητής χαμηλού ρυθμού bit, όπως ο G.729, εξοικονομεί λιγότερο απ' όσο θα περίμενες, γιατί τα 40 byte των κεφαλίδων δεν μικραίνουν. Τα μεγαλύτερα πακέτα μειώνουν την επιβάρυνση, αλλά τότε κάθε χαμένο πακέτο είναι μεγαλύτερη τρύπα στην ομιλία και η κλήση αποκτά καθυστέρηση.</div>
+  </section>
+
+  <section class="tp-panel" id="p-quiz"><h2>Κουίζ</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="https://classroom.ellisknowledgestudio.com/telephony/el/">← Όλα τα εργαλεία για την Τηλεφωνία και τη Φωνή</a></p>
+</div>
+<script src="/telephony/assets/el/voice-engine.js"></script>
+<script src="/telephony/assets/el/voice-ui.js"></script>
+<script src="/telephony/assets/el/diagram.js"></script>
+<script>
+/* VoIP & SIP. The network simulation is VoiceEngine.network() and the quality estimate is VoiceEngine.mos(), both in /telephony/assets/voice-engine.js. */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'voip-sip';
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { if (id === 'p-lab') { drawStrip(); } if (id === 'p-bw') { calcBw(); } } });
+
+  /* -------------------------------------------------- 1. circuits or packets */
+  var map = TPDiagram.network($('netMap'), { width: 720, height: 230, label: 'Δύο τηλέφωνα ενωμένα μέσα από ένα δίκτυο δρομολογητών', nodes: [
+    { id: 'A', x: 50, y: 105, icon: '📞', label: 'Αλίκη' }, { id: 'R1', x: 160, y: 105, shape: 'rect', label: 'Δρομολογητής' },
+    { id: 'N1', x: 290, y: 45, r: 16, labelDy: -24 }, { id: 'N2', x: 290, y: 165, r: 16 }, { id: 'N3', x: 430, y: 45, r: 16, labelDy: -24 }, { id: 'N4', x: 430, y: 165, r: 16 },
+    { id: 'R2', x: 560, y: 105, shape: 'rect', label: 'Δρομολογητής' }, { id: 'B', x: 670, y: 105, icon: '📞', label: 'Μπομπ' }
+  ], links: [['A', 'R1'], ['R1', 'N1'], ['R1', 'N2'], ['N1', 'N3'], ['N2', 'N4'], ['N1', 'N4'], ['N2', 'N3'], ['N1', 'N2'], ['N3', 'N4'], ['N3', 'R2'], ['N4', 'R2'], ['R2', 'B']] });
+  var ROUTES = [['N1', 'N3'], ['N2', 'N4'], ['N1', 'N4'], ['N2', 'N3'], ['N1', 'N2', 'N4']], busy = false;
+  function lightAll(on, ids) { (ids || ['A', 'R1', 'N1', 'N2', 'N3', 'N4', 'R2', 'B']).forEach(function (id) { map.light(id, on); }); }
+  function circuit() {
+    if (busy) { return; } busy = true; lightAll(false); map.clear();
+    var path = ['A', 'R1', 'N1', 'N3', 'R2', 'B'], left = 12;
+    lightAll(true, path);
+    $('nStatus').className = 'tp-status'; $('nStatus').textContent = 'Πρώτα δεσμεύεται μια διαδρομή. Μετά την ακολουθεί κάθε δείγμα, με τη σειρά και με την ίδια καθυστέρηση.';
+    for (var i = 0; i < 12; i++) { map.send(path, { delay: 600 + i * 220, ms: 1800, color: '#6FB7FF', onDone: done }); }
+    function done() { left--; if (left === 0) { busy = false; $('nStatus').className = 'tp-status tp-ok'; $('nStatus').textContent = '✓ Και τα 12 δείγματα έφτασαν στη σειρά: 1 2 3 4 5 6 7 8 9 10 11 12. Η διαδρομή μένει δεσμευμένη μέχρι να κλείσει κάποιος.'; } }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { /* send() reports back straight away */ }
+    TP.track('net_demo', { tool: TOOL, mode: 'circuit' });
+  }
+  function packets() {
+    if (busy) { return; } busy = true; lightAll(false); map.clear();
+    var order = [], lostAt = 3 + Math.floor(Math.random() * 7), left = 12;
+    $('nStatus').className = 'tp-status'; $('nStatus').textContent = 'Δεν δεσμεύεται καμία διαδρομή. Κάθε πακέτο δρομολογείται μόνο του.';
+    for (var i = 0; i < 12; i++) {
+      (function (n) {
+        var mid = ROUTES[Math.floor(Math.random() * ROUTES.length)], path = ['A', 'R1'].concat(mid, ['R2', 'B']);
+        map.send(path, { delay: n * 200, ms: 1500 + Math.random() * 1500 + (mid.length - 2) * 500, color: '#F4B942', lane: (n % 3 - 1) * 4, dropAt: n === lostAt ? mid[mid.length - 1] : null,
+          onDone: function (arrived) {
+            if (arrived) { order.push(n + 1); }
+            left--;
+            if (left === 0) {
+              busy = false;
+              var inOrder = order.every(function (v, k) { return k === 0 || v > order[k - 1]; });
+              $('nStatus').className = 'tp-status tp-no';
+              $('nStatus').textContent = 'Σειρά άφιξης: ' + order.join(' ') + '. Το πακέτο ' + (lostAt + 1) + ' χάθηκε' + (inOrder ? '.' : ' και άλλα έφτασαν εκτός σειράς.') + ' Ο δέκτης πρέπει να το τακτοποιήσει πριν το ακούσεις.';
+            }
+          } });
+      })(i);
+    }
+    TP.track('net_demo', { tool: TOOL, mode: 'packets' });
+  }
+  $('nCircuit').addEventListener('click', circuit);
+  $('nPackets').addEventListener('click', packets);
+
+  TPDiagram.signalPath($('chain'), { stages: [
+    { icon: '🎙️', label: 'Κωδικοποιητής', sub: 'ψηφιοποίηση', text: 'Το τηλέφωνο παίρνει δείγματα της φωνής σου και τα κωδικοποιεί. Ο G.711 παράγει 64 kbit/s. Νεότεροι κωδικοποιητές, όπως ο Opus, ακούγονται καλύτερα με λιγότερα bit.' },
+    { icon: '✂️', label: 'Πακετοποίηση', sub: 'κομμάτια 20 ms', text: 'Η ροή κόβεται σε κομμάτια, συνήθως των 20 χιλιοστών του δευτερολέπτου. Αυτό σημαίνει 50 πακέτα το δευτερόλεπτο, με 160 byte ομιλίας G.711 το καθένα.' },
+    { icon: '🏷️', label: 'Κεφαλίδα RTP', sub: 'αριθμός + χρόνος', text: 'Κάθε κομμάτι παίρνει μια κεφαλίδα Real-time Transport Protocol (RTP) με αριθμό σειράς και χρονοσφραγίδα, ώστε ο δέκτης να βάζει τα πακέτα ξανά στη σειρά και να εντοπίζει τα κενά.' },
+    { icon: '✉️', label: 'UDP / IP', sub: 'διεύθυνση', text: 'Το πακέτο τυλίγεται σε UDP και IP. Χρησιμοποιείται το UDP γιατί δεν περιμένει ποτέ να ξαναστείλει: στη ζωντανή ομιλία, ένα αργοπορημένο πακέτο είναι το ίδιο άχρηστο με ένα χαμένο.' },
+    { icon: '🌐', label: 'Δίκτυο', sub: 'χωρίς εγγύηση', text: 'Οι δρομολογητές προωθούν το πακέτο όσο πιο γρήγορα μπορούν, αλλά δεν υπόσχονται τίποτα. Μαζεύονται ουρές, οι διαδρομές αλλάζουν και μερικά πακέτα απορρίπτονται.' },
+    { icon: '⏳', label: 'Jitter buffer', sub: 'σταθερή ροή', text: 'Το τηλέφωνο που λαμβάνει κρατά τα πακέτα για μερικές δεκάδες χιλιοστά του δευτερολέπτου, τα ταξινομεί με βάση τον αριθμό σειράς και τα αφήνει να βγουν με σταθερό ρυθμό, 50 το δευτερόλεπτο.' },
+    { icon: '🔊', label: 'Αποκωδικοποιητής', sub: 'πάλι ήχος', text: 'Ο κωδικοποιητής μετατρέπει τα δείγματα ξανά σε ήχο. Αν λείπει ένα πακέτο, κρύβει το κενό όσο καλύτερα μπορεί, συχνά επαναλαμβάνοντας το προηγούμενο πιο σιγά.' }
+  ] });
+
+  /* ---------------------------------------------------------- 2. network lab */
+  var clip = null, call = null, seed = 1;
+  function netOpts() { return { ptimeMs: 20, delayMs: Number($('vDelay').value), jitterMs: Number($('vJit').value), lossPct: Number($('vLoss').value), bufferMs: Number($('vBuf').value), plc: $('vPlc').checked, seed: seed }; }
+  function compute() {
+    if (!clip) { return null; }
+    var o = netOpts();
+    call = VE.network(clip.samples, clip.rate, o);
+    call.opts = o;
+    call.quality = VE.mos({ delayMs: call.stats.mouthToEarMs, lossPct: call.stats.missingPct, plc: o.plc });
+    var s = call.stats, q = call.quality;
+    $('vM2e').textContent = fmt(s.mouthToEarMs) + ' ms';
+    $('vM2eBox').className = 'tp-stat ' + (s.mouthToEarMs <= 150 ? 'good' : s.mouthToEarMs > 400 ? 'bad' : '');
+    $('vLost').textContent = s.lost + ' από ' + s.sent;
+    $('vLate').textContent = s.late + ' από ' + s.sent;
+    $('vMos').textContent = fmt(q.mos, 1) + ' · ' + q.verdict;
+    $('vMosBox').className = 'tp-stat ' + (q.mos >= 4 ? 'good' : q.mos < 3.6 ? 'bad' : '');
+    $('vMeter').style.width = Math.round((q.mos - 1) / 3.5 * 100) + '%';
+    $('vMeter').style.background = q.mos >= 4 ? '#4CC38A' : q.mos >= 3.6 ? '#F4B942' : '#FF6B6B';
+    var tip;
+    if (s.late > s.lost && s.late / s.sent > 0.03) { tip = 'Η περισσότερη ζημιά γίνεται από πακέτα που φτάνουν πολύ αργά, όχι από πακέτα που χάνονται. Κάνε το jitter buffer τρεις ή τέσσερις φορές το μέσο jitter και θα σωθούν, με κόστος λίγη επιπλέον καθυστέρηση.'; }
+    else if (s.missingPct > 8) { tip = 'Λείπει πάνω από 1 στα 12 πακέτα. Η κάλυψη δεν μπορεί να κρύψει τόσο συχνά κενά: οι λέξεις κόβονται. Καμία ρύθμιση στον δέκτη δεν διορθώνει ένα δίκτυο που χάνει τόσα πολλά.'; }
+    else if (s.mouthToEarMs > 400) { tip = 'Η ίδια η ομιλία είναι καθαρή, αλλά η καθυστέρηση είναι αρκετή για να χαλάσει μια συζήτηση. Πάτησε «Νιώσε την καθυστέρηση»: ώσπου να ακούσεις απάντηση, έχεις ήδη αρχίσει να ξαναμιλάς.'; }
+    else if (o.bufferMs > o.jitterMs * 5 && o.bufferMs >= 100) { tip = 'Το jitter buffer είναι πολύ μεγαλύτερο απ\' όσο χρειάζεται αυτό το δίκτυο. Κάθε πακέτο φτάνει στην ώρα του, αλλά προσθέτεις καθυστέρηση χωρίς λόγο. Τα πραγματικά τηλέφωνα έχουν προσαρμοστικά buffer, που μικραίνουν όταν το δίκτυο είναι σταθερό.'; }
+    else if (s.missingPct === 0) { tip = 'Όλα τα πακέτα έφτασαν στην ώρα τους. Έτσι ακούγεται ένα καλοστημένο δίκτυο: ίδιο με το αρχικό.'; }
+    else if (!o.plc) { tip = 'Με την κάλυψη κλειστή, κάθε πακέτο που λείπει είναι 20 ms σιωπής και ακούγεται σαν κλικ ή διακοπή. Άνοιξέ την ξανά και άκουσε τις ίδιες απώλειες.'; }
+    else { tip = 'Λείπουν λίγα πακέτα, αλλά η κάλυψη κρύβει τα περισσότερα κενά. Οι ακροατές σπάνια αντιλαμβάνονται απώλεια κάτω από περίπου 1%.'; }
+    $('vTip').textContent = tip;
+    drawStrip();
+    return call;
+  }
+  function drawStrip() {
+    if (!call) { return; }
+    var c = TP.fitCanvas($('vStrip')), g = c.g, n = call.packets.length, rows = n > 160 ? 3 : n > 80 ? 2 : 1, per = Math.ceil(n / rows), bw = c.w / per, bh = (c.h - 4) / rows;
+    g.clearRect(0, 0, c.w, c.h);
+    call.packets.forEach(function (p, i) {
+      g.fillStyle = p.status === 'ok' ? '#4CC38A' : p.status === 'lost' ? '#FF6B6B' : '#F4B942';
+      g.fillRect((i % per) * bw + 0.5, Math.floor(i / per) * bh + 2, Math.max(1, bw - 1), bh - 2);
+    });
+  }
+  TP.voiceSource($('src'), { seconds: 5, tool: TOOL, onClip: function (c) { clip = c; $('labBody').hidden = false; compute(); } });
+  TP.bind('vDelay', compute, function (v) { return v + ' ms'; });
+  TP.bind('vJit', compute, function (v) { return v + ' ms'; });
+  TP.bind('vLoss', compute, function (v) { return v + '%'; });
+  TP.bind('vBuf', compute, function (v) { return v + ' ms'; });
+  $('vPlc').addEventListener('change', compute);
+  function setNet(d, j, l, b) {
+    $('vDelay').value = d; $('vJit').value = j; $('vLoss').value = l; $('vBuf').value = b;
+    ['vDelay', 'vJit', 'vLoss', 'vBuf'].forEach(function (id) { $(id).dispatchEvent(new Event('input')); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-net]'), function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-net').split(',').map(Number);
+      seed++; setNet(p[0], p[1], p[2], p[3]);
+      if (call) { TP.play(call.samples, call.rate); }
+      TP.track('net_preset', { tool: TOOL, preset: b.textContent });
+    });
+  });
+  $('vPlayO').addEventListener('click', function () { if (clip) { TP.play(clip.samples, clip.rate); } });
+  $('vPlayN').addEventListener('click', function () { seed++; if (compute()) { TP.play(call.samples, call.rate); TP.track('net_play', { tool: TOOL, mos: Math.round(call.quality.mos * 10) / 10 }); } });
+  $('vPing').addEventListener('click', function () {
+    var m2e = (call ? call.stats.mouthToEarMs : 20 + Number($('vDelay').value) + Number($('vBuf').value));
+    TP.playTone(880, 0.15);
+    $('vTip').textContent = 'Ψηλό μπιπ: τελειώνεις αυτό που λες. Χαμηλό μπιπ: η νωρίτερη στιγμή που θα μπορούσες να ακούσεις μια άμεση απάντηση, ' + fmt(m2e * 2) + ' ms αργότερα (' + fmt(m2e) + ' ms για να πάει και ' + fmt(m2e) + ' ms για να γυρίσει).';
+    setTimeout(function () { TP.playTone(440, 0.2, { mix: true }); }, 150 + m2e * 2);
+  });
+
+  /* ------------------------------------------------------------- 3. SIP call */
+  var ladder = TPDiagram.ladder($('ladder'), { parties: ['Τηλέφωνο της Αλίκης', 'Διακομιστής SIP', 'Τηλέφωνο του Μπομπ'], label: 'Μηνύματα SIP ανάμεσα στην Αλίκη, έναν διακομιστή μεσολάβησης και τον Μπομπ',
+    intro: 'Η Αλίκη καλεί τη διεύθυνση του Μπομπ, sip:bob@example.org. Πάτησε «Επόμενο μήνυμα» για να ακολουθήσεις την κλήση.',
+    messages: [
+      { from: 0, to: 1, label: 'INVITE', text: 'Το τηλέφωνο της Αλίκης ζητά να ξεκινήσει μια κλήση. Δεν ξέρει πού είναι ο Μπομπ, οπότε στέλνει το αίτημα σε έναν διακομιστή μεσολάβησης (proxy). Μέσα υπάρχει μια προσφορά SDP με τους κωδικοποιητές που μπορεί να χρησιμοποιήσει η Αλίκη και τη θύρα όπου θα ακούει.' },
+      { from: 1, to: 0, label: '100 Trying', kind: 'info', text: 'Ο διακομιστής λέει «έλαβα το αίτημά σου και το προχωρώ», ώστε το τηλέφωνο της Αλίκης να μην το ξαναστείλει.' },
+      { from: 1, to: 2, label: 'INVITE', text: 'Ο διακομιστής βρίσκει από πού συνδέθηκε τελευταία φορά το τηλέφωνο του Μπομπ και του προωθεί το INVITE.' },
+      { from: 2, to: 1, label: '180 Ringing (χτυπά)', kind: 'info', text: 'Το τηλέφωνο του Μπομπ χτυπά και το λέει στον διακομιστή.' },
+      { from: 1, to: 0, label: '180 Ringing (χτυπά)', kind: 'info', text: 'Ο διακομιστής μεταφέρει τα νέα. Στο τηλέφωνο της Αλίκης ακούγεται ο ήχος κλήσης.' },
+      { from: 2, to: 1, label: '200 OK', kind: 'ok', text: 'Ο Μπομπ απαντά. Το τηλέφωνό του δέχεται την κλήση και απαντά με το δικό του SDP: τον κωδικοποιητή που διάλεξε από τη λίστα της Αλίκης και τη θύρα όπου θα ακούει.' },
+      { from: 1, to: 0, label: '200 OK', kind: 'ok', text: 'Ο διακομιστής μεταφέρει την απάντηση στην Αλίκη. Τώρα και τα δύο τηλέφωνα ξέρουν τη διεύθυνση και τον κωδικοποιητή του άλλου.' },
+      { from: 0, to: 2, label: 'ACK', text: 'Η Αλίκη επιβεβαιώνει ότι έλαβε την απάντηση. Έτσι ολοκληρώνεται η «τριμερής χειραψία»: INVITE, 200 OK, ACK. Από εδώ και πέρα τα τηλέφωνα μπορούν να μιλούν απευθείας μεταξύ τους.' },
+      { from: 0, to: 2, label: 'Πακέτα φωνής RTP', kind: 'media', text: 'Η συζήτηση. Η φωνή ταξιδεύει ως πακέτα RTP κατευθείαν ανάμεσα στα δύο τηλέφωνα, 50 το δευτερόλεπτο προς κάθε κατεύθυνση. Το SIP μόνο έστησε την κλήση. Δεν μεταφέρει τη φωνή.' },
+      { from: 2, to: 0, label: 'BYE', kind: 'bad', text: 'Ο Μπομπ κλείνει. Το τηλέφωνό του ζητά να τελειώσει η σύνοδος.' },
+      { from: 0, to: 2, label: '200 OK', kind: 'ok', text: 'Το τηλέφωνο της Αλίκης συμφωνεί. Και οι δύο πλευρές σταματούν να στέλνουν RTP και η κλήση τελειώνει.' }
+    ] });
+
+  var ORDER = ['INVITE', '100 Trying', '180 Ringing (χτυπά)', '200 OK', 'ACK', 'Φωνή RTP', 'BYE'], picked = [];
+  function resetOrder() {
+    picked = []; $('oPool').innerHTML = ''; $('oSeq').textContent = ''; $('oFb').textContent = ''; $('oFb').className = 'tp-status';
+    TP.shuffle(ORDER).forEach(function (m) {
+      var b = TP.el('button', 'tp-btn ghost small', m); b.type = 'button';
+      b.addEventListener('click', function () { pickOrder(m, b); });
+      $('oPool').appendChild(b);
+    });
+  }
+  function pickOrder(m, b) {
+    if (m !== ORDER[picked.length]) {
+      $('oFb').className = 'tp-status tp-no';
+      $('oFb').textContent = '✗ Όχι ακόμα. ' + (picked.length === 0 ? 'Μια κλήση ξεκινά με ένα αίτημα να αρχίσει μια σύνοδος.' : 'Μετά το ' + picked[picked.length - 1] + ' έρχεται κάτι άλλο. Δες βήμα βήμα το παραπάνω διάγραμμα και δοκίμασε ξανά.');
+      return;
+    }
+    picked.push(m); if (b) { b.disabled = true; }
+    $('oSeq').textContent = picked.join('  →  ');
+    $('oFb').className = 'tp-status tp-ok';
+    $('oFb').textContent = picked.length === ORDER.length ? '✓ Σωστά: αυτή είναι μια ολόκληρη κλήση SIP.' : '✓';
+    if (picked.length === ORDER.length) { TP.track('sip_order_done', { tool: TOOL }); }
+  }
+  $('oReset').addEventListener('click', resetOrder);
+
+  /* ------------------------------------------------------------ 4. bandwidth */
+  function calcBw() {
+    var r = VE.packetBandwidth({ codecKbps: Number($('bCodec').value), ptimeMs: Number($('bPtime').value), overheadBytes: 40 + ($('bEth').checked ? 18 : 0) });
+    var link = Math.max(0, Number($('bLink').value) || 0);
+    $('bPay').textContent = fmt(r.payloadBytes) + ' byte';
+    $('bPkt').textContent = fmt(r.packetBytes) + ' byte';
+    $('bPps').textContent = fmt(r.packetsPerSecond, 1);
+    $('bKbps').textContent = fmt(r.kbps, 1) + ' kbit/s';
+    $('bOver').textContent = fmt(r.overheadPct) + '%';
+    $('bCalls').textContent = fmt(Math.floor(link / r.kbps));
+    var c = TP.fitCanvas($('bBar')), g = c.g, split = c.w * (r.packetBytes - r.payloadBytes) / r.packetBytes;
+    g.clearRect(0, 0, c.w, c.h);
+    g.fillStyle = '#6FB7FF'; g.fillRect(0, 8, split, c.h - 16);
+    g.fillStyle = '#F4B942'; g.fillRect(split, 8, c.w - split, c.h - 16);
+    g.fillStyle = '#0F1C3F'; g.font = '700 13px Nunito Sans, sans-serif'; g.textBaseline = 'middle';
+    if (split > 70) { g.fillText(fmt(r.packetBytes - r.payloadBytes) + ' byte', 8, c.h / 2); }
+    if (c.w - split > 70) { g.fillText(fmt(r.payloadBytes) + ' byte', split + 8, c.h / 2); }
+    r.calls = Math.floor(link / r.kbps);
+    return r;
+  }
+  ['bCodec', 'bPtime', 'bEth', 'bLink'].forEach(function (id) { $(id).addEventListener('input', calcBw); $(id).addEventListener('change', calcBw); });
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['Τι σημαίνουν τα αρχικά VoIP;', ['Voice over Internet Protocol', 'Voice on Internal Phones', 'Virtual Office Internet Phone', 'Voice over Integrated PSTN'], 'Το VoIP μεταφέρει την ομιλία ως πακέτα σε ένα δίκτυο IP.'],
+    ['Σε τι διαφέρει η μεταγωγή πακέτων από τη μεταγωγή κυκλώματος;', ['Δεν δεσμεύεται διαδρομή. Κάθε πακέτο δρομολογείται ξεχωριστά', 'Δεσμεύει μία διαδρομή για όλη την κλήση', 'Λειτουργεί μόνο σε χάλκινα καλώδια', 'Στέλνει την ομιλία ως αναλογικό σήμα'], 'Η μεταγωγή κυκλώματος δεσμεύει μια διαδρομή. Η μεταγωγή πακέτων μοιράζει το δίκτυο πακέτο προς πακέτο.'],
+    ['Τι είναι το jitter;', ['Η διακύμανση στην καθυστέρηση των πακέτων', 'Η συνολική καθυστέρηση από στόμα σε αυτί', 'Το ποσοστό των πακέτων που χάνονται', 'Ηχώ στη γραμμή'], 'Το jitter είναι το πόσο αλλάζει η καθυστέρηση από το ένα πακέτο στο επόμενο.'],
+    ['Τι κάνει ένα jitter buffer;', ['Κρατά για λίγο τα πακέτα ώστε να παίζονται με σταθερό ρυθμό', 'Ξαναστέλνει τα χαμένα πακέτα', 'Συμπιέζει την ομιλία', 'Κρυπτογραφεί την κλήση'], 'Ανταλλάσσει λίγη καθυστέρηση με μια ομαλή ροή.'],
+    ['Ποιο είναι το κόστος αν μεγαλώσουμε το jitter buffer;', ['Περισσότερη καθυστέρηση', 'Μεγαλύτερη απώλεια πακέτων', 'Περισσότερο εύρος ζώνης', 'Χαμηλότερος ρυθμός δειγματοληψίας'], 'Κάθε χιλιοστό του δευτερολέπτου στο buffer προστίθεται στη συζήτηση.'],
+    ['Γιατί το VoIP μεταφέρει τη φωνή με UDP και όχι με TCP;', ['Ένα πακέτο που ξαναστέλνεται θα έφτανε πολύ αργά για να χρησιμεύσει', 'Το UDP είναι κρυπτογραφημένο', 'Το UDP εγγυάται την παράδοση', 'Το TCP δεν μπορεί να μεταφέρει ήχο'], 'Η ζωντανή ομιλία δεν μπορεί να περιμένει να ξανασταλεί κάτι, οπότε η ταχύτητα του UDP μετράει περισσότερο από την αξιοπιστία του TCP.'],
+    ['Ποιο πρωτόκολλο μεταφέρει τα πακέτα φωνής σε μια κλήση;', ['RTP', 'SIP', 'DNS', 'HTTP'], 'Το Real-time Transport Protocol (RTP) μεταφέρει τον ήχο. Το SIP μόνο στήνει την κλήση.'],
+    ['Ποιο αίτημα SIP ξεκινά μια κλήση;', ['INVITE', 'REGISTER', 'ACK', 'BYE'], 'Το INVITE ζητά από την άλλη πλευρά να μπει σε μια σύνοδο.'],
+    ['Τι λέει σε αυτόν που καλεί η απόκριση SIP «180 Ringing»;', ['Το άλλο τηλέφωνο ειδοποιεί τον χρήστη του', 'Η κλήση απαντήθηκε', 'Ο αριθμός δεν υπάρχει', 'Η κλήση τελείωσε'], 'Οι αποκρίσεις 1xx δείχνουν την πρόοδο. Το 180 σημαίνει ότι το άλλο τηλέφωνο χτυπά.'],
+    ['Ποια τρία μηνύματα αποτελούν τη χειραψία του SIP για το στήσιμο της κλήσης;', ['INVITE, 200 OK, ACK', 'INVITE, BYE, ACK', 'REGISTER, INVITE, BYE', 'SYN, SYN-ACK, ACK'], 'Αυτός που καλεί στέλνει INVITE, αυτός που καλείται απαντά 200 OK και ο πρώτος επιβεβαιώνει με ACK.'],
+    ['Σε τι χρησιμεύει το SDP σε μια κλήση SIP;', ['Περιγράφει τα μέσα: κωδικοποιητές, διευθύνσεις και θύρες', 'Μεταφέρει τη φωνή', 'Βρίσκει το άλλο τηλέφωνο', 'Χρεώνει την κλήση'], 'Το Session Description Protocol (SDP) είναι η «προσφορά» και η «απάντηση» μέσα στο INVITE και στο 200 OK.'],
+    ['Μια κλήση G.711 στέλνει 160 byte ομιλίας και 40 byte κεφαλίδων, 50 φορές το δευτερόλεπτο. Πόσο εύρος ζώνης είναι αυτό;', ['80 kbit/s', '64 kbit/s', '40 kbit/s', '200 kbit/s'], '200 byte × 8 bit × 50 πακέτα = 80,000 bit/s.'],
+    ['Κάτω από ποια περίπου καθυστέρηση μονής κατεύθυνσης μοιάζει φυσική μια συζήτηση;', ['150 ms', '15 ms', '600 ms', '1.5 s'], 'Οι οδηγίες της ITU θεωρούν άνετα για τις περισσότερες κλήσεις ως και περίπου 150 ms από στόμα σε αυτί.'],
+    ['Τι συμβαίνει με το αναλογικό τηλεφωνικό δίκτυο (PSTN) του Ηνωμένου Βασιλείου;', ['Κλείνει και το αντικαθιστούν υπηρεσίες VoIP', 'Αναβαθμίζεται για να μεταφέρει 5G', 'Επεκτείνεται σε περισσότερα σπίτια', 'Τίποτα: θα λειτουργεί για πάντα δίπλα στο VoIP'], 'Η διακοπή του PSTN έχει οριστεί για τις 31 Ιανουαρίου 2027, και τα σταθερά τηλέφωνα περνούν στην ψηφιακή φωνή.']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  resetOrder(); calcBw();
+  window.addEventListener('resize', function () { drawStrip(); calcBw(); });
+  window.__vs = { showTab: showTab, circuit: circuit, packets: packets, compute: compute, call: function () { return call; }, setNet: setNet, setClip: function (c) { clip = c; $('labBody').hidden = false; return compute(); },
+    ladder: ladder, ORDER: ORDER, pickOrder: pickOrder, picked: function () { return picked; }, resetOrder: resetOrder, calcBw: calcBw, BANK: BANK, quiz: quiz };
+})();
+</script>
+<script src="/electricity/assets/el/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 1.5, click: '#nCircuit' },
+  { at: 8,   click: '#nPackets' },
+  { at: 15,  scrollTop: true },
+  { at: 16,  click: '[data-panel="p-lab"]' },
+  { at: 18,  click: '#src .tp-btn.ghost' },
+  { at: 21,  click: '[data-net="10,2,0,20"]' },
+  { at: 27,  click: '[data-net="150,60,8,40"]' },
+  { at: 34,  run: function () { var s = TP.$('vBuf'); s.value = 200; s.dispatchEvent(new Event('input')); } },
+  { at: 36,  click: '#vPlayN' },
+  { at: 42,  scrollTop: true },
+  { at: 43,  click: '[data-panel="p-sip"]' },
+  { at: 45,  click: '#ladder .tp-btn:nth-of-type(2)' },
+  { at: 47,  click: '#ladder .tp-btn:nth-of-type(2)' },
+  { at: 49,  click: '#ladder .tp-btn:nth-of-type(2)' },
+  { at: 51,  click: '#ladder .tp-btn:nth-of-type(2)' },
+  { at: 53,  run: function () { window.__vs.ladder.all(); } },
+  { at: 56,  click: '[data-panel="p-bw"]' },
+  { at: 59,  hide: true }
+]);
+</script>
+</body>
+</html>
