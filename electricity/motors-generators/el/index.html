@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source c1c885e40244">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Κινητήρες, Γεννήτριες και AC/DC: Διαδραστική Προσομοίωση για Ηλικίες 13-16 | Ellis Knowledge Studio</title>
+<meta name="description" content="Δωρεάν διαδραστικό εργαλείο φυσικής: βάλε σε κίνηση έναν κινητήρα DC, δες τη δύναμη Laplace και τον κανόνα του αριστερού χεριού του Fleming, γύρισε μια γεννήτρια, δες το AC και το DC σε παλμογράφο και διάβασε κυματομορφές. Ηλικίες 13-16.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/el/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/el/">
+<meta property="og:title" content="Κινητήρες, Γεννήτριες και AC/DC: Διαδραστική Προσομοίωση">
+<meta property="og:description" content="Βάλε σε κίνηση έναν κινητήρα DC, χρησιμοποίησε τον κανόνα του αριστερού χεριού του Fleming, γύρισε μια γεννήτρια και διάβασε κυματομορφές AC και DC σε παλμογράφο.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  h2,h3{font-family:'Baloo 2',sans-serif;color:#F4B942;margin:.4em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  a{color:#F4B942}
+  /* Tabs */
+  .wi-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+  .wi-tab{font:800 16px 'Baloo 2',sans-serif;background:#16234E;color:#C7D2EE;border:2px solid #26356b;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .wi-tab[aria-selected="true"]{background:#F4B942;color:#0F1C3F;border-color:#F4B942}
+  .wi-tab:focus-visible,.wi-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .wi-panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:20px;margin-top:14px}
+  .wi-panel[hidden]{display:none}
+  .wi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .wi-card{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:14px}
+  .wi-card h3{margin:0 0 4px;font-size:18px}
+  .wi-card p{margin:0;font-size:14px;color:#C7D2EE}
+  .wi-emoji{font-size:30px;line-height:1}
+  .wi-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:6px}
+  .wi-tag.ren{background:#1d4a3a;color:#4CC38A}.wi-tag.non{background:#4a3a1d;color:#F4B942}
+  .wi-btn{font:800 16px 'Baloo 2',sans-serif;background:#F4B942;color:#0F1C3F;border:0;border-radius:12px;padding:8px 16px;cursor:pointer}
+  .wi-btn.ghost{background:transparent;color:#F4B942;border:2px solid #F4B942}
+  .wi-btn[disabled]{opacity:.45;cursor:default}
+  .wi-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .wi-status{font-weight:700;margin:10px 0 0;min-height:1.5em}
+  .wi-ok{color:#4CC38A}.wi-no{color:#FF6B6B}
+  /* Journey */
+  .wi-journey{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+  .wi-step{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:8px 12px;text-align:center;opacity:.4;transition:opacity .3s,border-color .3s}
+  .wi-step.on{opacity:1;border-color:#F4B942}
+  .wi-step .wi-emoji{display:block}
+  .wi-arrow{color:#C7D2EE;font-weight:800}
+  .wi-explain{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:12px 14px;min-height:3em}
+  /* Sort + safety games */
+  .wi-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px}
+  .wi-item .wi-name{flex:1 1 140px;font-weight:700}
+  .wi-item.right{border-color:#4CC38A}.wi-item.wrong{border-color:#FF6B6B}
+  .wi-item .wi-fb{flex-basis:100%;font-size:14px;color:#C7D2EE;margin:0}
+  .wi-list{display:grid;gap:10px;margin-top:12px}
+  .wi-score{font:800 20px 'Baloo 2',sans-serif}
+  /* Quiz */
+  .wi-q{font-weight:700;font-size:18px;margin:6px 0 10px}
+  .wi-opts{display:grid;gap:8px}
+  .wi-opt{text-align:left;font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:12px;padding:10px 14px;cursor:pointer}
+  .wi-opt.right{border-color:#4CC38A;background:#1d4a3a}.wi-opt.wrong{border-color:#FF6B6B;background:#4a1d27}
+  .wi-opt[disabled]{cursor:default}
+  .wi-progress{color:#C7D2EE;font-size:14px}
+  .wi-facts{margin:14px 0 0;padding-left:20px;color:#C7D2EE}
+</style>
+<style>
+  .cb-chal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .cb-chal .wi-btn{font-size:15px;padding:6px 12px}
+  .cb-chal .wi-btn.done::after{content:" ✓"}
+  .cb-task{background:#0F1C3F;border-left:5px solid #F4B942;border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+  .cb-hint{color:#C7D2EE;font-size:15px;margin:8px 0 0}
+  .cb-count{font:800 20px 'Baloo 2',sans-serif;min-width:1.5em;text-align:center}
+  .cb-ctrl{display:flex;align-items:center;gap:8px;background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:6px 10px}
+  .cb-ctrl span.lbl{font-weight:700;color:#C7D2EE}
+  .cb-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+  .cb-table th,.cb-table td{padding:6px 10px;border-bottom:1px solid #26356b;text-align:left}
+  .cb-table th{color:#F4B942;font-family:'Baloo 2',sans-serif}
+</style>
+<style>
+  [hidden]{display:none !important}
+  .mg-stage{background:#0F1C3F;border:1px solid #26356b;border-radius:14px;padding:10px;max-width:520px}
+  .mg-stage svg{width:100%;height:auto;display:block}
+  .mg-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+  @media (max-width:700px){.mg-wrap{grid-template-columns:1fr}}
+  .mg-ctrls{display:grid;gap:10px}
+  .mg-ctrl{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:8px 12px}
+  .mg-ctrl label,.mg-ctrl .lbl{font-weight:700;color:#C7D2EE;display:block;margin-bottom:4px}
+  .mg-ctrl input[type=range]{width:100%;accent-color:#F4B942}
+  .mg-seg{display:flex;flex-wrap:wrap;gap:6px}
+  .mg-seg .wi-btn{font-size:14px;padding:5px 11px}
+  .mg-read{font:800 20px 'Baloo 2',sans-serif;color:#F4B942;margin:4px 0 0}
+  .mg-sub{color:#C7D2EE;font-size:14px;margin:2px 0 0}
+  .mg-check{display:flex;align-items:center;gap:8px;font-weight:700;color:#C7D2EE}
+  .mg-check input{width:18px;height:18px;accent-color:#F4B942}
+  .mg-scope{background:#05140c;border:2px solid #26356b;border-radius:12px;padding:6px;margin-top:10px}
+  .mg-scope svg{width:100%;height:auto;display:block}
+  .mg-rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .mg-rule div{background:#0F1C3F;border:1px solid #26356b;border-radius:12px;padding:10px}
+  .mg-rule b{display:block;color:#F4B942;font-family:'Baloo 2',sans-serif;font-size:17px}
+  .mg-learn svg{width:100%;height:auto;display:block;background:#0F1C3F;border:1px solid #26356b;border-radius:12px}
+  .eb-ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+  .eb-in{font:700 16px 'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;border:2px solid #26356b;border-radius:10px;padding:6px 8px;width:120px}
+  .eb-in.ok{border-color:#4CC38A}.eb-in.bad{border-color:#FF6B6B}
+  .eb-unit{font-weight:700;color:#C7D2EE}
+  .mg-q{background:#0F1C3F;border:2px solid #26356b;border-radius:12px;padding:10px 12px;margin-top:10px}
+  .mg-q.right{border-color:#4CC38A}.mg-q.wrong{border-color:#FF6B6B}
+  .mg-q .wi-status{font-size:14px;margin:6px 0 0}
+</style>
+<link rel="stylesheet" href="/electricity/assets/electricity.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Κινητήρες, Γεννήτριες και AC/DC",
+  "description": "Διαδραστική προσομοίωση της δύναμης Laplace, ενός κινητήρα DC με συλλέκτη, μιας γεννήτριας που παράγει AC και DC, και εξάσκηση στην ανάγνωση κυματομορφών σε παλμογράφο.",
+  "url": "https://classroom.ellisknowledgestudio.com/electricity/motors-generators/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "13-16",
+  "educationalLevel": "GCSE",
+  "teaches": "The motor effect, generators, alternating and direct current",
+  "keywords": "motor effect simulation, Fleming's left hand rule, DC motor split ring commutator, AC generator, alternating current direct current, oscilloscope trace, GCSE physics electromagnetism",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+  "publisher": { "@type": "Organization", "name": "Ellis Knowledge Studio", "url": "https://ellisknowledgestudio.com/" },
+  "isPartOf": { "@type": "CollectionPage", "name": "Ηλεκτρισμός και Ηλεκτρονική", "url": "https://classroom.ellisknowledgestudio.com/electricity/" }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Ιστότοπος">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/el/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a><span class="eksn-label eksn-push">Περισσότερα από την Ellis</span><a href="https://ellisknowledgestudio.com/">Κεντρικός ιστότοπος</a><a href="https://ellisknowledgestudio.com/educational-resources">Κατάστημα</a><a href="https://chess.ellisknowledgestudio.com/">Σκάκι</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Γλώσσα">&#127760; Ελληνικά</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/electricity/motors-generators/el/" lang="el" hreflang="el" aria-current="true">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Μαθήματα</span><a href="https://classroom.ellisknowledgestudio.com/math/el/">Μαθηματικά</a><a href="https://classroom.ellisknowledgestudio.com/science/el/">Φυσικές Επιστήμες</a><a href="https://classroom.ellisknowledgestudio.com/geography/el/">Γεωγραφία</a><a href="https://classroom.ellisknowledgestudio.com/space/">Διάστημα</a><a href="https://classroom.ellisknowledgestudio.com/it/el/">Πληροφορική</a><a href="https://classroom.ellisknowledgestudio.com/electricity/el/" aria-current="page">Ηλεκτρισμός και Ηλεκτρονική</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Τηλεφωνία και Φωνή</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Ιστορία</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Διαδρομή"><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a> › <a href="https://classroom.ellisknowledgestudio.com/electricity/el/">Ηλεκτρισμός και Ηλεκτρονική</a> › Κινητήρες, Γεννήτριες και AC/DC</nav>
+  <h1>Κινητήρες, Γεννήτριες και AC/DC</h1>
+  <p class="lead">Βάλε ρεύμα μέσα σε ένα μαγνητικό πεδίο και παίρνεις δύναμη: έτσι γυρίζει ένας <strong>κινητήρας</strong>. Γύρισε ένα πηνίο μέσα σε ένα μαγνητικό πεδίο και παίρνεις τάση: έτσι λειτουργεί μια <strong>γεννήτρια</strong>. Δοκίμασε και τα δύο και δες τη διαφορά ανάμεσα στο <strong>AC</strong> (εναλλασσόμενο ρεύμα) και το <strong>DC</strong> (συνεχές ρεύμα). <span class="ek-ages">Ηλικίες 13-16.</span></p>
+
+  <div class="wi-tabs" role="tablist" aria-label="Ενότητες για τους κινητήρες και τις γεννήτριες">
+    <button class="wi-tab" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="true">1. Μάθε</button>
+    <button class="wi-tab" role="tab" id="t-motor" aria-controls="p-motor" aria-selected="false" tabindex="-1">2. Εργαστήριο Κινητήρα</button>
+    <button class="wi-tab" role="tab" id="t-gen" aria-controls="p-gen" aria-selected="false" tabindex="-1">3. Εργαστήριο Γεννήτριας</button>
+    <button class="wi-tab" role="tab" id="t-scope" aria-controls="p-scope" aria-selected="false" tabindex="-1">4. AC ή DC;</button>
+    <button class="wi-tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">5. Κουίζ</button>
+  </div>
+
+  <!-- 1. LEARN -->
+  <section class="wi-panel mg-learn" role="tabpanel" id="p-learn" aria-labelledby="t-learn">
+    <h2>Η δύναμη Laplace</h2>
+    <p>Ένα σύρμα που διαρρέεται από ρεύμα έχει γύρω του <strong>μαγνητικό πεδίο</strong>. Αν το βάλεις ανάμεσα στους πόλους ενός μαγνήτη, τα δύο πεδία σπρώχνουν το ένα το άλλο: στο σύρμα ασκείται μια <strong>δύναμη</strong>. Αυτή είναι η <strong>δύναμη Laplace</strong>, που κάνει τους κινητήρες να γυρίζουν.</p>
+    <div class="mg-rule">
+      <div><b>Μεγαλύτερη δύναμη</b>Περισσότερο ρεύμα, ισχυρότερος μαγνήτης ή μεγαλύτερο μήκος σύρματος μέσα στο πεδίο.</div>
+      <div><b>Αντίθετη δύναμη</b>Άλλαξε τη φορά του ρεύματος ή αντιμετάθεσε τους πόλους του μαγνήτη.</div>
+      <div><b>F = B × I × L</b>Δύναμη (N) = ένταση μαγνητικού πεδίου (T) × ένταση ρεύματος (A) × μήκος (m)</div>
+    </div>
+    <h3 style="margin-top:14px">Ο κανόνας του αριστερού χεριού του Fleming</h3>
+    <div id="flemingSvg"></div>
+    <p class="cb-hint">Κράτα το αριστερό σου χέρι με τον αντίχειρα, τον δείκτη και το μεσαίο δάχτυλο σε ορθές γωνίες μεταξύ τους. <strong>Δείκτης</strong> = <strong>πεδίο</strong> (από το N στο S). <strong>Μεσαίο δάχτυλο</strong> = <strong>ρεύμα</strong> (από το + στο −). <strong>Αντίχειρας</strong> = <strong>κίνηση</strong> (η δύναμη).</p>
+    <h3 style="margin-top:14px">Πώς συνεχίζει να γυρίζει ένας κινητήρας DC</h3>
+    <p>Ένα πηνίο βρίσκεται ανάμεσα σε δύο μαγνήτες. Το ρεύμα πηγαίνει προς τη μία κατεύθυνση στη μία πλευρά και προς την άλλη στην άλλη πλευρά, οπότε η μία πλευρά σπρώχνεται προς τα πάνω και η άλλη προς τα κάτω: το πηνίο γυρίζει. Κάθε μισή στροφή, ένας <strong>συλλέκτης με ημιδακτυλίους</strong> αντιστρέφει τις συνδέσεις, οπότε το ρεύμα στο πηνίο αλλάζει φορά και το πηνίο συνεχίζει να γυρίζει προς την ίδια κατεύθυνση.</p>
+    <h3 style="margin-top:14px">Γεννήτριες και AC/DC</h3>
+    <p>Μια γεννήτρια είναι ένας κινητήρας που δουλεύει ανάποδα. Όταν γυρίζεις ένα πηνίο μέσα σε ένα μαγνητικό πεδίο, <strong>επάγεται</strong> διαφορά δυναμικού (ηλεκτρομαγνητική επαγωγή). Αν το γυρίσεις πιο γρήγορα ή χρησιμοποιήσεις περισσότερες σπείρες ή ισχυρότερο μαγνήτη, η τάση είναι μεγαλύτερη.</p>
+    <ul class="wi-facts">
+      <li>Το <strong>εναλλασσόμενο ρεύμα (AC)</strong> αλλάζει συνέχεια φορά. Ένας εναλλάκτης χρησιμοποιεί <strong>δακτυλίους ολίσθησης</strong>. Το ρεύμα της πρίζας στο Ηνωμένο Βασίλειο είναι AC στα <strong>230 V</strong> και <strong>50 Hz</strong>.</li>
+      <li>Το <strong>συνεχές ρεύμα (DC)</strong> κυκλοφορεί μόνο προς μία κατεύθυνση. Τα στοιχεία και οι μπαταρίες δίνουν DC. Ένα δυναμό χρησιμοποιεί συλλέκτη με ημιδακτυλίους, οπότε η έξοδός του δεν αλλάζει ποτέ φορά.</li>
+      <li>Στον παλμογράφο, το AC μοιάζει με κύμα· το DC από μια μπαταρία είναι μια επίπεδη γραμμή.</li>
+    </ul>
+  </section>
+
+  <!-- 2. MOTOR LAB -->
+  <section class="wi-panel" role="tabpanel" id="p-motor" aria-labelledby="t-motor" hidden>
+    <h2>Εργαστήριο Κινητήρα</h2>
+    <p>Κοιτάς κατά μήκος του άξονα του κινητήρα. Οι δύο κύκλοι είναι οι πλευρές του πηνίου: <strong>⊗</strong> σημαίνει ότι το ρεύμα μπαίνει στην οθόνη, <strong>⊙</strong> σημαίνει ότι το ρεύμα βγαίνει από την οθόνη.</p>
+    <div class="mg-wrap">
+      <div>
+        <div class="mg-stage" id="motorSvg"></div>
+        <p class="mg-read" id="mStatus" aria-live="polite"></p>
+        <p class="mg-sub" id="mForce"></p>
+      </div>
+      <div class="mg-ctrls">
+        <div class="mg-ctrl"><label for="mI">Ρεύμα: <span id="mIv">3</span> A</label><input type="range" id="mI" min="0" max="5" step="0.5" value="3"></div>
+        <div class="mg-ctrl"><span class="lbl">Δύναμη του μαγνήτη</span><div class="mg-seg" role="group" aria-label="Δύναμη του μαγνήτη" id="mB">
+          <button class="wi-btn ghost" type="button" data-v="0.1" aria-pressed="false">Ασθενής 0,1 T</button><button class="wi-btn" type="button" data-v="0.2" aria-pressed="true">Μέτριος 0,2 T</button><button class="wi-btn ghost" type="button" data-v="0.4" aria-pressed="false">Ισχυρός 0,4 T</button></div></div>
+        <div class="mg-ctrl"><span class="lbl">Σπείρες του πηνίου</span><div class="mg-seg" role="group" aria-label="Σπείρες του πηνίου" id="mN">
+          <button class="wi-btn ghost" type="button" data-v="1" aria-pressed="false">1</button><button class="wi-btn" type="button" data-v="5" aria-pressed="true">5</button><button class="wi-btn ghost" type="button" data-v="10" aria-pressed="false">10</button></div></div>
+        <div class="mg-ctrl">
+          <label class="mg-check"><input type="checkbox" id="mRevI"> Άλλαξε τη φορά του ρεύματος</label>
+          <label class="mg-check"><input type="checkbox" id="mRevB"> Αντιμετάθεσε τους μαγνήτες</label>
+          <label class="mg-check"><input type="checkbox" id="mComm" checked> Συλλέκτης με ημιδακτυλίους</label>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:16px">Πρόβλεψε προς τα πού θα γυρίσει</h3>
+    <p>Χρησιμοποίησε τον κανόνα του αριστερού χεριού του Fleming στην <strong>αριστερή</strong> πλευρά του πηνίου. Προς τα πού θα αρχίσει να γυρίζει αυτό το πηνίο;</p>
+    <div class="mg-wrap">
+      <div class="mg-stage" id="predSvg"></div>
+      <div>
+        <div class="wi-opts" id="predOpts">
+          <button class="wi-opt" type="button" data-v="acw">Αριστερόστροφα ↺</button>
+          <button class="wi-opt" type="button" data-v="cw">Δεξιόστροφα ↻</button>
+        </div>
+        <p class="wi-status" id="predFb" role="status" aria-live="polite"></p>
+        <div class="wi-row"><button class="wi-btn" id="predNext" type="button" hidden>Επόμενο →</button><span class="wi-score" id="predScore"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GENERATOR LAB -->
+  <section class="wi-panel" role="tabpanel" id="p-gen" aria-labelledby="t-gen" hidden>
+    <h2>Εργαστήριο Γεννήτριας</h2>
+    <p>Τώρα γύρισε εσύ το πηνίο. Καθώς κόβει το μαγνητικό πεδίο, επάγεται διαφορά δυναμικού. Δες την έξοδο στον παλμογράφο.</p>
+    <div class="mg-wrap">
+      <div><div class="mg-stage" id="genSvg"></div></div>
+      <div class="mg-ctrls">
+        <div class="mg-ctrl"><label for="gF">Ταχύτητα: <span id="gFv">2</span> στροφές το δευτερόλεπτο</label><input type="range" id="gF" min="0" max="10" step="0.5" value="2"></div>
+        <div class="mg-ctrl"><span class="lbl">Δύναμη του μαγνήτη</span><div class="mg-seg" role="group" aria-label="Δύναμη του μαγνήτη της γεννήτριας" id="gB">
+          <button class="wi-btn ghost" type="button" data-v="0.1" aria-pressed="false">Ασθενής</button><button class="wi-btn" type="button" data-v="0.2" aria-pressed="true">Μέτριος</button><button class="wi-btn ghost" type="button" data-v="0.4" aria-pressed="false">Ισχυρός</button></div></div>
+        <div class="mg-ctrl"><span class="lbl">Σπείρες του πηνίου</span><div class="mg-seg" role="group" aria-label="Σπείρες της γεννήτριας" id="gN">
+          <button class="wi-btn ghost" type="button" data-v="10" aria-pressed="false">10</button><button class="wi-btn" type="button" data-v="50" aria-pressed="true">50</button><button class="wi-btn ghost" type="button" data-v="100" aria-pressed="false">100</button></div></div>
+        <div class="mg-ctrl"><span class="lbl">Σύνδεση</span><div class="mg-seg" role="group" aria-label="Σύνδεση" id="gMode">
+          <button class="wi-btn" type="button" data-v="ac" aria-pressed="true">Δακτύλιοι ολίσθησης (AC)</button><button class="wi-btn ghost" type="button" data-v="dc" aria-pressed="false">Ημιδακτύλιοι (DC)</button></div>
+          <label class="mg-check" style="margin-top:8px"><input type="checkbox" id="gSlow" checked> Αργή κίνηση (10 φορές πιο αργά)</label></div>
+      </div>
+    </div>
+    <div class="mg-scope" id="genScope"></div>
+    <p class="mg-read" id="gRead" aria-live="polite"></p>
+    <p class="mg-sub" id="gSub"></p>
+  </section>
+
+  <!-- 4. AC OR DC -->
+  <section class="wi-panel" role="tabpanel" id="p-scope" aria-labelledby="t-scope" hidden>
+    <h2>Διάβασε τον παλμογράφο</h2>
+    <p>Κάθε τετράγωνο στην οθόνη είναι μία <strong>υποδιαίρεση</strong>. Οι ρυθμίσεις σού λένε πόσα βολτ και πόσος χρόνος αντιστοιχούν σε μία υποδιαίρεση.</p>
+    <p class="wi-progress" id="sProgress"></p>
+    <p class="wi-q" id="sSettings"></p>
+    <div class="mg-scope" id="sScope" style="max-width:560px"></div>
+    <div id="sQs"></div>
+    <div class="wi-row"><button class="wi-btn" id="sCheck" type="button">Έλεγχος</button><button class="wi-btn ghost" id="sShow" type="button">Δείξε μου</button><button class="wi-btn ghost" id="sNext" type="button">Νέα κυματομορφή →</button><span class="wi-score" id="sScore"></span></div>
+    <p class="cb-hint"><strong>Μέγιστη τάση</strong> = ύψος από τη μεσαία γραμμή ως την κορυφή του κύματος (υποδιαιρέσεις × βολτ ανά υποδιαίρεση). <strong>Περίοδος</strong> = χρόνος για ένα πλήρες κύμα. <strong>Συχνότητα</strong> = 1 ÷ περίοδος.</p>
+  </section>
+
+  <!-- 5. QUIZ -->
+  <section class="wi-panel" role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
+    <h2>Κουίζ</h2>
+    <p class="wi-progress" id="qProgress"></p>
+    <div id="qBox">
+      <p class="wi-q" id="qText"></p>
+      <div class="wi-opts" id="qOpts"></div>
+      <p class="wi-status" id="qFeedback" role="status" aria-live="polite"></p>
+      <div class="wi-row"><button class="wi-btn" id="qNext" type="button" hidden>Επόμενη ερώτηση →</button></div>
+    </div>
+    <div id="qDone" hidden>
+      <p class="wi-score" id="qScore"></p>
+      <div class="wi-row"><button class="wi-btn" id="qAgain" type="button">Ξαναπροσπάθησε</button></div>
+    </div>
+  </section>
+
+  <aside class="ek-safety" role="note" aria-label="Ασφάλεια με τον ηλεκτρισμό">
+    <span class="ek-safety-icon" aria-hidden="true">⚠</span>
+    <p style="margin:0"><strong>Πρόσεχε.</strong> Το ρεύμα της πρίζας μπορεί να σκοτώσει. Φτιάχνε κινητήρες μόνο με στοιχεία χαμηλής τάσης ή με σχολικό τροφοδοτικό, όπως σου δείχνει ο καθηγητής ή η καθηγήτριά σου.</p>
+  </aside>
+
+  <section class="ek-also" aria-labelledby="ekNext">
+    <h2 id="ekNext">Δοκίμασε και αυτό</h2>
+    <div class="ek-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:10px">
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ηλικίες 11-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="https://classroom.ellisknowledgestudio.com/electricity/energy-bills/el/">Ισχύς και Λογαριασμοί Ρεύματος</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Πόσο κοστίζει να λειτουργεί ένας κινητήρας, ένας βραστήρας ή μια τηλεόραση; Υπολόγισέ το σε kWh.</p>
+      </article>
+      <article class="card" style="background:#16234E;border:1px solid #26356b;border-radius:14px;padding:18px">
+        <div class="ek-meta"><span class="ek-age">Ηλικίες 7-16</span></div>
+        <h3 style="margin:0 0 6px"><a href="https://classroom.ellisknowledgestudio.com/electricity/el/">Όλα τα εργαλεία Ηλεκτρισμού και Ηλεκτρονικής</a></h3>
+        <p style="margin:0;font-size:13px;color:#C7D2EE">Κυκλώματα, σύμβολα, ο νόμος του Ohm, αντιστάτες και το εθνικό δίκτυο ηλεκτρισμού.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="ek-shop"><a href="https://ellisknowledgestudio.com/educational-resources">Δες τα εκτυπώσιμα πακέτα με φύλλα εργασίας στο κατάστημα (στα αγγλικά) →</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function track(name, params) { if (window.EKDemo && window.EKDemo.active) { return; } if (typeof gtag === 'function') { gtag('event', name, params || {}); } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text !== undefined) { e.textContent = text; } return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function r(x, dp) { var f = Math.pow(10, dp); return Math.round(x * f) / f; }
+  function gr(s) { return String(s).replace(/(\d)([.,])(?=\d)/g, function (m, d, p) { return d + (p === '.' ? ',' : '.'); }); }
+  function parseNum(s) { s = String(s).replace(/\s/g, '').replace(/[a-zA-Z]+$/, ''); if (/,/.test(s)) { s = s.replace(/\./g, '').replace(',', '.'); } else { s = s.replace(/^([1-9]\d{0,2})((?:\.\d{3})+)(?!\d)/, function (m, a, b) { return a + b.replace(/\./g, ''); }); } if (s === '' || isNaN(Number(s))) { return null; } return Number(s); }
+  function close(v, ans) { return v !== null && Math.abs(v - ans) <= Math.max(Math.abs(ans) * 0.01, 0.005); }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- Tabs ---------------- */
+  var tabs = [].slice.call(document.querySelectorAll('.wi-tab'));
+  function showTab(tab, focus) {
+    tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; $(t.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) { tab.focus(); }
+    track('tool_tab', { tool: 'motors-generators', tab: tab.id });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') { j = (i + 1) % tabs.length; }
+      if (e.key === 'ArrowLeft') { j = (i - 1 + tabs.length) % tabs.length; }
+      if (e.key === 'Home') { j = 0; }
+      if (e.key === 'End') { j = tabs.length - 1; }
+      if (j !== null) { e.preventDefault(); showTab(tabs[j], true); }
+    });
+  });
+  function segGroup(id, onChange) {
+    var btns = [].slice.call($(id).querySelectorAll('button'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('ghost', !on); });
+        onChange(b.getAttribute('data-v'));
+      });
+    });
+    var cur = btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+    return cur.getAttribute('data-v');
+  }
+
+  /* ---------------- Drawing helpers ---------------- */
+  var CX = 200, CY = 150, RAD = 70;
+  function magnets(nLeft) {
+    var s = '';
+    var lc = nLeft ? '#D7262C' : '#2563C9', rc = nLeft ? '#2563C9' : '#D7262C';
+    s += '<rect x="10" y="70" width="70" height="160" rx="8" fill="' + lc + '"/><text x="45" y="162" font-size="40" font-weight="800" fill="#fff" text-anchor="middle" font-family="Baloo 2,sans-serif">' + (nLeft ? 'N' : 'S') + '</text>';
+    s += '<rect x="320" y="70" width="70" height="160" rx="8" fill="' + rc + '"/><text x="355" y="162" font-size="40" font-weight="800" fill="#fff" text-anchor="middle" font-family="Baloo 2,sans-serif">' + (nLeft ? 'S' : 'N') + '</text>';
+    for (var k = 0; k < 5; k++) {
+      var y = 90 + k * 30, x1 = 88, x2 = 312;
+      s += '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#5B6FA8" stroke-width="1.5" stroke-dasharray="6 5"/>';
+      var ax = nLeft ? 300 : 100, dir = nLeft ? 1 : -1;
+      s += '<path d="M' + (ax - 8 * dir) + ' ' + (y - 6) + ' L' + ax + ' ' + y + ' L' + (ax - 8 * dir) + ' ' + (y + 6) + '" fill="none" stroke="#5B6FA8" stroke-width="1.8"/>';
+    }
+    return s;
+  }
+  function sideSym(x, y, into) {
+    var s = '<circle cx="' + x + '" cy="' + y + '" r="15" fill="#F4B942" stroke="#0F1C3F" stroke-width="2"/>';
+    if (into) { s += '<line x1="' + (x - 7) + '" y1="' + (y - 7) + '" x2="' + (x + 7) + '" y2="' + (y + 7) + '" stroke="#0F1C3F" stroke-width="3"/><line x1="' + (x + 7) + '" y1="' + (y - 7) + '" x2="' + (x - 7) + '" y2="' + (y + 7) + '" stroke="#0F1C3F" stroke-width="3"/>'; }
+    else { s += '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#0F1C3F"/>'; }
+    return s;
+  }
+  function arrow(x, y, dy, col) {
+    if (Math.abs(dy) < 3) { return ''; }
+    var y2 = y + dy, h = dy > 0 ? 9 : -9;
+    return '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="4"/><path d="M' + (x - 8) + ' ' + (y2 - h) + ' L' + x + ' ' + y2 + ' L' + (x + 8) + ' ' + (y2 - h) + ' Z" fill="' + col + '"/>';
+  }
+  /* coil drawn end-on: side A at angle th, side B opposite. intoA: is the current in side A going into the screen. */
+  function coilSVG(th, nLeft, intoA, forceLen, label) {
+    var ax = CX + RAD * Math.cos(th), ay = CY - RAD * Math.sin(th), bx = CX - RAD * Math.cos(th), by = CY + RAD * Math.sin(th), s = magnets(nLeft);
+    s += '<line x1="' + ax + '" y1="' + ay + '" x2="' + bx + '" y2="' + by + '" stroke="#C98A2B" stroke-width="7" stroke-linecap="round"/>';
+    s += '<circle cx="' + CX + '" cy="' + CY + '" r="6" fill="#C7D2EE"/>';
+    if (forceLen) {
+      /* force on a side: field +x if N on left; current into = -z. F = I x B -> into side: down (screen +y) when field +x */
+      var fdirA = (intoA ? 1 : -1) * (nLeft ? 1 : -1); /* +1 means down on screen */
+      s += arrow(ax, ay + (fdirA > 0 ? 18 : -18), fdirA * forceLen, '#4CC38A');
+      s += arrow(bx, by + (fdirA > 0 ? -18 : 18), -fdirA * forceLen, '#4CC38A');
+    }
+    s += sideSym(ax, ay, intoA) + sideSym(bx, by, !intoA);
+    if (label) { s += '<text x="200" y="290" font-size="15" fill="#C7D2EE" text-anchor="middle" font-family="Nunito Sans,sans-serif">' + label + '</text>'; }
+    return '<svg viewBox="0 0 400 300" role="img" aria-label="End-on view of a coil between two magnets">' + s + '</svg>';
+  }
+
+  /* Fleming's rule diagram */
+  $('flemingSvg').innerHTML = '<svg viewBox="0 0 420 210" role="img" aria-label="Fleming\'s left-hand rule: first finger field, second finger current, thumb motion">' +
+    '<line x1="210" y1="120" x2="350" y2="120" stroke="#5B6FA8" stroke-width="10" stroke-linecap="round"/><text x="358" y="126" font-size="16" font-weight="800" fill="#F7F9FC" font-family="Nunito Sans,sans-serif">Πεδίο<\/text><text x="300" y="108" font-size="13" fill="#C7D2EE" font-family="Nunito Sans,sans-serif">δείκτης<\/text>' +
+    '<line x1="210" y1="120" x2="210" y2="20" stroke="#4CC38A" stroke-width="10" stroke-linecap="round"/><text x="222" y="30" font-size="16" font-weight="800" fill="#F7F9FC" font-family="Nunito Sans,sans-serif">Κίνηση (δύναμη)<\/text><text x="222" y="48" font-size="13" fill="#C7D2EE" font-family="Nunito Sans,sans-serif">αντίχειρας<\/text>' +
+    '<line x1="210" y1="120" x2="120" y2="190" stroke="#F4B942" stroke-width="10" stroke-linecap="round"/><text x="20" y="200" font-size="16" font-weight="800" fill="#F7F9FC" font-family="Nunito Sans,sans-serif">Ρεύμα<\/text><text x="20" y="182" font-size="13" fill="#C7D2EE" font-family="Nunito Sans,sans-serif">μεσαίο δάχτυλο<\/text>' +
+    '<circle cx="210" cy="120" r="12" fill="#C7D2EE"/></svg>';
+
+  /* ---------------- 2. Motor Lab ---------------- */
+  var M = { I: 3, B: Number(segGroup('mB', function (v) { M.B = Number(v); updMotorText(); })), N: Number(segGroup('mN', function (v) { M.N = Number(v); updMotorText(); })), revI: false, revB: false, comm: true, th: Math.PI, w: 0 };
+  var L = 0.05;
+  function motorForce() { return r(M.B * M.I * L * M.N, 4); }
+  /* s = +1 gives anticlockwise rotation (with the default: N on the left, left side current into the screen) */
+  function motorSign() { return (M.revI ? -1 : 1) * (M.revB ? -1 : 1); }
+  /* intoA in coil frame: side A carries current 'into' when A is on the left (commutator keeps it so) */
+  function sideAInto() {
+    var base = !M.revI; /* default: side A into the screen */
+    if (M.comm) { var aLeft = Math.cos(M.th) < 0; return aLeft ? base : !base; }
+    return base;
+  }
+  function torque() {
+    /* torque on coil = -(fdirA) * 2 F r cos(th) in scaled units; fdirA = +1 means A pushed down */
+    var F = motorForce(), intoA = sideAInto(), fdirA = (intoA ? 1 : -1) * (M.revB ? -1 : 1);
+    return -fdirA * 2 * F * Math.cos(M.th);
+  }
+  function stepMotor(dt) {
+    var a = 60 * torque() - 3 * M.w;
+    M.w += a * dt; M.th += M.w * dt;
+    if (M.th > Math.PI * 2) { M.th -= Math.PI * 2; } if (M.th < 0) { M.th += Math.PI * 2; }
+  }
+  function updMotorText() {
+    var F = motorForce();
+    $('mForce').textContent = 'Δύναμη σε κάθε πλευρά του πηνίου: F = B × I × L × σπείρες = ' + gr(M.B + ' × ' + M.I + ' × ' + L + ' × ' + M.N + ' = ' + F + ' N');
+  }
+  function motorStatus() {
+    if (motorForce() === 0) { return 'Χωρίς ρεύμα δεν υπάρχει δύναμη: το πηνίο σταματά.'; }
+    if (!M.comm) { return 'Χωρίς συλλέκτη: το πηνίο ταλαντεύεται και μετά κολλάει στην όρθια θέση.'; }
+    if (Math.abs(M.w) < 0.05) { return 'Ξεκινά...'; }
+    return 'Γυρίζει ' + (M.w > 0 ? 'αριστερόστροφα ↺' : 'δεξιόστροφα ↻') + ' με ' + r(Math.abs(M.w) / (2 * Math.PI) * 60, 0) + ' στροφές το λεπτό';
+  }
+  function drawMotor() {
+    var F = motorForce();
+    $('motorSvg').innerHTML = coilSVG(M.th, !M.revB, sideAInto(), F > 0 ? 18 + F * 40 : 0, M.comm ? 'Πράσινα βέλη: οι δυνάμεις στις δύο πλευρές' : 'Χωρίς συλλέκτη: το ρεύμα δεν αλλάζει ποτέ φορά');
+    $('mStatus').textContent = motorStatus();
+  }
+  $('mI').addEventListener('input', function () { M.I = Number($('mI').value); $('mIv').textContent = gr(M.I); updMotorText(); });
+  $('mRevI').addEventListener('change', function () { M.revI = $('mRevI').checked; });
+  $('mRevB').addEventListener('change', function () { M.revB = $('mRevB').checked; });
+  $('mComm').addEventListener('change', function () { M.comm = $('mComm').checked; track('commutator_toggle', { tool: 'motors-generators', on: M.comm }); });
+  updMotorText();
+
+  /* Predict the spin */
+  var pq, pDone = 0, pRight = 0;
+  function newPredict() {
+    pq = { nLeft: Math.random() < 0.5, leftInto: Math.random() < 0.5 };
+    /* left side pushed down if (into and field to the right) or (out and field to the left) -> anticlockwise */
+    var leftDown = (pq.leftInto ? 1 : -1) * (pq.nLeft ? 1 : -1) > 0;
+    pq.ans = leftDown ? 'acw' : 'cw';
+    $('predSvg').innerHTML = coilSVG(Math.PI, pq.nLeft, pq.leftInto, 0, 'Το πεδίο πηγαίνει από το N στο S');
+    $('predFb').textContent = ''; $('predFb').className = 'wi-status'; $('predNext').hidden = true;
+    [].slice.call($('predOpts').querySelectorAll('button')).forEach(function (b) { b.disabled = false; b.className = 'wi-opt'; });
+    return pq;
+  }
+  [].slice.call($('predOpts').querySelectorAll('button')).forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      var ok = b.getAttribute('data-v') === pq.ans; pDone++; if (ok) { pRight++; }
+      all.forEach(function (x) { x.disabled = true; if (x.getAttribute('data-v') === pq.ans) { x.classList.add('right'); } });
+      if (!ok) { b.classList.add('wrong'); }
+      var leftDir = pq.ans === 'acw' ? 'κάτω' : 'πάνω';
+      $('predFb').textContent = (ok ? '✓ Σωστά! ' : '✗ Όχι ακριβώς. ') + 'Το πεδίο έχει φορά προς τα ' + (pq.nLeft ? 'δεξιά' : 'αριστερά') + ' (από το N στο S) και το ρεύμα στην αριστερή πλευρά ' + (pq.leftInto ? 'μπαίνει στην' : 'βγαίνει από την') + ' οθόνη, άρα ο αντίχειρας δείχνει προς τα ' + leftDir + '. Η αριστερή πλευρά πηγαίνει προς τα ' + leftDir + ', οπότε το πηνίο γυρίζει ' + (pq.ans === 'acw' ? 'αριστερόστροφα.' : 'δεξιόστροφα.');
+      $('predFb').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+      $('predScore').textContent = pRight + ' σωστά από ' + pDone; $('predNext').hidden = false; $('predNext').focus();
+    });
+  });
+  $('predNext').addEventListener('click', newPredict);
+  newPredict();
+
+  /* ---------------- 3. Generator Lab ---------------- */
+  var G = { f: 2, B: Number(segGroup('gB', function (v) { G.B = Number(v); updGenText(); })), N: Number(segGroup('gN', function (v) { G.N = Number(v); updGenText(); })),
+    mode: segGroup('gMode', function (v) { G.mode = v; G.trace = []; updGenText(); track('generator_mode', { tool: 'motors-generators', mode: v }); }), slow: true, th: 0, t: 0, trace: [] };
+  var AREA = 0.01;
+  function genPeak() { return r(G.N * G.B * AREA * 2 * Math.PI * G.f, 2); }
+  function genV(th) { var v = genPeak() * Math.cos(th); return G.mode === 'dc' ? Math.abs(v) : v; }
+  var WIN = 1; /* seconds of real time across the scope */
+  function updGenText() {
+    var vp = genPeak();
+    $('gRead').textContent = G.f === 0 ? 'Δεν γυρίζει: δεν επάγεται τάση.' : 'Μέγιστη τάση: ' + gr(vp) + ' V · ' + (G.mode === 'ac' ? 'Συχνότητα: ' + gr(G.f) + ' Hz (AC)' : 'Έξοδος πάντα θετική (DC)');
+    $('gSub').textContent = 'Μέγιστη τάση = σπείρες × B × εμβαδόν × 2π × ταχύτητα = ' + gr(G.N + ' × ' + G.B + ' × ' + AREA + ' × 2π × ' + G.f) + '. Αν διπλασιάσεις την ταχύτητα, διπλασιάζεται η τάση' + (G.mode === 'ac' ? ' και η συχνότητα.' : '.');
+  }
+  function scopeSVG(pts, vmax, label, opts) {
+    opts = opts || {};
+    var W = 560, H = 240, cols = 10, rows = 8, s = '';
+    for (var i = 0; i <= cols; i++) { s += '<line x1="' + (i * W / cols) + '" y1="0" x2="' + (i * W / cols) + '" y2="' + H + '" stroke="#1d4a3a" stroke-width="' + (i === cols / 2 ? 1.6 : 1) + '"/>'; }
+    for (var j = 0; j <= rows; j++) { s += '<line x1="0" y1="' + (j * H / rows) + '" x2="' + W + '" y2="' + (j * H / rows) + '" stroke="#1d4a3a" stroke-width="' + (j === rows / 2 ? 2 : 1) + '"/>'; }
+    if (pts.length > 1) { s += '<polyline points="' + pts.map(function (p) { return r(p[0], 1) + ',' + r(p[1], 1); }).join(' ') + '" fill="none" stroke="#7CFFB2" stroke-width="3"/>'; }
+    if (label) { s += '<text x="8" y="18" font-size="14" fill="#7CFFB2" font-family="Nunito Sans,sans-serif">' + label + '</text>'; }
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (opts.aria || 'Κυματομορφή σε παλμογράφο') + '">' + s + '</svg>';
+  }
+  function drawGen() {
+    $('genSvg').innerHTML = coilSVG(G.th, true, Math.sin(G.th) >= 0, 0, G.mode === 'ac' ? 'Δακτύλιοι ολίσθησης: η έξοδος αλλάζει φορά' : 'Ημιδακτύλιοι: η έξοδος έχει πάντα την ίδια φορά');
+    var vp = genPeak(), NICE = [0.2, 0.5, 1, 2, 5, 10], vdiv = NICE[NICE.length - 1];
+    for (var n = 0; n < NICE.length; n++) { if (vp / NICE[n] <= 3.5) { vdiv = NICE[n]; break; } }
+    var W = 560, H = 240;
+    var pts = G.trace.map(function (p) { return [(p[0] - (G.t - WIN)) / WIN * W, H / 2 - p[1] / (vdiv * 4) * (H / 2)]; }).filter(function (p) { return p[0] >= 0; });
+    $('genScope').innerHTML = scopeSVG(pts, vdiv * 4, gr(vdiv) + ' V ανά υποδιαίρεση · 0,1 s ανά υποδιαίρεση' + (G.slow ? ' (αργή κίνηση)' : ''), { aria: 'Παλμογράφος που δείχνει την έξοδο της γεννήτριας' });
+  }
+  function stepGen(dtReal) {
+    var dt = G.slow ? dtReal / 10 : dtReal;
+    G.th += 2 * Math.PI * G.f * dt; G.t += dt;
+    if (G.th > Math.PI * 2) { G.th -= Math.PI * 2; }
+    G.trace.push([G.t, genV(G.th)]);
+    while (G.trace.length && G.trace[0][0] < G.t - WIN) { G.trace.shift(); }
+  }
+  $('gF').addEventListener('input', function () { G.f = Number($('gF').value); $('gFv').textContent = gr(G.f); updGenText(); });
+  $('gSlow').addEventListener('change', function () { G.slow = $('gSlow').checked; });
+  updGenText();
+
+  /* ---------------- Animation loop ---------------- */
+  var last = null;
+  function frame(ts) {
+    if (last === null) { last = ts; }
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    if (!$('p-motor').hidden) { var steps = 4; for (var k = 0; k < steps; k++) { stepMotor(dt / steps); } drawMotor(); }
+    if (!$('p-gen').hidden) { var gs = 4; for (var q = 0; q < gs; q++) { stepGen(dt / gs); } drawGen(); }
+    window.requestAnimationFrame(frame);
+  }
+  drawMotor(); drawGen();
+  if (!reduceMotion && window.requestAnimationFrame) { window.requestAnimationFrame(frame); }
+  else {
+    /* reduced motion: advance in small steps when controls change */
+    setInterval(function () { if (!$('p-motor').hidden) { for (var k = 0; k < 10; k++) { stepMotor(0.02); } drawMotor(); } if (!$('p-gen').hidden) { for (var q = 0; q < 10; q++) { stepGen(0.02); } drawGen(); } }, 400);
+  }
+
+  /* ---------------- 4. AC or DC? (read the scope) ---------------- */
+  var sq, sDone = 0, sRight = 0, sAnswered = false;
+  function makeTrace() {
+    var vdiv = pick([0.5, 1, 2, 5, 10]), ampDiv = pick([1, 1.5, 2, 2.5, 3, 3.5]), tdiv = pick([1, 2, 5, 10]), perDiv = pick([2, 4, 5]);
+    var peak = r(vdiv * ampDiv, 3), period = perDiv * tdiv, freq = r(1000 / period, 3);
+    return { vdiv: vdiv, ampDiv: ampDiv, tdiv: tdiv, perDiv: perDiv, peak: peak, period: period, freq: freq, pp: r(peak * 2, 3) };
+  }
+  function traceSVG(t) {
+    var W = 560, H = 240, pts = [];
+    for (var x = 0; x <= W; x += 4) { var div = x / (W / 10); pts.push([x, H / 2 - Math.sin(2 * Math.PI * div / t.perDiv) * t.ampDiv * (H / 8)]); }
+    return scopeSVG(pts, 0, '', { aria: 'Κυματομορφή AC: κορυφή στις ' + gr(t.ampDiv) + ' υποδιαιρέσεις, ένα κύμα κάθε ' + gr(t.perDiv) + ' υποδιαιρέσεις' });
+  }
+  var SQS = [
+    { k: 'peak', label: 'Μέγιστη τάση', unit: 'V', why: function (t) { return t.ampDiv + ' υποδιαιρέσεις × ' + t.vdiv + ' V = ' + t.peak + ' V'; } },
+    { k: 'period', label: 'Περίοδος', unit: 'ms', why: function (t) { return t.perDiv + ' υποδιαιρέσεις × ' + t.tdiv + ' ms = ' + t.period + ' ms'; } },
+    { k: 'freq', label: 'Συχνότητα', unit: 'Hz', why: function (t) { return '1 ÷ ' + (t.period / 1000) + ' s = ' + t.freq + ' Hz'; } }
+  ];
+  function nextTrace() {
+    sq = makeTrace(); sAnswered = false;
+    $('sProgress').textContent = 'Κυματομορφή ' + (sDone + 1);
+    $('sSettings').textContent = 'Ρυθμίσεις: ' + gr(sq.vdiv) + ' V ανά υποδιαίρεση (κατακόρυφα), ' + gr(sq.tdiv) + ' ms ανά υποδιαίρεση (οριζόντια).';
+    $('sScope').innerHTML = traceSVG(sq);
+    var box = $('sQs'); box.innerHTML = '';
+    SQS.forEach(function (q) {
+      var d = el('div', 'mg-q'); d.id = 'sq-' + q.k;
+      var lab = el('label', '', q.label); lab.htmlFor = 'si-' + q.k; lab.style.fontWeight = '700';
+      var row = el('div', 'eb-ans'); var inp = el('input', 'eb-in'); inp.id = 'si-' + q.k; inp.type = 'text'; inp.setAttribute('inputmode', 'decimal'); inp.autocomplete = 'off';
+      row.appendChild(inp); row.appendChild(el('span', 'eb-unit', q.unit));
+      d.appendChild(lab); d.appendChild(row); d.appendChild(el('p', 'wi-status')); box.appendChild(d);
+    });
+    return sq;
+  }
+  function checkTrace(reveal) {
+    var right = 0;
+    SQS.forEach(function (q) {
+      var d = $('sq-' + q.k), inp = $('si-' + q.k), fb = d.querySelector('.wi-status'), v = parseNum(inp.value), ok = close(v, sq[q.k]);
+      if (reveal) { inp.value = gr(sq[q.k]); ok = true; }
+      if (ok) { right++; }
+      d.className = 'mg-q ' + (ok ? 'right' : 'wrong');
+      fb.textContent = ok ? '✓ ' + gr(q.why(sq)) : (v === null ? 'Συμπλήρωσε κι αυτό.' : '✗ Όχι ακριβώς. Μέτρησε ξανά τις υποδιαιρέσεις.');
+      fb.className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+    });
+    if (!sAnswered) { sAnswered = true; sDone++; if (right === 3 && !reveal) { sRight++; } $('sScore').textContent = sRight + ' κυματομορφές εντελώς σωστές από ' + sDone; }
+    if (!reveal) { track('scope_check', { tool: 'motors-generators', right: right }); }
+    return right;
+  }
+  $('sCheck').addEventListener('click', function () { checkTrace(false); });
+  $('sShow').addEventListener('click', function () { checkTrace(true); });
+  $('sNext').addEventListener('click', nextTrace);
+  nextTrace();
+
+  /* ---------------- 5. Quiz (first option is the answer) ---------------- */
+  var BANK = [
+    ['Τι είναι η δύναμη Laplace;', ['Μια δύναμη σε σύρμα που διαρρέεται από ρεύμα μέσα σε μαγνητικό πεδίο', 'Ένα ρεύμα που δημιουργείται όταν ζεσταίνεις ένα σύρμα', 'Όταν ένας μαγνήτης χάνει τον μαγνητισμό του', 'Μια τάση που δημιουργεί μια μπαταρία'], 'Σε ένα σύρμα που διαρρέεται από ρεύμα μέσα σε μαγνητικό πεδίο ασκείται δύναμη.'],
+    ['Στον κανόνα του αριστερού χεριού του Fleming, τι δείχνει ο δείκτης;', ['Το μαγνητικό πεδίο', 'Το ρεύμα', 'Την κίνηση', 'Την τάση'], 'Δείκτης = πεδίο, μεσαίο δάχτυλο = ρεύμα, αντίχειρας = κίνηση.'],
+    ['Ποια αλλαγή ΔΕΝ θα αύξανε τη δύναμη σε ένα σύρμα μέσα σε μαγνητικό πεδίο;', ['Να αλλάξεις τη φορά του ρεύματος', 'Να αυξήσεις το ρεύμα', 'Να χρησιμοποιήσεις ισχυρότερο μαγνήτη', 'Να βάλεις περισσότερο σύρμα μέσα στο πεδίο'], 'Όταν αλλάζεις τη φορά του ρεύματος, αλλάζει η φορά της δύναμης, αλλά όχι το μέγεθός της.'],
+    ['Ένα σύρμα μήκους 0,5 m διαρρέεται από ρεύμα 2 A μέσα σε πεδίο 0,1 T, κάθετα σε αυτό. Πόση είναι η δύναμη;', ['0,1 N', '1 N', '0,25 N', '10 N'], 'F = B × I × L = 0,1 × 2 × 0,5 = 0,1 N.'],
+    ['Τι κάνει ο συλλέκτης με ημιδακτυλίους σε έναν κινητήρα DC;', ['Αντιστρέφει το ρεύμα στο πηνίο κάθε μισή στροφή', 'Κάνει τον μαγνήτη ισχυρότερο', 'Εμποδίζει το πηνίο να γυρίσει', 'Μετατρέπει το DC σε AC στο δίκτυο'], 'Επειδή το ρεύμα αντιστρέφεται κάθε μισή στροφή, το πηνίο συνεχίζει να γυρίζει προς την ίδια κατεύθυνση.'],
+    ['Τι παθαίνει ένας κινητήρας αν αντιμεταθέσεις τους μαγνήτες;', ['Γυρίζει προς την άλλη κατεύθυνση', 'Γυρίζει πιο γρήγορα', 'Σταματά για πάντα', 'Δεν αλλάζει τίποτα'], 'Όταν αντιστρέφεται το πεδίο, αντιστρέφεται και η δύναμη, οπότε ο κινητήρας γυρίζει προς την άλλη κατεύθυνση.'],
+    ['Τι είναι η ηλεκτρομαγνητική επαγωγή;', ['Μια διαφορά δυναμικού που δημιουργείται όταν κινείς ένα σύρμα ή ένα πηνίο μέσα σε μαγνητικό πεδίο', 'Μια δύναμη σε σύρμα που διαρρέεται από ρεύμα', 'Η θέρμανση που προκαλεί ένα ρεύμα', 'Η αποθήκευση φορτίου σε μια μπαταρία'], 'Όταν ένας αγωγός κινείται μέσα σε μαγνητικό πεδίο, επάγεται διαφορά δυναμικού.'],
+    ['Πώς μπορείς να αυξήσεις την τάση μιας γεννήτριας;', ['Να γυρίζεις το πηνίο πιο γρήγορα', 'Να γυρίζεις το πηνίο πιο αργά', 'Να χρησιμοποιήσεις λιγότερες σπείρες σύρματος', 'Να χρησιμοποιήσεις ασθενέστερο μαγνήτη'], 'Η πιο γρήγορη περιστροφή, οι περισσότερες σπείρες και ο ισχυρότερος μαγνήτης δίνουν όλα μεγαλύτερη τάση.'],
+    ['Τι είναι το εναλλασσόμενο ρεύμα (AC);', ['Ρεύμα που αλλάζει συνέχεια φορά', 'Ρεύμα που κυκλοφορεί μόνο προς μία κατεύθυνση', 'Ρεύμα από μια μπαταρία', 'Ρεύμα χωρίς τάση'], 'Το AC αλλάζει φορά ξανά και ξανά· το DC κυκλοφορεί προς μία κατεύθυνση.'],
+    ['Ποια είναι η συχνότητα του ρεύματος της πρίζας στο Ηνωμένο Βασίλειο;', ['50 Hz', '230 Hz', '60 Hz', '12 Hz'], 'Το ρεύμα της πρίζας στο Ηνωμένο Βασίλειο είναι περίπου 230 V στα 50 Hz.'],
+    ['Ποιο από αυτά δίνει συνεχές ρεύμα (DC);', ['Μια μπαταρία', 'Οι πρίζες στο Ηνωμένο Βασίλειο', 'Ένας εναλλάκτης με δακτυλίους ολίσθησης', 'Το εθνικό δίκτυο ηλεκτρισμού'], 'Τα στοιχεία και οι μπαταρίες δίνουν DC.'],
+    ['Ένας εναλλάκτης χρησιμοποιεί δακτυλίους ολίσθησης. Ένα δυναμό χρησιμοποιεί ημιδακτυλίους. Ποιο δίνει AC;', ['Ο εναλλάκτης', 'Το δυναμό', 'Και τα δύο', 'Κανένα από τα δύο'], 'Οι δακτύλιοι ολίσθησης κρατούν την ίδια σύνδεση, οπότε η έξοδος είναι εναλλασσόμενη.'],
+    ['Σε έναν παλμογράφο, μια κορυφή έχει ύψος 3 υποδιαιρέσεις στα 2 V ανά υποδιαίρεση. Ποια είναι η μέγιστη τάση;', ['6 V', '1,5 V', '5 V', '3 V'], '3 × 2 V = 6 V.'],
+    ['Ένα πλήρες κύμα διαρκεί 0,02 s. Ποια είναι η συχνότητα;', ['50 Hz', '20 Hz', '0,02 Hz', '200 Hz'], 'f = 1 ÷ T = 1 ÷ 0,02 = 50 Hz.'],
+    ['Γιατί ένα πηνίο χωρίς συλλέκτη σταματά να γυρίζει;', ['Οι δυνάμεις το σπρώχνουν συνέχεια πίσω στην όρθια θέση', 'Οι μαγνήτες εξαντλούνται', 'Το ρεύμα γίνεται πολύ μεγάλο', 'Το πηνίο λιώνει'], 'Χωρίς συλλέκτη το ρεύμα δεν αλλάζει ποτέ φορά, οπότε μετά από μισή στροφή οι δυνάμεις σπρώχνουν το πηνίο πίσω.']
+  ];
+  var QN = 10, quiz, qi, qRight;
+  function startQuiz() { quiz = shuffle(BANK).slice(0, QN); qi = 0; qRight = 0; $('qDone').hidden = true; $('qBox').hidden = false; showQ(); }
+  function showQ() {
+    var q = quiz[qi];
+    $('qProgress').textContent = 'Ερώτηση ' + (qi + 1) + ' από ' + QN; $('qText').textContent = q[0];
+    $('qFeedback').textContent = ''; $('qFeedback').className = 'wi-status'; $('qNext').hidden = true;
+    var box = $('qOpts'); box.innerHTML = '';
+    var btns = shuffle(q[1]).map(function (o) {
+      var b = el('button', 'wi-opt', o); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = o === q[1][0]; if (ok) { qRight++; }
+        btns.forEach(function (x) { x.disabled = true; if (x.textContent === q[1][0]) { x.classList.add('right'); } });
+        if (!ok) { b.classList.add('wrong'); }
+        $('qFeedback').textContent = (ok ? '✓ Σωστά! ' : '✗ Όχι ακριβώς. ') + q[2]; $('qFeedback').className = 'wi-status ' + (ok ? 'wi-ok' : 'wi-no');
+        $('qNext').textContent = qi === QN - 1 ? 'Δες τη βαθμολογία μου →' : 'Επόμενη ερώτηση →'; $('qNext').hidden = false; $('qNext').focus();
+      });
+      box.appendChild(b); return b;
+    });
+  }
+  $('qNext').addEventListener('click', function () {
+    qi++;
+    if (qi < QN) { showQ(); return; }
+    $('qBox').hidden = true; $('qDone').hidden = false; $('qProgress').textContent = '';
+    $('qScore').textContent = 'Πέτυχες ' + qRight + ' στα ' + QN + '. ' + (qRight === QN ? 'Τέλεια, τα ξέρεις όλα για τον ηλεκτρομαγνητισμό!' : qRight >= 7 ? 'Μπράβο!' : 'Ρίξε άλλη μια ματιά στην καρτέλα «Μάθε» και ξαναπροσπάθησε.');
+    track('quiz_complete', { tool: 'motors-generators', score: qRight, total: QN });
+  });
+  $('qAgain').addEventListener('click', startQuiz);
+  startQuiz();
+
+  window.__mg = { M: M, G: G, motorForce: motorForce, motorSign: motorSign, sideAInto: sideAInto, torque: torque, stepMotor: stepMotor, motorStatus: motorStatus, drawMotor: drawMotor,
+    genPeak: genPeak, genV: genV, stepGen: stepGen, drawGen: drawGen, newPredict: newPredict, predCur: function () { return pq; },
+    makeTrace: makeTrace, nextTrace: nextTrace, traceCur: function () { return sq; }, checkTrace: checkTrace, BANK: BANK, showTab: showTab, quizCur: function () { return quiz[qi]; } };
+})();
+</script>
+<script src="/electricity/assets/el/demo.js"></script>
+</body>
+</html>
