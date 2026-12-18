@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source 6798373f9cc2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Λειτουργικά Συστήματα και Μνήμη: Δωρεάν Προσομοιωτής | Ellis Knowledge Studio</title>
+<meta name="description" content="Δωρεάν διαδραστικό εργαλείο για τα λειτουργικά συστήματα, για ηλικίες 16-18. Εκτέλεσε έναν χρονοπρογραμματιστή CPU με round robin, FCFS, SJF και SRTF, μετάφρασε λογικές διευθύνσεις με έναν πίνακα σελίδων, δες την εικονική μνήμη να εναλλάσσει σελίδες και κάνε ένα κουίζ που διορθώνεται αυτόματα.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/el/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--deep:#0B1530;--line:#2C3B72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.part:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.okk{border-left:5px solid var(--good)}
+/* operating system */
+.part{background:var(--navy2);color:var(--ink);border:2px solid #4A5C9E;border-radius:12px;padding:8px;font:800 15px "Baloo 2",sans-serif;cursor:pointer;text-align:center;min-height:48px}
+.part.sel{border-color:var(--gold);color:var(--gold)}
+.layer{background:var(--navy);border-radius:12px;padding:8px;text-align:center;font-weight:700;margin:6px 0}
+.layer.os{border:3px solid var(--gold);background:var(--deep)}
+.layer.os h3{color:var(--gold);font-size:17px;margin:0 0 6px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:var(--navy);border-radius:14px;padding:14px;margin-top:12px;border-left:5px solid var(--gold)}
+.card h3{margin:0 0 4px;color:var(--gold)}
+.lab{font-weight:700;margin:14px 0 4px}
+.p0{background:#F4B942}.p1{background:#7FBDFF}.p2{background:#5FD39C}.p3{background:#FFA3A3}
+.gantt,.gscale{display:flex}
+.gantt .cell{flex:1 1 0;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--navy2);background-color:var(--deep);color:#0F1C3F;font:800 16px "Baloo 2",sans-serif;border-radius:5px}
+.gantt .cell.p0{background:#F4B942}.gantt .cell.p1{background:#7FBDFF}.gantt .cell.p2{background:#5FD39C}.gantt .cell.p3{background:#FFA3A3}
+.gscale span{flex:1 1 0;min-width:0;font-size:12px;color:var(--muted)}
+.queue{display:flex;flex-wrap:wrap;gap:8px;min-height:38px;align-items:center}
+.chip{display:inline-block;color:#0F1C3F;border-radius:9px;padding:3px 12px;font:800 16px "Baloo 2",sans-serif}
+.chip.pg{background:var(--navy2);color:var(--ink);border:2px solid #4A5C9E}
+.scroll{overflow-x:auto;margin:14px 0}
+table.dt{width:100%;border-collapse:collapse;text-align:center}
+table.dt th{font-size:14px;color:var(--muted);padding:5px}
+table.dt td{padding:6px;border-top:1px solid #3B4F8F;font-weight:700}
+table.dt tr.hit td{background:#3a3216;color:var(--gold)}
+.cmp{display:grid;grid-template-columns:230px 1fr 50px;gap:10px;align-items:center;margin:8px 0}
+.cmp i{display:block;height:16px;background:var(--deep);border-radius:8px;overflow:hidden}
+.cmp i b{display:block;height:100%;background:#5AA9FF}
+.cmp.on{color:var(--gold)}.cmp.on i b{background:var(--gold)}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.box{background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:12px}
+.box h3{font-size:16px;color:var(--gold);margin:0 0 6px}
+.work{padding-left:22px;margin:0}.work li{margin:8px 0}
+.reg{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:7px 10px;margin:6px 0}
+.reg .v{font:800 17px "Baloo 2",sans-serif}.reg small{color:var(--muted)}
+.reg.flash{border-color:var(--gold);background:#3a3216}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.ref{width:48px;text-align:center;border:2px solid #4A5C9E;border-radius:10px;padding:3px 0;font:800 18px/1.2 "Baloo 2",sans-serif}
+.ref small{display:block;font:700 12px "Nunito Sans",sans-serif;min-height:17px}
+.ref.flt{border-color:var(--bad)}.ref.flt small{color:#FF9B9B}.ref.ok{border-color:var(--good)}.ref.ok small{color:var(--good)}.ref.now{background:#3a3216}
+select,input[type=number]{background:var(--deep);color:var(--ink);border:2px solid #4A5C9E;border-radius:10px;padding:7px 10px;font:700 15px "Nunito Sans",sans-serif;max-width:100%}
+input[type=number]{width:120px}
+.outv{font:800 20px "Baloo 2",sans-serif;color:var(--good)}
+.big{font:800 28px "Baloo 2",sans-serif;color:var(--gold)}
+@media (max-width:700px){.sim{grid-template-columns:1fr}.jobs{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}.cmp{grid-template-columns:1fr 50px}.cmp span:first-child{grid-column:1 / -1}.gantt .cell{font-size:12px;height:38px}.gscale span{font-size:10px}table.dt th{font-size:12px;padding:3px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Ιστότοπος">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/el/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a><span class="eksn-label eksn-push">Περισσότερα από την Ellis</span><a href="https://ellisknowledgestudio.com/">Κεντρικός ιστότοπος</a><a href="https://ellisknowledgestudio.com/educational-resources">Κατάστημα</a><a href="https://chess.ellisknowledgestudio.com/">Σκάκι</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Γλώσσα">&#127760; Ελληνικά</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/el/" lang="el" hreflang="el" aria-current="true">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Μαθήματα</span><a href="https://classroom.ellisknowledgestudio.com/math/el/">Μαθηματικά</a><a href="https://classroom.ellisknowledgestudio.com/science/el/">Φυσικές Επιστήμες</a><a href="https://classroom.ellisknowledgestudio.com/geography/el/">Γεωγραφία</a><a href="https://classroom.ellisknowledgestudio.com/space/">Διάστημα</a><a href="https://classroom.ellisknowledgestudio.com/it/el/" aria-current="page">Πληροφορική</a><a href="https://classroom.ellisknowledgestudio.com/electricity/el/">Ηλεκτρισμός και Ηλεκτρονική</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Τηλεφωνία και Φωνή</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Ιστορία</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Διαδρομή"><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a> › <a href="https://classroom.ellisknowledgestudio.com/it/el/">Πληροφορική</a> › Λειτουργικά Συστήματα και Μνήμη</nav>
+  <h1>Λειτουργικά Συστήματα και Μνήμη 🖥️</h1>
+  <p class="lead">Το <b>λειτουργικό σύστημα</b> (ΛΣ) μοιράζει έναν υπολογιστή ανάμεσα σε δεκάδες προγράμματα. Μάθε τι διαχειρίζεται, εκτέλεσε έναν <b>χρονοπρογραμματιστή CPU</b> χτύπο χτύπο, μετάτρεψε <b>λογικές διευθύνσεις</b> σε φυσικές, δες την <b>εικονική μνήμη</b> να φέρνει σελίδες στη RAM και να τις βγάζει, και μετά δοκίμασε τις γνώσεις σου. <span style="white-space:nowrap">Ηλικίες 16-18.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Λειτουργίες: Λειτουργικά συστήματα">
+    <button class="tab" role="tab" id="t-jobs" aria-controls="p-jobs" aria-selected="true" data-p="p-jobs">Τι Κάνει ένα ΛΣ</button>
+    <button class="tab" role="tab" id="t-sch" aria-controls="p-sch" aria-selected="false" tabindex="-1" data-p="p-sch">Χρονοπρογραμματισμός CPU</button>
+    <button class="tab" role="tab" id="t-addr" aria-controls="p-addr" aria-selected="false" tabindex="-1" data-p="p-addr">Σελιδοποίηση</button>
+    <button class="tab" role="tab" id="t-vm" aria-controls="p-vm" aria-selected="false" tabindex="-1" data-p="p-vm">Εικονική Μνήμη</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Κουίζ</button>
+  </div>
+
+  <section class="panel on" id="p-jobs" role="tabpanel" aria-labelledby="t-jobs">
+    <h2>Οι δουλειές ενός λειτουργικού συστήματος</h2>
+    <p class="muted">Το ΛΣ βρίσκεται ανάμεσα στα προγράμματα που χρησιμοποιείς και το υλικό. Πάτησε μια δουλειά για να δεις τι περιλαμβάνει.</p>
+    <div class="stack"><div class="layer">Εσύ και οι εφαρμογές σου</div><div class="layer os"><h3>Λειτουργικό σύστημα</h3><div class="jobs" id="jobs"></div></div><div class="layer">Υλικό: CPU, RAM, αποθήκευση, συσκευές</div></div>
+    <div class="card" id="jobCard" aria-live="polite"></div>
+    <h3 style="margin-top:20px">Η ζωή μιας διεργασίας</h3>
+    <p class="muted">Μια <b>διεργασία</b> είναι ένα πρόγραμμα που εκτελείται. Πάτησε μια κατάσταση για να δεις πότε βρίσκεται σε αυτήν μια διεργασία.</p>
+    <div class="states" id="states"></div>
+    <div class="card" id="stateCard" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="p-sch" role="tabpanel" aria-labelledby="t-sch">
+    <h2>Ποιος παίρνει μετά τη CPU;</h2>
+    <p class="muted">Ένας πυρήνας CPU μπορεί να εκτελεί μόνο μία διεργασία κάθε στιγμή, οπότε ο <b>χρονοπρογραμματιστής</b> αποφασίζει ποια έχει σειρά. Διάλεξε έναν αλγόριθμο και πάτησε <b>Επόμενος χτύπος</b>.</p>
+    <div class="row"><label for="alg"><b>Αλγόριθμος:</b></label><select id="alg"><option value="FCFS">Με σειρά άφιξης (FCFS)</option><option value="SJF">Συντομότερη διεργασία πρώτα (SJF)</option><option value="SRTF">Συντομότερος χρόνος που απομένει (SRTF)</option><option value="RR" selected>Εκ περιτροπής (round robin)</option></select><span id="qWrap"><label for="quant"><b>Κβάντο χρόνου:</b></label> <select id="quant"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></span><button class="btn ghost sm" id="newProc">Νέες διεργασίες</button></div>
+    <p class="tip" id="algTip"></p>
+    <div class="row"><button class="btn" id="sStep">Επόμενος χτύπος →</button><button class="btn ghost sm" id="sRun">Εκτέλεση ως το τέλος</button><button class="btn ghost sm" id="sReset">Επαναφορά</button></div>
+    <div class="msg" id="sMsg" aria-live="polite"></div>
+    <p class="lab">Χρονοδιάγραμμα CPU</p>
+    <div class="gantt" id="gantt"></div><div class="gscale" id="gscale"></div>
+    <p class="lab">Ουρά έτοιμων</p>
+    <div class="queue" id="queue"></div>
+    <div class="scroll"><table class="dt" id="pTable"></table></div>
+    <h3>Σύγκρινε και τους τέσσερις</h3>
+    <p class="muted" style="margin-top:0">Μέσος χρόνος αναμονής για αυτές τις ίδιες τέσσερις διεργασίες. Το μικρότερο είναι καλύτερο, αλλά δεν λέει όλη την ιστορία: στο round robin η μέση αναμονή είναι συχνά μεγαλύτερη, όμως κάθε πρόγραμμα παίρνει γρήγορα σειρά.</p>
+    <div id="cmp"></div>
+    <p class="tip"><b>Κανόνες που ισχύουν εδώ:</b> χρόνος διεκπεραίωσης = τέλος − άφιξη. Αναμονή = διεκπεραίωση − διάρκεια. Στις ισοπαλίες προηγείται η διεργασία που έφτασε πρώτη. Στο round robin, μια διεργασία που φτάνει στο τέλος ενός κβάντου χρόνου μπαίνει στην ουρά πριν από εκείνη που μόλις διακόπηκε. Το μικρό κόστος κάθε εναλλαγής περιβάλλοντος δεν υπολογίζεται.</p>
+  </section>
+
+  <section class="panel" id="p-addr" role="tabpanel" aria-labelledby="t-addr">
+    <h2>Από τη λογική στη φυσική διεύθυνση</h2>
+    <p class="muted">Η <b>σελιδοποίηση</b> χωρίζει ένα πρόγραμμα σε <b>σελίδες</b> σταθερού μεγέθους και τη RAM σε <b>πλαίσια</b> του ίδιου μεγέθους. Οι σελίδες μπορούν να μπουν σε οποιοδήποτε ελεύθερο πλαίσιο, οπότε ένα πρόγραμμα δεν χρειάζεται ένα συνεχόμενο τμήμα της RAM. Ο <b>πίνακας σελίδων</b> καταγράφει σε ποιο πλαίσιο βρίσκεται κάθε σελίδα.</p>
+    <div class="row"><label for="psize"><b>Μέγεθος σελίδας:</b></label><select id="psize"><option value="1024">1 KiB (1.024 byte)</option><option value="2048">2 KiB (2.048 byte)</option><option value="4096" selected>4 KiB (4.096 byte)</option></select><label for="laddr"><b>Λογική διεύθυνση:</b></label><input type="number" id="laddr" min="0" inputmode="numeric"><button class="btn sm" id="aGo">Μετάφραση</button><button class="btn ghost sm" id="aNew">Τυχαία διεύθυνση</button></div>
+    <div class="sim"><div class="box"><h3>Πίνακας σελίδων</h3><table class="dt" id="ptab"></table></div><div class="box"><h3>Υπολογισμοί</h3><ol class="work" id="aWork" aria-live="polite"></ol></div></div>
+    <p class="tip">Η <b>κατάτμηση</b> είναι ο άλλος τρόπος να χωρίσουμε τη μνήμη. Τα τμήματα έχουν <b>διαφορετικά μεγέθη</b> και ακολουθούν τη λογική δομή του προγράμματος, όπως ένα τμήμα για κάθε συνάρτηση. Οι σελίδες έχουν όλες το <b>ίδιο μέγεθος</b> και είναι φυσικές διαιρέσεις που αγνοούν το τι περιέχουν.</p>
+  </section>
+
+  <section class="panel" id="p-vm" role="tabpanel" aria-labelledby="t-vm">
+    <h2>Όταν γεμίζει η RAM</h2>
+    <p class="muted">Η <b>εικονική μνήμη</b> χρησιμοποιεί ένα μέρος του σκληρού δίσκου ή του SSD ως προέκταση της RAM. Αν ένα πρόγραμμα χρειάζεται μια σελίδα που δεν είναι στη RAM, συμβαίνει ένα <b>σφάλμα σελίδας</b> και το ΛΣ τη φέρνει μέσα. Πάτησε <b>Επόμενο αίτημα</b>.</p>
+    <div class="row"><label for="frames"><b>Πλαίσια της RAM:</b></label><select id="frames"><option>3</option><option>4</option></select><label for="repl"><b>Ποια σελίδα φεύγει;</b></label><select id="repl"><option value="FIFO">Πρώτη μέσα, πρώτη έξω (FIFO)</option><option value="LRU">Λιγότερο πρόσφατα χρησιμοποιημένη (LRU)</option></select></div>
+    <div class="row"><button class="btn" id="vStep">Επόμενο αίτημα →</button><button class="btn ghost sm" id="vRun">Εκτέλεση ως το τέλος</button><button class="btn ghost sm" id="vReset">Επαναφορά</button><button class="btn ghost sm" id="vNew">Νέα ακολουθία</button><button class="btn ghost sm" id="vBel">Ακολουθία-γρίφος</button></div>
+    <p class="lab">Σελίδες που ζητήθηκαν</p>
+    <div class="refs" id="refs"></div>
+    <div class="msg" id="vMsg" aria-live="polite"></div>
+    <div class="sim"><div class="box"><h3>RAM</h3><div id="ram"></div></div><div class="box"><h3>Στον δίσκο (χώρος εναλλαγής)</h3><div class="queue" id="disk"></div><p style="margin:12px 0 0">Σφάλματα σελίδας: <span class="big" id="faults">0</span></p></div></div>
+    <p class="tip"><b>Γρίφος:</b> πάτησε <b>Ακολουθία-γρίφος</b> και εκτέλεσέ την με FIFO, πρώτα με 3 πλαίσια και μετά με 4. Περισσότερη RAM θα έπρεπε να σημαίνει λιγότερα σφάλματα σελίδας. Ισχύει; Αυτή η έκπληξη λέγεται <b>ανωμαλία του Bélády</b>. Τώρα δοκίμασε το LRU.</p>
+    <p class="tip"><b>Υπερβολική εναλλαγή (disk thrashing):</b> οι δίσκοι είναι πολύ πιο αργοί από τη RAM. Αν η RAM είναι τόσο λίγη που ο υπολογιστής ξοδεύει περισσότερο χρόνο εναλλάσσοντας σελίδες παρά εκτελώντας προγράμματα, όλα σέρνονται. Το πρόβλημα λύνεται αν κλείσεις προγράμματα ή προσθέσεις RAM.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Κουίζ: Λειτουργικά Συστήματα</h2>
+    <p class="muted">10 ερωτήσεις. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Επόμενη ερώτηση →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Παίξε ξανά</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Θέλεις να μάθεις περισσότερα;</b> Δες τι κάνει η CPU όταν έχει σειρά μια διεργασία στο <a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/el/">Η CPU και ο Κύκλος Ανάκλησης-Αποκωδικοποίησης-Εκτέλεσης</a>, σύγκρινε τη RAM με την αποθήκευση στο <a href="https://classroom.ellisknowledgestudio.com/it/data-storage/el/">Αποθήκευση Δεδομένων</a>, μάθε γιατί έχουν σημασία οι ενημερώσεις στο <a href="https://classroom.ellisknowledgestudio.com/it/cyber-threats/el/">Κυβερνοαπειλές</a> και μελέτησε κι άλλους αλγόριθμους στο <a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/el/">Αλγόριθμοι Αναζήτησης και Ταξινόμησης</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Δες τα εκτυπώσιμα πακέτα ασκήσεων στο κατάστημα (στα αγγλικά) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function commas(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");}
+
+  /* ---------- JOBS AND STATES ---------- */
+  var JOBS={
+    proc:{n:"Διαχείριση διεργασιών",t:"Αποφασίζει ποια διεργασία εκτελείται στη CPU και για πόσο χρόνο (χρονοπρογραμματισμός). Εναλλάσσει τις διεργασίες τόσο γρήγορα, που μοιάζουν να εκτελούνται ταυτόχρονα. Αυτό λέγεται πολυεπεξεργασία ή πολυδιεργασία (multitasking)."},
+    mem:{n:"Διαχείριση μνήμης",t:"Δίνει σε κάθε διεργασία τη δική της περιοχή στη RAM, εμποδίζει τις διεργασίες να διαβάζουν ή να αλλάζουν η μία τη μνήμη της άλλης και χρησιμοποιεί σελιδοποίηση, κατάτμηση και εικονική μνήμη για να αξιοποιεί όσο καλύτερα γίνεται τον χώρο."},
+    file:{n:"Διαχείριση αρχείων",t:"Οργανώνει τα αρχεία σε φακέλους, καταγράφει πού είναι αποθηκευμένο κάθε αρχείο στον δίσκο και ελέγχει ποιος μπορεί να το διαβάσει, να το αλλάξει ή να το διαγράψει."},
+    dev:{n:"Συσκευές και προγράμματα οδήγησης",t:"Επικοινωνεί με το υλικό, όπως εκτυπωτές, πληκτρολόγια και κάρτες γραφικών, μέσω προγραμμάτων οδήγησης (drivers). Ένα πρόγραμμα οδήγησης είναι λογισμικό που μεταφράζει τις γενικές εντολές του ΛΣ σε εντολές για μια συγκεκριμένη συσκευή."},
+    intr:{n:"Διακοπές (interrupts)",t:"Μια διακοπή είναι ένα σήμα που λέει στη CPU ότι κάτι χρειάζεται προσοχή, όπως το πάτημα ενός πλήκτρου, ένας εκτυπωτής που έμεινε από χαρτί ή ένα χρονόμετρο που τελείωσε. Αν έχει αρκετά υψηλή προτεραιότητα, η CPU αποθηκεύει τους καταχωρητές της σε μια στοίβα, εκτελεί τη ρουτίνα εξυπηρέτησης διακοπής (ISR), μετά επαναφέρει τους καταχωρητές και συνεχίζει."},
+    ui:{n:"Διεπαφή χρήστη",t:"Επιτρέπει στους ανθρώπους να χειρίζονται τον υπολογιστή. Μια γραφική διεπαφή χρήστη (GUI) χρησιμοποιεί παράθυρα, εικονίδια και μενού. Μια διεπαφή γραμμής εντολών (CLI) χρησιμοποιεί εντολές που πληκτρολογούμε."},
+    sec:{n:"Ασφάλεια και χρήστες",t:"Διαχειρίζεται λογαριασμούς χρηστών, κωδικούς και δικαιώματα και εγκαθιστά ενημερώσεις που διορθώνουν κενά ασφαλείας."},
+    util:{n:"Βοηθητικό λογισμικό",t:"Μικρά προγράμματα που συντηρούν τον υπολογιστή, όπως για αντίγραφα ασφαλείας, συμπίεση, κρυπτογράφηση και ανασυγκρότηση δίσκου. Συνήθως έρχονται μαζί με το ΛΣ."}
+  };
+  var STATES={
+    ready:{n:"Έτοιμη",t:"Είναι στη RAM και μπορεί να εκτελεστεί, αλλά περιμένει στην ουρά έτοιμων τη σειρά της στη CPU."},
+    run:{n:"Σε εκτέλεση",t:"Η CPU εκτελεί τώρα τις εντολές της. Επιστρέφει στην κατάσταση «Έτοιμη» αν τελειώσει το κβάντο χρόνου της ή πηγαίνει στην «Μπλοκαρισμένη» αν πρέπει να περιμένει κάτι."},
+    block:{n:"Μπλοκαρισμένη",t:"Περιμένει κάτι αργό, όπως να φορτωθεί ένα αρχείο ή να πατηθεί ένα πλήκτρο. Δεν μπορεί να χρησιμοποιήσει τη CPU μέχρι να τελειώσει αυτό, και μετά επιστρέφει στην κατάσταση «Έτοιμη» (όχι κατευθείαν στην «Σε εκτέλεση»)."}
+  };
+  function wire(boxId,cardId,data,first){
+    var h="",k;for(k in data)h+='<button class="part" data-k="'+k+'">'+data[k].n+'</button>';
+    $(boxId).innerHTML=h;var ps=$(boxId).children;
+    function show(key){for(var i=0;i<ps.length;i++){var on=ps[i].getAttribute("data-k")===key;ps[i].className="part"+(on?" sel":"");ps[i].setAttribute("aria-pressed",on?"true":"false");}
+      $(cardId).innerHTML='<h3></h3><p style="margin:0"></p>';$(cardId).firstChild.textContent=data[key].n;$(cardId).lastChild.textContent=data[key].t;}
+    for(var i=0;i<ps.length;i++)ps[i].addEventListener("click",function(){show(this.getAttribute("data-k"));});
+    show(first);
+  }
+  wire("jobs","jobCard",JOBS,"proc");wire("states","stateCard",STATES,"ready");
+
+  /* ---------- SCHEDULER ENGINE ---------- */
+  var PN=["A","B","C","D"];
+  function schedule(ps,alg,q){
+    var rem=[],fin=[],queue=[],ticks=[],cur=-1,used=0,done=0,t=0,i;
+    for(i=0;i<ps.length;i++){rem.push(ps[i].b);fin.push(0);}
+    function better(x,y){ /* true if x should run before y */
+      var kx=alg==="SRTF"?rem[x]:ps[x].b,ky=alg==="SRTF"?rem[y]:ps[y].b;
+      if(kx!==ky)return kx<ky;if(ps[x].a!==ps[y].a)return ps[x].a<ps[y].a;return x<y;}
+    while(done<ps.length&&t<500){
+      for(i=0;i<ps.length;i++)if(ps[i].a===t)queue.push(i);
+      if(alg==="RR"&&cur>=0&&used===q){queue.push(cur);cur=-1;}
+      if(alg==="SRTF"&&cur>=0){for(i=0;i<queue.length;i++)if(rem[queue[i]]<rem[cur]){queue.push(cur);cur=-1;break;}}
+      if(cur<0&&queue.length){var bi=0;if(alg==="SJF"||alg==="SRTF")for(i=1;i<queue.length;i++)if(better(queue[i],queue[bi]))bi=i;cur=queue.splice(bi,1)[0];used=0;}
+      var tk={t:t,run:cur,ready:queue.slice(),fin:-1};
+      if(cur>=0){rem[cur]--;used++;if(rem[cur]===0){fin[cur]=t+1;tk.fin=cur;done++;cur=-1;}}
+      tk.rem=rem.slice();ticks.push(tk);t++;
+    }
+    var stats=[],sum=0;for(i=0;i<ps.length;i++){var ta=fin[i]-ps[i].a;stats.push({fin:fin[i],turn:ta,wait:ta-ps[i].b});sum+=ta-ps[i].b;}
+    return {ticks:ticks,stats:stats,total:t,avg:sum/ps.length};
+  }
+  function makeProcs(n){var ps=[{a:0,b:rnd(3,7)}],at=0;for(var i=1;i<n;i++){at=Math.min(at+rnd(0,2),ps[0].b-1);ps.push({a:at,b:rnd(1,6)});}return ps;}
+  var ALG={FCFS:["Με σειρά άφιξης (FCFS)","Οι διεργασίες εκτελούνται με τη σειρά που φτάνουν, η καθεμία μέχρι να τελειώσει. Απλό, αλλά μια μεγάλη εργασία καθυστερεί όλες τις άλλες."],
+    SJF:["Συντομότερη διεργασία πρώτα (SJF)","Όταν η CPU είναι ελεύθερη, σειρά παίρνει η διεργασία που περιμένει και έχει τον μικρότερο συνολικό χρόνο, και εκτελείται μέχρι να τελειώσει. Καλός μέσος χρόνος αναμονής, αλλά το ΛΣ πρέπει να ξέρει τους χρόνους και οι μεγάλες εργασίες μπορεί να περιμένουν πάρα πολύ (λιμοκτονία)."],
+    SRTF:["Συντομότερος χρόνος που απομένει (SRTF)","Όπως το «συντομότερη διεργασία πρώτα», αλλά προεκτοπιστικός: αν φτάσει μια νέα διεργασία που χρειάζεται λιγότερο χρόνο από όσο απομένει σε αυτήν που εκτελείται, παίρνει τη θέση της."],
+    RR:["Εκ περιτροπής (round robin)","Κάθε διεργασία παίρνει ένα ίσο κβάντο χρόνου. Αν δεν έχει τελειώσει, πηγαίνει στο τέλος της ουράς. Δίκαιος και ανταποκρίνεται γρήγορα."]};
+  var AK=["FCFS","SJF","SRTF","RR"];
+  var S={ps:[{a:0,b:5},{a:1,b:3},{a:2,b:1},{a:3,b:4}],r:null,t:0};
+  function chip(i,x){return '<span class="chip p'+i+'">'+PN[i]+(x||"")+'</span>';}
+  function resetS(){S.r=schedule(S.ps,$("alg").value,+$("quant").value);S.t=0;drawS();}
+  function drawS(){
+    var a=$("alg").value,q=+$("quant").value,r=S.r,i,h="",end=S.t>=r.total,tk=S.t?r.ticks[S.t-1]:null;
+    $("qWrap").style.display=a==="RR"?"":"none";$("algTip").innerHTML="<b>"+ALG[a][0]+":</b> "+ALG[a][1];
+    for(i=0;i<r.total;i++)h+='<span class="cell'+(i<S.t?(r.ticks[i].run>=0?" p"+r.ticks[i].run:" idle"):"")+'">'+(i<S.t&&r.ticks[i].run>=0?PN[r.ticks[i].run]:"")+'</span>';
+    $("gantt").innerHTML=h;h="";for(i=0;i<r.total;i++)h+="<span>"+i+"</span>";$("gscale").innerHTML=h;
+    h="";if(tk)for(i=0;i<tk.ready.length;i++)h+=chip(tk.ready[i]);$("queue").innerHTML=h||'<span class="muted">Άδεια<\/span>';
+    h="<tr><th>Διεργασία<\/th><th>Άφιξη<\/th><th>Διάρκεια<\/th><th>Απομένει<\/th><th>Τέλος<\/th><th>Διεκπεραίωση<\/th><th>Αναμονή<\/th><\/tr>";
+    for(i=0;i<S.ps.length;i++){var left=tk?tk.rem[i]:S.ps[i].b,d=left===0,st=r.stats[i];h+="<tr><td>"+chip(i)+"</td><td>"+S.ps[i].a+"</td><td>"+S.ps[i].b+"</td><td>"+left+"</td><td>"+(d?st.fin:"–")+"</td><td>"+(d?st.turn:"–")+"</td><td>"+(d?st.wait:"–")+"</td></tr>";}
+    $("pTable").innerHTML=h;
+    var m;if(!tk)m="Πάτησε «Επόμενος χτύπος» για να ξεκινήσει το ρολόι από τον χρόνο 0.";
+    else{m="Χρόνος "+tk.t+" έως "+(tk.t+1)+": "+(tk.run<0?"καμία διεργασία δεν είναι έτοιμη, οπότε η CPU είναι αδρανής.":"εκτελείται η διεργασία "+PN[tk.run]+".");if(tk.fin>=0)m+=" Τελειώνει στον χρόνο "+(tk.t+1)+".";if(end)m+=" Τέλος! Μέσος χρόνος αναμονής: "+r.avg.toFixed(2).replace(".",",")+".";}
+    $("sMsg").textContent=m;$("sMsg").className="msg"+(end?" okk":"");
+    $("sStep").disabled=end;$("sRun").disabled=end;
+    var mx=0,v=[];for(i=0;i<4;i++){v.push(schedule(S.ps,AK[i],q).avg);mx=Math.max(mx,v[i]);}
+    h="";for(i=0;i<4;i++)h+='<div class="cmp'+(AK[i]===a?" on":"")+'"><span>'+ALG[AK[i]][0]+(AK[i]==="RR"?" (κβάντο "+q+")":"")+'</span><i><b style="width:'+(mx?v[i]/mx*100:0)+'%"></b></i><span class="mono">'+v[i].toFixed(2)+'</span></div>';
+    $("cmp").innerHTML=h;
+  }
+  $("sStep").addEventListener("click",function(){if(S.t<S.r.total){S.t++;drawS();}});
+  $("sRun").addEventListener("click",function(){S.t=S.r.total;drawS();});
+  $("sReset").addEventListener("click",resetS);
+  $("alg").addEventListener("change",resetS);$("quant").addEventListener("change",resetS);
+  $("newProc").addEventListener("click",function(){S.ps=makeProcs(4);resetS();});
+
+  /* ---------- PAGING ---------- */
+  var NP=6,A={map:[5,2,7,-1,0,9]};
+  function translate(addr,size,map){var p=Math.floor(addr/size),o=addr%size;if(p>=map.length)return {page:p,off:o,bad:true};var f=map[p];return {page:p,off:o,frame:f,fault:f<0,phys:f<0?null:f*size+o};}
+  function drawA(){
+    var size=+$("psize").value,max=NP*size-1,raw=$("laddr").value,ad=parseInt(raw,10),i,h="";
+    $("laddr").max=max;
+    var ok=raw!==""&&!isNaN(ad)&&ad>=0&&ad<=max&&String(ad)===String(raw).trim(),r=ok?translate(ad,size,A.map):null;
+    h="<tr><th>Σελίδα<\/th><th>Πλαίσιο<\/th><th>Στη RAM;<\/th><\/tr>";for(i=0;i<NP;i++)h+='<tr class="'+(r&&r.page===i?"hit":"")+'"><td>'+i+'</td><td>'+(A.map[i]<0?"–":A.map[i])+'</td><td>'+(A.map[i]<0?"Όχι, στον δίσκο":"Ναι")+'</td></tr>';
+    $("ptab").innerHTML=h;
+    if(!ok){$("aWork").innerHTML="<li>Γράψε έναν ακέραιο αριθμό από 0 έως "+commas(max)+". Αυτό το πρόγραμμα έχει "+NP+" σελίδες των "+commas(size)+" byte.<\/li>";return;}
+    h="<li>Σελίδα = "+commas(ad)+" ÷ "+commas(size)+", στρογγυλοποίηση προς τα κάτω = <b>"+r.page+"<\/b><\/li><li>Μετατόπιση (offset) = το υπόλοιπο = "+commas(ad)+" − "+r.page+" × "+commas(size)+" = <b>"+commas(r.off)+"</b></li>";
+    if(r.fault)h+="<li>Η σελίδα "+r.page+" <b>δεν είναι στη RAM<\/b>. Αυτό προκαλεί ένα <b>σφάλμα σελίδας<\/b>: το ΛΣ φορτώνει τη σελίδα από τον δίσκο σε ένα πλαίσιο, ενημερώνει τον πίνακα σελίδων και η εντολή εκτελείται ξανά.<\/li>";
+    else h+="<li>Ο πίνακας σελίδων λέει ότι η σελίδα "+r.page+" βρίσκεται στο πλαίσιο <b>"+r.frame+"<\/b><\/li><li>Φυσική διεύθυνση = "+r.frame+" × "+commas(size)+" + "+commas(r.off)+" = <b class=\"outv\">"+commas(r.phys)+"</b></li>";
+    $("aWork").innerHTML=h;
+  }
+  $("aGo").addEventListener("click",drawA);$("laddr").addEventListener("input",drawA);
+  $("psize").addEventListener("change",drawA);
+  $("aNew").addEventListener("click",function(){$("laddr").value=rnd(0,NP*(+$("psize").value)-1);drawA();});
+
+  /* ---------- VIRTUAL MEMORY ---------- */
+  function pageRun(refs,nf,alg){
+    var fr=[],inAt=[],useAt=[],steps=[],faults=0,i,j;for(i=0;i<nf;i++){fr.push(null);inAt.push(-1);useAt.push(-1);}
+    for(i=0;i<refs.length;i++){
+      var slot=fr.indexOf(refs[i]),out=null,fault=slot<0;
+      if(fault){faults++;slot=fr.indexOf(null);if(slot<0){var key=alg==="LRU"?useAt:inAt;slot=0;for(j=1;j<nf;j++)if(key[j]<key[slot])slot=j;out=fr[slot];}fr[slot]=refs[i];inAt[slot]=i;}
+      useAt[slot]=i;steps.push({page:refs[i],fault:fault,out:out,slot:slot,fr:fr.slice(),inAt:inAt.slice(),useAt:useAt.slice(),faults:faults});
+    }
+    return {steps:steps,faults:faults};
+  }
+  function makeRefs(n,k){var r=[],p;while(r.length<n){p=rnd(1,k);if(!r.length||r[r.length-1]!==p)r.push(p);}return r;}
+  var BEL=[1,2,3,4,1,2,5,1,2,3,4,5];
+  var V={refs:[1,2,3,1,4,1,2,5,1,3],t:0,r:null};
+  function resetV(){V.r=pageRun(V.refs,+$("frames").value,$("repl").value);V.t=0;drawV();}
+  function drawV(){
+    var nf=+$("frames").value,alg=$("repl").value,st=V.t?V.r.steps[V.t-1]:null,end=V.t>=V.refs.length,i,h="";
+    for(i=0;i<V.refs.length;i++)h+='<span class="ref'+(i<V.t?(V.r.steps[i].fault?" flt":" ok"):"")+(i===V.t-1?" now":"")+'">'+V.refs[i]+'<small>'+(i<V.t?(V.r.steps[i].fault?"σφάλμα":"βρέθηκε"):"")+'</small></span>';
+    $("refs").innerHTML=h;h="";
+    for(i=0;i<nf;i++){var p=st?st.fr[i]:null;h+='<div class="reg'+(st&&st.slot===i?" flash":"")+'"><span>Πλαίσιο '+i+'</span><span class="v">'+(p===null?"κενό":"Σελίδα "+p)+'</span><small>'+(p===null?"":alg==="LRU"?"χρήση στο αίτημα "+(st.useAt[i]+1):"φόρτωση στο αίτημα "+(st.inAt[i]+1))+'</small></div>';}
+    $("ram").innerHTML=h;
+    var all=V.refs.filter(function(x,j){return V.refs.indexOf(x)===j;}).sort(function(a,b){return a-b;});
+    h="";for(i=0;i<all.length;i++)if(!st||st.fr.indexOf(all[i])<0)h+='<span class="chip pg">Η σελίδα '+all[i]+'</span>';$("disk").innerHTML=h||'<span class="muted">Όλες οι σελίδες είναι στη RAM<\/span>';
+    $("faults").textContent=st?st.faults:0;
+    var m;if(!st)m="Η RAM ξεκινά άδεια, οπότε το πρώτο αίτημα θα προκαλέσει σίγουρα σφάλμα σελίδας.";
+    else if(!st.fault)m="Σελίδα "+st.page+" είναι ήδη στη RAM. Δεν υπάρχει σφάλμα σελίδας, οπότε το πρόγραμμα συνεχίζει με πλήρη ταχύτητα.";
+    else if(st.out===null)m="Σφάλμα σελίδας! Η σελίδα "+st.page+" φορτώνεται από τον δίσκο σε ένα κενό πλαίσιο.";
+    else m="Σφάλμα σελίδας! Η RAM είναι γεμάτη, οπότε η σελίδα "+st.out+" βγαίνει έξω ("+(alg==="LRU"?"χρησιμοποιήθηκε λιγότερο πρόσφατα":"είναι στη RAM τον περισσότερο χρόνο")+") και φορτώνεται η σελίδα "+st.page+".";
+    if(end)m+=" Τέλος: "+V.r.faults+" σφάλματα σελίδας σε "+V.refs.length+" αιτήματα.";
+    $("vMsg").textContent=m;$("vMsg").className="msg"+(end?" okk":"");$("vStep").disabled=end;$("vRun").disabled=end;
+  }
+  $("vStep").addEventListener("click",function(){if(V.t<V.refs.length){V.t++;drawV();}});
+  $("vRun").addEventListener("click",function(){V.t=V.refs.length;drawV();});
+  $("vReset").addEventListener("click",resetV);$("frames").addEventListener("change",resetV);$("repl").addEventListener("change",resetV);
+  $("vNew").addEventListener("click",function(){V.refs=makeRefs(10,5);resetV();});
+  $("vBel").addEventListener("click",function(){V.refs=BEL.slice();resetV();});
+
+  /* ---------- QUIZ ---------- */
+  function opts(ans,cands){var out=[],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<3;i++){var c=cands[i];if(!seen[c]){seen[c]=1;out.push(c);}}return out.length===3?out:null;}
+  function near(n,lo){var c=[n+1,n-1,n+2,n-2,n+3,n+4].filter(function(x){return x>=lo;});return shuffle(c.slice(0,4)).map(String).concat(c.slice(4).map(String));}
+  function plist(ps){return ps.map(function(p,i){return PN[i]+" (άφιξη "+p.a+", διάρκεια "+p.b+")";}).join(", ");}
+  var GEN={
+    wait:function(){var ps=makeProcs(3),alg=["FCFS","SJF"][rnd(0,1)],k=rnd(1,2),s=schedule(ps,alg,1).stats[k];
+      return {q:plist(ps)+". Με τον αλγόριθμο «"+ALG[alg][0]+"», πόσο περιμένει η διεργασία "+PN[k]+";",a:String(s.wait),w:opts(String(s.wait),[String(s.turn),String(s.fin)].concat(near(s.wait,0))),why:PN[k]+" τελειώνει στον χρόνο "+s.fin+". Διεκπεραίωση = "+s.fin+" − "+ps[k].a+" = "+s.turn+". Αναμονή = "+s.turn+" − "+ps[k].b+" = "+s.wait+".",d:{ps:ps,alg:alg,q:1,k:k}};},
+    rr:function(){var ps=makeProcs(3).map(function(p){return {a:0,b:p.b};}),q=rnd(1,3),k=rnd(0,2),s=schedule(ps,"RR",q).stats[k];
+      return {q:"Οι A, B και C φτάνουν όλες στον χρόνο 0, με αυτή τη σειρά, με διάρκειες "+ps[0].b+", "+ps[1].b+" και "+ps[2].b+". Με round robin και κβάντο χρόνου "+q+", πότε τελειώνει η "+PN[k]+";",a:String(s.fin),w:opts(String(s.fin),near(s.fin,1)),why:"Παίρνουν σειρά A, B, C, με μέγιστο χρόνο κάθε φορά "+q+""+(q>1?" μονάδες":" μονάδα")+", και παραλείπουμε όσες έχουν τελειώσει. Η "+PN[k]+" τελειώνει στον χρόνο "+s.fin+".",d:{ps:ps,alg:"RR",q:q,k:k}};},
+    addr:function(){var size=[1024,2048,4096][rnd(0,2)],p=rnd(1,4),o=rnd(1,90)*10,f=rnd(5,9),ad=p*size+o,ph=f*size+o;
+      return {q:"Οι σελίδες έχουν μέγεθος "+commas(size)+" byte. Η λογική διεύθυνση "+commas(ad)+" είναι στη σελίδα "+p+", που είναι αποθηκευμένη στο πλαίσιο "+f+". Ποια είναι η φυσική διεύθυνση;",a:commas(ph),w:opts(commas(ph),shuffle([commas(f*size),commas(ad+f),commas((f+1)*size+o),commas((f-1)*size+o)])),why:"Μετατόπιση = "+commas(ad)+" − "+p+" × "+commas(size)+" = "+o+". Φυσική = "+f+" × "+commas(size)+" + "+o+" = "+commas(ph)+".",d:{size:size,ad:ad,f:f}};},
+    pages:function(){var kb=[2,4,8][rnd(0,2)],n=rnd(3,12),x=rnd(1,kb-1),tot=(n-1)*kb+x;
+      return {q:"Ένα πρόγραμμα έχει μέγεθος "+tot+" KiB. Οι σελίδες είναι "+kb+" KiB η καθεμία. Πόσες σελίδες χρειάζεται;",a:String(n),w:opts(String(n),[String(n-1),String(n+1),String(n*2),String(n+3)]),why:tot+" ÷ "+kb+" = "+String(tot/kb).replace(".",",")+", και ένα κομμάτι σελίδας χρειάζεται κι αυτό ολόκληρη σελίδα, άρα στρογγυλοποιούμε προς τα πάνω, στο "+n+".",d:{tot:tot,kb:kb}};},
+    faults:function(){var refs=makeRefs(7,4),alg=["FIFO","LRU"][rnd(0,1)],r=pageRun(refs,3,alg).faults;
+      return {q:"Η RAM έχει 3 κενά πλαίσια. Οι σελίδες ζητούνται με τη σειρά "+refs.join(", ")+". Πόσα σφάλματα σελίδας γίνονται με αντικατάσταση "+(alg==="LRU"?"LRU (λιγότερο πρόσφατα χρησιμοποιημένη)":"FIFO (πρώτη μέσα, πρώτη έξω)")+";",a:String(r),w:opts(String(r),near(r,1).filter(function(x){return +x<=7;})),why:"Κάθε αίτημα για σελίδα που δεν είναι στη RAM είναι σφάλμα, ακόμα και η πρώτη φορά που φορτώνεται κάθε σελίδα. Εδώ αυτό γίνεται "+r+" φορές.",d:{refs:refs,alg:alg}};}
+  };
+  var GKEYS=["wait","rr","addr","pages","faults"];
+  function genQuestion(type){var q=null,n=0;while((!q||!q.w)&&n<80){n++;q=GEN[type]();}q.type=type;return q;}
+  var BANK=[
+    {q:"Τι είναι μια διεργασία;",a:"Ένα πρόγραμμα που εκτελείται αυτή τη στιγμή",w:["Ένα αρχείο αποθηκευμένο στον δίσκο","Ένα είδος προγράμματος οδήγησης","Ένα τμήμα της RAM με σταθερό μέγεθος"],why:"Ένα πρόγραμμα στον δίσκο γίνεται διεργασία όταν φορτώνεται στη μνήμη και εκτελείται."},
+    {q:"Τι είναι ένα σφάλμα σελίδας;",a:"Ένα πρόγραμμα χρειάζεται μια σελίδα που δεν είναι στη RAM",w:["Μια σελίδα περιέχει προγραμματιστικό λάθος","Ο πίνακας σελίδων έχει διαγραφεί","Μια σελίδα είναι μεγαλύτερη από το πλαίσιό της"],why:"Τότε το ΛΣ φέρνει τη σελίδα από τον δίσκο."},
+    {q:"Τι είναι η εικονική μνήμη;",a:"Ένα μέρος του δίσκου που χρησιμοποιείται ως προέκταση της RAM",w:["Επιπλέον κρυφή μνήμη μέσα στη CPU","Η RAM μέσα σε μια κάρτα γραφικών","Μνήμη που αποθηκεύει μόνο το BIOS"],why:"Επιτρέπει να εκτελούνται προγράμματα όταν δεν υπάρχει αρκετή ελεύθερη RAM, αλλά είναι πολύ πιο αργή."},
+    {q:"Τι είναι το disk thrashing;",a:"Όταν ξοδεύεται περισσότερος χρόνος για εναλλαγή σελίδων παρά για εκτέλεση προγραμμάτων",w:["Η διαγραφή αρχείων για να ελευθερωθεί χώρος","Η φυσική φθορά ενός σκληρού δίσκου","Η αντιγραφή αρχείων σε έναν εφεδρικό δίσκο"],why:"Συμβαίνει όταν η RAM είναι τόσο λίγη, που οι σελίδες εναλλάσσονται συνεχώς."},
+    {q:"Σε τι διαφέρουν τα τμήματα από τις σελίδες;",a:"Τα τμήματα έχουν διαφορετικά μεγέθη και ακολουθούν τη δομή του προγράμματος",w:["Τα τμήματα είναι πάντα 4 KiB","Τα τμήματα αποθηκεύονται μόνο σε δίσκο","Τα τμήματα είναι πάντα μικρότερα από τις σελίδες"],why:"Οι σελίδες είναι φυσικές διαιρέσεις σταθερού μεγέθους. Τα τμήματα είναι λογικές διαιρέσεις με διαφορετικά μεγέθη."},
+    {q:"Τι κάνει η CPU αμέσως πριν εκτελέσει μια ρουτίνα εξυπηρέτησης διακοπής;",a:"Αποθηκεύει τα περιεχόμενα των καταχωρητών της σε μια στοίβα",w:["Διαγράφει την τρέχουσα διεργασία","Επανεκκινεί το λειτουργικό σύστημα","Καθαρίζει όλη τη RAM"],why:"Με την αποθήκευση των καταχωρητών, το πρόγραμμα που διακόπηκε μπορεί μετά να συνεχίσει από το ίδιο σημείο."},
+    {q:"Μια διεργασία περιμένει να φορτωθεί ένα αρχείο από τον δίσκο. Σε ποια κατάσταση βρίσκεται;",a:"Μπλοκαρισμένη",w:["Σε εκτέλεση","Έτοιμη","Ολοκληρωμένη"],why:"Δεν μπορεί να χρησιμοποιήσει τη CPU μέχρι να φορτωθεί το αρχείο. Μετά γίνεται «Έτοιμη»."},
+    {q:"Ποιος αλγόριθμος χρονοπρογραμματισμού δίνει με τη σειρά σε κάθε διεργασία ένα ίσο κβάντο χρόνου;",a:"Εκ περιτροπής (round robin)",w:["Με σειρά άφιξης (FCFS)","Συντομότερη διεργασία πρώτα (SJF)","Συντομότερος χρόνος που απομένει (SRTF)"],why:"Αν μια διεργασία δεν έχει τελειώσει στο τέλος του κβάντου της, πηγαίνει στο τέλος της ουράς."},
+    {q:"Ποια είναι μια αδυναμία του αλγορίθμου «συντομότερη διεργασία πρώτα»;",a:"Οι μεγάλες διεργασίες μπορεί να περιμένουν πάρα πολύ",w:["Οι σύντομες διεργασίες τελειώνουν πάντα τελευταίες","Χρειάζεται περισσότερες από μία CPU","Λειτουργεί μόνο με μία διεργασία"],why:"Αν συνεχίσουν να φτάνουν σύντομες εργασίες, μια μεγάλη μπορεί να μην πάρει ποτέ χρόνο στη CPU (λιμοκτονία)."},
+    {q:"Τι κάνει ένα πρόγραμμα οδήγησης συσκευής;",a:"Επιτρέπει στο ΛΣ να επικοινωνεί με ένα συγκεκριμένο κομμάτι υλικού",w:["Διαλέγει ποια διεργασία εκτελείται μετά","Αποθηκεύει αρχεία σε φακέλους","Χωρίζει τα προγράμματα σε σελίδες"],why:"Κάθε συσκευή χρειάζεται ένα πρόγραμμα οδήγησης που καταλαβαίνει τις δικές της εντολές."},
+    {q:"Τι αποθηκεύει ο πίνακας σελίδων;",a:"Σε ποιο πλαίσιο βρίσκεται κάθε σελίδα",w:["Την ώρα που έφτασε κάθε διεργασία","Τα αρχεία σε κάθε φάκελο","Τον κωδικό κάθε χρήστη"],why:"Το ΛΣ και το υλικό τον χρησιμοποιούν για να μετατρέπουν λογικές διευθύνσεις σε φυσικές."},
+    {q:"Ποιος είναι ένας καλός λόγος να χρησιμοποιούμε σελιδοποίηση;",a:"Ένα πρόγραμμα μπορεί να φορτωθεί σε μέρη της RAM που δεν είναι συνεχόμενα",w:["Κάνει τον δίσκο τόσο γρήγορο όσο η RAM","Δεν χρειάζεται πια λειτουργικό σύστημα","Αυξάνει την ταχύτητα ρολογιού"],why:"Οποιοδήποτε ελεύθερο πλαίσιο κάνει, όπου κι αν βρίσκεται στη RAM."}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,5)));qi=0;qRight=0;$("qScore").textContent="Βαθμός: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Ερώτηση "+(qi+1)+" από "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Σωστά!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Όχι ακριβώς. Η απάντηση είναι: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Βαθμός: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Ειδικός στα λειτουργικά συστήματα!":qRight>=7?"Εξαιρετική δουλειά!":qRight>=4?"Καλή προσπάθεια!":"Συνέχισε την εξάσκηση!")+" Πέτυχες "+qRight+" από τα "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    if(t.getAttribute("data-p")==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  $("laddr").value=9000;resetS();drawA();resetV();
+  window.__os={GEN:GEN,GKEYS:GKEYS,genQuestion:genQuestion,BANK:BANK,schedule:schedule,pageRun:pageRun,translate:translate,makeProcs:makeProcs,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>

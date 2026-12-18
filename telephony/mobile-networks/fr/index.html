@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="fr; source 885d4f649c50">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les réseaux mobiles : cellules, handover et réutilisation des fréquences, de la 1G à la 5G | Ellis Knowledge Studio</title>
+<meta name="description" content="Simulateur interactif et gratuit de réseau mobile, à partir de 16 ans : fais glisser un téléphone sur une carte de cellules et regarde l'appel passer d'une antenne à l'autre, planifie la réutilisation des fréquences avec des motifs de 3, 4 et 7 cellules, et compare les générations de la 1G à la 5G.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/fr/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/fr/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/fr/">
+<meta property="og:title" content="Les réseaux mobiles : cellules, handover et réutilisation des fréquences">
+<meta property="og:description" content="Fais glisser un téléphone d'une antenne à l'autre, règle la marge de handover, planifie la réutilisation des fréquences et compare la 1G à la 5G.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  .mn-bar{display:grid;grid-template-columns:64px 1fr 76px;gap:8px;align-items:center;margin:6px 0;font-weight:700;font-size:14px}
+  .mn-bar .tp-meter{height:14px}
+  .mn-bar.serving span:first-child{color:#F4B942}
+  #cMap{cursor:grab}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Les réseaux mobiles",
+  "description": "Simulateur interactif et gratuit de réseau mobile, à partir de 16 ans : fais glisser un téléphone sur une carte de cellules et regarde l'appel passer d'une antenne à l'autre, planifie la réutilisation des fréquences avec des motifs de 3, 4 et 7 cellules, et compare les générations de la 1G à la 5G.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "Cellular networks: cells and base stations, signal strength, handover and hysteresis, frequency reuse and co-channel interference, and the mobile generations 1G to 5G",
+  "keywords": "how mobile networks work, cellular network cells, handover, handoff, hysteresis, frequency reuse, cluster size, co-channel interference, 1G 2G 3G 4G 5G compared, GSM, LTE, VoLTE, 3G switch-off UK, T Level Digital, BTEC IT",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Téléphonie et voix",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/fr/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a><span class="eksn-label eksn-push">Plus d&#x27;Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Boutique</a><a href="https://chess.ellisknowledgestudio.com/">Échecs</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Langue">&#127760; Français</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/telephony/mobile-networks/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matières</span><a href="https://classroom.ellisknowledgestudio.com/math/fr/">Mathématiques</a><a href="https://classroom.ellisknowledgestudio.com/science/fr/">Sciences</a><a href="https://classroom.ellisknowledgestudio.com/geography/fr/">Géographie</a><a href="https://classroom.ellisknowledgestudio.com/space/fr/">L&#x27;espace</a><a href="https://classroom.ellisknowledgestudio.com/it/fr/">Informatique</a><a href="https://classroom.ellisknowledgestudio.com/electricity/fr/">Électricité et électronique</a><a href="https://classroom.ellisknowledgestudio.com/telephony/fr/" aria-current="page">Téléphonie et voix</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/fr/">Histoire</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a> › <a href="https://classroom.ellisknowledgestudio.com/telephony/fr/">Téléphonie et voix</a> › Les réseaux mobiles</nav>
+  <h1>Les réseaux mobiles</h1>
+  <p class="lead">Un téléphone portable est une radio, et il n'y a jamais assez de canaux radio pour tout le monde. Découvre comment le découpage du pays en cellules résout ce problème, comment un appel te suit d'antenne en antenne et ce qui a changé entre la 1G et la 5G.</p>
+  <div class="tp-level"><span class="tp-age">À partir de 16 ans</span><span class="tp-age">Lycée</span><span class="tp-age">Formation professionnelle</span><span class="tp-age">Enseignement technique</span><span class="tp-age">Enseignement supérieur</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-cells" type="button">1. Cellules et handover</button>
+    <button class="tp-tab" data-panel="p-reuse" type="button">2. Réutiliser les fréquences</button>
+    <button class="tp-tab" data-panel="p-gen" type="button">3. De la 1G à la 5G</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Quiz</button>
+  </div>
+
+  <section class="tp-panel" id="p-cells">
+    <h2>Un appel qui te suit</h2>
+    <p>Chaque antenne (une <span class="tp-term">station de base</span>) couvre une petite zone appelée <span class="tp-term">cellule</span>. Ton téléphone mesure le signal de toutes les antennes qu'il capte, et le réseau fait passer ton appel sur une meilleure antenne au fil de ton trajet. Ce passage s'appelle un <span class="tp-term">transfert intercellulaire</span>, ou handover en anglais.</p>
+    <p class="tp-small">Fais glisser le téléphone, ou clique sur la carte et utilise les touches fléchées. Clique sur une antenne pour l'éteindre.</p>
+    <canvas class="tp-canvas" id="cMap" style="height:430px" tabindex="0" aria-label="Carte de 19 cellules de réseau mobile. Utilise les touches fléchées pour déplacer le téléphone."></canvas>
+    <div class="tp-legend"><span style="--c:#F4B942">Cellule utilisée</span><span style="--c:#4CC38A">Antenne allumée</span><span style="--c:#FF6B6B">Antenne éteinte / pas de réseau</span></div>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="cHyst">Marge de handover (hystérésis) <output id="cHystOut"></output></label><input type="range" id="cHyst" min="0" max="12" step="1" value="4"></div>
+      <div class="tp-ctrl"><span class="tp-lbl">Conditions radio</span><label class="tp-check"><input type="checkbox" id="cFade" checked> Variations du signal (bâtiments, collines, circulation)</label></div>
+    </div>
+    <div class="tp-row">
+      <button class="tp-btn" id="cDrive" type="button">🚗 Traverser la carte en voiture</button>
+      <button class="tp-btn ghost" id="cReset" type="button">Réinitialiser</button>
+    </div>
+    <div class="tp-cols">
+      <div class="tp-box">
+        <h3>Ce que capte le téléphone</h3>
+        <div id="cBars"></div>
+        <p class="tp-status" id="cState" aria-live="polite"></p>
+      </div>
+      <div class="tp-box">
+        <h3>Cet appel</h3>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="cHo">0</b><span>Transferts</span></div>
+          <div class="tp-stat"><b id="cDrop">0</b><span>Appels coupés</span></div>
+        </div>
+        <p class="tp-small" id="cLog" aria-live="polite">Déplace le téléphone pour commencer.</p>
+      </div>
+    </div>
+    <div class="tp-explain" id="cTip"><strong>Essaie ceci.</strong> Règle la marge sur 0 dB et traverse la carte. L'appel rebondit d'une antenne à l'autre à chaque petite variation des signaux : c'est l'effet « ping-pong », et chaque transfert est un risque de perdre l'appel. Essaie ensuite 4 dB, puis 12 dB. Une marge trop grande te garde trop longtemps sur une antenne dont le signal s'affaiblit.</div>
+  </section>
+
+  <section class="tp-panel" id="p-reuse">
+    <h2>Réutiliser les mêmes fréquences, encore et encore</h2>
+    <p>Un opérateur a une licence pour un nombre limité de canaux radio. Si une seule antenne géante couvrait une ville, il ne pourrait pas y avoir plus d'appels en même temps que de canaux. On répartit donc les canaux dans un groupe de cellules voisines (un <span class="tp-term">motif</span>, cluster en anglais), puis on répète ce motif partout. Des cellules assez éloignées peuvent utiliser les mêmes canaux sans se brouiller.</p>
+    <div class="tp-row">
+      <span class="tp-lbl">Taille du motif N</span>
+      <div class="tp-seg" role="group" aria-label="Taille du motif" id="rSeg">
+        <button type="button" data-n="1" aria-pressed="false">1</button><button type="button" data-n="3" aria-pressed="false">3</button>
+        <button type="button" data-n="4" aria-pressed="false">4</button><button type="button" data-n="7" aria-pressed="true">7</button>
+      </div>
+    </div>
+    <canvas class="tp-canvas" id="rMap" style="height:400px" aria-label="Cellules hexagonales colorées par groupe de fréquences"></canvas>
+    <p class="tp-small">Chaque couleur est un groupe de canaux. Clique sur une cellule pour repérer toutes celles qui partagent ses canaux.</p>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="rTotal">Canaux dont dispose l'opérateur <output id="rTotalOut"></output></label><input type="range" id="rTotal" min="42" max="840" step="42" value="420"></div>
+      <div class="tp-ctrl"><label for="rRad">Rayon d'une cellule <output id="rRadOut"></output></label><input type="range" id="rRad" min="0.2" max="10" step="0.2" value="2"></div>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="rPer"></b><span>Canaux par cellule</span></div>
+      <div class="tp-stat"><b id="rDist"></b><span>Distance de réutilisation D</span></div>
+      <div class="tp-stat" id="rSirBox"><b id="rSir"></b><span>Rapport signal sur interférence</span></div>
+      <div class="tp-stat"><b id="rDens"></b><span>Appels par km²</span></div>
+    </div>
+    <div class="tp-formula">D = R × √(3N) <em>et</em> canaux par cellule = total ÷ N</div>
+    <div class="tp-explain" id="rTip"></div>
+  </section>
+
+  <section class="tp-panel" id="p-gen">
+    <h2>Cinq générations</h2>
+    <div class="tp-row"><div class="tp-seg" role="group" aria-label="Génération" id="gSeg"></div></div>
+    <div class="tp-box" id="gCard" aria-live="polite"></div>
+    <div class="tp-tablewrap"><table class="tp-table" id="gTable"></table></div>
+    <div class="tp-box">
+      <h3>Quelle génération ?</h3>
+      <p class="tp-q" id="wQ"></p>
+      <div class="tp-row" id="wOpts"></div>
+      <p class="tp-status" id="wFb" aria-live="polite"></p>
+      <p class="tp-score" id="wScore"></p>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-quiz"><h2>Quiz</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="https://classroom.ellisknowledgestudio.com/telephony/fr/">← Tous les outils de Téléphonie et voix</a></p>
+</div>
+<script src="/telephony/assets/fr/voice-engine.js"></script>
+<script src="/telephony/assets/fr/voice-ui.js"></script>
+<script src="/telephony/assets/fr/diagram.js"></script>
+<script>
+/* Mobile Networks. Path loss, reuse colouring and interference sums are in /telephony/assets/voice-engine.js (VoiceEngine). */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'mobile-networks', S3 = Math.sqrt(3);
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { if (id === 'p-cells') { drawCells(); } if (id === 'p-reuse') { drawReuse(); } } });
+  function hexXY(q, r) { return { x: S3 * (q + r / 2), y: 1.5 * r }; }            /* centre of a cell, in units of the cell radius */
+  function hexPath(g, cx, cy, R) { g.beginPath(); for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 30); if (i === 0) { g.moveTo(cx + R * Math.cos(a), cy + R * Math.sin(a)); } else { g.lineTo(cx + R * Math.cos(a), cy + R * Math.sin(a)); } } g.closePath(); }
+
+  /* ------------------------------------------------------ 1. cells + handover */
+  var TX_DBM = 20, MIN_DBM = -99, CELL_M = 1000;                                  /* small-cell power, weakest usable signal, cell radius in metres */
+  var masts = [], phone = { x: -3.9, y: 0 }, serving = -1, handovers = 0, drops = 0, rand = VE.rng(11), driving = null, lastEvent = '', rescues = 0;
+  (function () {
+    var n = 0;
+    for (var r = -2; r <= 2; r++) { for (var q = -2; q <= 2; q++) { if (Math.abs(q + r) <= 2) { var p = hexXY(q, r); masts.push({ q: q, r: r, x: p.x, y: p.y, on: true, fade: 0, name: String.fromCharCode(65 + n) }); n++; } } }
+  })();
+  function signals() {
+    return masts.map(function (m, i) {
+      var d = Math.sqrt((m.x - phone.x) * (m.x - phone.x) + (m.y - phone.y) * (m.y - phone.y)) * CELL_M;
+      return { i: i, name: m.name, dbm: m.on ? VE.rxDbm(TX_DBM, Math.max(d, 30), 3.5) + m.fade : -Infinity };
+    }).sort(function (a, b) { return b.dbm - a.dbm; });
+  }
+  /* The handover decision: stay put unless a neighbour beats the serving mast by the margin. */
+  function decide() {
+    var sig = signals(), best = sig[0], hyst = Number($('cHyst').value), cur = null;
+    for (var k = 0; k < sig.length; k++) { if (sig[k].i === serving) { cur = sig[k]; } }
+    if (serving >= 0 && (!cur || cur.dbm < MIN_DBM)) {
+      if (best.dbm >= MIN_DBM) { lastEvent = 'Le signal de l\'antenne ' + masts[serving].name + ' a été perdu. Appel sauvé par un transfert d\'urgence vers l\'antenne ' + best.name + '.'; serving = best.i; handovers++; rescues++; }
+      else { lastEvent = 'Appel coupé : aucune antenne n\'est assez puissante ici.'; serving = -1; drops++; }
+    } else if (serving < 0) {
+      if (best.dbm >= MIN_DBM + 4) { serving = best.i; lastEvent = 'Connecté à l\'antenne ' + best.name + '.'; }      /* needs a little headroom to start a new call */
+    } else if (best.i !== serving && best.dbm > cur.dbm + hyst) {
+      lastEvent = 'Transfert : antenne ' + masts[serving].name + ' → antenne ' + best.name + ' (' + fmt(best.dbm - cur.dbm, 1) + ' dB de plus).';
+      serving = best.i; handovers++;
+    }
+    return sig;
+  }
+  function wobble() {
+    if (!$('cFade').checked) { masts.forEach(function (m) { m.fade = 0; }); return; }
+    masts.forEach(function (m) { m.fade = (rand() - 0.5) * 6; });      /* fast fading: up to 3 dB either way, new on every move */
+  }
+  function movePhone(x, y, quiet) {
+    phone.x = Math.max(-5, Math.min(5, x)); phone.y = Math.max(-3.9, Math.min(3.9, y));
+    wobble(); var sig = decide();
+    if (!quiet) { drawCells(sig); }
+    return sig;
+  }
+  var view = { R: 48, ox: 0, oy: 0 };
+  function drawCells(sig) {
+    sig = sig || signals();
+    var c = TP.fitCanvas($('cMap')), g = c.g;
+    view.R = Math.min(c.w / 9.4, c.h / 8.4); view.ox = c.w / 2; view.oy = c.h / 2;
+    var R = view.R;
+    g.clearRect(0, 0, c.w, c.h);
+    masts.forEach(function (m, i) {
+      var cx = view.ox + m.x * R, cy = view.oy + m.y * R;
+      hexPath(g, cx, cy, R - 1.5);
+      g.fillStyle = !m.on ? 'rgba(255,107,107,.10)' : i === serving ? 'rgba(244,185,66,.22)' : 'rgba(76,195,138,.07)';
+      g.fill(); g.strokeStyle = i === serving ? '#F4B942' : '#2C3B72'; g.lineWidth = i === serving ? 2.5 : 1.5; g.stroke();
+      g.fillStyle = m.on ? '#4CC38A' : '#FF6B6B';
+      g.beginPath(); g.moveTo(cx, cy - 9); g.lineTo(cx - 6, cy + 7); g.lineTo(cx + 6, cy + 7); g.closePath(); g.fill();
+      g.fillStyle = '#C7D2EE'; g.font = '700 12px Nunito Sans, sans-serif'; g.textAlign = 'center'; g.fillText(m.name, cx, cy + 22);
+    });
+    var px = view.ox + phone.x * R, py = view.oy + phone.y * R;
+    if (serving >= 0) {
+      g.strokeStyle = '#F4B942'; g.lineWidth = 2; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(px, py); g.lineTo(view.ox + masts[serving].x * R, view.oy + masts[serving].y * R); g.stroke(); g.setLineDash([]);
+    }
+    g.fillStyle = serving >= 0 ? '#fff' : '#FF6B6B'; g.strokeStyle = '#0A1330'; g.lineWidth = 2;
+    g.beginPath(); g.arc(px, py, 11, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.font = '14px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('📱', px, py + 1); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    /* signal list */
+    var box = $('cBars'); box.innerHTML = '';
+    sig.slice(0, 4).forEach(function (s) {
+      var row = TP.el('div', 'mn-bar' + (s.i === serving ? ' serving' : '')), meter = TP.el('div', 'tp-meter'), fill = TP.el('i');
+      var pct = isFinite(s.dbm) ? Math.max(0, Math.min(100, (s.dbm + 115) / 60 * 100)) : 0;
+      fill.style.width = pct + '%'; fill.style.background = s.dbm < MIN_DBM ? '#FF6B6B' : s.i === serving ? '#F4B942' : '#4CC38A';
+      meter.appendChild(fill);
+      row.appendChild(TP.el('span', '', 'Antenne ' + s.name)); row.appendChild(meter); row.appendChild(TP.el('span', '', isFinite(s.dbm) ? fmt(s.dbm) + ' dBm' : 'éteinte'));
+      box.appendChild(row);
+    });
+    $('cState').className = 'tp-status ' + (serving >= 0 ? 'tp-ok' : 'tp-no');
+    $('cState').textContent = serving >= 0 ? 'En appel par l\'antenne ' + masts[serving].name + '.' : 'Pas de réseau. Le signal utilisable le plus faible est de ' + MIN_DBM + ' dBm.';
+    $('cHo').textContent = handovers; $('cDrop').textContent = drops;
+    if (lastEvent) { $('cLog').textContent = lastEvent; }
+  }
+  function resetCells() {
+    if (driving) { clearInterval(driving); driving = null; }
+    masts.forEach(function (m) { m.on = true; m.fade = 0; });
+    rand = VE.rng(11); phone.x = -3.9; phone.y = 0; serving = -1; handovers = 0; drops = 0; rescues = 0; lastEvent = '';
+    decide(); lastEvent = 'Déplace le téléphone pour commencer.'; drawCells();
+  }
+  /* One trip along a straight road through five cells. Returns the result so it can be tested without the animation. */
+  var ROAD = { x0: -3.9, x1: 3.9, y: 0, steps: 260, crossings: 4 };
+  function tripStart() { rand = VE.rng(11); masts.forEach(function (m) { m.fade = 0; }); phone.x = ROAD.x0; phone.y = ROAD.y; serving = -1; handovers = 0; drops = 0; rescues = 0; decide(); }
+  function tripReport() {
+    var extra = handovers - ROAD.crossings, hyst = Number($('cHyst').value);
+    lastEvent = 'Trajet terminé : ' + handovers + ' transfert' + (handovers === 1 ? '' : 's') + ' et ' + drops + ' coupure' + (drops === 1 ? '' : 's') + '. La route traverse ' + ROAD.crossings + ' limites de cellules. ' +
+      (drops > 0 ? 'Une antenne du trajet est éteinte : il y a donc eu un trou dans la couverture.' : extra > 1 ? 'C\'est ' + extra + ' de plus que nécessaire : l\'appel a fait du ping-pong. Augmente la marge.' : rescues > 0 ? 'Pas de ping-pong, mais des transferts trop tardifs : ' + rescues + ' (l\'ancien signal avait déjà lâché). Réduis la marge.' : 'Un trajet parfait.');
+    return { handovers: handovers, drops: drops, rescues: rescues };
+  }
+  function driveSync() { tripStart(); for (var i = 1; i <= ROAD.steps; i++) { movePhone(ROAD.x0 + (ROAD.x1 - ROAD.x0) * i / ROAD.steps, ROAD.y, true); } var r = tripReport(); drawCells(); return r; }
+  function drive() {
+    if (driving) { return; }
+    tripStart(); var i = 0;
+    $('cDrive').disabled = true;
+    driving = setInterval(function () {
+      i++; movePhone(ROAD.x0 + (ROAD.x1 - ROAD.x0) * i / ROAD.steps, ROAD.y);
+      if (i >= ROAD.steps) { clearInterval(driving); driving = null; $('cDrive').disabled = false; var r = tripReport(); drawCells(); TP.track('drive', { tool: TOOL, hyst: Number($('cHyst').value), handovers: r.handovers, drops: r.drops }); }
+    }, 22);
+  }
+  (function () {
+    var cv = $('cMap'), dragging = false, downAt = null;
+    function pos(e) { var b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left - view.ox) / view.R, y: (e.clientY - b.top - view.oy) / view.R }; }
+    cv.addEventListener('pointerdown', function (e) { if (driving) { return; } dragging = true; downAt = pos(e); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', function (e) { if (!dragging) { return; } var p = pos(e); if (Math.abs(p.x - downAt.x) + Math.abs(p.y - downAt.y) > 0.12 || downAt.moved) { downAt.moved = true; movePhone(p.x, p.y); } });
+    cv.addEventListener('pointerup', function (e) {
+      if (!dragging) { return; } dragging = false;
+      if (!downAt.moved) {
+        var p = pos(e), hit = null;
+        masts.forEach(function (m) { if (Math.abs(m.x - p.x) < 0.3 && Math.abs(m.y - p.y) < 0.35) { hit = m; } });
+        if (hit) { toggleMast(hit.name); } else { movePhone(p.x, p.y); }
+      }
+    });
+    cv.addEventListener('keydown', function (e) {
+      var d = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.12], ArrowDown: [0, 0.12] }[e.key];
+      if (d && !driving) { e.preventDefault(); movePhone(phone.x + d[0], phone.y + d[1]); }
+    });
+  })();
+  function toggleMast(name) {
+    masts.forEach(function (m) { if (m.name === name) { m.on = !m.on; lastEvent = 'Antenne ' + m.name + ' est maintenant ' + (m.on ? 'allumée' : 'éteinte') + '.'; } });
+    var sig = decide(); drawCells(sig);
+  }
+  TP.bind('cHyst', null, function (v) { return v + ' dB'; });
+  $('cFade').addEventListener('change', function () { wobble(); drawCells(); });
+  $('cDrive').addEventListener('click', drive);
+  $('cReset').addEventListener('click', resetCells);
+
+  /* --------------------------------------------------------- 2. frequency reuse */
+  var N = 7, picked = null, COLOURS = ['#F4B942', '#6FB7FF', '#4CC38A', '#FF6B6B', '#B79CFF', '#FF9F5A', '#5ADBD0'], rView = { R: 26, ox: 0, oy: 0 };
+  function drawReuse() {
+    var c = TP.fitCanvas($('rMap')), g = c.g, R = Math.max(16, Math.min(30, c.w / 26));
+    rView = { R: R, ox: c.w / 2, oy: c.h / 2 };
+    g.clearRect(0, 0, c.w, c.h);
+    var span = Math.ceil(c.w / R / S3 / 2) + 6, pc = picked ? VE.reuseColour(picked.q, picked.r, N) : -1;
+    for (var r = -span; r <= span; r++) {
+      for (var q = -span; q <= span; q++) {
+        var p = hexXY(q, r), cx = rView.ox + p.x * R, cy = rView.oy + p.y * R;
+        if (cx < -R || cx > c.w + R || cy < -R || cy > c.h + R) { continue; }
+        var col = VE.reuseColour(q, r, N);
+        hexPath(g, cx, cy, R - 1);
+        g.globalAlpha = pc < 0 ? 0.75 : col === pc ? 1 : 0.16; g.fillStyle = COLOURS[col]; g.fill(); g.globalAlpha = 1;
+        g.strokeStyle = '#0A1330'; g.lineWidth = 1.5; g.stroke();
+        if (pc < 0 || col === pc) { g.fillStyle = '#0A1330'; g.font = '700 ' + Math.round(R * 0.55) + 'px Nunito Sans, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(col + 1), cx, cy + 1); }
+      }
+    }
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    var total = Number($('rTotal').value), rad = Number($('rRad').value), per = Math.floor(total / N), D = VE.reuseDistance(rad, N), sir = VE.cochannelSirDb(N, 4);
+    $('rPer').textContent = fmt(per);
+    $('rDist').textContent = fmt(D, 1) + ' km';
+    $('rSir').textContent = fmt(sir, 1) + ' dB';
+    $('rSirBox').className = 'tp-stat ' + (sir >= 18 ? 'good' : sir < 9 ? 'bad' : '');
+    $('rDens').textContent = fmt(per / (1.5 * S3 * rad * rad), per / (1.5 * S3 * rad * rad) < 10 ? 1 : 0);
+    $('rTip').innerHTML = '';
+    $('rTip').appendChild(TP.el('strong', '', N === 1 ? 'N = 1 : chaque cellule utilise tous les canaux. ' : 'N = ' + N + ' : chaque cellule reçoit 1/' + N + ' des canaux. '));
+    $('rTip').appendChild(document.createTextNode(
+      N === 7 ? 'Les cellules qui partagent un canal sont éloignées, donc il y a peu d\'interférences (environ 18,7 dB sous le signal voulu). Les systèmes analogiques 1G avaient besoin de toute cette protection : c\'est pourquoi le motif de sept cellules est devenu le grand classique. Le prix à payer : chaque cellule ne peut utiliser qu\'un septième du spectre.'
+      : N === 4 ? 'Plus de canaux par cellule qu\'avec N = 7, mais plus d\'interférences. La 2G numérique (GSM) peut fonctionner avec environ 9 à 12 dB, car sa correction d\'erreurs supporte un signal moins propre.'
+      : N === 3 ? 'Un motif serré que les réseaux GSM peuvent utiliser avec précaution. La capacité par cellule est plus du double de celle de N = 7, mais les cellules qui partagent un canal sont proches.'
+      : 'La capacité maximale, mais au bord d\'une cellule, un téléphone capte les antennes voisines presque aussi fort que la sienne. Seules la 3G, la 4G et la 5G y arrivent : elles séparent les utilisateurs par des codes et une répartition très rapide des ressources, et non par la distance.'));
+    $('rTip').appendChild(document.createTextNode(' Pour augmenter la capacité sans spectre supplémentaire, réduis les cellules : avec un rayon deux fois plus petit, on peut passer quatre fois plus d\'appels par km².'));
+    return { N: N, per: per, D: D, sir: sir };
+  }
+  function setN(n) { N = n; picked = null; Array.prototype.forEach.call($('rSeg').children, function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-n')) === n ? 'true' : 'false'); }); return drawReuse(); }
+  Array.prototype.forEach.call($('rSeg').children, function (b) { b.addEventListener('click', function () { setN(Number(b.getAttribute('data-n'))); TP.track('reuse_n', { tool: TOOL, n: N }); }); });
+  $('rMap').addEventListener('click', function (e) {
+    var b = $('rMap').getBoundingClientRect(), x = (e.clientX - b.left - rView.ox) / rView.R, y = (e.clientY - b.top - rView.oy) / rView.R;
+    var r = Math.round(y / 1.5), q = Math.round(x / S3 - r / 2), best = null, bd = 1e9;
+    for (var dr = -1; dr <= 1; dr++) { for (var dq = -1; dq <= 1; dq++) { var p = hexXY(q + dq, r + dr), d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y); if (d < bd) { bd = d; best = { q: q + dq, r: r + dr }; } } }
+    picked = picked && picked.q === best.q && picked.r === best.r ? null : best; drawReuse();
+  });
+  TP.bind('rTotal', drawReuse); TP.bind('rRad', drawReuse, function (v) { return fmt(v, 1) + ' km'; });
+
+  /* ------------------------------------------------------------- 3. 1G to 5G */
+  var GENS = [
+    { g: '1G', years: 'Années 1980', tech: 'Analogique (TACS au Royaume-Uni)', share: 'FDMA : une fréquence par appel', data: 'Aucune', voice: 'Radio analogique',
+      text: 'Les premiers téléphones cellulaires. Ta voix était envoyée sous forme de signal radio FM analogique : n\'importe qui pouvait donc l\'écouter avec un récepteur à balayage (scanner). Les téléphones avaient la taille d\'une brique, et chaque pays utilisait son propre système. Les réseaux britanniques, Cellnet et Vodafone, ont ouvert en janvier 1985.' },
+    { g: '2G', years: 'Années 1990', tech: 'Numérique (GSM)', share: 'TDMA : chaque appel parle à son tour, dans un intervalle de temps', data: 'SMS, puis GPRS et EDGE (de quelques dizaines à quelques centaines de kbit/s)', voice: 'Numérique, commutation de circuits',
+      text: 'La voix est devenue numérique, ce qui a permis le chiffrement, la carte SIM, l\'itinérance internationale grâce à une norme commune et les SMS. Le premier SMS a été envoyé au Royaume-Uni en décembre 1992. Les opérateurs britanniques se sont engagés à éteindre la 2G au plus tard en 2033.' },
+    { g: '3G', years: 'Années 2000', tech: 'UMTS (W-CDMA)', share: 'CDMA : tout le monde émet en même temps, séparé par des codes', data: '384 kbit/s au début, plusieurs Mbit/s avec le HSPA', voice: 'Numérique, commutation de circuits',
+      text: 'Conçue pour les données autant que pour la voix : Web mobile, e-mails, appels vidéo et premiers smartphones. Le premier réseau 3G du Royaume-Uni, Three, a été lancé en 2003. Tous les opérateurs britanniques ont maintenant éteint la 3G pour réutiliser ses fréquences en 4G et en 5G.' },
+    { g: '4G', years: 'Années 2010', tech: 'LTE', share: 'OFDMA : des milliers de sous-porteuses étroites réparties à chaque milliseconde', data: 'Des dizaines de Mbit/s', voice: 'VoIP (voix sur LTE)',
+      text: 'Un réseau entièrement IP : il n\'y a plus aucun circuit. Un appel téléphonique n\'est qu\'un flux de paquets comme un autre, transporté en voix sur LTE (VoLTE). Assez rapide pour regarder des vidéos en streaming, ce qui a changé notre façon d\'utiliser les téléphones. EE a lancé le premier service 4G britannique en 2012.' },
+    { g: '5G', years: 'Années 2020', tech: '5G NR (New Radio)', share: 'OFDMA avec formation de faisceaux (MIMO massif)', data: 'De centaines de Mbit/s à plus de 1 Gbit/s', voice: 'VoIP (voix sur NR)',
+      text: 'Des débits plus élevés, un délai bien plus court et beaucoup plus d\'appareils par cellule. Des réseaux d\'antennes dirigent des faisceaux vers chaque utilisateur. Conçue pour les machines autant que pour les personnes : capteurs, véhicules et usines. Les services 5G britanniques ont commencé en 2019.' }
+  ];
+  function showGen(i) {
+    var d = GENS[i], card = $('gCard'); card.innerHTML = '';
+    card.appendChild(TP.el('h3', '', d.g + ' · ' + d.years + ' · ' + d.tech));
+    card.appendChild(TP.el('p', '', d.text));
+    Array.prototype.forEach.call($('gSeg').children, function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    Array.prototype.forEach.call($('gTable').rows, function (row, k) { row.className = k === i + 1 ? 'is-pick' : ''; });
+  }
+  (function () {
+    GENS.forEach(function (d, i) { var b = TP.el('button', '', d.g); b.type = 'button'; b.addEventListener('click', function () { showGen(i); }); $('gSeg').appendChild(b); });
+    var t = $('gTable'), head = t.insertRow();
+    ['', 'Décennie', 'Partage du spectre', 'Voix', 'Données'].forEach(function (h) { head.appendChild(TP.el('th', '', h)); });
+    GENS.forEach(function (d) { var row = t.insertRow(); [d.g, d.years, d.share, d.voice, d.data].forEach(function (v) { row.appendChild(TP.el('td', '', v)); }); });
+    showGen(0);
+  })();
+  var WHICH = [
+    ['On pouvait écouter les appels avec un scanner radio, car la voix n\'était pas numérique.', 0], ['La première génération à utiliser une carte SIM.', 1], ['Elle a introduit les messages texte (SMS).', 1],
+    ['La première génération conçue pour les appels vidéo.', 2], ['Tous les opérateurs britanniques ont déjà éteint cette génération.', 2], ['Elle séparait les utilisateurs en donnant à chacun un code différent, tous sur la même fréquence.', 2],
+    ['La première génération sans voix en commutation de circuits : les appels voyagent sous forme de paquets IP.', 3], ['Sa norme radio s\'appelle LTE.', 3], ['Elle utilise de grands réseaux d\'antennes pour diriger des faisceaux vers chaque utilisateur.', 4],
+    ['Conçue pour connecter un nombre énorme de capteurs et de machines, en plus des téléphones.', 4], ['Elle doit être éteinte au Royaume-Uni d\'ici 2033.', 1], ['Elle utilisait le TDMA : chaque appel reçoit un intervalle de temps qui revient régulièrement.', 1]
+  ];
+  var wq = null, wRight = 0, wDone = 0, wPool = [];
+  function nextWhich() {
+    if (!wPool.length) { wPool = TP.shuffle(WHICH); }
+    wq = wPool.pop(); $('wQ').textContent = wq[0]; $('wFb').textContent = ''; $('wFb').className = 'tp-status';
+    Array.prototype.forEach.call($('wOpts').children, function (b) { b.disabled = false; });
+  }
+  function answerWhich(i) {
+    var ok = i === wq[1]; wDone++; if (ok) { wRight++; }
+    $('wFb').textContent = ok ? '✓ Bonne réponse : ' + GENS[i].g + '.' : '✗ C\'était la ' + GENS[wq[1]].g + '.'; $('wFb').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+    $('wScore').textContent = wRight + ' bonnes réponses sur ' + wDone;
+    Array.prototype.forEach.call($('wOpts').children, function (b) { b.disabled = true; });
+    showGen(wq[1]);
+    if (wDone % 10 === 0) { TP.track('which_gen_round', { tool: TOOL, score: wRight, total: wDone }); }
+    setTimeout(nextWhich, 1700);
+    return ok;
+  }
+  GENS.forEach(function (d, i) { var b = TP.el('button', 'tp-btn ghost', d.g); b.type = 'button'; b.addEventListener('click', function () { answerWhich(i); }); $('wOpts').appendChild(b); });
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['Pourquoi un réseau mobile est-il divisé en cellules ?', ['Pour réutiliser de nombreuses fois les mêmes canaux radio', 'Pour que les téléphones soient plus petits', 'Pour rendre les appels plus sûrs', 'Parce que les antennes ne peuvent pas être hautes'], 'Réutiliser les canaux dans des cellules assez éloignées multiplie le nombre d\'appels qu\'un réseau peut transporter.'],
+    ['Qu\'est-ce qu\'un handover (transfert intercellulaire) ?', ['Le passage d\'un appel en cours d\'une cellule à une autre', 'Le renvoi d\'un appel vers la messagerie vocale', 'Le passage de la 4G aux appels Wi-Fi uniquement', 'La fin d\'un appel'], 'Le réseau transfère l\'appel à une nouvelle station de base quand l\'utilisateur se déplace.'],
+    ['À quoi sert une marge de handover (hystérésis) ?', ['À empêcher un appel de rebondir entre deux cellules', 'À faire émettre le téléphone plus fort', 'À chiffrer le transfert', 'À augmenter le débit de données'], 'La nouvelle cellule doit être meilleure d\'une certaine marge : les petites variations du signal ne provoquent donc pas d\'effet ping-pong.'],
+    ['Quel problème peut apparaître si la marge de handover est trop grande ?', ['Le téléphone reste trop longtemps sur une cellule faible et l\'appel peut être coupé', 'Il y a trop de transferts', 'Le téléphone utilise la mauvaise fréquence', 'Les appels sont écoutés'], 'Une grande marge retarde le transfert, et l\'ancien signal est peut-être déjà trop faible.'],
+    ['Avec un motif de taille N = 7, quelle part des canaux de l\'opérateur chaque cellule utilise-t-elle ?', ['Un septième', 'La totalité', 'Sept fois plus', 'La moitié'], 'Les canaux sont répartis entre les 7 cellules d\'un motif.'],
+    ['Quelle est la distance de réutilisation pour un rayon de cellule R et un motif de taille N ?', ['D = R × √(3N)', 'D = R × N', 'D = R ÷ N', 'D = 2R'], 'Les cellules qui partagent un canal sont distantes de R√(3N) : environ 4,6 R quand N = 7.'],
+    ['Réduire la taille du motif de 7 à 3 donne plus de canaux à chaque cellule. Quel est le prix à payer ?', ['Plus d\'interférences entre cellules de même canal', 'Des cellules plus petites', 'Des transferts plus lents', 'Une batterie qui dure moins longtemps'], 'Les cellules qui partagent des canaux sont plus proches : elles se brouillent donc davantage.'],
+    ['Un opérateur a besoin de plus de capacité dans un centre-ville, mais n\'a plus de spectre disponible. Que peut-il faire ?', ['Utiliser des cellules plus petites', 'Utiliser des cellules plus grandes', 'Augmenter la taille du motif', 'Augmenter la puissance d\'émission'], 'Avec des cellules plus petites, les mêmes canaux sont réutilisés plus souvent dans la même zone.'],
+    ['Quelle génération a été la première à rendre la voix numérique ?', ['2G', '1G', '3G', '4G'], 'La 2G (GSM) a remplacé la radio analogique par une voix numérique et chiffrée.'],
+    ['Comment les appels vocaux sont-ils transportés sur un réseau 4G ?', ['Sous forme de paquets IP (voix sur LTE)', 'Sous forme de radio FM analogique', 'Sur un circuit réservé', 'Sous forme de SMS'], 'La 4G est entièrement IP : la voix y est donc un service de paquets appelé VoLTE.'],
+    ['Quelle méthode d\'accès multiple donne à chaque appel 2G (GSM) un intervalle de temps qui revient régulièrement ?', ['TDMA', 'FDMA', 'CDMA', 'OFDMA'], 'L\'accès multiple par répartition dans le temps (TDMA, ou AMRT en français) partage une fréquence entre plusieurs appels, chacun à son tour.'],
+    ['Qu\'est-il arrivé à la 3G au Royaume-Uni ?', ['Tous les opérateurs l\'ont éteinte', 'Elle est en train de passer à la 6G', 'Elle ne sert plus qu\'à la voix', 'Elle a remplacé la 4G'], 'La 3G a été arrêtée pour que ses fréquences servent à la 4G et à la 5G. La 2G suivra d\'ici 2033.'],
+    ['La puissance d\'un signal est souvent donnée en dBm. Quel est le signal le plus fort ?', ['−60 dBm', '−85 dBm', '−100 dBm', '−110 dBm'], 'Les valeurs en dBm des signaux reçus sont négatives : plus elles sont proches de zéro, plus le signal est fort.'],
+    ['Quel système utilisaient les téléphones portables analogiques 1G au Royaume-Uni à partir de 1985 ?', ['TACS', 'GSM', 'UMTS', 'LTE'], 'Le TACS (Total Access Communication System) était la norme analogique du Royaume-Uni.']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  resetCells(); drawReuse(); nextWhich();
+  window.addEventListener('resize', function () { drawCells(); drawReuse(); });
+  window.__mn = { showTab: showTab, masts: masts, movePhone: movePhone, serving: function () { return serving >= 0 ? masts[serving].name : null; }, counts: function () { return { handovers: handovers, drops: drops }; },
+    driveSync: driveSync, drive: drive, resetCells: resetCells, toggleMast: toggleMast, setN: setN, GENS: GENS, WHICH: WHICH, answerWhich: answerWhich, curWhich: function () { return wq; }, BANK: BANK, quiz: quiz, log: function () { return lastEvent; } };
+})();
+</script>
+<script src="/electricity/assets/fr/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 1.5, scroll: '#cMap' },
+  { at: 3,   run: function () { var s = TP.$('cHyst'); s.value = 0; s.dispatchEvent(new Event('input')); } },
+  { at: 4,   click: '#cDrive' },
+  { at: 12,  run: function () { var s = TP.$('cHyst'); s.value = 4; s.dispatchEvent(new Event('input')); } },
+  { at: 13,  click: '#cDrive' },
+  { at: 21,  run: function () { window.__mn.toggleMast('J'); } },
+  { at: 22,  click: '#cDrive' },
+  { at: 30,  scrollTop: true },
+  { at: 31,  click: '[data-panel="p-reuse"]' },
+  { at: 33,  click: '#rSeg [data-n="3"]' },
+  { at: 36,  click: '#rSeg [data-n="1"]' },
+  { at: 39,  click: '#rSeg [data-n="7"]' },
+  { at: 42,  click: '[data-panel="p-gen"]' },
+  { at: 44,  click: '#gSeg button:nth-child(2)' },
+  { at: 47,  click: '#gSeg button:nth-child(4)' },
+  { at: 50,  click: '#gSeg button:nth-child(5)' },
+  { at: 54,  hide: true }
+]);
+</script>
+</body>
+</html>
