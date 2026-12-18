@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source 4bb905daea2e">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Κέντρα Κλήσεων: Διαδραστική Κατασκευή IVR, Προσομοιωτής Ουράς και Υπολογιστής Erlang C | Ellis Knowledge Studio</title>
+<meta name="description" content="Δωρεάν διαδραστικά εργαλεία για κέντρα κλήσεων, για ηλικίες 16+: φτιάξε ένα τηλεφωνικό μενού IVR και κάλεσέ το με αληθινούς τόνους DTMF, διαχειρίσου μια ζωντανή ουρά κλήσεων και δες το επίπεδο εξυπηρέτησης να αλλάζει, και μετά υπολόγισε με τον τύπο Erlang C πόσοι υπάλληλοι χρειάζονται.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/el/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/call-centres/el/">
+<meta property="og:title" content="Κέντρα Κλήσεων: κατασκευή IVR, προσομοιωτής ουράς και Erlang C">
+<meta property="og:description" content="Φτιάξε ένα τηλεφωνικό μενού και κάλεσέ το, διαχειρίσου μια ζωντανή ουρά κλήσεων και μετά στελέχωσέ τη με τον τύπο Erlang C.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  .cc-opt{display:grid;grid-template-columns:44px 1fr 150px 40px;gap:8px;align-items:center;margin:6px 0}
+  .cc-opt .k{font:800 20px 'Baloo 2',sans-serif;color:#0F1C3F;background:#F4B942;border-radius:10px;height:44px;display:flex;align-items:center;justify-content:center}
+  .cc-opt input,.cc-opt select{min-width:0;width:100%}
+  .cc-sub{margin:0 0 6px 26px;padding-left:12px;border-left:3px solid #2C3B72}
+  .cc-x{background:transparent;border:2px solid #2C3B72;color:#C7D2EE;border-radius:10px;height:44px;cursor:pointer;font-weight:800}
+  .cc-x:hover{border-color:#FF6B6B;color:#FF6B6B}
+  .cc-checks{list-style:none;padding:0;margin:8px 0}
+  .cc-checks li{padding:3px 0 3px 26px;position:relative;font-size:15px}
+  .cc-checks li::before{position:absolute;left:0;font-weight:800}
+  .cc-checks li.ok::before{content:"✓";color:#4CC38A}.cc-checks li.no::before{content:"✗";color:#FF6B6B}
+  .cc-phone{max-width:300px}
+  @media (max-width:520px){.cc-opt{grid-template-columns:40px 1fr 40px}.cc-opt select{grid-column:2 / 3}.cc-opt .cc-x{grid-row:1;grid-column:3}}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Κέντρα Κλήσεων",
+  "description": "Δωρεάν διαδραστικά εργαλεία για κέντρα κλήσεων, για ηλικίες 16+: φτιάξε ένα τηλεφωνικό μενού IVR και κάλεσέ το με αληθινούς τόνους DTMF, διαχειρίσου μια ζωντανή ουρά κλήσεων και δες το επίπεδο εξυπηρέτησης να αλλάζει, και μετά υπολόγισε με τον τύπο Erlang C πόσοι υπάλληλοι χρειάζονται.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/call-centres/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "How a contact centre works: IVR menus, automatic call distribution, queues, service level, average handling time, occupancy, shrinkage and Erlang C staffing",
+  "keywords": "call centre simulator, Erlang C calculator, IVR menu design, ACD, automatic call distributor, service level 80/20, average handling time, occupancy, shrinkage, queueing theory, contact centre training, BTEC Business, T Level Digital",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Τηλεφωνία και Φωνή",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Ιστότοπος">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/el/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a><span class="eksn-label eksn-push">Περισσότερα από την Ellis</span><a href="https://ellisknowledgestudio.com/">Κεντρικός ιστότοπος</a><a href="https://ellisknowledgestudio.com/educational-resources">Κατάστημα</a><a href="https://chess.ellisknowledgestudio.com/">Σκάκι</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Γλώσσα">&#127760; Ελληνικά</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/el/" lang="el" hreflang="el" aria-current="true">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Μαθήματα</span><a href="https://classroom.ellisknowledgestudio.com/math/el/">Μαθηματικά</a><a href="https://classroom.ellisknowledgestudio.com/science/el/">Φυσικές Επιστήμες</a><a href="https://classroom.ellisknowledgestudio.com/geography/el/">Γεωγραφία</a><a href="https://classroom.ellisknowledgestudio.com/space/">Διάστημα</a><a href="https://classroom.ellisknowledgestudio.com/it/el/">Πληροφορική</a><a href="https://classroom.ellisknowledgestudio.com/electricity/el/">Ηλεκτρισμός και Ηλεκτρονική</a><a href="https://classroom.ellisknowledgestudio.com/telephony/el/" aria-current="page">Τηλεφωνία και Φωνή</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Ιστορία</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Διαδρομή πλοήγησης"><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a> › <a href="https://classroom.ellisknowledgestudio.com/telephony/el/">Τηλεφωνία και Φωνή</a> › Κέντρα Κλήσεων</nav>
+  <h1>Κέντρα Κλήσεων</h1>
+  <p class="lead">«Η κλήση σας είναι σημαντική για εμάς.» Πίσω από αυτό το μήνυμα κρύβονται ένα μενού, μια ουρά και μερικά απρόσμενα έξυπνα μαθηματικά. Φτιάξε το μενού, διαχειρίσου την ουρά και υπολόγισε πόσοι άνθρωποι χρειάζονται για να απαντούν στα τηλέφωνα.</p>
+  <div class="tp-level"><span class="tp-age">Ηλικίες 16+</span><span class="tp-age">Γενικό Λύκειο</span><span class="tp-age">Επαγγελματικό Λύκειο</span><span class="tp-age">Τεχνική εκπαίδευση</span><span class="tp-age">Κολέγιο</span><span class="tp-age">Επαγγελματική κατάρτιση</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-in" type="button">1. Μέσα σε ένα κέντρο κλήσεων</button>
+    <button class="tp-tab" data-panel="p-ivr" type="button">2. Φτιάξε ένα μενού</button>
+    <button class="tp-tab" data-panel="p-q" type="button">3. Διαχειρίσου την ουρά</button>
+    <button class="tp-tab" data-panel="p-erl" type="button">4. Erlang C</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Κουίζ</button>
+  </div>
+
+  <section class="tp-panel" id="p-in">
+    <h2>Το ταξίδι μιας κλήσης</h2>
+    <p>Ένα κέντρο κλήσεων (ή <span class="tp-term">κέντρο επικοινωνίας</span>, όταν προστεθούν email και chat) είναι ένα τηλεφωνικό σύστημα φτιαγμένο για να μοιράζει έναν χείμαρρο εισερχόμενων κλήσεων σε μια ομάδα <span class="tp-term">υπαλλήλων</span>. Ακολούθησε μια κλήση στη διαδρομή της.</p>
+    <div id="chain"></div>
+    <h3>Οι αριθμοί που παρακολουθούν οι υπεύθυνοι</h3>
+    <div class="tp-cards">
+      <div class="tp-card"><h3>Επίπεδο εξυπηρέτησης</h3><p>Το ποσοστό των κλήσεων που απαντώνται μέσα σε έναν χρόνο-στόχο. Ο κλασικός στόχος είναι 80% μέσα σε 20 δευτερόλεπτα και γράφεται 80/20.</p></div>
+      <div class="tp-card"><h3>AHT</h3><p>Μέσος χρόνος διαχείρισης (average handling time): χρόνος συνομιλίας, συν χρόνος αναμονής στη γραμμή, συν η δουλειά που μένει αφού κλείσει ο πελάτης.</p></div>
+      <div class="tp-card"><h3>Ποσοστό εγκατάλειψης</h3><p>Το ποσοστό όσων κουράζονται να περιμένουν και κλείνουν πριν απαντήσει υπάλληλος.</p></div>
+      <div class="tp-card"><h3>Απασχόληση</h3><p>Το ποσοστό του χρόνου σύνδεσης που οι υπάλληλοι το περνούν εξυπηρετώντας κλήσεις. Πάνω από περίπου 85% για πολλή ώρα, οι άνθρωποι εξουθενώνονται.</p></div>
+      <div class="tp-card"><h3>Απώλεια χρόνου (shrinkage)</h3><p>Πληρωμένος χρόνος στον οποίο οι υπάλληλοι δεν είναι διαθέσιμοι για κλήσεις: διαλείμματα, εκπαίδευση, συσκέψεις, άδειες και ασθένειες. Συχνά γύρω στο 30%.</p></div>
+      <div class="tp-card"><h3>ASA</h3><p>Μέση ταχύτητα απάντησης (average speed of answer): ο μέσος χρόνος που περιμένουν οι καλούντες στην ουρά.</p></div>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-ivr">
+    <h2>Φτιάξε ένα μενού «πατήστε 1 για…»</h2>
+    <p>Ένα σύστημα <span class="tp-term">διαδραστικής φωνητικής απόκρισης (IVR)</span> παίζει ηχογραφημένα μηνύματα και ακούει τους τόνους που στέλνει το πληκτρολόγιό σου. Σχεδίασε ένα μενού για μια εταιρεία ίντερνετ και μετά κάλεσέ το.</p>
+    <div class="tp-cols">
+      <div class="tp-box">
+        <h3>Το μενού σου</h3>
+        <div class="tp-ctrl"><label for="iGreet">Χαιρετισμός</label><input type="text" id="iGreet" maxlength="120"></div>
+        <div id="iEditor"></div>
+        <div class="tp-row">
+          <button class="tp-btn small" id="iAdd" type="button">+ Πρόσθεσε επιλογή</button>
+          <button class="tp-btn small ghost" id="iGood" type="button">Φόρτωσε ένα καλό παράδειγμα</button>
+          <button class="tp-btn small ghost" id="iBad" type="button">Φόρτωσε ένα κακό παράδειγμα</button>
+        </div>
+        <h3>Έλεγχος σχεδίασης</h3>
+        <ul class="cc-checks" id="iChecks"></ul>
+      </div>
+      <div class="tp-box">
+        <h3>Κάλεσέ το</h3>
+        <div class="cc-phone">
+          <div class="tp-display" id="iScreen" aria-live="polite">Πάτησε «Κλήση» για να καλέσεις το μενού σου.</div>
+          <div class="tp-row">
+            <button class="tp-btn" id="iCall" type="button">📞 Κλήση</button>
+            <button class="tp-btn danger" id="iHang" type="button" disabled>Κλείσε</button>
+          </div>
+          <div id="iPad"></div>
+          <label class="tp-check" style="margin-top:10px"><input type="checkbox" id="iSpeak" checked> Διάβασε τα μηνύματα δυνατά</label>
+        </div>
+        <p class="tp-status" id="iResult" aria-live="polite"></p>
+        <p class="tp-small">Πάτησε <strong>*</strong> για να ακούσεις ξανά ένα μενού. Κάθε πλήκτρο στέλνει δύο τόνους μαζί (DTMF) και το IVR καταλαβαίνει από το ζευγάρι των συχνοτήτων ποιο πλήκτρο πάτησες.</p>
+      </div>
+    </div>
+    <div class="tp-explain"><strong>Τα καλά μενού είναι σύντομα.</strong> Όσοι καλούν θυμούνται περίπου τέσσερις επιλογές, και πιο εύκολα αυτό που άκουσαν τελευταίο. Γι' αυτό πες πρώτα τον λόγο και μετά το πλήκτρο: «Για βλάβες, πατήστε 2» και όχι «Πατήστε 2 για βλάβες». Βάλε πρώτο τον πιο συχνό λόγο και άφηνε πάντα έναν δρόμο προς έναν άνθρωπο.</div>
+  </section>
+
+  <section class="tp-panel" id="p-q">
+    <h2>Διαχειρίσου την ουρά</h2>
+    <p>Οι κλήσεις φτάνουν τυχαία. Ο <span class="tp-term">αυτόματος διανομέας κλήσεων (ACD)</span> δίνει την καθεμία σε έναν ελεύθερο υπάλληλο ή την κρατά σε μια ουρά. Υπεύθυνος βάρδιας είσαι εσύ: ένα δευτερόλεπτο εδώ είναι ένα λεπτό της βάρδιας.</p>
+    <canvas class="tp-canvas" id="qCanvas" style="height:250px" aria-label="Καλούντες που περιμένουν σε ουρά και υπάλληλοι που εξυπηρετούν κλήσεις"></canvas>
+    <div class="tp-legend"><span style="--c:#4CC38A">Σε αναμονή, εντός στόχου</span><span style="--c:#F4B942">Σε αναμονή, εκτός στόχου</span><span style="--c:#6FB7FF">Υπάλληλος σε κλήση</span><span style="--c:#26356b">Υπάλληλος ελεύθερος</span></div>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="qCalls">Κλήσεις ανά ώρα <output id="qCallsOut"></output></label><input type="range" id="qCalls" min="20" max="600" step="10" value="120"></div>
+      <div class="tp-ctrl"><label for="qAht">Μέσος χρόνος διαχείρισης <output id="qAhtOut"></output></label><input type="range" id="qAht" min="60" max="600" step="15" value="240"></div>
+      <div class="tp-ctrl"><label for="qAgents">Υπάλληλοι στα τηλέφωνα <output id="qAgentsOut"></output></label><input type="range" id="qAgents" min="1" max="40" step="1" value="12"></div>
+      <div class="tp-ctrl"><label for="qPat">Υπομονή καλούντων (μέση) <output id="qPatOut"></output></label><input type="range" id="qPat" min="0" max="600" step="15" value="120"></div>
+    </div>
+    <div class="tp-row">
+      <button class="tp-btn" id="qGo" type="button">▶ Ξεκίνα τη βάρδια</button>
+      <button class="tp-btn ghost" id="qRush" type="button">Μεσημεριανή αιχμή (×2 για 15 min)</button>
+      <button class="tp-btn ghost" id="qReset" type="button">Επαναφορά</button>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="qClock">0:00</b><span>Χρόνος βάρδιας</span></div>
+      <div class="tp-stat" id="qSlBox"><b id="qSl">–</b><span>Επίπεδο εξυπηρέτησης (20 s)</span></div>
+      <div class="tp-stat"><b id="qAsa">–</b><span>Μέση αναμονή</span></div>
+      <div class="tp-stat"><b id="qAband">–</b><span>Εγκατέλειψαν</span></div>
+      <div class="tp-stat"><b id="qOcc">–</b><span>Απασχόληση</span></div>
+      <div class="tp-stat"><b id="qLong">–</b><span>Μεγαλύτερη αναμονή</span></div>
+    </div>
+    <div class="tp-explain" id="qTip"><strong>Βρες τον γκρεμό.</strong> Ο φόρτος εδώ είναι 8 erlangs. Ξεκίνα τη βάρδια με 12 υπαλλήλους και μετά αφαίρεσέ τους έναν έναν. Από τους 12 στους 11 το επίπεδο εξυπηρέτησης πέφτει λίγο. Στους 10 κάνει κοιλιά, στους 9 καταρρέει και στους 8 η ουρά δεν μεγαλώνει ατέλειωτα μόνο και μόνο επειδή κάποιοι βαριούνται και κλείνουν. Η στελέχωση μιας ουράς δεν είναι ευθεία γραμμή: ένας υπάλληλος λιγότερος κοστίζει πολύ περισσότερο από έναν παραπάνω.</div>
+  </section>
+
+  <section class="tp-panel" id="p-erl">
+    <h2>Πόσοι υπάλληλοι;</h2>
+    <p>Το 1917 ο Δανός μηχανικός A. K. Erlang δημοσίευσε τον τύπο που στελεχώνει ακόμη και σήμερα τα κέντρα κλήσεων. Πρώτα μέτρησε τον φόρτο σε <span class="tp-term">erlangs</span>: τον μέσο αριθμό κλήσεων που βρίσκονται ταυτόχρονα σε εξέλιξη.</p>
+    <div class="tp-formula">erlangs = <em>κλήσεις ανά ώρα</em> × <em>AHT σε δευτερόλεπτα</em> ÷ 3,600</div>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="eCalls">Κλήσεις ανά ώρα</label><input type="number" id="eCalls" min="1" max="20000" value="120"></div>
+      <div class="tp-ctrl"><label for="eAht">Μέσος χρόνος διαχείρισης (δευτερόλεπτα)</label><input type="number" id="eAht" min="10" max="3600" value="240"></div>
+      <div class="tp-ctrl"><label for="eSl">Στόχος επιπέδου εξυπηρέτησης (%)</label><input type="number" id="eSl" min="1" max="99" value="80"></div>
+      <div class="tp-ctrl"><label for="eSec">…με απάντηση μέσα σε (δευτερόλεπτα)</label><input type="number" id="eSec" min="0" max="600" value="20"></div>
+      <div class="tp-ctrl"><label for="eShr">Απώλεια χρόνου (%)</label><input type="number" id="eShr" min="0" max="60" value="30"></div>
+      <div class="tp-ctrl"><label for="eOcc">Μέγιστη απασχόληση (%)</label><input type="number" id="eOcc" min="50" max="100" value="85"></div>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="eErl"></b><span>Φόρτος</span></div>
+      <div class="tp-stat good"><b id="eN"></b><span>Υπάλληλοι στα τηλέφωνα</span></div>
+      <div class="tp-stat good"><b id="eRost"></b><span>Υπάλληλοι στο πρόγραμμα βάρδιας</span></div>
+      <div class="tp-stat"><b id="eGot"></b><span>Επίπεδο εξυπηρέτησης που πετυχαίνεις</span></div>
+      <div class="tp-stat"><b id="eAsa"></b><span>Μέση αναμονή</span></div>
+      <div class="tp-stat"><b id="eOccOut"></b><span>Απασχόληση</span></div>
+    </div>
+    <canvas class="tp-canvas" id="eChart" style="height:220px" aria-label="Γράφημα του επιπέδου εξυπηρέτησης ανάλογα με τον αριθμό των υπαλλήλων"></canvas>
+    <div class="tp-tablewrap"><table class="tp-table" id="eTable"></table></div>
+    <div class="tp-explain"><strong>Πώς διαβάζεται ο πίνακας.</strong> Με λιγότερους υπαλλήλους από erlangs, η ουρά μεγαλώνει χωρίς όριο. Λίγο πάνω από εκεί, κάθε επιπλέον υπάλληλος κάνει τεράστια διαφορά· αργότερα, σχεδόν καμία. Ο τύπος Erlang C υποθέτει ότι οι κλήσεις φτάνουν τυχαία και ότι κανείς δεν κλείνει, οπότε οι αληθινές ουρές με ανυπόμονους καλούντες τα πάνε λίγο καλύτερα από την πρόβλεψη. Επίσης, οι μεγάλες ομάδες είναι πιο αποδοτικές από τις μικρές: για διπλάσιες κλήσεις χρειάζονται λιγότεροι από τους διπλάσιους υπαλλήλους.</div>
+    <div class="tp-box">
+      <h3>Εξάσκηση</h3>
+      <p class="tp-q" id="pQ"></p>
+      <div class="tp-ans"><input class="tp-in" id="pIn" inputmode="decimal" autocomplete="off" aria-label="Η απάντησή σου"><span class="unit" id="pUnit"></span>
+        <button class="tp-btn" id="pCheck" type="button">Έλεγξε</button><button class="tp-btn ghost" id="pNext" type="button">Νέα ερώτηση</button></div>
+      <p class="tp-status" id="pFb" aria-live="polite"></p>
+      <p class="tp-score" id="pScore"></p>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-quiz"><h2>Κουίζ</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="https://classroom.ellisknowledgestudio.com/telephony/el/">← Όλα τα εργαλεία για την Τηλεφωνία και τη Φωνή</a></p>
+</div>
+<script src="/telephony/assets/el/voice-engine.js"></script>
+<script src="/telephony/assets/el/voice-ui.js"></script>
+<script src="/telephony/assets/el/diagram.js"></script>
+<script>
+/* Call Centres. Erlang B/C, service level and staffing sums are in /telephony/assets/voice-engine.js (VoiceEngine). */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'call-centres';
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { hangUp(true); if (id === 'p-q') { drawQueue(); } else { pauseShift(); } if (id === 'p-erl') { calcErlang(); } } });
+
+  /* --------------------------------------------------- 1. inside a call centre */
+  TPDiagram.signalPath($('chain'), { stages: [
+    { icon: '📱', label: 'Καλών', sub: 'καλεί τον αριθμό', text: 'Ένας πελάτης καλεί έναν δωρεάν ή τοπικό αριθμό. Η τηλεφωνική του εταιρεία δρομολογεί την κλήση προς την επιχείρηση.' },
+    { icon: '🔌', label: 'Γραμμές trunk', sub: 'γραμμές εισόδου', text: 'Η κλήση φτάνει μέσα από ένα trunk: μια δέσμη γραμμών από το τηλεφωνικό δίκτυο προς την επιχείρηση. Σήμερα αυτό είναι συνήθως ένα SIP trunk που περνά μέσα από το διαδίκτυο. Αν οι γραμμές είναι λίγες, όσοι καλούν ακούν τον τόνο κατειλημμένου.' },
+    { icon: '🔢', label: 'IVR', sub: 'πατήστε 1 για…', text: 'Το σύστημα διαδραστικής φωνητικής απόκρισης απαντά αμέσως, παίζει ένα μενού και συλλέγει τα πλήκτρα που πατιούνται. Μαθαίνει γιατί καλεί ο πελάτης και μπορεί να διεκπεραιώσει απλά αιτήματα, όπως το υπόλοιπο ενός λογαριασμού, χωρίς υπάλληλο.' },
+    { icon: '⏳', label: 'Ουρά ACD', sub: 'περιμένει στη σειρά', text: 'Ο αυτόματος διανομέας κλήσεων βάζει την κλήση στη σωστή ουρά και διαλέγει υπάλληλο, συνήθως αυτόν που είναι ελεύθερος την περισσότερη ώρα. Με τη δρομολόγηση βάσει δεξιοτήτων διαλέγει υπάλληλο εκπαιδευμένο για αυτό το είδος κλήσης.' },
+    { icon: '🎧', label: 'Υπάλληλος', sub: 'απαντά', text: 'Το τηλέφωνο του υπαλλήλου χτυπά και, χάρη στη διασύνδεση υπολογιστή και τηλεφωνίας (CTI), την ίδια στιγμή εμφανίζεται στην οθόνη η καρτέλα του πελάτη: ένα «screen pop».' },
+    { icon: '📝', label: 'Ολοκλήρωση', sub: 'σημειώσεις', text: 'Αφού κλείσει ο πελάτης, ο υπάλληλος ολοκληρώνει τις σημειώσεις και τις εκκρεμότητες. Αυτή η δουλειά μετά την κλήση μετρά στον χρόνο διαχείρισης, και ο υπάλληλος δεν μπορεί να πάρει άλλη κλήση μέχρι να την τελειώσει.' },
+    { icon: '⏺️', label: 'Καταγραφικό', sub: 'κρατά την κλήση', text: 'Τα περισσότερα κέντρα καταγράφουν τις κλήσεις για εκπαίδευση, για να λύνουν διαφορές και, σε ορισμένους κλάδους, επειδή το απαιτεί ο νόμος. Η καταγραφή πρέπει να σταματά προσωρινά όσο ο πελάτης διαβάζει τα στοιχεία της κάρτας του.' }
+  ] });
+
+  /* ------------------------------------------------------------ 2. IVR builder */
+  var DESTS = [['q:πωλήσεων', 'Ουρά πωλήσεων'], ['q:βλαβών', 'Ουρά βλαβών'], ['q:λογαριασμών', 'Ουρά λογαριασμών'], ['q:μετακομίσεων', 'Ουρά μετακομίσεων'], ['q:Τηλεφωνητής', 'Ένας τηλεφωνητής'], ['msg', 'Ηχογραφημένο μήνυμα και μετά κλείσιμο'], ['menu', 'Άλλο μενού…']];
+  var GOOD = { greet: 'Ευχαριστούμε που καλέσατε τη Seaview Broadband.', options: [
+    { label: 'για να δηλώσετε βλάβη', dest: 'q:βλαβών' }, { label: 'για λογαριασμούς και πληρωμές', dest: 'q:λογαριασμών' }, { label: 'για νέα σύνδεση ή αναβάθμιση', dest: 'q:πωλήσεων' }, { label: 'για οτιδήποτε άλλο', dest: 'q:Τηλεφωνητής' }] };
+  var BAD = { greet: 'Καλώς ήρθατε στη Seaview Broadband. Η κλήση σας είναι σημαντική για εμάς. Παρακαλούμε ακούστε προσεκτικά, καθώς οι επιλογές μας άλλαξαν πρόσφατα.', options: [
+    { label: 'για ερωτήσεις πωλήσεων νέων πελατών', dest: 'q:πωλήσεων' }, { label: 'για το ωράριο λειτουργίας', dest: 'msg' }, { label: 'για την ταχυδρομική μας διεύθυνση', dest: 'msg' },
+    { label: 'για λογαριασμούς', dest: 'menu', sub: [{ label: 'για πάγιες εντολές', dest: 'menu', sub: [] }, { label: 'για έντυπους λογαριασμούς', dest: 'msg' }, { label: 'για επιστροφές χρημάτων', dest: 'msg' }] },
+    { label: 'για μετακόμιση', dest: 'q:μετακομίσεων' }, { label: 'για εταιρικούς λογαριασμούς', dest: 'msg' }, { label: '', dest: 'q:βλαβών' }] };
+  var ivr = JSON.parse(JSON.stringify(GOOD));
+  function promptFor(opts) { return opts.map(function (o, i) { return (o.label ? o.label.charAt(0).toUpperCase() + o.label.slice(1) : 'Για την επιλογή ' + (i + 1)) + ', πατήστε ' + (i + 1) + '.'; }).join(' '); }
+  function renderEditor() {
+    $('iGreet').value = ivr.greet;
+    var ed = $('iEditor'); ed.innerHTML = '';
+    function row(list, i, depth) {
+      var o = list[i], r = TP.el('div', 'cc-opt'), inp = TP.el('input', 'tp-in'), sel = TP.el('select', 'tp-in'), x = TP.el('button', 'cc-x', '×');
+      r.appendChild(TP.el('span', 'k', String(i + 1)));
+      inp.type = 'text'; inp.value = o.label; inp.maxLength = 60; inp.placeholder = 'για ποιον λόγο;'; inp.setAttribute('aria-label', 'Επιλογή ' + (i + 1) + ' (για ποιον λόγο)');
+      inp.addEventListener('input', function () { o.label = inp.value; checks(); });
+      DESTS.forEach(function (d) { if (d[0] === 'menu' && depth >= 2) { return; } var op = TP.el('option', '', d[1]); op.value = d[0]; sel.appendChild(op); });
+      sel.value = o.dest; sel.setAttribute('aria-label', 'Επιλογή ' + (i + 1) + ' (πού οδηγεί)');
+      sel.addEventListener('change', function () { o.dest = sel.value; if (o.dest === 'menu' && !o.sub) { o.sub = [{ label: '', dest: 'q:Τηλεφωνητής' }]; } renderEditor(); });
+      x.type = 'button'; x.setAttribute('aria-label', 'Remove option ' + (i + 1));
+      x.addEventListener('click', function () { list.splice(i, 1); renderEditor(); });
+      r.appendChild(inp); r.appendChild(sel); r.appendChild(x);
+      return r;
+    }
+    function block(list, depth, parent) {
+      list.forEach(function (o, i) {
+        parent.appendChild(row(list, i, depth));
+        if (o.dest === 'menu') {
+          var sub = TP.el('div', 'cc-sub'); o.sub = o.sub || [];
+          block(o.sub, depth + 1, sub);
+          if (o.sub.length < 9) { var add = TP.el('button', 'tp-btn small ghost', '+ Πρόσθεσε σε αυτό το μενού'); add.type = 'button'; add.addEventListener('click', function () { o.sub.push({ label: '', dest: 'q:Τηλεφωνητής' }); renderEditor(); }); sub.appendChild(add); }
+          parent.appendChild(sub);
+        }
+      });
+    }
+    block(ivr.options, 1, ed);
+    $('iAdd').disabled = ivr.options.length >= 9;
+    checks();
+  }
+  /* Design check: the rules of thumb IVR designers use. */
+  function audit() {
+    var maxOpts = 0, depth = 0, blanks = 0, people = 0, dead = 0, words = ivr.greet.split(/\s+/).filter(Boolean).length + promptFor(ivr.options).split(/\s+/).length;
+    (function walk(list, d) {
+      depth = Math.max(depth, d); maxOpts = Math.max(maxOpts, list.length);
+      list.forEach(function (o) { if (!o.label.trim()) { blanks++; } if (o.dest.charAt(0) === 'q') { people++; } if (o.dest === 'menu') { if (!o.sub || !o.sub.length) { dead++; } else { walk(o.sub, d + 1); } } });
+    })(ivr.options, 1);
+    var secs = Math.round(words / 2.5);
+    return { maxOpts: maxOpts, depth: depth, blanks: blanks, people: people, dead: dead, seconds: secs, options: ivr.options.length,
+      list: [
+        [ivr.options.length > 0, 'Το μενού έχει τουλάχιστον μία επιλογή'],
+        [maxOpts <= 5, 'Κανένα μενού δεν έχει πάνω από 5 επιλογές (το μεγαλύτερο: ' + maxOpts + ')'],
+        [depth <= 2, 'Όχι πάνω από 2 επίπεδα βάθος (το βαθύτερο: ' + depth + ')'],
+        [people > 0, 'Υπάρχει δρόμος προς έναν άνθρωπο'],
+        [blanks === 0, 'Κάθε επιλογή λέει για ποιον λόγο είναι' + (blanks ? ' (' + blanks + ' χωρίς κείμενο)' : '')],
+        [dead === 0, 'Κανένα μενού δεν οδηγεί σε αδιέξοδο'],
+        [secs <= 25, 'Το πρώτο μενού ακούγεται σε λιγότερο από 25 δευτερόλεπτα (περίπου ' + secs + ' s)']
+      ] };
+  }
+  function checks() {
+    var a = audit(), ul = $('iChecks'); ul.innerHTML = '';
+    a.list.forEach(function (c) { ul.appendChild(TP.el('li', c[0] ? 'ok' : 'no', c[1])); });
+    return a;
+  }
+  $('iGreet').addEventListener('input', function () { ivr.greet = $('iGreet').value; checks(); });
+  $('iAdd').addEventListener('click', function () { ivr.options.push({ label: '', dest: 'q:Τηλεφωνητής' }); renderEditor(); });
+  function loadIvr(which) { hangUp(true); ivr = JSON.parse(JSON.stringify(which === 'bad' ? BAD : GOOD)); renderEditor(); TP.track('ivr_load', { tool: TOOL, which: which }); }
+  $('iGood').addEventListener('click', function () { loadIvr('good'); });
+  $('iBad').addEventListener('click', function () { loadIvr('bad'); });
+
+  /* ringing the menu */
+  var callState = null, pad = TP.keypad($('iPad'), { onKey: onKey });
+  pad.enable(false);
+  function say(text) {
+    $('iScreen').textContent = text;
+    if ($('iSpeak').checked && window.speechSynthesis && !(window.EKDemo && window.EKDemo.active)) {
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = 'el-GR'; u.rate = 1.05; window.speechSynthesis.speak(u); } catch (e) {}
+    }
+  }
+  function startCall() {
+    if (!ivr.options.length) { $('iResult').className = 'tp-status tp-no'; $('iResult').textContent = 'Πρόσθεσε πρώτα τουλάχιστον μία επιλογή.'; return; }
+    callState = { menu: ivr.options, keys: [], levels: 1, errors: 0, t0: Date.now() };
+    $('iCall').disabled = true; $('iHang').disabled = false; pad.enable(true); $('iResult').textContent = ''; $('iResult').className = 'tp-status';
+    say(ivr.greet + ' ' + promptFor(ivr.options));
+    TP.track('ivr_call', { tool: TOOL });
+  }
+  function endCall(text, ok) {
+    var s = callState; callState = null;
+    $('iCall').disabled = false; $('iHang').disabled = true; pad.enable(false);
+    if (text) { say(text); }
+    if (s && ok !== undefined) {
+      $('iResult').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+      $('iResult').textContent = (ok ? '✓ Συνδέθηκες. ' : '✗ Η κλήση τερματίστηκε. ') + 'Πλήκτρα που πάτησες: ' + (s.keys.join(' ') || 'none') + ' · μενού που άκουσες: ' + s.levels + ' · λάθος πλήκτρα: ' + s.errors + '.';
+    }
+    return s;
+  }
+  function hangUp(quiet) { if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} } if (callState) { endCall(quiet ? '' : 'Η κλήση τερματίστηκε.'); if (quiet) { $('iScreen').textContent = 'Πάτησε «Κλήση» για να καλέσεις το μενού σου.'; } } }
+  function onKey(k) {
+    var s = callState; if (!s) { return; }
+    s.keys.push(k);
+    if (k === '*') { say(promptFor(s.menu)); return; }
+    var o = s.menu[Number(k) - 1];
+    if (!/^[1-9]$/.test(k) || !o) {
+      s.errors++;
+      if (s.errors >= 3) { endCall('Λυπούμαστε, αντιμετωπίζουμε κάποιο πρόβλημα. Αντίο σας.', false); return; }
+      say('Λυπούμαστε, το πλήκτρο ' + (k === '#' ? 'δίεση' : k) + ' δεν αντιστοιχεί σε επιλογή. ' + promptFor(s.menu)); return;
+    }
+    if (o.dest === 'menu') {
+      if (!o.sub || !o.sub.length) { endCall('…σιωπή. Αυτό το μενού δεν έχει επιλογές: αδιέξοδο.', false); return; }
+      s.menu = o.sub; s.levels++; say(promptFor(o.sub)); return;
+    }
+    if (o.dest === 'msg') { endCall('Παίζει ένα ηχογραφημένο μήνυμα. Ευχαριστούμε που καλέσατε. Αντίο σας.', false); return; }
+    var name = o.dest.slice(2);
+    endCall(name === 'Τηλεφωνητής' ? 'Παρακαλώ περιμένετε. Σας συνδέουμε με έναν τηλεφωνητή.' : 'Παρακαλώ περιμένετε. Βρίσκεστε στην ουρά ' + name + ' αυτή τη στιγμή.', true);
+  }
+  $('iCall').addEventListener('click', function () { TP.ctx(); startCall(); });
+  $('iHang').addEventListener('click', function () { hangUp(false); });
+
+  /* -------------------------------------------------------------- 3. the queue */
+  var TARGET = 20;
+  function newShift(seed) { return { t: 0, rand: VE.rng(seed === undefined ? 5 : seed), waiting: [], agents: [], answered: 0, inTarget: 0, abandoned: 0, waitSum: 0, longest: 0, busyTime: 0, staffTime: 0, rushUntil: -1, offered: 0 }; }
+  var shift = newShift(), running = null;
+  function expo(s, mean) { return -Math.log(1 - s.rand()) * mean; }
+  /* Advance the simulation by one second of shift time. p = { calls, aht, agents, patience } */
+  function step(s, p) {
+    var i;
+    while (s.agents.length < p.agents) { s.agents.push({ until: -1 }); }
+    if (s.agents.length > p.agents) {                                 /* agents sent home finish their current call first */
+      for (i = s.agents.length - 1; i >= 0 && s.agents.length > p.agents; i--) { if (s.agents[i].until <= s.t) { s.agents.splice(i, 1); } }
+    }
+    var rate = p.calls / 3600 * (s.t < s.rushUntil ? 2 : 1);
+    if (s.rand() < rate) { s.waiting.push({ at: s.t, gives: p.patience > 0 ? s.t + expo(s, p.patience) : Infinity }); s.offered++; }
+    if (rate > 1 && s.rand() < rate - 1) { s.waiting.push({ at: s.t, gives: p.patience > 0 ? s.t + expo(s, p.patience) : Infinity }); s.offered++; }
+    for (i = s.waiting.length - 1; i >= 0; i--) { if (s.waiting[i].gives <= s.t) { s.longest = Math.max(s.longest, s.t - s.waiting[i].at); s.waiting.splice(i, 1); s.abandoned++; } }
+    var usable = Math.min(s.agents.length, Math.max(p.agents, 0));
+    for (i = 0; i < s.agents.length; i++) {
+      var a = s.agents[i];
+      if (a.until <= s.t && s.waiting.length && i < Math.max(usable, 0) ) {
+        var c = s.waiting.shift(), w = s.t - c.at;
+        s.answered++; s.waitSum += w; s.longest = Math.max(s.longest, w); if (w <= TARGET) { s.inTarget++; }
+        a.start = s.t; a.until = s.t + Math.max(5, expo(s, p.aht));
+      }
+      if (a.until > s.t) { s.busyTime++; }
+    }
+    s.staffTime += s.agents.length; s.t++;
+  }
+  function results(s) {
+    var done = s.answered + s.abandoned;
+    return { answered: s.answered, abandoned: s.abandoned, offered: s.offered, sl: done ? s.inTarget / done : null, asa: s.answered ? s.waitSum / s.answered : null,
+      abandonPct: done ? s.abandoned / done * 100 : null, occupancy: s.staffTime ? s.busyTime / s.staffTime : null, longest: s.longest, waiting: s.waiting.length };
+  }
+  function qParams() { return { calls: Number($('qCalls').value), aht: Number($('qAht').value), agents: Number($('qAgents').value), patience: Number($('qPat').value) }; }
+  function clock(t) { var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return h + ':' + (m < 10 ? '0' : '') + m; }
+  function mmss(sec) { sec = Math.round(sec); return sec < 60 ? sec + ' s' : Math.floor(sec / 60) + ' min ' + (sec % 60) + ' s'; }
+  function drawQueue() {
+    var c = TP.fitCanvas($('qCanvas')), g = c.g, s = shift, i;
+    g.clearRect(0, 0, c.w, c.h);
+    g.fillStyle = '#C7D2EE'; g.font = '700 13px Nunito Sans, sans-serif';
+    g.fillText('Ουρά: ' + s.waiting.length + ' σε αναμονή' + (s.t < s.rushUntil ? '   ·   ΜΕΣΗΜΕΡΙΑΝΗ ΑΙΧΜΗ' : ''), 12, 20);
+    var per = Math.max(1, Math.floor((c.w - 24) / 18));
+    for (i = 0; i < Math.min(s.waiting.length, per * 4); i++) {
+      var w = s.t - s.waiting[i].at;
+      g.fillStyle = w <= TARGET ? '#4CC38A' : '#F4B942';
+      g.beginPath(); g.arc(c.w - 21 - (i % per) * 18, 40 + Math.floor(i / per) * 18, 7, 0, Math.PI * 2); g.fill();
+    }
+    if (s.waiting.length > per * 4) { g.fillStyle = '#FF6B6B'; g.fillText('+' + (s.waiting.length - per * 4) + ' ακόμη', 12, 40 + 4 * 18); }
+    var n = s.agents.length || Number($('qAgents').value), cols = Math.min(n, Math.max(1, Math.floor((c.w - 24) / 44))), rows = Math.ceil(n / cols), bw = Math.min(56, (c.w - 24) / cols - 6), top = c.h - rows * 34 - 8;
+    g.fillStyle = '#C7D2EE'; g.fillText('Υπάλληλοι', 12, top - 8);
+    for (i = 0; i < n; i++) {
+      var a = s.agents[i], x = 12 + (i % cols) * (bw + 6), y = top + Math.floor(i / cols) * 34, busy = a && a.until > s.t;
+      g.fillStyle = '#26356b'; g.fillRect(x, y, bw, 26);
+      if (busy) { g.fillStyle = '#6FB7FF'; g.fillRect(x, y, bw * Math.min(1, (s.t - a.start) / Math.max(1, a.until - a.start)), 26); }
+      g.strokeStyle = busy ? '#6FB7FF' : '#2C3B72'; g.lineWidth = 1.5; g.strokeRect(x + 0.5, y + 0.5, bw - 1, 25);
+    }
+    var r = results(s);
+    $('qClock').textContent = clock(s.t);
+    $('qSl').textContent = r.sl === null ? '–' : fmt(r.sl * 100) + '%';
+    $('qSlBox').className = 'tp-stat ' + (r.sl === null ? '' : r.sl >= 0.8 ? 'good' : r.sl < 0.6 ? 'bad' : '');
+    $('qAsa').textContent = r.asa === null ? '–' : mmss(r.asa);
+    $('qAband').textContent = r.abandonPct === null ? '–' : fmt(r.abandonPct) + '% (' + r.abandoned + ')';
+    $('qOcc').textContent = r.occupancy === null ? '–' : fmt(r.occupancy * 100) + '%';
+    $('qLong').textContent = r.longest ? mmss(r.longest) : '–';
+  }
+  function pauseShift() { if (running) { clearInterval(running); running = null; $('qGo').textContent = '▶ Συνέχισε'; } }
+  function startShift() {
+    if (running) { pauseShift(); return; }
+    $('qGo').textContent = '❚❚ Παύση';
+    running = setInterval(function () { var p = qParams(); for (var k = 0; k < 3; k++) { step(shift, p); } drawQueue(); if (shift.t >= 8 * 3600) { pauseShift(); $('qGo').textContent = '▶ Ξεκίνα τη βάρδια'; TP.track('shift_done', { tool: TOOL, sl: Math.round((results(shift).sl || 0) * 100) }); } }, 50);
+    TP.track('shift_start', { tool: TOOL });
+  }
+  function resetShift() { pauseShift(); shift = newShift(); $('qGo').textContent = '▶ Ξεκίνα τη βάρδια'; drawQueue(); }
+  /* Run a whole shift at once, for tests: returns the results. */
+  function simulate(p, seconds, seed) { var s = newShift(seed); for (var i = 0; i < seconds; i++) { step(s, p); } return results(s); }
+  $('qGo').addEventListener('click', startShift);
+  $('qReset').addEventListener('click', resetShift);
+  $('qRush').addEventListener('click', function () { shift.rushUntil = shift.t + 15 * 60; if (!running) { startShift(); } TP.track('rush', { tool: TOOL }); });
+  TP.bind('qCalls', qNote); TP.bind('qAht', qNote, function (v) { return mmss(v); }); TP.bind('qAgents', qNote);
+  TP.bind('qPat', qNote, function (v) { return v === 0 ? 'δεν κλείνουν ποτέ' : mmss(v); });
+  function qNote() { if (!running) { drawQueue(); } }
+
+  /* ---------------------------------------------------------------- 4. Erlang C */
+  function num(id, lo, hi) { var v = Number($(id).value); if (!isFinite(v)) { v = lo; } return Math.max(lo, Math.min(hi, v)); }
+  function calcErlang() {
+    var o = { callsPerHour: num('eCalls', 1, 20000), aht: num('eAht', 10, 3600), targetSL: num('eSl', 1, 99) / 100, targetSec: num('eSec', 0, 600), shrinkage: num('eShr', 0, 60) / 100, maxOcc: num('eOcc', 50, 100) / 100 };
+    var r = VE.agentsFor(o), A = r.erlangs;
+    $('eErl').textContent = fmt(A, 2) + ' erlangs';
+    $('eN').textContent = r.agents; $('eRost').textContent = r.rostered;
+    $('eGot').textContent = fmt(r.serviceLevel * 100, 1) + '%'; $('eAsa').textContent = mmss(r.asa); $('eOccOut').textContent = fmt(r.occupancy * 100) + '%';
+    var lo = Math.max(1, Math.floor(A) + 1 - 1), first = Math.max(1, Math.min(lo, r.agents - 3)), rows = [], n;
+    for (n = first; n <= Math.max(r.agents + 4, first + 8); n++) { rows.push({ n: n, sl: VE.serviceLevel(A, n, o.aht, o.targetSec), asa: VE.asa(A, n, o.aht), occ: A / n, pw: VE.erlangC(A, n) }); }
+    var t = $('eTable'); t.innerHTML = '';
+    var head = t.insertRow(); ['Υπάλληλοι', 'Επίπεδο εξυπηρέτησης', 'Μέση αναμονή', 'Καλούντες που περιμένουν', 'Απασχόληση'].forEach(function (h, i) { var th = TP.el('th', i ? 'num' : '', h); head.appendChild(th); });
+    rows.forEach(function (x) {
+      var row = t.insertRow(); if (x.n === r.agents) { row.className = 'is-pick'; }
+      [String(x.n), x.occ >= 1 ? 'queue never clears' : fmt(x.sl * 100, 1) + '%', x.occ >= 1 ? '∞' : mmss(x.asa), fmt(x.pw * 100) + '%', fmt(Math.min(1, x.occ) * 100) + '%'].forEach(function (v, i) { row.appendChild(TP.el('td', i ? 'num' : '', v)); });
+    });
+    /* chart: service level against agents */
+    var c = TP.fitCanvas($('eChart')), g = c.g, L = 44, B = 28, W = c.w - L - 12, H = c.h - B - 12, i;
+    g.clearRect(0, 0, c.w, c.h); g.font = '12px Nunito Sans, sans-serif'; g.fillStyle = '#C7D2EE'; g.strokeStyle = '#26356b'; g.lineWidth = 1;
+    for (i = 0; i <= 4; i++) { var gy = 12 + H - H * i / 4; g.beginPath(); g.moveTo(L, gy); g.lineTo(L + W, gy); g.stroke(); g.textAlign = 'right'; g.fillText(i * 25 + '%', L - 6, gy + 4); }
+    var ty = 12 + H - H * o.targetSL; g.strokeStyle = '#4CC38A'; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(L, ty); g.lineTo(L + W, ty); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = '#F4B942'; g.lineWidth = 2.5; g.beginPath();
+    rows.forEach(function (x, k) { var px = L + W * k / (rows.length - 1), py = 12 + H - H * x.sl; if (k === 0) { g.moveTo(px, py); } else { g.lineTo(px, py); } }); g.stroke();
+    rows.forEach(function (x, k) {
+      var px = L + W * k / (rows.length - 1), py = 12 + H - H * x.sl;
+      g.fillStyle = x.n === r.agents ? '#4CC38A' : '#F4B942'; g.beginPath(); g.arc(px, py, x.n === r.agents ? 6 : 3.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#C7D2EE'; g.textAlign = 'center'; g.fillText(String(x.n), px, c.h - 8);
+    });
+    g.textAlign = 'left';
+    return r;
+  }
+  ['eCalls', 'eAht', 'eSl', 'eSec', 'eShr', 'eOcc'].forEach(function (id) { $(id).addEventListener('input', calcErlang); });
+
+  var pq = null, pRight = 0, pDone = 0;
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function makeQ(type) {
+    type = type || pick(['erlangs', 'erlangs', 'occ', 'roster', 'aht', 'sl']);
+    var calls = pick([60, 90, 120, 180, 240, 300, 450]), aht = pick([120, 180, 240, 300, 360]), A = calls * aht / 3600;
+    if (type === 'erlangs') { return { type: type, q: 'Μια γραμμή βοήθειας δέχεται ' + calls + ' κλήσεις την ώρα με μέσο χρόνο διαχείρισης ' + aht + ' δευτερόλεπτα. Πόσος είναι ο φόρτος;', unit: 'erlangs', ans: A, why: calls + ' × ' + aht + ' ÷ 3,600' }; }
+    if (type === 'occ') { var n = Math.ceil(A) + pick([1, 2, 3, 5]); return { type: type, q: 'Ο φόρτος είναι ' + fmt(A, 2) + ' erlangs και ' + n + ' υπάλληλοι είναι στα τηλέφωνα. Πόση είναι η απασχόλησή τους;', unit: '%', ans: A / n * 100, why: fmt(A, 2) + ' ÷ ' + n + ' × 100' }; }
+    if (type === 'roster') { var need = pick([8, 12, 14, 21, 35]), sh = pick([20, 25, 30]); return { type: type, q: need + ' υπάλληλοι χρειάζονται στα τηλέφωνα και η απώλεια χρόνου (shrinkage) είναι ' + sh + '%. Πόσοι πρέπει να μπουν στο πρόγραμμα βάρδιας; (Στρογγυλοποίησε προς τα πάνω.)', unit: 'υπάλληλοι', ans: Math.ceil(need / (1 - sh / 100)), exact: true, why: need + ' ÷ ' + fmt(1 - sh / 100, 2) + ' = ' + fmt(need / (1 - sh / 100), 2) + ', στρογγυλοποιημένο προς τα πάνω' }; }
+    if (type === 'aht') { var talk = pick([150, 180, 210, 240]), hold = pick([10, 20, 30]), wrap = pick([30, 45, 60, 90]); return { type: type, q: 'Ο μέσος χρόνος συνομιλίας είναι ' + talk + ' s, η αναμονή στη γραμμή ' + hold + ' s και η ολοκλήρωση μετά την κλήση ' + wrap + ' s. Πόσος είναι ο μέσος χρόνος διαχείρισης;', unit: 'δευτερόλεπτα', ans: talk + hold + wrap, exact: true, why: talk + ' + ' + hold + ' + ' + wrap }; }
+    var ans = pick([400, 520, 760, 900]), within = Math.round(ans * pick([0.6, 0.75, 0.8, 0.9])), ab = pick([20, 40, 60, 100]);
+    return { type: 'sl', q: 'Μέσα σε μία ώρα απαντήθηκαν ' + ans + ' κλήσεις, από τις οποίες ' + within + ' μέσα σε 20 δευτερόλεπτα, και ' + ab + ' καλούντες εγκατέλειψαν. Πόσο ήταν το επίπεδο εξυπηρέτησης, αν οι εγκαταλειμμένες κλήσεις μετρούν ως χαμένες;', unit: '%', ans: within / (ans + ab) * 100, why: within + ' ÷ (' + ans + ' + ' + ab + ') × 100' };
+  }
+  function isRight(v, q) { return isFinite(v) && (q.exact ? Math.abs(v - q.ans) < 1e-9 : Math.abs(v - q.ans) <= Math.max(Math.abs(q.ans) * 0.02, 0.05)); }
+  function nextQ(type) { pq = makeQ(typeof type === 'string' ? type : null); $('pQ').textContent = pq.q; $('pUnit').textContent = pq.unit; $('pIn').value = ''; $('pFb').textContent = ''; $('pFb').className = 'tp-status'; $('pCheck').disabled = false; }
+  function checkQ() {
+    if ($('pIn').value.trim() === '') { $('pFb').textContent = 'Γράψε πρώτα την απάντησή σου.'; return; }
+    var v = Number(String($('pIn').value).replace(/,/g, '').replace(/[^0-9.\-]/g, '')), ok = isRight(v, pq);
+    pDone++; if (ok) { pRight++; }
+    $('pFb').textContent = (ok ? '✓ Σωστά. ' : '✗ Η απάντηση είναι ' + fmt(pq.ans, 2) + ' ' + pq.unit + '. ') + pq.why + '.'; $('pFb').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+    $('pScore').textContent = pRight + ' σωστές στις ' + pDone; $('pCheck').disabled = true;
+    if (pDone % 10 === 0) { TP.track('calc_round', { tool: TOOL, score: pRight, total: pDone }); }
+  }
+  $('pCheck').addEventListener('click', checkQ); $('pNext').addEventListener('click', nextQ);
+  $('pIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { if ($('pCheck').disabled) { nextQ(); } else { checkQ(); } } });
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['Τι κάνει ένα ACD;', ['Μοιράζει τις εισερχόμενες κλήσεις στους υπαλλήλους και βάζει τις υπόλοιπες σε ουρά', 'Καταγράφει κάθε κλήση', 'Μετατρέπει την ομιλία σε κείμενο', 'Καλεί αυτόματα τους πελάτες'], 'Ο αυτόματος διανομέας κλήσεων είναι η καρδιά ενός κέντρου κλήσεων: βάζει τις κλήσεις σε ουρά και τις δρομολογεί.'],
+    ['Τι σημαίνει IVR;', ['Διαδραστική φωνητική απόκριση (interactive voice response)', 'Εσωτερικός δρομολογητής φωνής (internal voice router)', 'Ενσωματωμένο καταγραφικό φωνητικών μηνυμάτων (integrated voicemail recorder)', 'Αναμετάδοση φωνής μέσω διαδικτύου (internet voice relay)'], 'Ένα IVR παίζει μηνύματα και αντιδρά σε πλήκτρα ή σε ομιλία.'],
+    ['Πώς ξέρει ένα IVR ποιο πλήκτρο πάτησε αυτός που καλεί;', ['Κάθε πλήκτρο στέλνει ένα μοναδικό ζευγάρι τόνων (DTMF)', 'Το τηλέφωνο στέλνει ένα μήνυμα κειμένου', 'Μετρά τα κλικ στη γραμμή', 'Αλλάζει ο αριθμός αυτού που καλεί'], 'Σηματοδοσία DTMF, δύο τόνων και πολλαπλών συχνοτήτων: ένας χαμηλός και ένας ψηλός τόνος για κάθε πλήκτρο.'],
+    ['Επίπεδο εξυπηρέτησης «80/20» σημαίνει…', ['Το 80% των κλήσεων απαντάται μέσα σε 20 δευτερόλεπτα', '80 κλήσεις απαντώνται από 20 υπαλλήλους', 'Το 20% των κλήσεων απαντάται μέσα σε 80 δευτερόλεπτα', 'Οι υπάλληλοι είναι απασχολημένοι το 80% του χρόνου'], 'Επίπεδο εξυπηρέτησης είναι το ποσοστό των κλήσεων που απαντώνται μέσα στον χρόνο-στόχο.'],
+    ['Τι από αυτά ΔΕΝ ανήκει στον μέσο χρόνο διαχείρισης;', ['Ο χρόνος που περνά ο καλών στην ουρά', 'Ο χρόνος συνομιλίας', 'Ο χρόνος αναμονής στη γραμμή', 'Η ολοκλήρωση μετά την κλήση'], 'Το AHT καλύπτει όσα κάνει ο υπάλληλος: συνομιλία, αναμονή στη γραμμή και ολοκλήρωση. Ο χρόνος στην ουρά μετριέται ξεχωριστά.'],
+    ['Ένα κέντρο δέχεται 180 κλήσεις την ώρα με AHT 200 δευτερόλεπτα. Πόσος είναι ο φόρτος;', ['10 erlangs', '36 erlangs', '0.9 erlangs', '100 erlangs'], '180 × 200 ÷ 3,600 = 10 erlangs.'],
+    ['Ο φόρτος είναι 10 erlangs. Τι γίνεται με ακριβώς 10 υπαλλήλους;', ['Η ουρά μεγαλώνει χωρίς όριο', 'Κάθε κλήση απαντάται αμέσως', 'Το επίπεδο εξυπηρέτησης είναι ακριβώς 80%', 'Οι υπάλληλοι κάθονται τον μισό χρόνο'], 'Οι κλήσεις φτάνουν τυχαία, άρα οι υπάλληλοι χρειάζονται περιθώριο. Με 100% απασχόληση η ουρά δεν αδειάζει ποτέ.'],
+    ['Τι είναι η απώλεια χρόνου (shrinkage);', ['Πληρωμένος χρόνος στον οποίο οι υπάλληλοι δεν μπορούν να πάρουν κλήσεις', 'Κλήσεις που χάνονται όταν οι γραμμές είναι γεμάτες', 'Η πτώση των κλήσεων μετά το μεσημεριανό', 'Το να κάνεις πιο σύντομο το μενού'], 'Διαλείμματα, εκπαίδευση, συσκέψεις, άδειες και ασθένειες μειώνουν όλα τον χρόνο που οι υπάλληλοι είναι στα τηλέφωνα.'],
+    ['Χρειάζονται 12 υπάλληλοι στα τηλέφωνα και η απώλεια χρόνου (shrinkage) είναι 25%. Πόσοι πρέπει να μπουν στο πρόγραμμα βάρδιας;', ['16', '15', '9', '12'], '12 ÷ 0.75 = 16.'],
+    ['Τι προβλέπει ο τύπος Erlang C;', ['Την πιθανότητα να χρειαστεί να περιμένει κάποιος που καλεί', 'Το κόστος μιας κλήσης', 'Τον αριθμό των τόνων στο DTMF', 'Πόσο θα κρατήσει μια κλήση'], 'Από τον φόρτο και τον αριθμό των υπαλλήλων δίνει την πιθανότητα αναμονής, και από αυτήν το επίπεδο εξυπηρέτησης.'],
+    ['Γιατί είναι πρόβλημα η πολύ υψηλή απασχόληση (πάνω από περίπου 90%);', ['Οι υπάλληλοι δεν παίρνουν ανάσα ανάμεσα στις κλήσεις και οι ουρές γίνονται ασταθείς', 'Πάρα πολλοί υπάλληλοι κάθονται', 'Οι κλήσεις γίνονται φθηνότερες', 'Το IVR σταματά να λειτουργεί'], 'Υψηλή απασχόληση σημαίνει μεγάλες ουρές και εξαντλημένο προσωπικό.'],
+    ['Ποιο είναι το καλύτερο μήνυμα IVR;', ['«Για βλάβες, πατήστε 2»', '«Πατήστε 2 για βλάβες»', '«2: βλάβες»', '«Οι βλάβες είναι η επιλογή 2 από 9»'], 'Πες πρώτα τον λόγο και τελευταίο το πλήκτρο, ώστε ο καλών να ακούσει το πλήκτρο ακριβώς τη στιγμή που αποφασίζει.'],
+    ['Τι είναι η δρομολόγηση βάσει δεξιοτήτων;', ['Κάθε κλήση πηγαίνει σε υπάλληλο εκπαιδευμένο για αυτό το είδος κλήσης', 'Οι κλήσεις πηγαίνουν στον πιο φθηνό υπάλληλο', 'Όσοι καλούν διαλέγουν τον υπάλληλό τους', 'Οι κλήσεις δρομολογούνται ανάλογα με την ηλικία αυτού που καλεί'], 'Το ACD ταιριάζει τον λόγο της κλήσης με υπαλλήλους που έχουν τις κατάλληλες δεξιότητες.'],
+    ['Τι είναι ένα «screen pop»;', ['Η καρτέλα του καλούντος που εμφανίζεται στην οθόνη του υπαλλήλου μόλις φτάσει η κλήση', 'Μια διαφήμιση που βλέπει αυτός που καλεί', 'Μια προειδοποίηση ότι η ουρά είναι γεμάτη', 'Το χρονόμετρο για το διάλειμμα του υπαλλήλου'], 'Η διασύνδεση υπολογιστή και τηλεφωνίας (CTI) συνδέει το τηλεφωνικό σύστημα με τη βάση δεδομένων των πελατών.']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  renderEditor(); drawQueue(); calcErlang(); nextQ();
+  window.addEventListener('resize', function () { drawQueue(); calcErlang(); });
+  window.__cc = { showTab: showTab, ivr: function () { return ivr; }, loadIvr: loadIvr, audit: audit, startCall: startCall, press: function (k) { pad.press(k); }, screen: function () { return $('iScreen').textContent; }, inCall: function () { return !!callState; },
+    simulate: simulate, startShift: startShift, pauseShift: pauseShift, shift: function () { return results(shift); }, calcErlang: calcErlang, makeQ: makeQ, isRight: isRight, BANK: BANK, quiz: quiz };
+})();
+</script>
+<script src="/electricity/assets/el/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 1.5, click: '#chain .tp-btn:nth-of-type(3)' },
+  { at: 9,   scrollTop: true },
+  { at: 10,  click: '[data-panel="p-ivr"]' },
+  { at: 12,  click: '#iCall' },
+  { at: 15,  click: function () { return document.querySelectorAll('#iPad .tp-key')[1]; } },
+  { at: 19,  click: '#iBad' },
+  { at: 22,  scroll: '#iChecks' },
+  { at: 26,  scrollTop: true },
+  { at: 27,  click: '[data-panel="p-q"]' },
+  { at: 29,  click: '#qGo' },
+  { at: 36,  run: function () { var s = TP.$('qAgents'); s.value = 9; s.dispatchEvent(new Event('input')); } },
+  { at: 46,  click: '#qGo' },
+  { at: 47,  scrollTop: true },
+  { at: 48,  click: '[data-panel="p-erl"]' },
+  { at: 51,  scroll: '#eChart' },
+  { at: 56,  hide: true }
+]);
+</script>
+</body>
+</html>
