@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source ed4d39ddda14">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Πρωτόκολλα Δικτύου και Επίπεδα TCP/IP: Δωρεάν Εργαλείο | Ellis Knowledge Studio</title>
+<meta name="description" content="Δωρεάν διαδραστικό εργαλείο για τα πρωτόκολλα δικτύου, για ηλικίες 14-16. Εξερεύνησε τα τέσσερα επίπεδα του TCP/IP, τα HTTP, HTTPS, FTP, SMTP, IMAP, TCP, UDP και IP, στείλε ένα μήνυμα μέσα από τα επίπεδα, σύγκρινε το TCP με το UDP και κάνε ένα κουίζ που διορθώνεται αυτόματα.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/el/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/network-protocols/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--deep:#0B1530;--line:#2C3B72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.part:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.okk{border-left:5px solid var(--good)}
+/* layers */
+.stack{display:grid;gap:8px;margin:12px 0}
+.layer{display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center;background:var(--deep);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:8px 10px}
+.layer .chips{display:flex;flex-wrap:wrap;gap:6px}
+.part{background:var(--navy2);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:7px 12px;font:800 15px "Baloo 2",sans-serif;cursor:pointer;min-height:42px}
+.part.lay{text-align:left;background:transparent;border-color:transparent;font-size:17px}
+.part small{display:block;font:400 12px "Nunito Sans",sans-serif;color:var(--muted)}
+.part.sel{border-color:var(--gold);color:var(--gold)}
+.card{background:var(--navy);border-radius:14px;padding:14px;margin-top:12px;border-left:5px solid var(--gold)}
+.card h3{margin:0 0 4px;color:var(--gold)}
+.card p{margin:4px 0}
+/* journey */
+input[type=text]{background:var(--deep);color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:8px 10px;font:700 16px "Nunito Sans",sans-serif;width:min(100%,300px)}
+select{background:var(--deep);color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 15px "Nunito Sans",sans-serif;max-width:100%}
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:10px}
+.box h3{font-size:16px;color:var(--gold);margin:0 0 6px}
+.lv{border:2px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:5px 10px;margin:5px 0;font:800 15px "Baloo 2",sans-serif;color:var(--muted)}
+.lv.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.pkts{display:grid;gap:8px;margin:12px 0}
+.pkt{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch}
+.pkt span{border-radius:8px;padding:5px 9px;font:700 13px Consolas,"Courier New",monospace;color:#0B1530;overflow-wrap:anywhere}
+.pkt .pay{background:#F5F7FF;white-space:pre-wrap}
+/* tcp udp */
+.net{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+.cell{background:var(--navy2);color:var(--ink);border:2px solid var(--line);border-radius:10px;min-height:52px;text-align:center;padding:4px;font:800 18px "Baloo 2",sans-serif}
+button.cell{cursor:pointer}
+.cell small{display:block;font:400 11px "Nunito Sans",sans-serif;color:var(--muted)}
+.cell.lost{border-color:var(--bad);background:#4a1d27}
+.cell.got{border-color:var(--good);background:#1d4a3a}
+.cell.re{border-color:var(--gold);background:#3a3216}
+.cell:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.log{font-size:14px;color:var(--muted);margin:6px 0 0;padding-left:20px}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{color:var(--gold);background:var(--deep)}
+@media (max-width:700px){.vs,.hosts{grid-template-columns:1fr}.layer{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}.net{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Ιστότοπος">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/el/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a><span class="eksn-label eksn-push">Περισσότερα από την Ellis</span><a href="https://ellisknowledgestudio.com/">Κεντρικός ιστότοπος</a><a href="https://ellisknowledgestudio.com/educational-resources">Κατάστημα</a><a href="https://chess.ellisknowledgestudio.com/">Σκάκι</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Γλώσσα">&#127760; Ελληνικά</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/el/" lang="el" hreflang="el" aria-current="true">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Μαθήματα</span><a href="https://classroom.ellisknowledgestudio.com/math/">Μαθηματικά</a><a href="https://classroom.ellisknowledgestudio.com/science/el/">Φυσικές Επιστήμες</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Γεωγραφία</a><a href="https://classroom.ellisknowledgestudio.com/space/">Διάστημα</a><a href="https://classroom.ellisknowledgestudio.com/it/el/" aria-current="page">Πληροφορική</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Ηλεκτρισμός και Ηλεκτρονική</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Τηλεφωνία και Φωνή</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Ιστορία</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Διαδρομή"><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a> › <a href="https://classroom.ellisknowledgestudio.com/it/el/">Πληροφορική</a> › Πρωτόκολλα Δικτύου και Επίπεδα</nav>
+  <h1>Πρωτόκολλα Δικτύου και Επίπεδα 📨</h1>
+  <p class="lead">Ένα <b>πρωτόκολλο</b> είναι ένα σύνολο κανόνων που επιτρέπει στις συσκευές να επικοινωνούν. Το διαδίκτυο λειτουργεί επειδή κάθε συσκευή ακολουθεί τα ίδια πρωτόκολλα, οργανωμένα στα τέσσερα επίπεδα του <b>μοντέλου TCP/IP</b>. Εξερεύνησε τα επίπεδα, στείλε ένα μήνυμα προς τα κάτω στη μία στοίβα και προς τα πάνω στην άλλη, χάσε μερικά πακέτα για να συγκρίνεις το <b>TCP</b> με το <b>UDP</b> και μετά δοκίμασε τις γνώσεις σου. <span style="white-space:nowrap">Ηλικίες 14-16.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Λειτουργίες: Πρωτόκολλα">
+    <button class="tab" role="tab" id="t-lay" aria-controls="p-lay" aria-selected="true" data-p="p-lay">Τα 4 Επίπεδα</button>
+    <button class="tab" role="tab" id="t-send" aria-controls="p-send" aria-selected="false" tabindex="-1" data-p="p-send">Στείλε Μήνυμα</button>
+    <button class="tab" role="tab" id="t-tcp" aria-controls="p-tcp" aria-selected="false" tabindex="-1" data-p="p-tcp">TCP ή UDP;</button>
+    <button class="tab" role="tab" id="t-which" aria-controls="p-which" aria-selected="false" tabindex="-1" data-p="p-which">Ποιο Πρωτόκολλο;</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Κουίζ</button>
+  </div>
+
+  <section class="panel on" id="p-lay" role="tabpanel" aria-labelledby="t-lay">
+    <h2>Το μοντέλο TCP/IP</h2>
+    <p class="muted">Κάθε επίπεδο έχει τη δική του δουλειά και συνεργάζεται μόνο με τα διπλανά του επίπεδα. Πάτησε ένα επίπεδο ή ένα πρωτόκολλο για να μάθεις τι κάνει.</p>
+    <div class="stack" id="stack"></div>
+    <div class="card" id="layCard" aria-live="polite"></div>
+    <p class="tip" style="margin-top:12px"><b>Γιατί χρησιμοποιούμε επίπεδα;</b> Κάθε επίπεδο μπορεί να σχεδιαστεί, να δοκιμαστεί και να ενημερωθεί χωρίς να αλλάξουν τα υπόλοιπα. Εξοπλισμός από διαφορετικούς κατασκευαστές μπορεί να συνεργάζεται. Και ένα μεγάλο πρόβλημα χωρίζεται σε μικρότερα. Μπορείς να αντικαταστήσεις το καλώδιο Ethernet με Wi-Fi και ο φυλλομετρητής σου δεν χρειάζεται καν να το ξέρει.</p>
+  </section>
+
+  <section class="panel" id="p-send" role="tabpanel" aria-labelledby="t-send">
+    <h2>Κάτω στη μία στοίβα, πάνω στην άλλη</h2>
+    <p class="muted">Γράψε ένα μήνυμα και μετά ακολούθησε το ταξίδι του βήμα βήμα. Κάθε επίπεδο στη συσκευή του αποστολέα προσθέτει τη δική του <b>κεφαλίδα</b>. Η συσκευή του παραλήπτη τις αφαιρεί με την αντίθετη σειρά.</p>
+    <div class="row"><label for="msgIn"><b>Μήνυμα:</b></label><input type="text" id="msgIn" maxlength="32" value="Γεια από το λάπτοπ μου!"><label for="size"><b>Χαρακτήρες ανά πακέτο:</b></label><select id="size"><option>4</option><option selected>8</option><option>12</option></select></div>
+    <div class="msg" id="sMsg" aria-live="polite"></div>
+    <div class="row"><button class="btn" id="sNext">Επόμενο βήμα →</button><button class="btn ghost sm" id="sBack">← Πίσω</button><button class="btn ghost sm" id="sReset">Από την αρχή</button></div>
+    <div class="hosts">
+      <div class="box"><h3>💻 Αποστολέας (192.168.1.20)</h3><div id="sndL"></div></div>
+      <div class="box"><h3>🖥️ Παραλήπτης (203.0.113.8)</h3><div id="rcvL"></div></div>
+    </div>
+    <div class="pkts" id="pkts"></div>
+    <p class="tip">Αυτό είναι ένα <b>απλοποιημένο μοντέλο</b>. Τα πραγματικά πακέτα μεταφέρουν έως περίπου 1.500 byte και οι κεφαλίδες έχουν περισσότερα πεδία από όσα φαίνονται εδώ.</p>
+  </section>
+
+  <section class="panel" id="p-tcp" role="tabpanel" aria-labelledby="t-tcp">
+    <h2>Τι γίνεται όταν χάνονται πακέτα;</h2>
+    <p class="muted">Στέλνεις τη λέξη <b>ΔΕΔΟΜΕΝΑ</b>, ένα γράμμα σε κάθε πακέτο. Πάτησε όποια πακέτα θέλεις για να τα χάσει το δίκτυο και μετά στείλε τη λέξη και με τα δύο πρωτόκολλα.</p>
+    <div class="net" id="netPick"></div>
+    <div class="row"><button class="btn" id="tSend">Στείλε και με τα δύο</button><button class="btn ghost sm" id="tRand">Χάσε μερικά στην τύχη</button><button class="btn ghost sm" id="tClear">Καθαρισμός</button></div>
+    <div class="vs">
+      <div class="box"><h3>TCP: αξιόπιστο</h3><div class="net" id="tcpOut"></div><ol class="log" id="tcpLog"></ol></div>
+      <div class="box"><h3>UDP: γρήγορο</h3><div class="net" id="udpOut"></div><ol class="log" id="udpLog"></ol></div>
+    </div>
+    <div class="msg okk" id="tMsg" aria-live="polite"></div>
+    <table class="tbl"><thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead><tbody>
+      <tr><th>Πρώτα σύνδεση;</th><td>Ναι, χειραψία τριών βημάτων</td><td>Όχι, απλώς στέλνει</td></tr>
+      <tr><th>Χαμένα πακέτα</th><td>Εντοπίζονται και στέλνονται ξανά</td><td>Δεν στέλνονται ξανά</td></tr>
+      <tr><th>Σειρά</th><td>Οι αριθμοί ακολουθίας ξαναβάζουν τα πακέτα σε σειρά</td><td>Δεν είναι εγγυημένη</td></tr>
+      <tr><th>Ταχύτητα</th><td>Περισσότερη επιβάρυνση, άρα πιο αργό</td><td>Λιγότερη επιβάρυνση, άρα πιο γρήγορο</td></tr>
+      <tr><th>Κατάλληλο για</th><td>Ιστοσελίδες, email, λήψη αρχείων</td><td>Ζωντανές βιντεοκλήσεις, διαδικτυακά παιχνίδια</td></tr></tbody></table>
+  </section>
+
+  <section class="panel" id="p-which" role="tabpanel" aria-labelledby="t-which">
+    <h2>Ποιο πρωτόκολλο είναι;</h2>
+    <p class="muted">Διάβασε τι συμβαίνει και διάλεξε το πρωτόκολλο που κάνει αυτή τη δουλειά. <span class="score" id="wScore"></span></p>
+    <p class="q" id="wText"></p>
+    <div class="choices" id="wChoices"></div>
+    <div class="fb" id="wFb" aria-live="polite"></div><p class="why" id="wWhy"></p>
+    <button class="btn" id="wNext" style="display:none">Επόμενο →</button>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Κουίζ: Πρωτόκολλα</h2>
+    <p class="muted">10 ερωτήσεις. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Επόμενη ερώτηση →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Παίξε ξανά</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Θέλεις να μάθεις περισσότερα;</b> Εξερεύνησε δρομολογητές, μεταγωγείς και διευθύνσεις IP στο <a href="https://classroom.ellisknowledgestudio.com/it/networks/el/">Δίκτυα Υπολογιστών</a>, ακολούθησε ένα αίτημα ιστού στο <a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/el/">Πώς Λειτουργεί το Διαδίκτυο</a>, δες πώς ξεκίνησε η κρυπτογράφηση στο <a href="https://classroom.ellisknowledgestudio.com/it/secret-codes/el/">Μυστικοί Κώδικες</a> και μείνε ασφαλής στο διαδίκτυο με το <a href="https://classroom.ellisknowledgestudio.com/it/cyber-safety-passwords/el/">Κυβερνοασφάλεια και Κωδικοί Πρόσβασης</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Δες τα εκτυπώσιμα πακέτα ασκήσεων στο κατάστημα (στα αγγλικά) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+
+  /* ---------- LAYERS ---------- */
+  var LAYERS=[
+    {k:"app",n:"Επίπεδο εφαρμογής",c:"#F4B942",s:"ό,τι χρειάζονται οι εφαρμογές του χρήστη",t:"Το επίπεδο που βρίσκεται πιο κοντά στον χρήστη. Εδώ οι εφαρμογές, όπως οι φυλλομετρητές και τα προγράμματα email, συνεργάζονται με το δίκτυο. Τα πρωτόκολλά του ορίζουν τους κανόνες για τις ιστοσελίδες, το email και τη μεταφορά αρχείων.",d:"Προσθέτει: το αίτημα ή τη δική της κεφαλίδα η εφαρμογή, όπως GET /index.html"},
+    {k:"tra",n:"Επίπεδο μεταφοράς",c:"#4CC38A",s:"χωρίζει, αριθμεί, ελέγχει",t:"Οργανώνει την επικοινωνία ανάμεσα στις δύο συσκευές. Χωρίζει τα δεδομένα σε αριθμημένα κομμάτια, προσθέτει αριθμούς θύρας ώστε τα δεδομένα να φτάσουν στη σωστή εφαρμογή και, αν χρησιμοποιείται το TCP, ελέγχει ότι έφτασαν όλα.",d:"Προσθέτει: αριθμούς θύρας και, για το TCP, αριθμούς ακολουθίας"},
+    {k:"net",n:"Επίπεδο διαδικτύου",c:"#5AA9FF",s:"διευθύνσεις και διαδρομές",t:"Προσθέτει τις διευθύνσεις IP προέλευσης και προορισμού και φτιάχνει τα πακέτα. Οι δρομολογητές λειτουργούν σε αυτό το επίπεδο: διαβάζουν τη διεύθυνση IP προορισμού και προωθούν κάθε πακέτο προς αυτήν.",d:"Προσθέτει: διευθύνσεις IP προέλευσης και προορισμού"},
+    {k:"lnk",n:"Επίπεδο ζεύξης",c:"#C79BFF",s:"η φυσική σύνδεση",t:"Περνά τα δεδομένα μέσα από την τοπική σύνδεση, ως ηλεκτρικά σήματα σε χάλκινο καλώδιο, φως σε οπτική ίνα ή ραδιοκύματα. Περιλαμβάνει την κάρτα δικτύου (NIC) και τα προγράμματα οδήγησής της. Λέγεται και επίπεδο πρόσβασης δικτύου.",d:"Προσθέτει: διευθύνσεις MAC προέλευσης και προορισμού, που αλλάζουν σε κάθε άλμα"}];
+  var PROT={
+    HTTP:{l:"app",f:"Hypertext Transfer Protocol (πρωτόκολλο μεταφοράς υπερκειμένου)",t:"Το χρησιμοποιούν οι φυλλομετρητές και οι διακομιστές ιστού για να ζητούν και να στέλνουν ιστοσελίδες. Τα δεδομένα δεν είναι κρυπτογραφημένα."},
+    HTTPS:{l:"app",f:"Hypertext Transfer Protocol Secure (ασφαλές πρωτόκολλο μεταφοράς υπερκειμένου)",t:"Η ασφαλής έκδοση του HTTP. Κρυπτογραφεί τα δεδομένα και ελέγχει το πιστοποιητικό της ιστοσελίδας, γι' αυτό χρησιμοποιείται για συνδέσεις σε λογαριασμούς, αγορές, τραπεζικές συναλλαγές και στις περισσότερες άλλες ιστοσελίδες."},
+    FTP:{l:"app",f:"File Transfer Protocol (πρωτόκολλο μεταφοράς αρχείων)",t:"Χρησιμοποιείται για να ανεβάζουμε και να κατεβάζουμε αρχεία ανάμεσα σε έναν πελάτη και έναν διακομιστή."},
+    SMTP:{l:"app",f:"Simple Mail Transfer Protocol (απλό πρωτόκολλο μεταφοράς αλληλογραφίας)",t:"Χρησιμοποιείται για την αποστολή email από τη συσκευή σου σε έναν διακομιστή αλληλογραφίας και από τον έναν διακομιστή αλληλογραφίας στον άλλον."},
+    POP:{l:"app",f:"Post Office Protocol (πρωτόκολλο ταχυδρομείου)",t:"Χρησιμοποιείται για τη λήψη email από έναν διακομιστή αλληλογραφίας σε μία συσκευή. Συνήθως το αντίγραφο του διακομιστή διαγράφεται μετά."},
+    IMAP:{l:"app",f:"Internet Message Access Protocol (πρωτόκολλο πρόσβασης σε μηνύματα διαδικτύου)",t:"Χρησιμοποιείται για να διαβάζεις email που μένουν στον διακομιστή αλληλογραφίας, ώστε τα εισερχόμενά σου να είναι ίδια σε κάθε συσκευή."},
+    DNS:{l:"app",f:"Domain Name System (σύστημα ονομάτων τομέα)",t:"Μετατρέπει ένα όνομα τομέα, όπως example.com, σε διεύθυνση IP."},
+    TCP:{l:"tra",f:"Transmission Control Protocol (πρωτόκολλο ελέγχου μετάδοσης)",t:"Πρώτα δημιουργεί σύνδεση, αριθμεί κάθε κομμάτι δεδομένων και ξαναστέλνει ό,τι χαθεί. Αξιόπιστο, αλλά με μεγαλύτερη επιβάρυνση."},
+    UDP:{l:"tra",f:"User Datagram Protocol (πρωτόκολλο δεδομενογραμμάτων χρήστη)",t:"Στέλνει δεδομένα χωρίς να δημιουργεί σύνδεση και χωρίς να ελέγχει αν έφτασαν. Πιο γρήγορο, αλλά μπορεί να χαθούν κομμάτια."},
+    IP:{l:"net",f:"Internet Protocol (πρωτόκολλο διαδικτύου)",t:"Βάζει τις διευθύνσεις IP προέλευσης και προορισμού σε κάθε πακέτο, ώστε οι δρομολογητές να το στείλουν στο σωστό μέρος."},
+    Ethernet:{l:"lnk",f:"μια οικογένεια ενσύρματων πρωτοκόλλων",t:"Οι κανόνες για την αποστολή δεδομένων μέσα από καλώδια σε ένα τοπικό δίκτυο, με διευθύνσεις MAC."},
+    "Wi-Fi":{l:"lnk",f:"μια οικογένεια ασύρματων πρωτοκόλλων",t:"Οι κανόνες για την αποστολή δεδομένων με ραδιοκύματα σε ένα τοπικό δίκτυο, με διευθύνσεις MAC."}};
+  var PKEYS=["HTTP","HTTPS","FTP","SMTP","POP","IMAP","DNS","TCP","UDP","IP","Ethernet","Wi-Fi"];
+  function layer(k){for(var i=0;i<LAYERS.length;i++)if(LAYERS[i].k===k)return LAYERS[i];}
+  (function(){var h="";LAYERS.forEach(function(L){h+='<div class="layer" style="--c:'+L.c+'"><button class="part lay" data-l="'+L.k+'">'+L.n+' <small>'+L.s+'</small></button><div class="chips">';
+    PKEYS.forEach(function(p){if(PROT[p].l===L.k)h+='<button class="part" data-l="'+p+'">'+p+'</button>';});h+='</div></div>';});$("stack").innerHTML=h;
+    var ps=$("stack").querySelectorAll(".part");for(var i=0;i<ps.length;i++)ps[i].addEventListener("click",function(){showL(this.getAttribute("data-l"));});})();
+  function showL(k){var ps=$("stack").querySelectorAll(".part"),i,L=layer(k),P=PROT[k];
+    for(i=0;i<ps.length;i++){var on=ps[i].getAttribute("data-l")===k;ps[i].className=ps[i].className.replace(" sel","")+(on?" sel":"");ps[i].setAttribute("aria-pressed",on?"true":"false");}
+    if(L)$("layCard").innerHTML="<h3>"+L.n+" <\/h3><p>"+L.t+"</p><p class=\"muted\">"+L.d+".</p>";
+    else $("layCard").innerHTML="<h3>"+k+"</h3><p><b>"+P.f+"</b></p><p>"+P.t+"<\/p><p class=\"muted\">Λειτουργεί στο "+layer(P.l).n.toLowerCase()+" του μοντέλου TCP/IP.<\/p>";}
+  showL("app");
+
+  /* ---------- SEND A MESSAGE ---------- */
+  function splitMsg(m,n){var o=[];for(var i=0;i<m.length;i+=n)o.push(m.slice(i,i+n));return o;}
+  function joinPk(list){return list.slice().sort(function(a,b){return a.seq-b.seq;}).map(function(p){return p.data;}).join("");}
+  var ST=["","app","tra","net","lnk","wire","lnk","net","tra","app"],sAt=0;
+  function getMsg(){return $("msgIn").value||"Γεια σου!";}
+  function drawS(){
+    var m=getMsg(),n=+$("size").value,parts=splitMsg(m,n),N=parts.length,pl=N+(N===1?" πακέτο":" πακέτα"),i,
+    T=["Πάτησε «Επόμενο βήμα». Το μήνυμα ξεκινά από μια εφαρμογή στη συσκευή του αποστολέα.",
+      "Επίπεδο εφαρμογής: η εφαρμογή ετοιμάζει το μήνυμα και προσθέτει τη δική της κεφαλίδα (HTTP σε αυτό το παράδειγμα).",
+      "Επίπεδο μεταφοράς: μήκος μηνύματος σε χαρακτήρες: "+m.length+". Το TCP το χωρίζει σε "+N+(N===1?" κομμάτι":" αριθμημένα κομμάτια")+" και προσθέτει αριθμούς θύρας. (Η κεφαλίδα της εφαρμογής ταξιδεύει στο πρώτο κομμάτι.)",
+      "Επίπεδο διαδικτύου: το IP προσθέτει σε κάθε κομμάτι τις διευθύνσεις IP προέλευσης και προορισμού. Τώρα έχουμε "+pl+".",
+      "Επίπεδο ζεύξης: προστίθενται οι διευθύνσεις MAC προέλευσης και προορισμού και σχηματίζονται πλαίσια, έτοιμα για το καλώδιο ή το Wi-Fi.",
+      "Στο δίκτυο: οι δρομολογητές προωθούν κάθε πακέτο ξεχωριστά. Τα πακέτα μπορεί να πάρουν διαφορετικές διαδρομές και να φτάσουν με άλλη σειρά"+(N>1?", όπως έγινε εδώ.":"."),
+      "Παραλήπτης, επίπεδο ζεύξης: τα σήματα γίνονται ξανά πλαίσια και αφαιρείται η κεφαλίδα MAC.",
+      "Παραλήπτης, επίπεδο διαδικτύου: η διεύθυνση IP ταιριάζει με αυτή τη συσκευή, οπότε αφαιρείται η κεφαλίδα IP.",
+      "Παραλήπτης, επίπεδο μεταφοράς: το TCP ελέγχει ότι δεν λείπει τίποτα και χρησιμοποιεί τους αριθμούς ακολουθίας για να ξαναβάλει τα κομμάτια σε σειρά.",
+      "Παραλήπτης, επίπεδο εφαρμογής: αφαιρείται η κεφαλίδα HTTP και η εφαρμογή δείχνει το μήνυμα. Έφτασε!"];
+    $("sMsg").textContent=T[sAt];$("sMsg").className="msg"+(sAt===9?" okk":"");
+    function lv(up){var h="",ls=LAYERS.slice();ls.forEach(function(L){var on=ST[sAt]===L.k&&(up?sAt>5:sAt<5);h+='<div class="lv'+(on?" on":"")+'" style="--c:'+L.c+'">'+L.n+'</div>';});return h;}
+    $("sndL").innerHTML=lv(false);$("rcvL").innerHTML=lv(true);
+    var depth=[0,1,2,3,4,4,3,2,1,0][sAt],list=[];
+    if(depth<=1)list=[{seq:0,data:m}];else parts.forEach(function(p,j){list.push({seq:j+1,data:p});});
+    if(sAt>=5&&sAt<=7&&depth>1)list=list.slice(1).concat(list[0]).reverse();
+    var box=$("pkts");box.innerHTML="";
+    list.forEach(function(p){var d=document.createElement("div");d.className="pkt";
+      function sp(t,c,cl){var s=document.createElement("span");s.textContent=t;if(c)s.style.background=c;if(cl)s.className=cl;d.appendChild(s);}
+      if(depth>=4)sp("MAC από/προς",LAYERS[3].c);
+      if(depth>=3)sp("IP 192.168.1.20 → 203.0.113.8",LAYERS[2].c);
+      if(depth>=2)sp("TCP "+p.seq+" από "+N+", θύρα 80",LAYERS[1].c);
+      if(depth>=1&&p.seq<=1)sp("HTTP",LAYERS[0].c);
+      sp(p.data,"","pay");box.appendChild(d);});
+    $("sNext").disabled=sAt===9;$("sBack").disabled=sAt===0;
+  }
+  $("sNext").addEventListener("click",function(){if(sAt<9)sAt++;drawS();});
+  $("sBack").addEventListener("click",function(){if(sAt>0)sAt--;drawS();});
+  $("sReset").addEventListener("click",function(){sAt=0;drawS();});
+  $("msgIn").addEventListener("input",function(){sAt=0;drawS();});
+  $("size").addEventListener("change",function(){sAt=0;drawS();});
+
+  /* ---------- TCP / UDP ---------- */
+  var WORD="ΔΕΔΟΜΕΝΑ",lost=[0,0,1,0,0,1,0,0];
+  function sim(word,lo){var n=word.length,k=0,i,u="";for(i=0;i<n;i++){if(lo[i]){k++;u+="_";}else u+=word.charAt(i);}
+    return {lost:k,udp:u,tcp:word,tcpTotal:3+n+k+n,udpTotal:n};}
+  function drawPick(){var b=$("netPick");b.innerHTML="";WORD.split("").forEach(function(c,i){var e=document.createElement("button");e.className="cell"+(lost[i]?" lost":"");e.innerHTML=c+"<small>"+(lost[i]?"χάθηκε ✗":"πακέτο "+(i+1))+"</small>";e.setAttribute("aria-pressed",lost[i]?"true":"false");e.setAttribute("aria-label","Πακέτο "+(i+1)+", γράμμα "+c+(lost[i]?", θα χαθεί":""));
+      e.addEventListener("click",function(){lost[i]=lost[i]?0:1;drawPick();clearOut();$("netPick").children[i].focus();});b.appendChild(e);});}
+  function clearOut(){$("tcpOut").innerHTML="";$("udpOut").innerHTML="";$("tcpLog").innerHTML="";$("udpLog").innerHTML="";$("tMsg").textContent="Πάτησε «Στείλε και με τα δύο» για να δεις τι παίρνει κάθε παραλήπτης.";}
+  function sendBoth(){var r=sim(WORD,lost),t="",u="",L=[],i;
+    for(i=0;i<WORD.length;i++){if(lost[i])L.push(i+1);t+='<div class="cell '+(lost[i]?"re":"got")+'">'+WORD.charAt(i)+'<small>'+(lost[i]?"ξανά":"με την 1η")+'</small></div>';u+='<div class="cell '+(lost[i]?"lost":"got")+'">'+(lost[i]?"?":WORD.charAt(i))+'<small>'+(lost[i]?"λείπει":"έφτασε")+'</small></div>';}
+    $("tcpOut").innerHTML=t;$("udpOut").innerHTML=u;
+    $("tcpLog").innerHTML="<li>Χειραψία: SYN, SYN-ACK, ACK (3 μηνύματα).<\/li><li>Στάλθηκαν 8 πακέτα.<\/li><li>"+(L.length?"Δεν ήρθε επιβεβαίωση για "+(L.length>1?"τα πακέτα ":"το πακέτο ")+L.join(", ")+", οπότε "+(L.length>1?"στέλνονται":"στέλνεται")+" ξανά.":"Κάθε πακέτο επιβεβαιώθηκε, οπότε τίποτα δεν στέλνεται ξανά.")+"<\/li><li>Επιβεβαιώθηκαν και τα 8 και μπήκαν σε σειρά.<\/li>";
+    $("udpLog").innerHTML="<li>Χωρίς χειραψία.<\/li><li>Στάλθηκαν 8 πακέτα.<\/li><li>"+(L.length?"Κανείς δεν ζητά "+(L.length>1?"τα χαμένα πακέτα":"το χαμένο πακέτο")+" ξανά.":"Αυτή τη φορά έτυχε να φτάσουν όλα.")+"</li>";
+    $("tMsg").textContent="Το TCP χρειάστηκε "+r.tcpTotal+" μηνύματα και παρέδωσε τη λέξη ΔΕΔΟΜΕΝΑ. Το UDP χρειάστηκε μόνο "+r.udpTotal+" και παρέδωσε "+r.udp.replace(/_/g,"?")+". "+(r.lost?"Σε ένα αρχείο, ένα τέτοιο κενό θα ήταν καταστροφή. Σε μια ζωντανή κλήση μόλις που θα το πρόσεχες, και θα ήταν χειρότερο να περιμένεις να ξανασταλεί.":"Όταν δεν χάνονται πακέτα, φτάνουν και οι δύο λέξεις, αλλά το UDP χρησιμοποίησε πολύ λιγότερα μηνύματα.")+" (Απλοποιημένο: μία επιβεβαίωση για κάθε πακέτο.)";}
+  $("tSend").addEventListener("click",sendBoth);
+  $("tClear").addEventListener("click",function(){lost=[0,0,0,0,0,0,0,0];drawPick();clearOut();});
+  $("tRand").addEventListener("click",function(){var ix=shuffle([0,1,2,3,4,5,6,7]).slice(0,rnd(1,3));lost=[0,0,0,0,0,0,0,0];ix.forEach(function(i){lost[i]=1;});drawPick();clearOut();});
+
+  /* ---------- WHICH PROTOCOL ---------- */
+  var SCEN=[
+    ["Συνδέεσαι στην ιστοσελίδα της τράπεζάς σου.","HTTPS",["HTTP","FTP","UDP"],"Το HTTPS κρυπτογραφεί τα δεδομένα, οπότε κανείς δεν μπορεί να διαβάσει έναν κωδικό στη διαδρομή."],
+    ["Ένας φυλλομετρητής ζητά μια ιστοσελίδα χωρίς κρυπτογράφηση.","HTTP",["HTTPS","SMTP","IMAP"],"Το HTTP μεταφέρει ιστοσελίδες, αλλά δεν τις κρυπτογραφεί."],
+    ["Πατάς «Αποστολή» σε ένα email.","SMTP",["IMAP","POP","HTTP"],"Το SMTP είναι για την αποστολή αλληλογραφίας. Τα POP και IMAP είναι για τη λήψη της."],
+    ["Διαβάζεις τα ίδια εισερχόμενα στο κινητό και στο λάπτοπ σου και είναι πάντα ίδια.","IMAP",["POP","SMTP","FTP"],"Το IMAP κρατά τα email στον διακομιστή, οπότε κάθε συσκευή βλέπει τα ίδια εισερχόμενα."],
+    ["Ένα παλιό πρόγραμμα email κατεβάζει όλα τα μηνύματα σε έναν υπολογιστή και μετά τα διαγράφει από τον διακομιστή.","POP",["IMAP","SMTP","DNS"],"Το POP κατεβάζει τα email σε μία συσκευή και συνήθως αφαιρεί το αντίγραφο του διακομιστή."],
+    ["Μια σχεδιάστρια ιστοσελίδων ανεβάζει έναν φάκελο με αρχεία σε έναν διακομιστή ιστού.","FTP",["SMTP","DNS","IMAP"],"Το FTP είναι φτιαγμένο για τη μεταφορά αρχείων ανάμεσα σε έναν πελάτη και έναν διακομιστή."],
+    ["Ο υπολογιστής σου χρειάζεται τη διεύθυνση IP του example.com.","DNS",["IP","FTP","HTTP"],"Το DNS αναζητά το όνομα τομέα και επιστρέφει τη διεύθυνση IP του."],
+    ["Ένα μεγάλο αρχείο πρέπει να φτάσει ολόκληρο και με τη σωστή σειρά.","TCP",["UDP","DNS","Wi-Fi"],"Το TCP αριθμεί τα κομμάτια και ξαναστέλνει όσα χάθηκαν."],
+    ["Ένα γρήγορο διαδικτυακό παιχνίδι στέλνει τις θέσεις των παικτών πολλές φορές το δευτερόλεπτο.","UDP",["TCP","FTP","IMAP"],"Το UDP έχει μικρότερη καθυστέρηση, και μια θέση που χάθηκε αντικαθίσταται γρήγορα από μια νεότερη."],
+    ["Ένας δρομολογητής διαβάζει τη διεύθυνση προορισμού σε ένα πακέτο για να αποφασίσει πού θα το στείλει.","IP",["TCP","HTTP","SMTP"],"Το IP βάζει διευθύνσεις προέλευσης και προορισμού σε κάθε πακέτο."],
+    ["Ένας επιτραπέζιος υπολογιστής στέλνει δεδομένα μέσα από καλώδιο σε έναν μεταγωγέα.","Ethernet",["Wi-Fi","IP","UDP"],"Το Ethernet είναι το πρότυπο του επιπέδου ζεύξης για τα ενσύρματα τοπικά δίκτυα."],
+    ["Ένα τάμπλετ στέλνει δεδομένα με ραδιοκύματα σε ένα σημείο πρόσβασης.","Wi-Fi",["Ethernet","TCP","DNS"],"Το Wi-Fi είναι το πρότυπο του επιπέδου ζεύξης για τα ασύρματα τοπικά δίκτυα."]];
+  var wList=[],wi=0,wR=0,wN=0;
+  function showW(){if(wi>=wList.length){wList=shuffle(SCEN);wi=0;}var s=wList[wi];$("wText").textContent=s[0];$("wFb").textContent="";$("wFb").className="fb";$("wWhy").textContent="";$("wNext").style.display="none";$("wScore").textContent="Σωστά: "+wR+" από "+wN;
+    var b=$("wChoices");b.innerHTML="";shuffle([s[1]].concat(s[2])).forEach(function(o){var e=document.createElement("button");e.className="choice";e.textContent=o;e.addEventListener("click",function(){if(e.disabled)return;wN++;var bs=b.children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===s[1])bs[i].className="choice ok";}
+      if(o===s[1]){wR++;$("wFb").textContent="✓ Σωστά!";$("wFb").className="fb ok";}else{e.className="choice no";$("wFb").textContent="✗ Είναι το "+s[1]+".";$("wFb").className="fb no";}
+      $("wWhy").textContent=s[3];$("wScore").textContent="Σωστά: "+wR+" από "+wN;$("wNext").style.display="";$("wNext").focus({preventScroll:true});});b.appendChild(e);});}
+  $("wNext").addEventListener("click",function(){wi++;showW();});
+
+  /* ---------- QUIZ ---------- */
+  function opts(ans,cands){var out=[ans],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<4;i++){var c=cands[i];if(c!==undefined&&c!==null&&!seen[c]){seen[c]=1;out.push(c);}}return out.length===4?out:null;}
+  var WORDS=["ΣΥΝΔΕΣΗ","ΔΙΑΔΙΚΤΥΟ","ΑΣΦΑΛΕΙΑ","ΜΕΤΑΦΟΡΑ","ΔΙΑΚΟΠΤΗΣ","ΚΕΦΑΛΙΔΑ","ΠΡΩΤΟΚΟΛΛΟ","ΥΠΟΛΟΓΙΣΤΗΣ"];
+  var GEN={
+    count:function(){var s=[100,200,250,400,500][rnd(0,4)],n=rnd(3,12),b=s*(n-1)+rnd(1,s-1);var o=opts(String(n),[String(n-1),String(n+1),String(n+2)]);
+      return {q:"Ένα αρχείο με μέγεθος "+b+" byte χωρίζεται σε πακέτα που το καθένα μεταφέρει έως "+s+" byte δεδομένων. Πόσα πακέτα χρειάζονται;",a:String(n),w:o.slice(1),why:b+" ÷ "+s+" = "+(b/s).toFixed(2).replace(".",",")+", άρα στρογγυλοποιούμε προς τα πάνω, στο "+n+". Το τελευταίο πακέτο είναι μόνο εν μέρει γεμάτο.",d:[b,s]};},
+    order:function(){var w=WORDS[rnd(0,WORDS.length-1)],p=splitMsg(w,w.length>8?3:2).map(function(x,i){return {seq:i+1,data:x};}),a=shuffle(p);
+      function js(l){return l.map(function(x){return x.data;}).join("");}
+      var c=[js(a),js(p.slice().reverse())],i;for(i=0;i<20;i++)c.push(js(shuffle(p)));var o=opts(w,c);if(!o)return null;
+      return {q:"Φτάνουν αυτά τα πακέτα TCP: "+a.map(function(x){return x.seq+" = "+x.data;}).join(", ")+". Τι παίρνει η εφαρμογή του παραλήπτη;",a:w,w:o.slice(1),why:"Το TCP χρησιμοποιεί τους αριθμούς ακολουθίας για να ξαναβάλει τα κομμάτια σε σειρά: "+w+".",d:a};},
+    miss:function(){var n=rnd(6,10),m=rnd(2,n-1),l=[],i;for(i=1;i<=n;i++)if(i!==m)l.push(i);l=shuffle(l);var o=opts("Πακέτο "+m,shuffle(l).map(function(x){return "Πακέτο "+x;}));
+      return {q:"Ένα μήνυμα στάλθηκε με TCP σε "+n+" πακέτα. Έφτασαν τα πακέτα "+l.join(", ")+". Ποιο πακέτο πρέπει να σταλεί ξανά;",a:o[0],w:o.slice(1),why:"Ο αριθμός "+m+" λείπει από τη σειρά 1 έως "+n+". Δεν επιβεβαιώνεται ποτέ, οπότε το TCP το ξαναστέλνει.",d:[n,l]};},
+    layerOf:function(){var p=PKEYS[rnd(0,PKEYS.length-1)],L=layer(PROT[p].l);
+      return {q:"Σε ποιο επίπεδο του μοντέλου TCP/IP λειτουργεί το "+p+";",a:L.n,w:LAYERS.filter(function(x){return x!==L;}).map(function(x){return x.n;}),why:p+" λειτουργεί στο "+L.n.toLowerCase()+" του μοντέλου TCP/IP.",d:p};},
+    scen:function(){var s=SCEN[rnd(0,SCEN.length-1)];return {q:s[0]+" Ποιο πρωτόκολλο κάνει αυτή τη δουλειά;",a:s[1],w:s[2].slice(),why:s[3]};}
+  };
+  var GKEYS=["count","order","miss","layerOf","scen"];
+  function genQuestion(type){var q=null,n=0;while(!q&&n<50){n++;try{q=GEN[type]();if(!q||!q.w||q.w.length!==3)q=null;}catch(e){q=null;}}q.type=type;return q;}
+  var BANK=[
+    {q:"Τι είναι ένα πρωτόκολλο δικτύου;",a:"Ένα σύνολο κανόνων για το πώς επικοινωνούν οι συσκευές",w:["Ένα είδος καλωδίου δικτύου","Ένα πρόγραμμα που μπλοκάρει τους χάκερ","Η διεύθυνση ενός διακομιστή ιστού"],why:"Και οι δύο συσκευές πρέπει να ακολουθούν τους ίδιους κανόνες για να καταλαβαίνει η μία την άλλη."},
+    {q:"Ποια είναι η σωστή σειρά των επιπέδων TCP/IP, από πάνω προς τα κάτω;",a:"Εφαρμογής, Μεταφοράς, Διαδικτύου, Ζεύξης",w:["Εφαρμογής, Διαδικτύου, Μεταφοράς, Ζεύξης","Ζεύξης, Μεταφοράς, Εφαρμογής, Διαδικτύου","Μεταφοράς, Εφαρμογής, Ζεύξης, Διαδικτύου"],why:"Τα δεδομένα κατεβαίνουν αυτή τη λίστα όταν στέλνονται και την ανεβαίνουν όταν λαμβάνονται."},
+    {q:"Ποιο επίπεδο προσθέτει τις διευθύνσεις IP προέλευσης και προορισμού;",a:"Επίπεδο διαδικτύου",w:["Επίπεδο εφαρμογής","Επίπεδο μεταφοράς","Επίπεδο ζεύξης"],why:"Το επίπεδο διαδικτύου αναλαμβάνει τις διευθύνσεις και τη δρομολόγηση με το IP."},
+    {q:"Τι κάνει το HTTPS που δεν κάνει το HTTP;",a:"Κρυπτογραφεί τα δεδομένα",w:["Φορτώνει σελίδες χωρίς διακομιστή","Στέλνει email","Δίνει σε κάθε συσκευή μια διεύθυνση IP"],why:"Το S σημαίνει secure (ασφαλές): τα δεδομένα κρυπτογραφούνται ανάμεσα στον φυλλομετρητή και τον διακομιστή."},
+    {q:"Ποια πρόταση για το UDP είναι σωστή;",a:"Δεν ελέγχει αν έφτασαν τα πακέτα",w:["Ξεκινά με χειραψία τριών βημάτων","Ξαναστέλνει τα χαμένα πακέτα","Λειτουργεί στο επίπεδο εφαρμογής"],why:"Το UDP θυσιάζει την αξιοπιστία για την ταχύτητα."},
+    {q:"Ποιο είναι ένα πλεονέκτημα της χρήσης επιπέδων;",a:"Ένα επίπεδο μπορεί να αλλάξει χωρίς να επηρεαστούν τα άλλα",w:["Τα δεδομένα δεν χάνονται ποτέ","Τα δίκτυα δεν χρειάζονται πια υλικό","Κάθε μήνυμα χωρά σε ένα πακέτο"],why:"Κάθε επίπεδο είναι αυτόνομο και έχει τη δική του δουλειά."},
+    {q:"Τι γίνεται με τις κεφαλίδες όταν τα δεδομένα φτάνουν στον παραλήπτη;",a:"Κάθε επίπεδο αφαιρεί τη δική του κεφαλίδα, από το ζεύξης προς το εφαρμογής",w:["Ο δρομολογητής διαγράφει όλες τις κεφαλίδες","Μένουν και εμφανίζονται στον χρήστη","Το επίπεδο εφαρμογής αφαιρεί πρώτο την κεφαλίδα του"],why:"Ο παραλήπτης αναιρεί τα βήματα του αποστολέα με την αντίθετη σειρά."},
+    {q:"Τι είδους διεύθυνση χρησιμοποιείται στο επίπεδο ζεύξης;",a:"Διεύθυνση MAC",w:["Διεύθυνση IP","Διεύθυνση email","Διεύθυνση ιστού (URL)"],why:"Οι διευθύνσεις MAC αναγνωρίζουν το υλικό δικτύου μέσα στο τοπικό δίκτυο."},
+    {q:"Ποια είναι η διαφορά ανάμεσα στο IMAP και το POP;",a:"Το IMAP κρατά τα email στον διακομιστή. Το POP συνήθως τα κατεβάζει και τα αφαιρεί",w:["Το IMAP στέλνει email. Το POP τα λαμβάνει","Το POP είναι για ιστοσελίδες. Το IMAP είναι για αρχεία","Δεν υπάρχει διαφορά"],why:"Το IMAP ταιριάζει σε όσους διαβάζουν τα email τους σε πολλές συσκευές."},
+    {q:"Γιατί το TCP δίνει σε κάθε πακέτο έναν αριθμό ακολουθίας;",a:"Για να τα βάζει ο παραλήπτης σε σειρά και να εντοπίζει όσα λείπουν",w:["Για να διαλέγουν διαδρομή οι δρομολογητές","Για να κρυπτογραφούνται τα δεδομένα","Για να ταξιδεύουν πιο γρήγορα τα πακέτα"],why:"Τα πακέτα μπορεί να πάρουν διαφορετικές διαδρομές και να φτάσουν με άλλη σειρά."}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,5)));qi=0;qRight=0;$("qScore").textContent="Βαθμός: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Ερώτηση "+(qi+1)+" από "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Σωστά!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Όχι ακριβώς. Η απάντηση είναι: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Βαθμός: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Άσος στα πρωτόκολλα!":qRight>=7?"Εξαιρετική δουλειά!":qRight>=4?"Καλή προσπάθεια!":"Συνέχισε την εξάσκηση!")+" Πέτυχες "+qRight+" από τα "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    if(t.getAttribute("data-p")==="quiz"&&!started.q){started.q=1;startQuiz();}
+    if(t.getAttribute("data-p")==="p-which"&&!started.w){started.w=1;showW();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  wList=shuffle(SCEN);drawS();drawPick();clearOut();
+  window.__np={GEN:GEN,GKEYS:GKEYS,genQuestion:genQuestion,BANK:BANK,SCEN:SCEN,PROT:PROT,sim:sim,splitMsg:splitMsg,joinPk:joinPk,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
