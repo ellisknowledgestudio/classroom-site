@@ -62,6 +62,10 @@
     europa: {
       tes: 'https://www.tes.com/teaching-resource/europa-fact-file-and-worksheets-space-13743003',
       tpt: null
+    },
+    ganymede: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Ganymede-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Printable-A4-18866158'
     }
   };
   if (typeof module === 'object' && module.exports) { module.exports = PACKS; }
