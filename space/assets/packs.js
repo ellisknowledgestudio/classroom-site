@@ -64,8 +64,12 @@
       tpt: null
     },
     ganymede: {
-      tes: null,
+      tes: 'https://www.tes.com/teaching-resource/ganymede-fact-file-and-worksheets-space-13746060',
       tpt: 'https://www.teacherspayteachers.com/Product/Ganymede-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Printable-A4-18866158'
+    },
+    callisto: {
+      tes: 'https://www.tes.com/teaching-resource/callisto-fact-file-and-worksheets-space-13747863',
+      tpt: 'https://www.teacherspayteachers.com/Product/Callisto-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Printable-A4-18900865'
     }
   };
   if (typeof module === 'object' && module.exports) { module.exports = PACKS; }
