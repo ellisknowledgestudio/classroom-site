@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source a77260d65f33">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Δωρεάν εργαλείο για δυαδικούς αριθμούς κινητής υποδιαστολής | Ellis Knowledge Studio</title>
+<meta name="description" content="Δωρεάν διαδραστικό εργαλείο για δυαδικούς αριθμούς κινητής υποδιαστολής, για ηλικίες 16-18 (Πληροφορική Λυκείου). Εξερεύνησε τη σταθερή υποδιαστολή, τη μαντίσσα και τον εκθέτη, κανονικοποίησε αριθμούς, μέτρησε το απόλυτο και το σχετικό σφάλμα, σύγκρινε εύρος και ακρίβεια και κάνε ένα κουίζ με αυτόματη διόρθωση.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/floating-point/el/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/floating-point/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/floating-point/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/floating-point/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/floating-point/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/floating-point/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.bit:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.q .mono,.choice.mono{font-family:Consolas,"Courier New",monospace}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+/* bit grids */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+table.bits{border-collapse:separate;border-spacing:4px;margin:0 auto;font-family:Consolas,"Courier New",monospace}
+table.bits th{font:700 13px "Nunito Sans",sans-serif;color:var(--muted);padding:2px 4px;text-align:center;white-space:nowrap}
+table.bits th.lab{text-align:right;color:var(--ink);font-size:14px;padding-right:8px}
+table.bits td{text-align:center;padding:0}
+.bit{width:38px;height:42px;border-radius:10px;border:2px solid #2C3B72;background:#0B1530;color:#6E7DB0;font:800 22px Consolas,"Courier New",monospace;cursor:pointer;padding:0}
+.bit[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.cell{display:inline-block;width:38px;height:42px;line-height:38px;border-radius:10px;border:2px solid #2C3B72;background:#0B1530;font:800 22px Consolas,"Courier New",monospace;color:var(--ink)}
+.cell.carry{height:28px;line-height:24px;font-size:15px;border-style:dashed;color:var(--hi)}
+.cell.res{border-color:var(--good)}
+.cell.lost{border-color:var(--bad);color:var(--bad);background:#3a1620}
+.cell.cur{outline:3px solid var(--gold);outline-offset:1px}
+.cell.blank{color:transparent}
+tr.sumline td{border-top:3px solid var(--muted);padding-top:4px}
+.den{font:800 20px "Baloo 2",sans-serif;color:var(--gold);white-space:nowrap;padding-left:8px}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.warn{border-left:5px solid var(--bad)}
+.msg.okk{border-left:5px solid var(--good)}
+.steps{margin:8px 0 0;padding-left:22px}
+.steps li{margin:4px 0}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+input.num{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 16px "Nunito Sans",sans-serif;width:110px}
+@media (max-width:480px){.panel{padding:14px 10px}.bit,.cell{width:25px;height:34px;font-size:16px;line-height:30px;border-radius:7px}.cell.carry{height:24px;line-height:20px;font-size:12px}table.bits{border-spacing:2px}table.bits th{font-size:10px;padding:1px}table.bits th.lab{font-size:12px;padding-right:3px}.den{font-size:15px;padding-left:4px}}
+.pt{font:800 30px Consolas,monospace;color:var(--gold);width:10px}
+th.pt{width:10px}
+select.num{cursor:pointer;background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 16px "Nunito Sans",sans-serif}
+select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+sup{font-size:.7em}
+.mono{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Ιστότοπος">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/el/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a><span class="eksn-label eksn-push">Περισσότερα από την Ellis</span><a href="https://ellisknowledgestudio.com/">Κεντρικός ιστότοπος</a><a href="https://ellisknowledgestudio.com/educational-resources">Κατάστημα</a><a href="https://chess.ellisknowledgestudio.com/">Σκάκι</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Γλώσσα">&#127760; Ελληνικά</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/el/" lang="el" hreflang="el" aria-current="true">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Μαθήματα</span><a href="https://classroom.ellisknowledgestudio.com/math/el/">Μαθηματικά</a><a href="https://classroom.ellisknowledgestudio.com/science/el/">Φυσικές Επιστήμες</a><a href="https://classroom.ellisknowledgestudio.com/geography/el/">Γεωγραφία</a><a href="https://classroom.ellisknowledgestudio.com/space/el/">Διάστημα</a><a href="https://classroom.ellisknowledgestudio.com/it/el/" aria-current="page">Πληροφορική</a><a href="https://classroom.ellisknowledgestudio.com/electricity/el/">Ηλεκτρισμός και Ηλεκτρονική</a><a href="https://classroom.ellisknowledgestudio.com/telephony/el/">Τηλεφωνία και Φωνή</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/el/">Ιστορία</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Διαδρομή πλοήγησης"><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a> › <a href="https://classroom.ellisknowledgestudio.com/it/el/">Πληροφορική</a> › Κινητή υποδιαστολή και αναπαράσταση δεδομένων</nav>
+  <h1>Κινητή υποδιαστολή και αναπαράσταση δεδομένων 🔢</h1>
+  <p class="lead">Πώς αποθηκεύει ένας υπολογιστής το 5.75, το −0.3 ή έναν αριθμό πολύ μεγάλο για 8 bit; Τοποθέτησε μια <b>σταθερή</b> δυαδική υποδιαστολή, άφησε τον <b>εκθέτη</b> να τη μετακινήσει, <b>κανονικοποίησε</b> μια μαντίσσα, και μετά αποθήκευσε δικούς σου αριθμούς και μέτρησε το <b>σφάλμα στρογγυλοποίησης</b>. <span style="white-space:nowrap">Ηλικίες 16-18.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Λειτουργίες κινητής υποδιαστολής">
+    <button class="tab" role="tab" id="t-fix" aria-controls="p-fix" aria-selected="true" data-p="p-fix">Σταθερή υποδιαστολή</button>
+    <button class="tab" role="tab" id="t-fl" aria-controls="p-fl" aria-selected="false" tabindex="-1" data-p="p-fl">Κινητή υποδιαστολή</button>
+    <button class="tab" role="tab" id="t-no" aria-controls="p-no" aria-selected="false" tabindex="-1" data-p="p-no">Κανονικοποίηση</button>
+    <button class="tab" role="tab" id="t-st" aria-controls="p-st" aria-selected="false" tabindex="-1" data-p="p-st">Εύρος και ακρίβεια</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Κουίζ</button>
+  </div>
+
+  <section class="panel on" id="p-fix" role="tabpanel" aria-labelledby="t-fix">
+    <h2>Σταθερή υποδιαστολή: η δυαδική υποδιαστολή δεν μετακινείται ποτέ</h2>
+    <p class="muted">Οι στήλες δεξιά της δυαδικής υποδιαστολής αξίζουν ½, ¼, ⅛ και ούτω καθεξής. Αυτά τα 8 bit χρησιμοποιούν συμπλήρωμα ως προς 2, οπότε το αριστερότερο bit είναι αρνητικό. Πάτησε τα bit και μετά άλλαξε τη θέση της υποδιαστολής.</p>
+    <div class="tw"><table class="bits" id="fxT"></table></div>
+    <div class="row"><button class="btn sm" id="fxL">⬅ Υποδιαστολή αριστερά</button><button class="btn sm" id="fxR">Υποδιαστολή δεξιά ➡</button><button class="btn ghost sm" id="fxRand">Τυχαία bit</button></div>
+    <div class="msg" id="fxMsg" aria-live="polite"></div>
+    <div class="msg" id="fxRange"></div>
+    <p class="tip"><b>Το αντιστάθμισμα:</b> περισσότερα bit μετά την υποδιαστολή σημαίνουν μικρότερα βήματα (καλύτερη ακρίβεια) αλλά μικρότερο εύρος. Στη σταθερή υποδιαστολή διαλέγεις μία φορά και μένεις σε αυτό. Στην κινητή υποδιαστολή κάθε αριθμός διαλέγει μόνος του.</p>
+  </section>
+
+  <section class="panel" id="p-fl" role="tabpanel" aria-labelledby="t-fl">
+    <h2>Κινητή υποδιαστολή: μαντίσσα × 2<sup>εκθέτης</sup></h2>
+    <p class="muted">Η <b>μαντίσσα</b> των 8 bit κρατά τα ψηφία. Ο <b>εκθέτης</b> των 4 bit λέει πόσο θα μετακινηθεί η δυαδική υποδιαστολή. Και τα δύο είναι σε συμπλήρωμα ως προς 2. Πάτησε οποιοδήποτε bit.</p>
+    <h3>Μαντίσσα</h3>
+    <div class="tw"><table class="bits" id="mT"></table></div>
+    <h3>Εκθέτης</h3>
+    <div class="tw"><table class="bits" id="eT"></table></div>
+    <div class="msg okk" id="flMsg" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost sm" data-ex="5.75">5.75</button><button class="btn ghost sm" data-ex="-5.75">−5.75</button><button class="btn ghost sm" data-ex="0.15625">0.15625</button><button class="btn ghost sm" data-ex="127">Μέγιστος</button><button class="btn ghost sm" data-ex="-128">Πιο αρνητικός</button><button class="btn ghost sm" id="flRand">Τυχαίος</button></div>
+    <p class="tip"><b>Μέθοδος:</b> βρες τον εκθέτη και μετά μετακίνησε την υποδιαστολή <b>δεξιά</b> αν είναι θετικός ή <b>αριστερά</b> αν είναι αρνητικός, γεμίζοντας τα κενά στα αριστερά με αντίγραφα του bit προσήμου. Μετά πρόσθεσε τις στήλες. Οι πραγματικοί υπολογιστές χρησιμοποιούν κυρίως το πρότυπο IEEE 754, που ακολουθεί την ίδια ιδέα με ξεχωριστό bit προσήμου και εκθέτη με πόλωση (biased).</p>
+  </section>
+
+  <section class="panel" id="p-no" role="tabpanel" aria-labelledby="t-no">
+    <h2>Κανονικοποίησέ τον</h2>
+    <p class="muted">Μια κανονικοποιημένη μαντίσσα ξεκινά με <span class="mono">0.1</span> (θετική) ή <span class="mono">1.0</span> (αρνητική): τα δύο πρώτα bit είναι <b>διαφορετικά</b>. Ολίσθησε τη μαντίσσα αριστερά και αφαίρεσε 1 από τον εκθέτη κάθε φορά. Η τιμή δεν πρέπει να αλλάξει.</p>
+    <div class="tw"><table class="bits" id="nT"></table></div>
+    <div class="row"><button class="btn" id="nShift">⬅ Ολίσθηση αριστερά, εκθέτης − 1</button><button class="btn ghost sm" id="nDone">Είναι κανονικοποιημένος</button><button class="btn ghost sm" id="nNew">Νέος αριθμός</button></div>
+    <div class="msg" id="nMsg" aria-live="polite"></div>
+    <ol class="steps mono" id="nLog"></ol>
+    <p class="tip"><b>Γιατί να μπεις στον κόπο;</b> Τα αρχικά bit που απλώς επαναλαμβάνουν το πρόσημο πάνε χαμένα. Η κανονικοποίηση τα ελευθερώνει για να κρατήσουν περισσότερα σημαντικά ψηφία, ώστε η ακρίβεια να είναι η μέγιστη δυνατή, και δίνει σε κάθε αριθμό μία μόνο αναπαράσταση.</p>
+  </section>
+
+  <section class="panel" id="p-st" role="tabpanel" aria-labelledby="t-st">
+    <h2>Αποθήκευσε έναν αριθμό: εύρος, ακρίβεια και σφάλμα</h2>
+    <p class="muted">Γράψε έναν δεκαδικό αριθμό και διάλεξε πώς θα μοιράσεις 12 bit. Το εργαλείο αποθηκεύει την πλησιέστερη κανονικοποιημένη τιμή.</p>
+    <div class="row"><label for="sIn"><b>Αριθμός:</b></label><input class="num" id="sIn" type="number" step="any" value="0.3"><label for="sSp"><b>Μαντίσσα / εκθέτης:</b></label><select class="num" id="sSp" style="width:auto"><option value="9">9 / 3 bit</option><option value="8" selected>8 / 4 bit</option><option value="7">7 / 5 bit</option><option value="6">6 / 6 bit</option></select><button class="btn" id="sGo">Αποθήκευση</button></div>
+    <div class="row"><button class="btn ghost sm" data-st="0.1">0.1</button><button class="btn ghost sm" data-st="-6.5">−6.5</button><button class="btn ghost sm" data-st="100.3">100.3</button><button class="btn ghost sm" data-st="500">500</button><button class="btn ghost sm" data-st="0.0005">0.0005</button></div>
+    <ol class="steps" id="sSteps"></ol>
+    <div class="msg" id="sMsg" aria-live="polite"></div>
+    <div class="msg" id="sRange"></div>
+    <h3>Πού βρίσκονται τα κενά</h3>
+    <svg viewBox="0 0 640 70" style="width:100%;height:auto;display:block" role="img" aria-label="Αριθμογραμμή από το 0 έως το 8. Οι αριθμοί που μπορεί να αποθηκεύσει μια μικροσκοπική μορφή κινητής υποδιαστολής είναι πυκνοί κοντά στο μηδέν και αραιώνουν όσο απομακρύνονται." id="nl"></svg>
+    <p class="tip">Κάθε σημάδι είναι ένας θετικός αριθμός που μπορεί να αποθηκεύσει μια μικροσκοπική μορφή (μαντίσσα 4 bit, εκθέτης 3 bit). Είναι πυκνά κοντά στο 0 και αραιώνουν όσο μεγαλώνουν οι αριθμοί, οπότε <b>το απόλυτο σφάλμα μεγαλώνει με το μέγεθος</b> ενώ <b>το σχετικό σφάλμα μένει περίπου ίδιο</b>.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Κουίζ κινητής υποδιαστολής</h2>
+    <p class="muted">10 ερωτήσεις. Όλες οι μαντίσσες και οι εκθέτες είναι σε συμπλήρωμα ως προς 2. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Επόμενη ερώτηση →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Παίξε ξανά</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Θέλεις να μάθεις περισσότερα;</b> Κάνε επανάληψη στο συμπλήρωμα ως προς 2 και στις ολισθήσεις στην <a href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/el/">Δυαδική αριθμητική</a>, ξεκίνα από την αρχή με τους <a href="https://classroom.ellisknowledgestudio.com/it/binary/el/">Δυαδικούς αριθμούς</a>, συντόμευσε μεγάλα μοτίβα bit με το <a href="https://classroom.ellisknowledgestudio.com/it/hexadecimal/el/">Δεκαεξαδικό</a> και δες πώς χειρίζεται ο επεξεργαστής τα δεδομένα στο <a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/el/">Η CPU</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Δες τα εκτυπώσιμα πακέτα φύλλων εργασίας στο κατάστημα (στα αγγλικά) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function pw(n){return Math.pow(2,n);}
+  /* v is a signed whole number held in n bits of two's complement */
+  function bits(v,n){var u=v<0?v+pw(n):v,s=u.toString(2);while(s.length<n)s="0"+s;return s;}
+  function signed(s){var v=parseInt(s,2);return s.charAt(0)==="1"?v-pw(s.length):v;}
+  function man(M,n){var s=bits(M,n||8);return s.charAt(0)+"."+s.slice(1);}
+  function val(M,e,n){return M*pw(e-((n||8)-1));}
+  function isNorm(M,n){var s=bits(M,n||8);return s.charAt(0)!==s.charAt(1);}
+  function tidy(v){if(v===0)return "0";var a=Math.abs(v),s;if(a<1e-6||a>=1e9){var p=v.toExponential(3).split("e");s=parseFloat(p[0])+" × 10^"+parseInt(p[1],10);}else s=String(v);return s.replace(/-/g,"−");}
+  function sup(s){return s.replace(/\^([−\d]+)/g,"<sup>$1</sup>");}
+  function approx(v){return tidy(parseFloat(v.toPrecision(4)));}
+  function neg(n){return String(n).replace("-","−");}
+  /* the mantissa written out after the point has moved e places */
+  function moved(M,e,n){var s=bits(M,n||8),i;if(e<0){var f="";for(i=0;i<-e;i++)f+=s.charAt(0);return s.charAt(0)+"."+f+s.slice(1);}
+    while(s.length<e+1)s+="0";var b=s.slice(e+1);return s.slice(0,e+1)+(b?"."+b:"");}
+  function trim0(s){return s.indexOf(".")<0?s:s.replace(/0+$/,"").replace(/\.$/,"");}
+  /* nearest normalised value with mb mantissa bits and eb exponent bits */
+  function encode(x,mb,eb){
+    if(x===0)return {zero:1};
+    var a=Math.abs(x),e=0,top=pw(mb-1),lo=-pw(eb-1),hi=pw(eb-1)-1,M;
+    while(a>=1){a/=2;e++;}while(a<0.5){a*=2;e--;}
+    M=Math.round(a*top);
+    if(M===top){M=top/2;e++;}
+    if(x<0){M=-M;if(M===-top/2){M=-top;e--;}}
+    var r={M:M,e:e,v:M*pw(e)/top};
+    if(e>hi)r.over=1;if(e<lo)r.under=1;
+    r.abs=Math.abs(x-r.v);r.rel=r.abs/Math.abs(x);return r;
+  }
+  function limits(mb,eb){var top=pw(mb-1),hi=pw(eb-1)-1,lo=-pw(eb-1);return {max:(top-1)/top*pw(hi),min:-pw(hi),small:pw(lo-1)};}
+  function binOf(a,places){var w=Math.floor(a),f=a-w,s="",i;for(i=0;i<places&&f>0;i++){f*=2;if(f>=1){s+="1";f-=1;}else s+="0";}return (w?"0"+w.toString(2):"0")+(s?"."+s:"")+(f>0?"…":"");}
+  function terms(M,e,n){var s=bits(M,n||8),o=[],i;for(i=0;i<s.length;i++)if(s.charAt(i)==="1")o.push((i===0?"−":"")+tidy(pw(e-i)));return o.length?o.join(" + "):"0";}
+  var FR=["1","½","¼","⅛","1/16","1/32","1/64","1/128"];
+  function weight(p){return p>=0?String(pw(p)):FR[-p];}
+  function head(labels){var h="<tr>";for(var i=0;i<labels.length;i++)h+="<th"+(labels[i]==="."?' class="pt"':"")+">"+(labels[i]==="."?"":labels[i])+"</th>";return h+"</tr>";}
+  function btns(s,pt,name,labels){var h="<tr>",k=0;for(var i=0;i<s.length;i++){h+='<td><button class="bit" data-i="'+i+'" aria-pressed="'+(s.charAt(i)==="1")+'" aria-label="'+name+" bit αξίας "+labels[i]+'">'+s.charAt(i)+'</button></td>';if(i===pt)h+='<td class="pt">.</td>';}return h+"</tr>";}
+  function cells(s,pt,hi){var h="";for(var i=0;i<s.length;i++){h+='<td><span class="cell'+(hi&&i<2?" res":"")+'">'+s.charAt(i)+'</span></td>';if(i===pt)h+='<td class="pt">.</td>';}return h;}
+  function withPt(a,pt){var b=a.slice();if(pt<a.length)b.splice(pt+1,0,".");return b;}
+  function wire(t,fn){var b=t.querySelectorAll(".bit");for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){var k=+this.getAttribute("data-i");fn(k);var n=t.querySelectorAll(".bit")[k];if(n)n.focus({preventScroll:true});});}
+  function flip(v,k,n){var s=bits(v,n);return signed(s.slice(0,k)+(s.charAt(k)==="1"?"0":"1")+s.slice(k+1));}
+
+  /* ---------- FIXED POINT ---------- */
+  var F={v:92,f:4};
+  function drawFix(){
+    var L=[],i,n=7-F.f;for(i=0;i<8;i++)L.push((i===0?"−":"")+weight(n-i));
+    var x=F.v/pw(F.f),pt=F.f?n:99;
+    $("fxT").innerHTML=head(withPt(L,pt))+btns(bits(F.v,8),pt,"Σταθερή υποδιαστολή",L);
+    wire($("fxT"),function(k){F.v=flip(F.v,k,8);drawFix();});
+    $("fxMsg").className="msg okk";$("fxMsg").textContent=terms(F.v,n)+" = "+tidy(x);
+    $("fxRange").innerHTML="Με "+F.f+" bit"+(F.f===1?"":"s")+" μετά την υποδιαστολή: εύρος <b>"+tidy(-pw(n))+" έως "+tidy(127/pw(F.f))+"<\/b>, με βήματα <b>"+tidy(1/pw(F.f))+"</b>.";
+    $("fxL").disabled=F.f>=7;$("fxR").disabled=F.f<=0;
+  }
+  $("fxL").addEventListener("click",function(){if(F.f<7){F.f++;drawFix();}});
+  $("fxR").addEventListener("click",function(){if(F.f>0){F.f--;drawFix();}});
+  $("fxRand").addEventListener("click",function(){F.v=rnd(-128,127);drawFix();});
+
+  /* ---------- FLOATING POINT ---------- */
+  var P={M:92,e:3},ML=["−1"].concat(FR.slice(1)),EL=["−8","4","2","1"];
+  function drawFl(){
+    $("mT").innerHTML=head(withPt(ML,0))+btns(bits(P.M,8),0,"Μαντίσσα",ML);
+    $("eT").innerHTML=head(EL)+btns(bits(P.e,4),99,"Εκθέτης",EL);
+    wire($("mT"),function(k){P.M=flip(P.M,k,8);drawFl();});wire($("eT"),function(k){P.e=flip(P.e,k,4);drawFl();});
+    var h="1. Εκθέτης <span class=\"mono\">"+bits(P.e,4)+"</span> = "+neg(P.e)+", άρα "+(P.e===0?"η υποδιαστολή μένει στη θέση της":"μετακίνησε την υποδιαστολή κατά "+Math.abs(P.e)+" bit"+(Math.abs(P.e)>1?"s":"")+(P.e>0?" right":" left"))+".<br>2. <span class=\"mono\">"+man(P.M)+"<\/span> γίνεται <span class=\"mono\">"+trim0(moved(P.M,P.e))+"</span><br>3. "+terms(P.M,P.e)+" = <b>"+tidy(val(P.M,P.e))+"</b><br>";
+    h+=P.M===0?"Μια μαντίσσα με όλα 0 είναι το μηδέν, που δεν μπορεί να κανονικοποιηθεί.":isNorm(P.M)?"✓ Κανονικοποιημένη: τα δύο πρώτα bit είναι διαφορετικά.":"Δεν είναι κανονικοποιημένη: τα δύο πρώτα bit είναι ίδια.";
+    $("flMsg").innerHTML=h;$("flMsg").className="msg"+(isNorm(P.M)?" okk":"");
+  }
+  function each(sel,fn){var b=document.querySelectorAll(sel);for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){fn(this);});}
+  each("[data-ex]",function(b){var r=encode(parseFloat(b.getAttribute("data-ex")),8,4);P.M=r.M;P.e=r.e;drawFl();});
+  $("flRand").addEventListener("click",function(){P.M=rnd(-128,127);P.e=rnd(-8,7);drawFl();});
+
+  /* ---------- NORMALISE ---------- */
+  var N={M:0,e:0,v:0,done:0,log:[]};
+  function unnorm(){var k=rnd(1,4),s=rnd(0,1)?1:-1,M;do{M=s*rnd(1,Math.floor(127/pw(k)));}while(isNorm(M));var e=rnd(-1,5);return {M:M,e:e};}
+  function newNorm(){var u=unnorm();N.M=u.M;N.e=u.e;N.v=val(u.M,u.e);N.done=0;N.log=[man(N.M)+"  εκθέτης "+bits(N.e,4)+" ("+neg(N.e)+")"];drawN("Τιμή: "+tidy(N.v)+". Are the first two bits different yet?","");}
+  function drawN(msg,c){
+    $("nT").innerHTML="<tr><th colspan=\"9\">Μαντίσσα<\/th><\/tr><tr>"+cells(bits(N.M,8),0,1)+"<\/tr><tr><th colspan=\"9\">Εκθέτης<\/th><\/tr><tr><td><\/td><td><\/td><td><\/td>"+cells(bits(N.e,4),99)+'<td colspan="2" class="den">= '+neg(N.e)+"</td></tr>";
+    $("nMsg").className="msg"+(c?" "+c:"");$("nMsg").innerHTML=sup(msg);
+    $("nLog").innerHTML="<li>"+N.log.join("</li><li>")+"</li>";$("nShift").disabled=$("nDone").disabled=!!N.done;
+  }
+  $("nShift").addEventListener("click",function(){
+    if(isNorm(N.M)){drawN("Στοπ! Τα δύο πρώτα bit είναι ήδη διαφορετικά. Μια ακόμη ολίσθηση θα έχανε το πρόσημο και θα άλλαζε την τιμή.","warn");return;}
+    N.M*=2;N.e-=1;N.log.push(man(N.M)+"  εκθέτης "+bits(N.e,4)+" ("+neg(N.e)+")");
+    drawN("Ο διπλασιασμός της μαντίσσας και η αφαίρεση του 1 από τον εκθέτη αλληλοαναιρούνται. Η τιμή παραμένει "+tidy(val(N.M,N.e))+".","");});
+  $("nDone").addEventListener("click",function(){
+    if(isNorm(N.M)){N.done=1;drawN("✓ Σωστά! "+man(N.M)+" × 2^"+neg(N.e)+" είναι κανονικοποιημένη και εξακολουθεί να ισούται με "+tidy(N.v)+".","okk");}
+    else drawN("Όχι ακόμα. Ξεκινά με "+man(N.M).slice(0,3)+", άρα τα δύο πρώτα bit είναι ίδια. Συνέχισε την ολίσθηση.","warn");});
+  $("nNew").addEventListener("click",newNorm);
+
+  /* ---------- STORE ---------- */
+  function store(){
+    var x=parseFloat($("sIn").value),mb=+$("sSp").value,eb=12-mb,L=limits(mb,eb),m=$("sMsg"),st=$("sSteps");
+    $("sRange").innerHTML=sup("<b>"+mb+"bit μαντίσσα, "+eb+"bit εκθέτης<\/b><br>Μέγιστος: "+tidy(L.max)+"<br>Πιο αρνητικός: "+tidy(L.min)+"<br>Μικρότερος θετικός (κανονικοποιημένος): "+tidy(L.small));
+    st.innerHTML="";
+    if(isNaN(x)||Math.abs(x)>1e12||(x!==0&&Math.abs(x)<1e-12)){m.className="msg warn";m.textContent="Γράψε έναν αριθμό όπως 0.3, -6.5 ή 100.3.";return;}
+    var r=encode(x,mb,eb);
+    if(r.zero){m.className="msg";m.textContent="Το μηδέν είναι ειδική περίπτωση: όλα τα bit είναι 0. Δεν μπορεί να κανονικοποιηθεί.";return;}
+    if(r.over){m.className="msg warn";m.textContent="⚠ Υπερχείλιση! "+tidy(x)+" χρειάζεται εκθέτη "+r.e+", αλλά τα "+eb+" bit φτάνουν μόνο μέχρι το "+(pw(eb-1)-1)+". The number is too large to store.";return;}
+    if(r.under){m.className="msg warn";m.textContent="⚠ Υποχείλιση! "+tidy(x)+" χρειάζεται εκθέτη "+neg(r.e)+", αλλά τα "+eb+" bit κατεβαίνουν μόνο μέχρι το "+neg(-pw(eb-1))+". The number is too close to zero to store.";return;}
+    var h="<li>"+tidy(Math.abs(x))+" στο δυαδικό είναι <span class=\"mono\">"+binOf(Math.abs(x),16)+"</span></li>";
+    if(x<0)h+="<li>Κάν' τον αρνητικό (συμπλήρωμα ως προς 2), στρογγυλοποιημένο ώστε να χωράει: <span class=\"mono\">"+trim0(moved(r.M,r.e,mb))+"</span></li>";
+    h+="<li>Μετακίνησε την υποδιαστολή ώστε η μαντίσσα να ξεκινά με <span class=\"mono\">"+(x<0?"1.0":"0.1")+"<\/span> και κράτα "+mb+" bit: <span class=\"mono\">"+man(r.M,mb)+"<\/span><\/li><li>Ο εκθέτης είναι "+neg(r.e)+": <span class=\"mono\">"+bits(r.e,eb)+"</span></li>";
+    st.innerHTML=h;
+    m.className="msg"+(r.abs===0?" okk":" warn");
+    m.innerHTML=sup("Αποθηκευμένη τιμή: <b>"+tidy(r.v)+"</b><br>"+(r.abs===0?"✓ Αποθηκεύτηκε ακριβώς. Κανένα σφάλμα στρογγυλοποίησης.":"Απόλυτο σφάλμα: |"+tidy(x)+" − "+tidy(r.v)+"| = "+approx(r.abs)+"<br>Σχετικό σφάλμα: "+approx(r.abs)+" ÷ "+tidy(Math.abs(x))+" = "+approx(r.rel*100)+"%"));
+  }
+  $("sGo").addEventListener("click",store);$("sSp").addEventListener("change",store);
+  $("sIn").addEventListener("keydown",function(e){if(e.key==="Enter")store();});
+  each("[data-st]",function(b){$("sIn").value=b.getAttribute("data-st");store();});
+  (function(){var h='<line x1="20" y1="40" x2="620" y2="40" stroke="#B8C2E0" stroke-width="2"/>',i,e,M;for(i=0;i<=8;i++)h+='<text x="'+(20+i*75)+'" y="66" fill="#B8C2E0" font-size="15" text-anchor="middle">'+i+'</text>';
+    for(e=-4;e<=3;e++)for(M=4;M<8;M++){var X=20+75*M/8*pw(e);h+='<line x1="'+X+'" y1="18" x2="'+X+'" y2="48" stroke="#F4B942" stroke-width="2"/>';}$("nl").innerHTML=h;})();
+
+  /* ---------- QUIZ ---------- */
+  function opts(ans,cands){var out=[],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<3;i++){var c=cands[i];if(!seen[c]){seen[c]=1;out.push(c);}}if(out.length<3)throw 1;return out;}
+  function rndNorm(sign){var s=sign||(rnd(0,1)?1:-1);return s>0?rnd(4,7)*16+rnd(0,1)*8:-(rnd(5,8)*16-rnd(0,1)*8);}
+  function fp(M,e){return man(M)+" εκθέτης "+bits(e,4);}
+  var GEN={
+    expo:function(){var e=rnd(-8,-1),s=bits(e,4);return {d:{e:e},q:"Ένας εκθέτης είναι αποθηκευμένος ως "+s+". What is its denary value?",a:neg(e),w:opts(neg(e),[neg(e+16),neg(-(e+8)),neg(e+1),neg(e-1),neg(-e)]),why:"Το πρώτο bit αξίζει −8, άρα "+s+" = −8 + "+(e+8)+" = "+neg(e)+"."};},
+    decPos:function(){var M=rndNorm(1),e=rnd(1,5),v=val(M,e);return {d:{M:M,e:e},q:"Ποια είναι η δεκαδική τιμή της μαντίσσας "+man(M)+" με εκθέτη "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy(v*2),tidy(v/2),tidy(val(M,-e)),tidy(v+1)]),why:"Εκθέτης = "+e+", άρα μετακίνησε την υποδιαστολή κατά "+e+" δεξιά: "+trim0(moved(M,e))+" = "+tidy(v)+"."};},
+    decNeg:function(){var M=rndNorm(-1),e=rnd(1,5),v=val(M,e);return {d:{M:M,e:e},q:"Ποια είναι η δεκαδική τιμή της μαντίσσας "+man(M)+" με εκθέτη "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy((M+256)/128*pw(e)),tidy(v*2),tidy(-v),tidy(v/2),tidy(v-1)]),why:"Εκθέτης = "+e+": "+trim0(moved(M,e))+" = "+terms(M,e)+" = "+tidy(v)+"."};},
+    decSmall:function(){var M=[64,80,96,112][rnd(0,3)],e=-rnd(1,3),v=val(M,e);return {d:{M:M,e:e},q:"Ποια είναι η δεκαδική τιμή της μαντίσσας "+man(M)+" με εκθέτη "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy(val(M,-e)),tidy(v*2),tidy(v/2),tidy(-v)]),why:"Εκθέτης = "+neg(e)+", άρα μετακίνησε την υποδιαστολή κατά "+(-e)+" αριστερά: "+trim0(moved(M,e))+" = "+tidy(v)+"."};},
+    which:function(){var a=man(rndNorm()),w=[],M;while(w.length<3){M=rnd(0,1)?rnd(1,63):rnd(-64,-1);if(w.indexOf(man(M))<0)w.push(man(M));}return {d:{},q:"Ποια από αυτές τις μαντίσσες είναι κανονικοποιημένη;",a:a,w:w,mono:1,why:a+" ξεκινά με δύο διαφορετικά bit. Οι άλλες ξεκινούν με 0.0 ή 1.1."};},
+    norm:function(){var M=rndNorm(1),e=rnd(0,4),k=rnd(1,2),U;M=Math.floor(M/8)*8;U=M/pw(k);var a=fp(M,e);return {d:{M:M,e:e,U:U,k:k},q:"Κανονικοποίησε τη μαντίσσα "+man(U)+" με εκθέτη "+bits(e+k,4)+".",a:a,w:opts(a,[fp(M,e+k),fp(M,e+2*k),fp(U,e),fp(M,e+1),fp(M,e+3)]),mono:1,why:"Ολίσθησε αριστερά κατά "+k+" bit"+(k>1?"s":"")+" ώστε να ξεκινά με 0.1, και αφαίρεσε "+k+" από τον εκθέτη: "+(e+k)+" − "+k+" = "+e+"."};},
+    enc:function(){var x=(rnd(0,1)?1:-1)*rnd(5,60)/4,r=encode(x,8,4),a=fp(r.M,r.e);return {d:{x:x},q:"Ποιος είναι ο αριθμός "+tidy(x)+" ως κανονικοποιημένος αριθμός κινητής υποδιαστολής (μαντίσσα 8 bit, εκθέτης 4 bit);",a:a,w:opts(a,[fp(r.M,r.e+1),fp(r.M,r.e-1),fp(r.M===-128?-72:-r.M===64?-72:-r.M,r.e),fp(r.M,-r.e)]),mono:1,why:(x<0?tidy(x)+" σε συμπλήρωμα ως προς 2 είναι ":tidy(x)+" = ")+trim0(moved(r.M,r.e))+". Move the point "+r.e+" θέσεις αριστερά για να πάρεις "+man(r.M)+", άρα ο εκθέτης είναι "+r.e+"."};},
+    fixed:function(){var v=rnd(17,120),s=bits(v,8),x=v/16;return {d:{v:v},q:"Ένας αριθμός σταθερής υποδιαστολής είναι αποθηκευμένος ως "+s.slice(0,4)+"."+s.slice(4)+". What is its denary value?",a:tidy(x),w:opts(tidy(x),[tidy(x*2),tidy(x+0.5),tidy(x/2),tidy(x-0.25),String(v)]),why:terms(v,3)+" = "+tidy(x)+"."};},
+    absErr:function(){var x=[2.1,3.3,5.7,9.2,12.6,6.9][rnd(0,5)],s=Math.round(x*4)/4;if(rnd(0,1))s=Math.floor(x*4)/4;var d=Math.round(Math.abs(x-s)*1000)/1000;return {d:{x:x,s:s},q:"Ο αριθμός "+x+" αποθηκεύεται ως "+s+". What is the absolute error?",a:tidy(d),w:opts(tidy(d),[tidy(Math.round(d*2000)/1000),tidy(Math.round((x+s)*1000)/1000),tidy(Math.round(d*10000)/1000),tidy(Math.round(d*500)/1000)]),why:"Απόλυτο σφάλμα = |"+x+" − "+s+"| = "+d+"."};},
+    relErr:function(){var x=[10,20,40,50,80][rnd(0,4)],p=[1,2,5][rnd(0,2)],d=Math.round(x*p)/100,s=Math.round((x-d)*100)/100;return {d:{x:x,s:s},q:"Ο αριθμός "+x+" αποθηκεύεται ως "+s+". What is the relative error as a percentage?",a:p+"%",w:opts(p+"%",[p*2+"%",p*10+"%",p/2+"%",d+"%"]),why:"Απόλυτο σφάλμα "+d+" ÷ "+x+" = "+p/100+" = "+p+"%."};}
+  };
+  var GKEYS=["expo","decPos","decNeg","decSmall","which","norm","enc","fixed","absErr","relErr"];
+  function genQuestion(type){var q=null;while(!q){try{q=GEN[type]();}catch(e){q=null;}}q.type=type;return q;}
+  var BANK=[
+    {q:"Ποιο μέρος ενός αριθμού κινητής υποδιαστολής καθορίζει την ακρίβειά του;",a:"Η μαντίσσα",w:["Ο εκθέτης","Το πρόσημο του εκθέτη","Η δυαδική υποδιαστολή"],why:"Περισσότερα bit μαντίσσας σημαίνουν ότι κρατιούνται περισσότερα σημαντικά ψηφία."},
+    {q:"Ποιο μέρος ενός αριθμού κινητής υποδιαστολής καθορίζει το εύρος του;",a:"Ο εκθέτης",w:["Η μαντίσσα","Το bit προσήμου της μαντίσσας","Το σφάλμα στρογγυλοποίησης"],why:"Περισσότερα bit εκθέτη σημαίνουν ότι η υποδιαστολή μετακινείται πιο μακριά, οπότε αποθηκεύονται μεγαλύτεροι και μικρότεροι αριθμοί."},
+    {q:"Πώς ξεκινά μια κανονικοποιημένη αρνητική μαντίσσα σε συμπλήρωμα ως προς 2;",a:"1.0",w:["1.1","0.1","0.0"],why:"Τα δύο πρώτα bit πρέπει να είναι διαφορετικά, και ένας αρνητικός αριθμός ξεκινά με 1."},
+    {q:"Ποιος είναι ο κύριος λόγος για την κανονικοποίηση των αριθμών κινητής υποδιαστολής;",a:"Για να διατηρηθεί όσο το δυνατόν περισσότερη ακρίβεια",w:["Για να γίνει κάθε αριθμός θετικός","Για να μη χρειάζεται εκθέτης","Για να γίνει η κινητή υποδιαστολή σταθερή"],why:"Η κανονικοποίηση αφαιρεί τα χαμένα αρχικά bit, ώστε να χωρούν περισσότερα σημαντικά ψηφία στη μαντίσσα."},
+    {q:"Τι είναι η υποχείλιση;",a:"Ένα αποτέλεσμα τόσο κοντά στο μηδέν που δεν μπορεί να αναπαρασταθεί",w:["Ένα αποτέλεσμα τόσο μεγάλο που δεν μπορεί να αναπαρασταθεί","Ένα αρνητικό αποτέλεσμα","Ένα αποτέλεσμα που έχει στρογγυλοποιηθεί προς τα πάνω"],why:"Ο εκθέτης που χρειάζεται είναι πιο αρνητικός από όσο χωρούν τα bit του εκθέτη."},
+    {q:"Τι είναι η υπερχείλιση στην κινητή υποδιαστολή;",a:"Ένα αποτέλεσμα τόσο μεγάλο που δεν μπορεί να αναπαρασταθεί",w:["Ένα αποτέλεσμα τόσο κοντά στο μηδέν που δεν μπορεί να αναπαρασταθεί","Ένας αριθμός με επαναλαμβανόμενο μοτίβο","Μια μαντίσσα που δεν είναι κανονικοποιημένη"],why:"Ο εκθέτης που χρειάζεται είναι μεγαλύτερος από όσο χωρούν τα bit του εκθέτη."},
+    {q:"Γιατί το 0.1 δεν μπορεί να αποθηκευτεί ακριβώς στο δυαδικό;",a:"Το δυαδικό του μοτίβο επαναλαμβάνεται για πάντα",w:["Είναι μικρότερο από 1","Χρειάζεται αρνητικό εκθέτη","Δεν είναι πραγματικός αριθμός"],why:"0.1 = 0.000110011001100… στο δυαδικό, οπότε πρέπει να κοπεί ή να στρογγυλοποιηθεί."},
+    {q:"Με τον ίδιο αριθμό bit, ποιο είναι ένα πλεονέκτημα της σταθερής υποδιαστολής έναντι της κινητής;",a:"Οι πράξεις είναι πιο απλές και πιο γρήγορες",w:["Έχει πολύ μεγαλύτερο εύρος","Δεν έχει ποτέ σφάλματα στρογγυλοποίησης","Μπορεί να αποθηκεύσει το 0.1 ακριβώς"],why:"Η σταθερή υποδιαστολή μπορεί να χρησιμοποιεί κοινά κυκλώματα ακεραίων. Η κινητή υποδιαστολή υπερέχει στο εύρος."},
+    {q:"Μια μορφή 12 bit μεταφέρει 2 bit από τον εκθέτη στη μαντίσσα. Τι συμβαίνει;",a:"Η ακρίβεια αυξάνεται και το εύρος μειώνεται",w:["Η ακρίβεια μειώνεται και το εύρος αυξάνεται","Αυξάνονται και τα δύο","Μειώνονται και τα δύο"],why:"Η μαντίσσα ελέγχει την ακρίβεια και ο εκθέτης το εύρος, οπότε πάντα υπάρχει αντιστάθμισμα."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).slice(0,6).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,4)));qi=0;qRight=0;$("qScore").textContent="Βαθμολογία: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Ερώτηση "+(qi+1)+" από "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice"+(it.mono?" mono":"");b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok"+(it.mono?" mono":"");}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Σωστά!";$("qFb").className="fb ok";}else{btn.className="choice no"+(it.mono?" mono":"");$("qFb").textContent="✗ Όχι ακριβώς. Η απάντηση είναι: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Βαθμολογία: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Πρωταθλητής της κινητής υποδιαστολής!":qRight>=7?"Εξαιρετική δουλειά!":qRight>=4?"Καλή προσπάθεια!":"Συνέχισε την εξάσκηση!")+" Πέτυχες "+qRight+" από "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="p-st"&&!started.s){started.s=1;store();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  drawFix();drawFl();newNorm();
+  window.__fp={genQuestion:genQuestion,GKEYS:GKEYS,BANK:BANK,encode:encode,moved:moved,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
