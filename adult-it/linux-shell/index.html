@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Linux Shell and Getting Help: Free Practice Terminal | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive Linux tool for ages 16+, college and adult learners. Learn what the shell is, read the prompt, use commands, options and arguments, get help with man and --help, and practise in a safe in-browser terminal with ten missions.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/adult-it/linux-shell/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adult-it/assets/terminal.css">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--line:#2C3B72;--good:#4CC38A;--hi:#8CC4FF;--grn:#6FE39A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.6}
+a{color:var(--gold)}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.2;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,40px)}
+h2{font-size:clamp(22px,4.5vw,28px);margin-top:1.6em}
+h3{font-size:19px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 0}
+.lead{color:var(--muted);margin-top:0;font-size:17px;max-width:66ch}
+.jump{display:inline-block;margin:4px 0 6px;font-weight:700}
+.panel{background:var(--navy2);border-radius:16px;padding:18px 20px;margin:14px 0}
+.panel p{margin:.5em 0}
+.panel>:first-child{margin-top:0}.panel>:last-child{margin-bottom:0}
+code,kbd,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace}
+code{background:#0B1530;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.93em;white-space:nowrap}
+kbd{background:#0B1530;border:1px solid #4a5d9e;border-bottom-width:3px;border-radius:6px;padding:0 6px;font-size:.88em;white-space:nowrap}
+.anat{background:#0B1020;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;overflow-x:auto}
+.anat .line{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;font-size:clamp(18px,4.6vw,26px);font-weight:700;white-space:nowrap}
+.p1{color:var(--grn)}.p2{color:#E7A6FF}.p3{color:var(--hi)}.p4{color:var(--gold)}.p5{color:#FF9E9E}
+.parts{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px}
+.parts li{padding-left:12px;border-left:4px solid currentColor;font-size:15px}
+.parts li span{color:var(--ink)}
+.parts b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table.ref{border-collapse:collapse;width:100%;margin:8px 0}
+table.ref th,table.ref td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.ref th{color:var(--muted);font-size:14px}
+table.ref td:first-child{white-space:nowrap}
+.tw{overflow-x:auto}
+.tip{background:#0B1530;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;color:var(--muted);font-size:15px;margin:12px 0}
+.tip b{color:var(--ink)}
+.pack{background:var(--navy2);border:1px solid var(--gold);border-radius:16px;padding:18px 20px;margin:28px 0 14px}
+.pack h2{margin-top:0}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;text-decoration:none;margin-top:6px}
+.btn:hover{background:#ffd06b}
+.next{display:flex;flex-wrap:wrap;gap:10px 24px;margin:18px 0 30px;font-weight:700}
+.muted{color:var(--muted)}
+noscript p{background:#4a1d27;border-radius:10px;padding:12px 14px}
+@media (max-width:520px){.panel{padding:14px}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/" aria-current="page">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a> › The Shell and Getting Help</nav>
+  <p class="kicker">Linux · Part 1 of 10 · Ages 16+</p>
+  <h1>The Shell and Getting Help</h1>
+  <p class="lead">Almost every Linux server is run by typing commands, not by clicking. This first part shows you what you are looking at when a terminal opens, how a command is put together, and how to look things up for yourself. Then you practise in a terminal that runs in this page, where nothing you type can harm your computer.</p>
+  <a class="jump" href="#practice">Skip the reading and go to the practice terminal ↓</a>
+
+  <h2 id="what">Shell and terminal: what is the difference?</h2>
+  <div class="panel">
+    <p>The <b>terminal</b> is the window: it takes your keystrokes and shows text. The <b>shell</b> is the program running inside it. The shell reads the line you type, works out which program you are asking for, runs it and shows you the result. Then it waits for the next line.</p>
+    <p>On most Linux systems the shell is <b>bash</b>. Others exist (zsh, fish, sh), but what you learn here carries across.</p>
+    <p class="tip"><b>Why bother when there are menus and icons?</b> Most servers have no desktop at all. Commands can also be saved, repeated, scheduled and shared in a way that clicks cannot. That is what makes them the basis of automation.</p>
+  </div>
+
+  <h2 id="prompt">Reading the prompt</h2>
+  <div class="panel">
+    <p>The shell shows a <b>prompt</b> when it is ready for you. It is not decoration: it tells you who you are, which machine you are on and where you are.</p>
+    <div class="anat" role="img" aria-label="The prompt learner@ellis:~$ split into its four parts">
+      <div class="line"><span class="p1">learner</span>@<span class="p2">ellis</span>:<span class="p3">~</span><span class="p4">$</span></div>
+    </div>
+    <ul class="parts">
+      <li class="p1"><span><b>learner</b> is the user you are logged in as. The command <code>whoami</code> prints it.</span></li>
+      <li class="p2"><span><b>ellis</b> is the host name: the computer you are connected to. It matters when you have several servers open.</span></li>
+      <li class="p3"><span><b>~</b> is the directory you are in. The tilde is short for your home directory, here <code>/home/learner</code>.</span></li>
+      <li class="p4"><span><b>$</b> means you are an ordinary user. A <b>#</b> here means root, the administrator, so take extra care.</span></li>
+    </ul>
+    <p class="muted" style="font-size:15px">You never type the prompt yourself. When instructions show <code>$ ls</code>, you type only <code>ls</code>.</p>
+  </div>
+
+  <h2 id="anatomy">Commands, options and arguments</h2>
+  <div class="panel">
+    <p>Nearly every command line has the same three-part shape, with spaces between the parts.</p>
+    <div class="anat" role="img" aria-label="The command line ls -l Documents: ls is the command, -l is an option, Documents is an argument">
+      <div class="line"><span class="p1">ls</span> <span class="p4">-l</span> <span class="p3">Documents</span></div>
+    </div>
+    <ul class="parts">
+      <li class="p1"><span><b>ls</b> is the <b>command</b>: the program to run. This one lists files.</span></li>
+      <li class="p4"><span><b>-l</b> is an <b>option</b>: it changes how the command behaves. Here it asks for the long, detailed format.</span></li>
+      <li class="p3"><span><b>Documents</b> is an <b>argument</b>: what the command should act on.</span></li>
+    </ul>
+    <p>Short options are one hyphen and one letter, and can be joined: <code>ls -l -a</code> is the same as <code>ls -la</code>. Long options are two hyphens and a word, such as <code>ls --all</code>.</p>
+    <p class="tip"><b>Linux is case sensitive.</b> <code>ls</code> works; <code>LS</code> does not. <code>Documents</code> and <code>documents</code> are two different names. If you see <code>command not found</code>, check your spelling and capital letters first.</p>
+  </div>
+
+  <h2 id="help">Getting help without leaving the terminal</h2>
+  <div class="panel">
+    <p>Nobody remembers every option. People who work in Linux every day look things up constantly, and the help is built in.</p>
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Type this</th><th scope="col">You get</th><th scope="col">Good for</th></tr></thead>
+      <tbody>
+        <tr><td><code>ls --help</code></td><td>A short summary of usage and options, printed straight to the screen.</td><td>A quick reminder of an option.</td></tr>
+        <tr><td><code>man ls</code></td><td>The manual page: the full reference for the command.</td><td>Learning what a command can really do.</td></tr>
+        <tr><td><code>help cd</code></td><td>Help for commands that are part of bash itself (builtins), such as <code>cd</code> and <code>history</code>.</td><td>When <code>man</code> says there is no manual entry.</td></tr>
+      </tbody>
+    </table></div>
+    <p>On a real system <code>man</code> opens the page in a viewer: move with the arrow keys or <kbd>Space</kbd>, search with <kbd>/</kbd> and leave with <kbd>q</kbd>. The practice terminal prints a shortened page instead, so there is nothing to quit.</p>
+    <p>Manual pages follow a pattern. <b>NAME</b> says what the command is for in one line, <b>SYNOPSIS</b> shows its shape (square brackets mean optional, three dots mean you can give several) and <b>DESCRIPTION</b> lists the options.</p>
+  </div>
+
+  <h2 id="faster">Working faster</h2>
+  <div class="panel">
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Key or command</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>↑</kbd> and <kbd>↓</kbd></td><td>Step back and forward through commands you have already run. Press <kbd>Enter</kbd> to run one again, or edit it first.</td></tr>
+        <tr><td><code>history</code></td><td>Lists the commands you have run, numbered.</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>Completes a command or file name once you have typed enough letters to make it unique. If several names match, press <kbd>Tab</kbd> twice to see them. It saves typing and prevents spelling mistakes.</td></tr>
+        <tr><td><code>clear</code> or <kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Clears the screen. Your history is kept.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h2 id="practice">Practice terminal</h2>
+  <p class="muted">Work through the ten missions. Type each command after the prompt and press <kbd>Enter</kbd>. You cannot break anything: Reset puts every file back. Your progress is saved in this browser.</p>
+  <noscript><p>The practice terminal needs JavaScript. Please turn it on in your browser to use this tool.</p></noscript>
+  <div id="terminal"></div>
+
+  <h2 id="recap">Quick reference</h2>
+  <div class="panel">
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>whoami</code></td><td>Prints your user name.</td></tr>
+        <tr><td><code>echo TEXT</code></td><td>Prints the text you give it.</td></tr>
+        <tr><td><code>ls</code>, <code>ls -l</code>, <code>ls -a</code></td><td>Lists files; in long format; including hidden files (names starting with a dot).</td></tr>
+        <tr><td><code>date</code></td><td>Prints the date and time.</td></tr>
+        <tr><td><code>COMMAND --help</code></td><td>Short help for a program.</td></tr>
+        <tr><td><code>man COMMAND</code></td><td>The manual page for a program.</td></tr>
+        <tr><td><code>help BUILTIN</code></td><td>Help for a command built into bash.</td></tr>
+        <tr><td><code>history</code></td><td>Lists your previous commands.</td></tr>
+        <tr><td><code>clear</code></td><td>Clears the screen.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="font-size:15px">The practice terminal behaves like bash on a Debian or Ubuntu system set to the C.UTF-8 locale and UTC time. It supports a core set of commands. Where it cannot do something that real Linux can, it tells you in a line starting <span class="mono">[practice terminal]</span>.</p>
+  </div>
+
+  <section class="pack" aria-labelledby="packTitle">
+    <h2 id="packTitle">Get the printable pack</h2>
+    <p>A printable A4 workbook to go with this tool is on its way: written exercises on the prompt, options and arguments, and reading help pages, with a full answer key. Until it is listed, you can browse the packs that are ready now.</p>
+    <!-- PACK LINK: when the pack for this tool is listed, replace the href below with the product URL. -->
+    <a class="btn" href="https://ellisknowledgestudio.com/educational-resources" target="_blank" rel="noopener">Get the printable pack →</a>
+  </section>
+
+  <p class="next"><a href="https://classroom.ellisknowledgestudio.com/adult-it/">← All Adult IT Skills tools</a><span class="muted">Next in Linux: Navigating (coming soon)</span></p>
+</div>
+<script src="/adult-it/assets/terminal.js"></script>
+<script>
+(function () {
+  var T = window.EKSTerminal;
+  if (!T) { return; }
+
+  /* Extra files for this tool's home directory (the engine adds the usual dotfiles). */
+  var home = {
+    Documents: T.dir({
+      'meeting-notes.txt': T.file('Team meeting, Monday\n- Move the website to the new server\n- Everyone to learn ten Linux commands\n', { ageMinutes: 60 * 26 }),
+      'shopping-list.txt': T.file('coffee\nbread\napples\n', { ageMinutes: 60 * 50 }),
+      'cv-draft.txt': T.file('Skills: Linux command line (in progress)\n', { ageMinutes: 60 * 24 * 9 })
+    }, { ageMinutes: 60 * 26 }),
+    Downloads: T.dir({
+      'linux-cheatsheet.txt': T.file('whoami  who am I logged in as?\nls      list files\nman     read the manual\n', { ageMinutes: 60 * 24 * 4 })
+    }, { ageMinutes: 60 * 24 * 4 }),
+    Pictures: T.dir({}, { ageMinutes: 60 * 24 * 12 }),
+    'welcome-to-the-terminal.txt': T.file('Well done: you used Tab completion to type this long file name.\nIn real work, Tab saves time and stops spelling mistakes.\n', { ageMinutes: 60 * 3 })
+  };
+
+  function first(info) { return info.commands.length ? info.commands[0] : []; }
+  function hasFlag(argv, letter) {
+    var i;
+    for (i = 1; i < argv.length; i++) {
+      if (/^-[A-Za-z0-9]+$/.test(argv[i]) && argv[i].indexOf(letter) > 0) { return true; }
+    }
+    return false;
+  }
+  function operands(argv) {
+    var out = [], i;
+    for (i = 1; i < argv.length; i++) { if (argv[i].charAt(0) !== '-') { out.push(argv[i]); } }
+    return out;
+  }
+
+  var missions = [
+    {
+      title: 'Run your first command',
+      task: 'The prompt says you are logged in as <code>learner</code>. Ask the system to confirm it: type <code>whoami</code> and press Enter.',
+      hint: 'Type the six letters <code>whoami</code> in lower case, with no spaces, then press Enter.',
+      success: 'The shell ran the whoami program and printed its answer on the next line.',
+      check: function (state, cmd, out, info) { return first(info)[0] === 'whoami' && info.status === 0; }
+    },
+    {
+      title: 'Give a command an argument',
+      task: 'The <code>echo</code> command prints whatever arguments you give it. Make the terminal print a short message of your own, for example <code>echo Hello Linux</code>.',
+      hint: 'Type <code>echo</code>, a space, then any words you like.',
+      success: 'Everything after the command name was passed to echo as arguments.',
+      check: function (state, cmd, out, info) { var a = first(info); return a[0] === 'echo' && a.length > 1 && /\S/.test(out); }
+    },
+    {
+      title: 'Add an option',
+      task: 'Plain <code>ls</code> lists the names of your files. Run it with the <code>-l</code> option to get the long format, which also shows permissions, owner, size and date.',
+      hint: 'Type <code>ls -l</code>. That is a lower-case L, not the number one, and there is a space before the hyphen.',
+      success: 'Same command, different behaviour: that is what an option does.',
+      check: function (state, cmd, out, info) { var a = first(info); return a[0] === 'ls' && hasFlag(a, 'l') && info.status === 0; }
+    },
+    {
+      title: 'Option and argument together',
+      task: 'Now list what is inside the <code>Documents</code> directory in long format, without leaving your home directory. Use the command, the option, then the argument.',
+      hint: 'The shape is command, option, argument: <code>ls -l Documents</code>. Remember the capital D.',
+      success: 'Command, option, argument: most command lines you will ever type have this shape.',
+      check: function (state, cmd, out, info) {
+        var a = first(info), ops = operands(a), i, r;
+        if (a[0] !== 'ls' || !hasFlag(a, 'l') || info.status !== 0) { return false; }
+        for (i = 0; i < ops.length; i++) {
+          r = state.fs.lookup(ops[i], state.cwd, { user: 'root' });
+          if (r.node && state.fs.pathOf(r.node) === state.home + '/Documents') { return true; }
+        }
+        return false;
+      }
+    },
+    {
+      title: 'Ask a command for quick help',
+      task: 'You do not have to remember options. Ask <code>ls</code> to summarise its own: run it with the long option <code>--help</code>.',
+      hint: 'Two hyphens, no space between them and the word: <code>ls --help</code>.',
+      success: 'Most programs answer --help with a usage line and a list of options.',
+      check: function (state, cmd, out, info) { var a = first(info); return a.indexOf('--help') > 0 && /^Usage: /.test(out); }
+    },
+    {
+      title: 'Read the manual',
+      task: 'For the full reference, use <code>man</code> (short for manual). Open the manual page for the <code>date</code> command and look at the SYNOPSIS and DESCRIPTION sections.',
+      hint: 'The command you want help with is the argument: <code>man date</code>.',
+      success: 'NAME, SYNOPSIS, DESCRIPTION: every manual page uses the same headings.',
+      check: function (state, cmd, out, info) { var a = first(info); return a[0] === 'man' && a.indexOf('date') > 0 && info.status === 0; }
+    },
+    {
+      title: 'Use what the manual told you',
+      task: 'The manual page says <code>date</code> accepts a <code>+FORMAT</code> argument and lists the codes. Use it to print only the current year, as four digits.',
+      hint: 'The page gives the example <code>date +%Y-%m-%d</code>. You only need the year part: <code>date +%Y</code>.',
+      success: 'You found an option in the documentation and used it. That is the skill that matters most.',
+      check: function (state, cmd, out, info) { return first(info)[0] === 'date' && /^[0-9]{4}\n?$/.test(out) && info.status === 0; }
+    },
+    {
+      title: 'Let Tab do the typing',
+      task: 'There is a file in your home directory with a long name starting with <code>w</code>. Show its contents with <code>cat</code>, but do not type the whole name: type <code>cat w</code>, press <kbd>Tab</kbd> to complete it, then Enter.',
+      hint: 'Type <code>cat w</code> and press the Tab key (or the Tab button under the terminal on a touch screen). The shell fills in the rest of the name. Then press Enter.',
+      success: 'Tab completion is quicker than typing and it cannot misspell a file name.',
+      check: function (state, cmd, out, info) {
+        var a = first(info);
+        return a[0] === 'cat' && a[1] === 'welcome-to-the-terminal.txt' && info.usedTab && info.status === 0;
+      }
+    },
+    {
+      title: 'Bring a command back',
+      task: 'The shell remembers what you have typed. Press the <kbd>↑</kbd> key until you see a command you ran earlier, then press Enter to run it again.',
+      hint: 'Press the Up arrow key once or more (or the ↑ button under the terminal), then Enter. Do not retype the command.',
+      success: 'Up and Down move through your history, so you rarely need to type a long command twice.',
+      check: function (state, cmd, out, info) { return info.usedHistory; }
+    },
+    {
+      title: 'Review, then tidy up',
+      task: 'Two steps to finish. First run <code>history</code> to see a numbered list of everything you have typed. Then clear the screen with <code>clear</code>.',
+      hint: 'Run <code>history</code>, press Enter, then run <code>clear</code>. The keyboard shortcut Ctrl+L also clears the screen.',
+      success: 'The screen is clear, but your history is still there: press Up to check.',
+      check: function (state, cmd, out, info) {
+        if (first(info)[0] === 'history' && info.status === 0) { state.memo.sawHistory = true; }
+        return !!state.memo.sawHistory && info.cleared;
+      }
+    }
+  ];
+
+  T.mount(document.getElementById('terminal'), {
+    mode: 'bash',
+    storageKey: 'adult-it/linux-shell',
+    home: home,
+    missions: missions,
+    intro: 'Practice terminal. Type a command after the prompt and press Enter.',
+    doneTitle: 'All ten missions complete',
+    doneText: 'You can read a prompt, build a command from options and arguments, and find help for yourself. Keep experimenting here (try <code>help</code> to see every command this terminal has), or press Reset to start again.'
+  });
+})();
+</script>
+</body>
+</html>
