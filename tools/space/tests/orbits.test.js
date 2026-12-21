@@ -199,7 +199,7 @@ test('julianDay turns a clock time into a Julian day', () => {
 
 test('destinations lists every other world, each planet followed by its moons', () => {
   loadAll();
-  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io', 'europa', 'ganymede', 'callisto', 'saturn', 'enceladus', 'titan', 'uranus']);
+  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io', 'europa', 'ganymede', 'callisto', 'saturn', 'enceladus', 'titan', 'uranus', 'neptune']);
   assert.equal(E.destinations('phobos').indexOf('phobos'), -1);
-  assert.equal(E.destinations('phobos').length, 17);
+  assert.equal(E.destinations('phobos').length, 18);
 });
