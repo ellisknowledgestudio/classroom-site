@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source da05ec0e0ed1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramienta gratuita de direcciones IP y subredes | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva y gratuita de direcciones IP y subredes para estudiantes de 16 a 18 años (computación de nivel preuniversitario y carreras de TI). Mira las direcciones IPv4 en binario, calcula máscaras de subred y direcciones de red y de difusión, comprueba si dos dispositivos comparten una red, planifica subredes y haz un cuestionario con corrección automática.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.bit:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.q .mono,.choice.mono{font-family:Consolas,"Courier New",monospace}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.warn{border-left:5px solid var(--bad)}
+.msg.okk{border-left:5px solid var(--good)}
+.steps{margin:8px 0 0;padding-left:22px}
+.steps li{margin:4px 0}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700;overflow-wrap:anywhere}
+input.num,select.num{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 16px "Nunito Sans",sans-serif;width:110px}
+input.ip{width:170px;font-family:Consolas,"Courier New",monospace}
+select.num{cursor:pointer}
+select:focus-visible,input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{accent-color:var(--gold);width:200px;max-width:100%}
+.octs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:10px 0}
+.oct{background:#0B1530;border-radius:12px;padding:6px 8px}
+.oct .lab{font-size:13px;color:var(--muted);text-align:center;margin-bottom:4px}
+.oct .lab b{color:var(--ink)}
+.oct .bs{display:flex;gap:3px}
+.b{display:inline-block;width:26px;height:34px;line-height:30px;text-align:center;border-radius:7px;border:2px solid #2C3B72;font:800 18px Consolas,"Courier New",monospace}
+.b.one{color:var(--ink)}.b.zero{color:#6E7DB0}
+.b.net{border-color:var(--gold);background:#3a2f12}
+.b.host{border-color:var(--hi);background:#12284a}
+.k-net{color:var(--gold);font-weight:800}.k-host{color:var(--hi);font-weight:800}
+table.res{border-collapse:collapse;width:100%;margin:6px 0}
+table.res th,table.res td{border-bottom:1px solid #2C3B72;padding:7px 8px;text-align:left;vertical-align:top}
+table.res th{color:var(--muted);font-weight:700;white-space:nowrap}
+sup{font-size:.7em}
+@media (max-width:480px){.panel{padding:14px 10px}.b{width:22px;height:30px;line-height:26px;font-size:15px}.oct .bs{gap:2px}table.res th,table.res td{padding:6px 4px;font-size:14px}table.res th{white-space:normal}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/es/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/es/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/es/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/" aria-current="page">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/es/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/es/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/es/">Historia</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a> › Direcciones IP y subredes</nav>
+  <h1>Direcciones IP y subredes 🌐</h1>
+  <p class="lead">Todo dispositivo de una red necesita una dirección. Mira una dirección IPv4 como <b>32 bits</b>, divídela en una parte de <b>red</b> y una parte de <b>host</b> con una <b>máscara de subred</b>, calcula las direcciones de red y de difusión, comprueba si dos dispositivos pueden comunicarse directamente y divide una red en subredes. <span style="white-space:nowrap">De 16 a 18 años.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modos de direcciones IP">
+    <button class="tab" role="tab" id="t-ad" aria-controls="p-ad" aria-selected="true" data-p="p-ad">Explorador de direcciones</button>
+    <button class="tab" role="tab" id="t-ca" aria-controls="p-ca" aria-selected="false" tabindex="-1" data-p="p-ca">Calculadora de subredes</button>
+    <button class="tab" role="tab" id="t-sm" aria-controls="p-sm" aria-selected="false" tabindex="-1" data-p="p-sm">¿La misma red?</button>
+    <button class="tab" role="tab" id="t-pl" aria-controls="p-pl" aria-selected="false" tabindex="-1" data-p="p-pl">Planificador de subredes</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+  </div>
+
+  <section class="panel on" id="p-ad" role="tabpanel" aria-labelledby="t-ad">
+    <h2>Una dirección IPv4 tiene 32 bits</h2>
+    <p class="muted">La escribimos como cuatro <b>octetos</b> (de 8 bits cada uno) en decimal, separados por puntos. Cada octeto puede valer de 0 a 255. Escribe una dirección o prueba un ejemplo.</p>
+    <div class="row"><label for="adIn"><b>Dirección:</b></label><input class="num ip" id="adIn" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.10"><button class="btn" id="adGo">Mostrarla</button></div>
+    <div class="row"><button class="btn ghost sm" data-ad="192.168.1.10">192.168.1.10</button><button class="btn ghost sm" data-ad="10.0.0.1">10.0.0.1</button><button class="btn ghost sm" data-ad="172.20.5.9">172.20.5.9</button><button class="btn ghost sm" data-ad="8.8.8.8">8.8.8.8</button><button class="btn ghost sm" data-ad="127.0.0.1">127.0.0.1</button><button class="btn ghost sm" data-ad="192.168.1.300">192.168.1.300</button></div>
+    <div class="msg" id="adMsg" aria-live="polite"></div>
+    <div class="octs" id="adGrid"></div>
+    <p class="muted" style="font-size:14px">Valores posicionales en cada octeto: 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</p>
+    <p class="tip"><b>¿Privada o pública?</b> Estos rangos son privados y nunca se enrutan por internet: <span class="mono">10.0.0.0/8</span>, <span class="mono">172.16.0.0/12</span> (de 172.16 a 172.31) y <span class="mono">192.168.0.0/16</span>. Tu router usa <b>NAT</b> para que muchos dispositivos privados compartan una sola dirección pública. 32 bits solo dan unos 4,300 millones de direcciones, y por eso <b>IPv6</b> usa 128 bits.</p>
+  </section>
+
+  <section class="panel" id="p-ca" role="tabpanel" aria-labelledby="t-ca">
+    <h2>Calculadora de subredes</h2>
+    <p class="muted">El <b>prefijo</b> (el número después de la barra) indica cuántos bits desde la izquierda forman la <span class="k-net">parte de red</span>. El resto son la <span class="k-host">parte de host</span>. Arrastra el control y mira cómo se mueve la línea.</p>
+    <div class="row"><label for="caIn"><b>Dirección:</b></label><input class="num ip" id="caIn" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.77"><label for="caP"><b>Prefijo: /<span id="caPv">26</span></b></label><input id="caP" type="range" min="8" max="30" value="26" aria-label="Longitud del prefijo"></div>
+    <div class="row"><button class="btn ghost sm" data-ca="192.168.1.77/26">192.168.1.77/26</button><button class="btn ghost sm" data-ca="10.4.200.9/20">10.4.200.9/20</button><button class="btn ghost sm" data-ca="172.16.0.130/25">172.16.0.130/25</button><button class="btn ghost sm" data-ca="192.168.50.13/30">192.168.50.13/30</button></div>
+    <h3>Dirección</h3>
+    <div class="octs" id="caGrid"></div>
+    <h3>Máscara de subred</h3>
+    <div class="octs" id="caMask"></div>
+    <div class="tw"><table class="res" id="caRes"></table></div>
+    <ol class="steps" id="caSteps"></ol>
+  </section>
+
+  <section class="panel" id="p-sm" role="tabpanel" aria-labelledby="t-sm">
+    <h2>¿La misma red o a través del router?</h2>
+    <p class="muted">Una computadora aplica AND a su propia dirección con la máscara y luego hace lo mismo con el destino. Si el resultado es el mismo, lo envía directamente a través del switch. Si es distinto, lo envía a la <b>puerta de enlace predeterminada</b> (el router).</p>
+    <div class="row"><label for="smA"><b>Dispositivo A:</b></label><input class="num ip" id="smA" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.20"><label for="smB"><b>Dispositivo B:</b></label><input class="num ip" id="smB" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.100"></div>
+    <div class="row"><label for="smP"><b>Prefijo: /<span id="smPv">26</span></b></label><input id="smP" type="range" min="8" max="30" value="26" aria-label="Longitud del prefijo"><button class="btn" id="smGo">Comprobar</button></div>
+    <div class="row"><button class="btn ghost sm" data-sm="192.168.1.20|192.168.1.100|24">Ambos en /24</button><button class="btn ghost sm" data-sm="192.168.1.20|192.168.1.100|26">El mismo par, /26</button><button class="btn ghost sm" data-sm="10.0.15.1|10.0.9.200|20">10.0.15.1 y 10.0.9.200 /20</button><button class="btn ghost sm" id="smRand">Par al azar</button></div>
+    <div class="tw"><table class="res" id="smRes"></table></div>
+    <div class="msg" id="smMsg" aria-live="polite"></div>
+    <p class="tip"><b>Regla del AND:</b> 1 AND 1 = 1, cualquier cosa AND 0 = 0. Así, la máscara conserva los bits de red y pone a 0 los bits de host. Ese resultado es la <b>dirección de red</b>.</p>
+  </section>
+
+  <section class="panel" id="p-pl" role="tabpanel" aria-labelledby="t-pl">
+    <h2>Planificador de subredes: divide una /24</h2>
+    <p class="muted">Toma prestados bits de host para crear más subredes, pero más pequeñas. Cada bit que tomas prestado <b>duplica</b> el número de subredes y reduce aproximadamente a la <b>mitad</b> los hosts de cada una.</p>
+    <div class="row"><label for="plNet"><b>Red:</b></label><input class="num ip" id="plNet" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.10.0"><span class="mono">/24</span></div>
+    <div class="row"><label for="plMode"><b>Necesito:</b></label><select class="num" id="plMode" style="width:auto"><option value="s">al menos este número de subredes</option><option value="h">al menos este número de hosts en cada subred</option></select><input class="num" id="plN" type="number" min="2" max="254" value="4" aria-label="Cuántos"><button class="btn" id="plGo">Planificar</button></div>
+    <div class="msg" id="plMsg" aria-live="polite"></div>
+    <div class="tw"><table class="res" id="plRes"></table></div>
+    <p class="tip"><b>Atajo:</b> el <b>tamaño de bloque</b> es 256 menos el octeto interesante de la máscara. Para <span class="mono">255.255.255.192</span> es 256 − 192 = 64, así que las subredes empiezan en .0, .64, .128 y .192.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario de direcciones IP y subredes</h2>
+    <p class="muted">10 preguntas. Los hosts utilizables nunca incluyen la dirección de red ni la de difusión. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Siguiente pregunta →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Jugar otra vez</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>¿Quieres saber más?</b> Mira dónde encajan las direcciones en las capas en <a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/es/">Protocolos y capas de red</a>, conoce los routers y los switches en <a href="https://classroom.ellisknowledgestudio.com/it/networks/es/">Redes de computadoras</a>, sigue un paquete en <a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/es/">Cómo funciona internet</a> y repasa los valores posicionales con <a href="https://classroom.ellisknowledgestudio.com/it/binary/es/">Números binarios</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Mira los paquetes de hojas de trabajo imprimibles en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function pw(n){return Math.pow(2,n);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function bin8(x){var s=x.toString(2);while(s.length<8)s="0"+s;return s;}
+  /* parse a dotted IPv4 address: returns {ok,a,why} */
+  function parseIP(s){
+    s=String(s).replace(/\s+/g,"");
+    var p=s.split(".");
+    if(p.length!==4)return {ok:false,why:"Una dirección IPv4 necesita exactamente 4 números separados por puntos ("+p.length+" encontrados)."};
+    var a=[];
+    for(var i=0;i<4;i++){
+      if(!/^\d{1,3}$/.test(p[i]))return {ok:false,why:"Octeto "+(i+1)+" (\""+p[i]+"\") debe ser un número entero de 0 a 255."};
+      var v=parseInt(p[i],10);
+      if(v>255)return {ok:false,why:"Octeto "+(i+1)+" es "+v+". 8 bits can only hold 0 to 255, so this is not a valid address."};
+      a.push(v);
+    }
+    return {ok:true,a:a};
+  }
+  function toInt(a){return ((a[0]*256+a[1])*256+a[2])*256+a[3];}
+  function fromInt(n){var a=[];for(var i=3;i>=0;i--){a[i]=n%256;n=Math.floor(n/256);}return a;}
+  function dot(n){return fromInt(n).join(".");}
+  function maskInt(p){return pw(32)-pw(32-p);}
+  function netOf(n,p){return n-(n%pw(32-p));}
+  function bcOf(n,p){return netOf(n,p)+pw(32-p)-1;}
+  function hostsOf(p){return pw(32-p)-2;}
+  function kind(a){
+    if(a[0]===10)return "Privada (10.0.0.0/8)";
+    if(a[0]===172&&a[1]>=16&&a[1]<=31)return "Privada (172.16.0.0/12)";
+    if(a[0]===192&&a[1]===168)return "Privada (192.168.0.0/16)";
+    if(a[0]===127)return "Bucle local (loopback): siempre significa este dispositivo";
+    if(a[0]===169&&a[1]===254)return "Enlace local: un dispositivo se la asigna a sí mismo cuando no puede llegar a un servidor DHCP";
+    if(a[0]===0)return "Reservada (0.x.x.x significa esta red)";
+    if(a[0]>=224&&a[0]<=239)return "Multidifusión (se envía a un grupo de dispositivos)";
+    if(a[0]>=240)return "Reservada para usos especiales";
+    return "Pública: se enruta por internet";
+  }
+  /* grid of 4 octets; p = prefix to colour (or 0 for none) */
+  function grid(n,p,lab){
+    var a=fromInt(n),h="";
+    for(var o=0;o<4;o++){
+      var b=bin8(a[o]),cells="";
+      for(var i=0;i<8;i++){var idx=o*8+i,c="b "+(b.charAt(i)==="1"?"one":"zero");if(p)c+=idx<p?" net":" host";cells+='<span class="'+c+'">'+b.charAt(i)+'</span>';}
+      h+='<div class="oct"><div class="lab">'+(lab?lab+" ":"")+'octet '+(o+1)+' = <b>'+a[o]+'</b></div><div class="bs" aria-label="'+a[o]+' es '+b+'">'+cells+'</div></div>';
+    }
+    return h;
+  }
+
+  /* ---------- ADDRESS EXPLORER ---------- */
+  function explore(){
+    var r=parseIP($("adIn").value);
+    if(!r.ok){$("adMsg").className="msg warn";$("adMsg").textContent="✗ "+r.why;$("adGrid").innerHTML="";return;}
+    var bs=r.a.map(bin8).join(".");
+    $("adMsg").className="msg okk";
+    $("adMsg").innerHTML="✓ Válida. <span class=\"mono\">"+r.a.join(".")+"</span> = <span class=\"mono\">"+bs+"<\/span><br>Tipo: "+esc(kind(r.a));
+    $("adGrid").innerHTML=grid(toInt(r.a),0,"");
+  }
+  $("adGo").addEventListener("click",explore);
+  $("adIn").addEventListener("keydown",function(e){if(e.key==="Enter")explore();});
+  var adB=document.querySelectorAll("[data-ad]");
+  for(var i=0;i<adB.length;i++)adB[i].addEventListener("click",function(){$("adIn").value=this.getAttribute("data-ad");explore();});
+
+  /* ---------- SUBNET CALCULATOR ---------- */
+  function calc(){
+    var p=parseInt($("caP").value,10);$("caPv").textContent=p;
+    var r=parseIP($("caIn").value);
+    if(!r.ok){$("caGrid").innerHTML='<div class="msg warn">✗ '+esc(r.why)+'</div>';$("caMask").innerHTML="";$("caRes").innerHTML="";$("caSteps").innerHTML="";return;}
+    var n=toInt(r.a),m=maskInt(p),net=netOf(n,p),bc=bcOf(n,p),h=32-p,blk=pw(h%8===0?8:h%8),oct=Math.floor(p/8);
+    $("caGrid").innerHTML=grid(n,p,"");
+    $("caMask").innerHTML=grid(m,p,"");
+    var rows=[["Notación CIDR",dot(net)+"/"+p],["Máscara de subred",dot(m)],["Dirección de red",dot(net)],["Primer host utilizable",dot(net+1)],["Último host utilizable",dot(bc-1)],["Dirección de difusión",dot(bc)],["Hosts utilizables","2<sup>"+h+"</sup> − 2 = "+hostsOf(p).toLocaleString("en-GB")]];
+    var t="";for(var i=0;i<rows.length;i++)t+='<tr><th scope="row">'+rows[i][0]+'</th><td class="mono">'+rows[i][1]+'</td></tr>';
+    $("caRes").innerHTML=t;
+    var st=["/"+p+" significa "+p+" bits de red, así que hay 32 − "+p+" = <b>"+h+" bits de host<\/b>.","La máscara tiene "+p+" unos y luego "+h+" ceros: <span class=\"mono\">"+dot(m)+"</span>."];
+    if(p%8!==0)st.push("El octeto interesante es el octeto "+(oct+1)+". Block size = 256 − "+fromInt(m)[oct]+" = <b>"+blk+"<\/b>, así que las redes empiezan en múltiplos de "+blk+" en ese octeto.");
+    st.push("Aplica AND a la dirección con la máscara (los bits de host pasan a 0) para obtener la dirección de red <span class=\"mono\">"+dot(net)+"</span>.");
+    st.push("Pon todos los bits de host a 1 para obtener la dirección de difusión <span class=\"mono\">"+dot(bc)+"<\/span>. Los hosts son todo lo que hay en medio.");
+    $("caSteps").innerHTML="<li>"+st.join("</li><li>")+"</li>";
+  }
+  $("caP").addEventListener("input",calc);
+  $("caIn").addEventListener("input",calc);
+  var caB=document.querySelectorAll("[data-ca]");
+  for(i=0;i<caB.length;i++)caB[i].addEventListener("click",function(){var v=this.getAttribute("data-ca").split("/");$("caIn").value=v[0];$("caP").value=v[1];calc();});
+
+  /* ---------- SAME NETWORK ---------- */
+  function same(){
+    var p=parseInt($("smP").value,10);$("smPv").textContent=p;
+    var A=parseIP($("smA").value),B=parseIP($("smB").value);
+    if(!A.ok||!B.ok){$("smRes").innerHTML="";$("smMsg").className="msg warn";$("smMsg").textContent="✗ "+(A.ok?"Dispositivo B: "+B.why:"Dispositivo A: "+A.why);return;}
+    var a=toInt(A.a),b=toInt(B.a),m=maskInt(p),na=netOf(a,p),nb=netOf(b,p);
+    var t='<tr><th scope="col"><\/th><th scope="col">Dispositivo A<\/th><th scope="col">Dispositivo B<\/th><\/tr>';
+    t+='<tr><th scope="row">Dirección<\/th><td class="mono">'+dot(a)+'</td><td class="mono">'+dot(b)+'</td></tr>';
+    t+='<tr><th scope="row">Máscara /'+p+'</th><td class="mono" colspan="2">'+dot(m)+'</td></tr>';
+    t+='<tr><th scope="row">Dirección AND máscara<\/th><td class="mono">'+dot(na)+'</td><td class="mono">'+dot(nb)+'</td></tr>';
+    $("smRes").innerHTML=t;
+    if(a===b){$("smMsg").className="msg warn";$("smMsg").textContent="✗ Los dos dispositivos tienen la misma dirección. Eso es un conflicto de direcciones IP: cada dispositivo de una red necesita una dirección única.";return;}
+    if(na===nb){$("smMsg").className="msg okk";$("smMsg").innerHTML="✓ La misma red (<span class=\"mono\">"+dot(na)+"/"+p+"<\/span>). A envía la trama directamente a B a través del switch.";}
+    else{$("smMsg").className="msg warn";$("smMsg").innerHTML="↪ Redes distintas (<span class=\"mono\">"+dot(na)+"/"+p+"<\/span> y <span class=\"mono\">"+dot(nb)+"/"+p+"<\/span>). A debe enviar el paquete a su puerta de enlace predeterminada, y el router lo reenvía.";}
+  }
+  $("smGo").addEventListener("click",same);
+  $("smP").addEventListener("input",same);
+  var smB=document.querySelectorAll("[data-sm]");
+  for(i=0;i<smB.length;i++)smB[i].addEventListener("click",function(){var v=this.getAttribute("data-sm").split("|");$("smA").value=v[0];$("smB").value=v[1];$("smP").value=v[2];same();});
+  $("smRand").addEventListener("click",function(){var p=rnd(22,29),base=[192,168,rnd(0,15)*16,0],n=toInt(base),span=pw(32-p)*3;var a=n+rnd(1,span),b=n+rnd(1,span);if(a===b)b++;$("smA").value=dot(a);$("smB").value=dot(b);$("smP").value=p;same();});
+
+  /* ---------- SUBNET PLANNER ---------- */
+  function plan(){
+    var r=parseIP($("plNet").value),mode=$("plMode").value,N=parseInt($("plN").value,10);
+    $("plRes").innerHTML="";
+    if(!r.ok){$("plMsg").className="msg warn";$("plMsg").textContent="✗ "+r.why;return;}
+    if(r.a[3]!==0){$("plMsg").className="msg warn";$("plMsg").textContent="✗ Una dirección de red /24 termina en .0, así que prueba "+r.a.slice(0,3).join(".")+".0";return;}
+    if(isNaN(N)||N<1){$("plMsg").className="msg warn";$("plMsg").textContent="✗ Escribe un número entero.";return;}
+    var b,h;
+    if(mode==="s"){
+      if(N>64){$("plMsg").className="msg warn";$("plMsg").textContent="✗ Una /24 se puede dividir como máximo en 64 subredes que todavía tengan hosts utilizables (/30 da 2 hosts en cada una).";return;}
+      b=0;while(pw(b)<N)b++;h=8-b;
+    }else{
+      if(N>254){$("plMsg").className="msg warn";$("plMsg").textContent="✗ Una /24 admite como máximo 254 hosts.";return;}
+      h=2;while(pw(h)-2<N)h++;b=8-h;
+    }
+    var p=24+b,blk=pw(h),cnt=pw(b),base=toInt([r.a[0],r.a[1],r.a[2],0]);
+    $("plMsg").className="msg okk";
+    $("plMsg").innerHTML=(mode==="s"?"Necesitas "+N+" subrede"+(N===1?"":"s")+": toma prestado(s) <b>"+b+"<\/b> bit"+(b===1?"":"s")+" (2<sup>"+b+"</sup> = "+cnt+" ≥ "+N+").":"Necesitas "+N+" host"+(N===1?"":"s")+" en cada una: conserva <b>"+h+"<\/b> bits de host (2<sup>"+h+"</sup> − 2 = "+(blk-2)+" ≥ "+N+"), así que toma prestados "+b+".")+"<br>Nuevo prefijo <b>/"+p+"<\/b>, máscara <span class=\"mono\">"+dot(maskInt(p))+"<\/span>, tamaño de bloque "+blk+", <b>"+cnt+"<\/b> subrede"+(cnt===1?"":"s")+" de <b>"+(blk-2)+"<\/b> hosts utilizables.";
+    var t='<tr><th scope="col">#<\/th><th scope="col">Red<\/th><th scope="col">Hosts<\/th><th scope="col">Difusión<\/th><\/tr>',show=Math.min(cnt,16);
+    for(var k=0;k<show;k++){var nn=base+k*blk;t+='<tr><td>'+(k+1)+'</td><td class="mono">'+dot(nn)+'/'+p+'</td><td class="mono">'+dot(nn+1)+' – '+dot(nn+blk-2)+'</td><td class="mono">'+dot(nn+blk-1)+'</td></tr>';}
+    if(cnt>show)t+='<tr><td colspan="4" class="muted">…y '+(cnt-show)+' más, cada '+blk+' direcciones.<\/td><\/tr>';
+    $("plRes").innerHTML=t;
+  }
+  $("plGo").addEventListener("click",plan);
+  $("plMode").addEventListener("change",function(){$("plN").value=this.value==="s"?4:50;plan();});
+  $("plN").addEventListener("keydown",function(e){if(e.key==="Enter")plan();});
+
+  /* ---------- QUIZ ---------- */
+  function uniq(ans,cands){var out=[],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<3;i++){var c=String(cands[i]);if(!seen[c]){seen[c]=1;out.push(c);}}return out;}
+  function randHost(){var a=[[10,rnd(0,255)],[172,rnd(16,31)],[192,168]][rnd(0,2)];return toInt([a[0],a[1],rnd(0,255),rnd(1,254)]);}
+  var GEN={
+    mask:function(){var p=rnd(17,30);var c=[maskInt(p-1),maskInt(p+1>32?p-2:p+1),maskInt(p-8>=8?p-8:p+2),maskInt(p+2>32?p-3:p+2)].map(dot);return {q:"¿Cuál es la máscara de subred de una red con /"+p+" como prefijo?",a:dot(maskInt(p)),w:uniq(dot(maskInt(p)),c),mono:true,why:"/"+p+" significa "+p+" unos seguidos de "+(32-p)+" ceros, que es "+dot(maskInt(p))+".",t:"mask",p:p};},
+    hosts:function(){var p=rnd(20,30),h=32-p,ans=hostsOf(p);var c=[pw(h),pw(h)-1,pw(h+1)-2,pw(h-1)>2?pw(h-1)-2:pw(h+2)-2];return {q:"¿Cuántas direcciones de host utilizables hay en una red con /"+p+" como prefijo?",a:String(ans),w:uniq(String(ans),c),why:"32 − "+p+" = "+h+" bits de host. 2^"+h+" = "+pw(h)+", menos las direcciones de red y de difusión = "+ans+".",t:"hosts",p:p};},
+    network:function(){var p=rnd(20,30),n=randHost(),net=netOf(n,p),blk=pw(32-p),bc=bcOf(n,p);if(n===net)n=net+1;var c=[dot(bc),dot(net+blk),dot(n),dot(net-blk>=0?net-blk:net+2*blk),dot(net+1)];return {q:"¿Cuál es la dirección de red de "+dot(n)+"/"+p+"?",a:dot(net),w:uniq(dot(net),c),mono:true,why:"Aplica AND a la dirección con la máscara "+dot(maskInt(p))+": los bits de host pasan a 0, lo que da "+dot(net)+".",t:"network",n:n,p:p};},
+    broadcast:function(){var p=rnd(20,30),n=randHost(),net=netOf(n,p),blk=pw(32-p),bc=bcOf(n,p);var c=[dot(net),dot(bc-1),dot(bc+1),dot(bc+blk)];return {q:"¿Cuál es la dirección de difusión de "+dot(n)+"/"+p+"?",a:dot(bc),w:uniq(dot(bc),c),mono:true,why:"La red es "+dot(net)+" y cada bloque tiene "+blk+" direcciones, así que la última (todos los bits de host a 1) es "+dot(bc)+".",t:"broadcast",n:n,p:p};},
+    samenet:function(){var p=rnd(22,29),n=randHost(),net=netOf(n,p),blk=pw(32-p),off;do{off=rnd(1,blk-2);}while(net+off===n);var ins=net+off;var outs=[net+blk+rnd(1,blk-2),net-blk+rnd(1,blk-2),net+2*blk+rnd(1,blk-2)];return {q:"¿Qué dirección está en la misma red que "+dot(n)+"/"+p+"?",a:dot(ins),w:uniq(dot(ins),outs.map(dot)),mono:true,why:dot(n)+"/"+p+" está en la red "+dot(net)+" (hosts de "+dot(net+1)+" a "+dot(net+blk-2)+").",t:"samenet",n:n,p:p,ins:ins};},
+    prefix:function(){var H=rnd(3,500),h=2;while(pw(h)-2<H)h++;var p=32-h;return {q:"Una red necesita espacio para "+H+" hosts. ¿Cuál es el prefijo más largo (la subred más pequeña) que alcanza?",a:"/"+p,w:uniq("/"+p,["/"+(p+1),"/"+(p-1),"/"+(p-2),"/"+(p+2)]),mono:true,why:"/"+p+" deja "+h+" bits de host: 2^"+h+" − 2 = "+(pw(h)-2)+" hosts. /"+(p+1)+" solo daría "+(pw(h-1)-2)+".",t:"prefix",H:H};},
+    octet:function(){var x=rnd(1,254),b=bin8(x),c=[];for(var i=0;i<8;i++){var f=b.substr(0,i)+(b.charAt(i)==="1"?"0":"1")+b.substr(i+1);c.push(f);}c=shuffle(c);return {q:"¿Cuál es el octeto "+x+" en binario?",a:b,w:uniq(b,c),mono:true,why:x+" = "+b.split("").map(function(d,i){return d==="1"?pw(7-i):null;}).filter(function(v){return v!==null;}).join(" + ")+".",t:"octet",x:x};},
+    split:function(){var p=rnd(25,30),ans=pw(p-24);var c=[pw(p-24)*2,pw(p-24)/2>=1&&pw(p-24)/2!==ans?pw(p-24)/2:pw(p-24)*4,pw(32-p),pw(32-p)-2,pw(p-24)*4];return {q:"¿Cuántas subredes /"+p+" caben dentro de una red /24?",a:String(ans),w:uniq(String(ans),c),why:"Pasar de /24 a /"+p+" toma prestados "+(p-24)+" bits, y 2^"+(p-24)+" = "+ans+" subredes.",t:"split",p:p};}
+  };
+  var GKEYS=["mask","hosts","network","broadcast","samenet","prefix","octet","split"];
+  function genQuestion(k){return GEN[k]();}
+  var BANK=[
+    {q:"¿Cuántos bits tiene una dirección IPv4?",a:"32",w:["16","64","128"],why:"Cuatro octetos de 8 bits = 32 bits, unos 4,300 millones de direcciones."},
+    {q:"¿Cuántos bits tiene una dirección IPv6?",a:"128",w:["32","64","48"],why:"IPv6 usa 128 bits, escritos como ocho grupos de cuatro cifras hexadecimales."},
+    {q:"¿Cuál de estas es una dirección IP privada?",a:"192.168.4.20",w:["8.8.8.8","172.32.0.1","11.0.0.1"],mono:true,why:"192.168.0.0/16 es privada. 172.32.0.1 queda justo fuera de 172.16.0.0/12 (de 172.16 a 172.31)."},
+    {q:"¿A qué se refiere la dirección 127.0.0.1?",a:"A este dispositivo (loopback)",w:["Al router","Al servidor DNS","A todos los dispositivos de la red"],why:"127.0.0.0/8 es el rango de loopback, que se usa para probar el propio software de red de un dispositivo."},
+    {q:"¿A dónde envía una computadora un paquete destinado a un dispositivo de otra red?",a:"A su puerta de enlace predeterminada (el router)",w:["Directamente al dispositivo a través del switch","Al servidor DHCP","A la dirección de difusión"],why:"Solo el router puede reenviar paquetes entre redes."},
+    {q:"¿Qué hace DHCP?",a:"Da a los dispositivos una dirección IP automáticamente",w:["Convierte nombres de dominio en direcciones IP","Cifra el tráfico web","Divide una red en subredes"],why:"DHCP reparte una dirección, una máscara, una puerta de enlace predeterminada y un servidor DNS. DNS es el que busca los nombres."},
+    {q:"¿Por qué los routers domésticos usan NAT?",a:"Para que muchos dispositivos privados compartan una sola dirección pública",w:["Para que el Wi-Fi sea más rápido","Para bloquear todos los virus","Para dar a cada dispositivo su propia dirección pública"],why:"NAT cambia las direcciones privadas por la dirección pública del router, lo que ahorra direcciones IPv4, que escasean."},
+    {q:"¿Por qué se restan 2 direcciones al contar los hosts utilizables?",a:"Las direcciones de red y de difusión no se pueden asignar a hosts",w:["Se reservan para el switch","Una es para IPv6 y otra para IPv4","Son de repuesto por si una se estropea"],why:"Todos los bits de host a 0 es la dirección de red y todos a 1 es la dirección de difusión."},
+    {q:"¿Qué te dice /24 sobre 10.1.2.3/24?",a:"Los primeros 24 bits son la parte de red",w:["Hay 24 hosts","La dirección tiene 24 bits","Es la subred número 24"],why:"El prefijo es el número de bits de red, así que la máscara es 255.255.255.0."},
+    {q:"¿Cuál de estas NO es una máscara de subred válida?",a:"255.255.253.0",w:["255.255.252.0","255.255.255.128","255.255.240.0"],mono:true,why:"253 es 11111101 en binario. Una máscara debe tener primero todos los 1 y luego todos los 0."},
+    {q:"¿Cuál es una ventaja de dividir una red en subredes?",a:"Menos tráfico de difusión y mejor control entre grupos",w:["Da a cada dispositivo una dirección pública","Elimina la necesidad de un router","Hace que la conexión a internet sea más rápida gratis"],why:"Las difusiones se quedan dentro de su propia subred, y el router entre subredes puede filtrar el tráfico."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).slice(0,6).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,4)));qi=0;qRight=0;$("qScore").textContent="Puntuación: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Pregunta "+(qi+1)+" de "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice"+(it.mono?" mono":"");b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok"+(it.mono?" mono":"");}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ ¡Correcto!";$("qFb").className="fb ok";}else{btn.className="choice no"+(it.mono?" mono":"");$("qFb").textContent="✗ Casi. La respuesta es: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Puntuación: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"¡Campeón de las subredes!":qRight>=7?"¡Excelente trabajo!":qRight>=4?"¡Buen esfuerzo!":"¡Sigue practicando!")+" Obtuviste "+qRight+" de "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  explore();calc();same();plan();
+  window.__ip={genQuestion:genQuestion,GKEYS:GKEYS,BANK:BANK,parseIP:parseIP,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
