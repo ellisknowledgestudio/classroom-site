@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source da05ec0e0ed1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Δωρεάν εργαλείο για διευθύνσεις IP και υποδικτύωση | Ellis Knowledge Studio</title>
+<meta name="description" content="Δωρεάν διαδραστικό εργαλείο για διευθύνσεις IP και υποδικτύωση, για ηλικίες 16-18 (Πληροφορική Λυκείου και επαγγέλματα της Πληροφορικής). Δες διευθύνσεις IPv4 στο δυαδικό, υπολόγισε μάσκες υποδικτύου, διευθύνσεις δικτύου και εκπομπής, έλεγξε αν δύο συσκευές ανήκουν στο ίδιο δίκτυο, σχεδίασε υποδίκτυα και κάνε ένα κουίζ με αυτόματη διόρθωση.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/el/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.bit:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.q .mono,.choice.mono{font-family:Consolas,"Courier New",monospace}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.warn{border-left:5px solid var(--bad)}
+.msg.okk{border-left:5px solid var(--good)}
+.steps{margin:8px 0 0;padding-left:22px}
+.steps li{margin:4px 0}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700;overflow-wrap:anywhere}
+input.num,select.num{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 16px "Nunito Sans",sans-serif;width:110px}
+input.ip{width:170px;font-family:Consolas,"Courier New",monospace}
+select.num{cursor:pointer}
+select:focus-visible,input[type=range]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{accent-color:var(--gold);width:200px;max-width:100%}
+.octs{display:flex;flex-wrap:wrap;gap:10px 14px;margin:10px 0}
+.oct{background:#0B1530;border-radius:12px;padding:6px 8px}
+.oct .lab{font-size:13px;color:var(--muted);text-align:center;margin-bottom:4px}
+.oct .lab b{color:var(--ink)}
+.oct .bs{display:flex;gap:3px}
+.b{display:inline-block;width:26px;height:34px;line-height:30px;text-align:center;border-radius:7px;border:2px solid #2C3B72;font:800 18px Consolas,"Courier New",monospace}
+.b.one{color:var(--ink)}.b.zero{color:#6E7DB0}
+.b.net{border-color:var(--gold);background:#3a2f12}
+.b.host{border-color:var(--hi);background:#12284a}
+.k-net{color:var(--gold);font-weight:800}.k-host{color:var(--hi);font-weight:800}
+table.res{border-collapse:collapse;width:100%;margin:6px 0}
+table.res th,table.res td{border-bottom:1px solid #2C3B72;padding:7px 8px;text-align:left;vertical-align:top}
+table.res th{color:var(--muted);font-weight:700;white-space:nowrap}
+sup{font-size:.7em}
+@media (max-width:480px){.panel{padding:14px 10px}.b{width:22px;height:30px;line-height:26px;font-size:15px}.oct .bs{gap:2px}table.res th,table.res td{padding:6px 4px;font-size:14px}table.res th{white-space:normal}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Ιστότοπος">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/el/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a><span class="eksn-label eksn-push">Περισσότερα από την Ellis</span><a href="https://ellisknowledgestudio.com/">Κεντρικός ιστότοπος</a><a href="https://ellisknowledgestudio.com/educational-resources">Κατάστημα</a><a href="https://chess.ellisknowledgestudio.com/">Σκάκι</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Γλώσσα">&#127760; Ελληνικά</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/ip-subnetting/el/" lang="el" hreflang="el" aria-current="true">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Μαθήματα</span><a href="https://classroom.ellisknowledgestudio.com/math/el/">Μαθηματικά</a><a href="https://classroom.ellisknowledgestudio.com/science/el/">Φυσικές Επιστήμες</a><a href="https://classroom.ellisknowledgestudio.com/geography/el/">Γεωγραφία</a><a href="https://classroom.ellisknowledgestudio.com/space/el/">Διάστημα</a><a href="https://classroom.ellisknowledgestudio.com/it/el/" aria-current="page">Πληροφορική</a><a href="https://classroom.ellisknowledgestudio.com/electricity/el/">Ηλεκτρισμός και Ηλεκτρονική</a><a href="https://classroom.ellisknowledgestudio.com/telephony/el/">Τηλεφωνία και Φωνή</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/el/">Ιστορία</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Διαδρομή πλοήγησης"><a href="https://classroom.ellisknowledgestudio.com/el/">Αρχική</a> › <a href="https://classroom.ellisknowledgestudio.com/it/el/">Πληροφορική</a> › Διευθύνσεις IP και υποδικτύωση</nav>
+  <h1>Διευθύνσεις IP και υποδικτύωση 🌐</h1>
+  <p class="lead">Κάθε συσκευή σε ένα δίκτυο χρειάζεται μια διεύθυνση. Δες μια διεύθυνση IPv4 ως <b>32 bit</b>, χώρισέ τη σε τμήμα <b>δικτύου</b> και τμήμα <b>κεντρικού υπολογιστή (host)</b> με μια <b>μάσκα υποδικτύου</b>, βρες τις διευθύνσεις δικτύου και εκπομπής, έλεγξε αν δύο συσκευές μπορούν να επικοινωνήσουν απευθείας και χώρισε ένα δίκτυο σε υποδίκτυα. <span style="white-space:nowrap">Ηλικίες 16-18.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Λειτουργίες διευθυνσιοδότησης IP">
+    <button class="tab" role="tab" id="t-ad" aria-controls="p-ad" aria-selected="true" data-p="p-ad">Εξερεύνηση διευθύνσεων</button>
+    <button class="tab" role="tab" id="t-ca" aria-controls="p-ca" aria-selected="false" tabindex="-1" data-p="p-ca">Υπολογιστής υποδικτύων</button>
+    <button class="tab" role="tab" id="t-sm" aria-controls="p-sm" aria-selected="false" tabindex="-1" data-p="p-sm">Ίδιο δίκτυο;</button>
+    <button class="tab" role="tab" id="t-pl" aria-controls="p-pl" aria-selected="false" tabindex="-1" data-p="p-pl">Σχεδιασμός υποδικτύων</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Κουίζ</button>
+  </div>
+
+  <section class="panel on" id="p-ad" role="tabpanel" aria-labelledby="t-ad">
+    <h2>Μια διεύθυνση IPv4 έχει 32 bit</h2>
+    <p class="muted">Τη γράφουμε ως τέσσερις <b>οκτάδες</b> (8 bit η καθεμία) σε δεκαδική μορφή, χωρισμένες με τελείες. Κάθε οκτάδα μπορεί να είναι από 0 έως 255. Γράψε μια διεύθυνση ή δοκίμασε ένα παράδειγμα.</p>
+    <div class="row"><label for="adIn"><b>Διεύθυνση:</b></label><input class="num ip" id="adIn" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.10"><button class="btn" id="adGo">Δείξ' τη</button></div>
+    <div class="row"><button class="btn ghost sm" data-ad="192.168.1.10">192.168.1.10</button><button class="btn ghost sm" data-ad="10.0.0.1">10.0.0.1</button><button class="btn ghost sm" data-ad="172.20.5.9">172.20.5.9</button><button class="btn ghost sm" data-ad="8.8.8.8">8.8.8.8</button><button class="btn ghost sm" data-ad="127.0.0.1">127.0.0.1</button><button class="btn ghost sm" data-ad="192.168.1.300">192.168.1.300</button></div>
+    <div class="msg" id="adMsg" aria-live="polite"></div>
+    <div class="octs" id="adGrid"></div>
+    <p class="muted" style="font-size:14px">Αξίες θέσης σε κάθε οκτάδα: 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</p>
+    <p class="tip"><b>Ιδιωτική ή δημόσια;</b> Αυτές οι περιοχές είναι ιδιωτικές και δεν δρομολογούνται ποτέ στο διαδίκτυο: <span class="mono">10.0.0.0/8</span>, <span class="mono">172.16.0.0/12</span> (172.16 έως 172.31) και <span class="mono">192.168.0.0/16</span>. Ο δρομολογητής σου χρησιμοποιεί <b>NAT</b> ώστε πολλές ιδιωτικές συσκευές να μοιράζονται μία δημόσια διεύθυνση. Τα 32 bit δίνουν μόνο περίπου 4,3 δισεκατομμύρια διευθύνσεις, γι' αυτό το <b>IPv6</b> χρησιμοποιεί 128 bit.</p>
+  </section>
+
+  <section class="panel" id="p-ca" role="tabpanel" aria-labelledby="t-ca">
+    <h2>Υπολογιστής υποδικτύων</h2>
+    <p class="muted">Το <b>πρόθεμα</b> (ο αριθμός μετά την κάθετο) λέει πόσα bit από τα αριστερά είναι το <span class="k-net">τμήμα δικτύου</span>. Τα υπόλοιπα είναι το <span class="k-host">τμήμα κεντρικού υπολογιστή</span>. Σύρε τον ολισθητή και δες τη γραμμή να μετακινείται.</p>
+    <div class="row"><label for="caIn"><b>Διεύθυνση:</b></label><input class="num ip" id="caIn" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.77"><label for="caP"><b>Πρόθεμα: /<span id="caPv">26</span></b></label><input id="caP" type="range" min="8" max="30" value="26" aria-label="Μήκος προθέματος"></div>
+    <div class="row"><button class="btn ghost sm" data-ca="192.168.1.77/26">192.168.1.77/26</button><button class="btn ghost sm" data-ca="10.4.200.9/20">10.4.200.9/20</button><button class="btn ghost sm" data-ca="172.16.0.130/25">172.16.0.130/25</button><button class="btn ghost sm" data-ca="192.168.50.13/30">192.168.50.13/30</button></div>
+    <h3>Διεύθυνση</h3>
+    <div class="octs" id="caGrid"></div>
+    <h3>Μάσκα υποδικτύου</h3>
+    <div class="octs" id="caMask"></div>
+    <div class="tw"><table class="res" id="caRes"></table></div>
+    <ol class="steps" id="caSteps"></ol>
+  </section>
+
+  <section class="panel" id="p-sm" role="tabpanel" aria-labelledby="t-sm">
+    <h2>Ίδιο δίκτυο ή μέσω του δρομολογητή;</h2>
+    <p class="muted">Ένας υπολογιστής κάνει AND τη δική του διεύθυνση με τη μάσκα και μετά κάνει το ίδιο με τον προορισμό. Ίδιο αποτέλεσμα: στέλνει απευθείας μέσω του μεταγωγέα (switch). Διαφορετικό αποτέλεσμα: στέλνει στην <b>προεπιλεγμένη πύλη</b> (τον δρομολογητή).</p>
+    <div class="row"><label for="smA"><b>Συσκευή A:</b></label><input class="num ip" id="smA" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.20"><label for="smB"><b>Συσκευή B:</b></label><input class="num ip" id="smB" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.1.100"></div>
+    <div class="row"><label for="smP"><b>Πρόθεμα: /<span id="smPv">26</span></b></label><input id="smP" type="range" min="8" max="30" value="26" aria-label="Μήκος προθέματος"><button class="btn" id="smGo">Έλεγχος</button></div>
+    <div class="row"><button class="btn ghost sm" data-sm="192.168.1.20|192.168.1.100|24">Και οι δύο σε /24</button><button class="btn ghost sm" data-sm="192.168.1.20|192.168.1.100|26">Ίδιο ζευγάρι, /26</button><button class="btn ghost sm" data-sm="10.0.15.1|10.0.9.200|20">10.0.15.1 και 10.0.9.200 /20</button><button class="btn ghost sm" id="smRand">Τυχαίο ζευγάρι</button></div>
+    <div class="tw"><table class="res" id="smRes"></table></div>
+    <div class="msg" id="smMsg" aria-live="polite"></div>
+    <p class="tip"><b>Κανόνας AND:</b> 1 AND 1 = 1, οτιδήποτε AND 0 = 0. Έτσι η μάσκα κρατά τα bit δικτύου και μηδενίζει τα bit κεντρικού υπολογιστή. Αυτό το αποτέλεσμα είναι η <b>διεύθυνση δικτύου</b>.</p>
+  </section>
+
+  <section class="panel" id="p-pl" role="tabpanel" aria-labelledby="t-pl">
+    <h2>Σχεδιασμός υποδικτύων: χώρισε ένα /24</h2>
+    <p class="muted">Δανείσου bit κεντρικού υπολογιστή για να φτιάξεις περισσότερα, μικρότερα υποδίκτυα. Κάθε bit που δανείζεσαι <b>διπλασιάζει</b> τον αριθμό των υποδικτύων και περίπου <b>υποδιπλασιάζει</b> τους κεντρικούς υπολογιστές στο καθένα.</p>
+    <div class="row"><label for="plNet"><b>Δίκτυο:</b></label><input class="num ip" id="plNet" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="192.168.10.0"><span class="mono">/24</span></div>
+    <div class="row"><label for="plMode"><b>Χρειάζομαι:</b></label><select class="num" id="plMode" style="width:auto"><option value="s">τουλάχιστον τόσα υποδίκτυα</option><option value="h">τουλάχιστον τόσους κεντρικούς υπολογιστές σε κάθε υποδίκτυο</option></select><input class="num" id="plN" type="number" min="2" max="254" value="4" aria-label="Πόσα"><button class="btn" id="plGo">Σχεδίασέ το</button></div>
+    <div class="msg" id="plMsg" aria-live="polite"></div>
+    <div class="tw"><table class="res" id="plRes"></table></div>
+    <p class="tip"><b>Συντόμευση:</b> το <b>μέγεθος μπλοκ</b> είναι 256 μείον την ενδιαφέρουσα οκτάδα της μάσκας. Για <span class="mono">255.255.255.192</span> είναι 256 − 192 = 64, οπότε τα υποδίκτυα ξεκινούν στα .0, .64, .128 και .192.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Κουίζ διευθύνσεων IP και υποδικτύωσης</h2>
+    <p class="muted">10 ερωτήσεις. Οι αξιοποιήσιμοι κεντρικοί υπολογιστές δεν περιλαμβάνουν ποτέ τη διεύθυνση δικτύου ή εκπομπής. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Επόμενη ερώτηση →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Παίξε ξανά</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Θέλεις να μάθεις περισσότερα;</b> Δες πού ταιριάζουν οι διευθύνσεις στα επίπεδα στο <a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/el/">Πρωτόκολλα και επίπεδα δικτύου</a>, γνώρισε δρομολογητές και μεταγωγείς στο <a href="https://classroom.ellisknowledgestudio.com/it/networks/el/">Δίκτυα υπολογιστών</a>, ακολούθησε ένα πακέτο στο <a href="https://classroom.ellisknowledgestudio.com/it/how-the-internet-works/el/">Πώς λειτουργεί το διαδίκτυο</a> και κάνε επανάληψη στις αξίες θέσης με τους <a href="https://classroom.ellisknowledgestudio.com/it/binary/el/">Δυαδικούς αριθμούς</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Δες τα εκτυπώσιμα πακέτα φύλλων εργασίας στο κατάστημα (στα αγγλικά) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function pw(n){return Math.pow(2,n);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function bin8(x){var s=x.toString(2);while(s.length<8)s="0"+s;return s;}
+  /* parse a dotted IPv4 address: returns {ok,a,why} */
+  function parseIP(s){
+    s=String(s).replace(/\s+/g,"");
+    var p=s.split(".");
+    if(p.length!==4)return {ok:false,why:"Μια διεύθυνση IPv4 χρειάζεται ακριβώς 4 αριθμούς χωρισμένους με τελείες (βρέθηκαν"+p.length+" )."};
+    var a=[];
+    for(var i=0;i<4;i++){
+      if(!/^\d{1,3}$/.test(p[i]))return {ok:false,why:"Η οκτάδα "+(i+1)+" (\""+p[i]+"\") πρέπει να είναι ακέραιος από 0 έως 255."};
+      var v=parseInt(p[i],10);
+      if(v>255)return {ok:false,why:"Η οκτάδα "+(i+1)+" είναι "+v+". 8 bits can only hold 0 to 255, so this is not a valid address."};
+      a.push(v);
+    }
+    return {ok:true,a:a};
+  }
+  function toInt(a){return ((a[0]*256+a[1])*256+a[2])*256+a[3];}
+  function fromInt(n){var a=[];for(var i=3;i>=0;i--){a[i]=n%256;n=Math.floor(n/256);}return a;}
+  function dot(n){return fromInt(n).join(".");}
+  function maskInt(p){return pw(32)-pw(32-p);}
+  function netOf(n,p){return n-(n%pw(32-p));}
+  function bcOf(n,p){return netOf(n,p)+pw(32-p)-1;}
+  function hostsOf(p){return pw(32-p)-2;}
+  function kind(a){
+    if(a[0]===10)return "Ιδιωτική (10.0.0.0/8)";
+    if(a[0]===172&&a[1]>=16&&a[1]<=31)return "Ιδιωτική (172.16.0.0/12)";
+    if(a[0]===192&&a[1]===168)return "Ιδιωτική (192.168.0.0/16)";
+    if(a[0]===127)return "Loopback: σημαίνει πάντα αυτή τη συσκευή";
+    if(a[0]===169&&a[1]===254)return "Link-local: μια συσκευή την αποδίδει στον εαυτό της όταν δεν μπορεί να βρει διακομιστή DHCP";
+    if(a[0]===0)return "Δεσμευμένη (το 0.x.x.x σημαίνει αυτό το δίκτυο)";
+    if(a[0]>=224&&a[0]<=239)return "Multicast (στέλνεται σε μια ομάδα συσκευών)";
+    if(a[0]>=240)return "Δεσμευμένη για ειδική χρήση";
+    return "Δημόσια: δρομολογείται στο διαδίκτυο";
+  }
+  /* grid of 4 octets; p = prefix to colour (or 0 for none) */
+  function grid(n,p,lab){
+    var a=fromInt(n),h="";
+    for(var o=0;o<4;o++){
+      var b=bin8(a[o]),cells="";
+      for(var i=0;i<8;i++){var idx=o*8+i,c="b "+(b.charAt(i)==="1"?"one":"zero");if(p)c+=idx<p?" net":" host";cells+='<span class="'+c+'">'+b.charAt(i)+'</span>';}
+      h+='<div class="oct"><div class="lab">'+(lab?lab+" ":"")+'octet '+(o+1)+' = <b>'+a[o]+'</b></div><div class="bs" aria-label="'+a[o]+' είναι '+b+'">'+cells+'</div></div>';
+    }
+    return h;
+  }
+
+  /* ---------- ADDRESS EXPLORER ---------- */
+  function explore(){
+    var r=parseIP($("adIn").value);
+    if(!r.ok){$("adMsg").className="msg warn";$("adMsg").textContent="✗ "+r.why;$("adGrid").innerHTML="";return;}
+    var bs=r.a.map(bin8).join(".");
+    $("adMsg").className="msg okk";
+    $("adMsg").innerHTML="✓ Έγκυρη. <span class=\"mono\">"+r.a.join(".")+"</span> = <span class=\"mono\">"+bs+"<\/span><br>Τύπος: "+esc(kind(r.a));
+    $("adGrid").innerHTML=grid(toInt(r.a),0,"");
+  }
+  $("adGo").addEventListener("click",explore);
+  $("adIn").addEventListener("keydown",function(e){if(e.key==="Enter")explore();});
+  var adB=document.querySelectorAll("[data-ad]");
+  for(var i=0;i<adB.length;i++)adB[i].addEventListener("click",function(){$("adIn").value=this.getAttribute("data-ad");explore();});
+
+  /* ---------- SUBNET CALCULATOR ---------- */
+  function calc(){
+    var p=parseInt($("caP").value,10);$("caPv").textContent=p;
+    var r=parseIP($("caIn").value);
+    if(!r.ok){$("caGrid").innerHTML='<div class="msg warn">✗ '+esc(r.why)+'</div>';$("caMask").innerHTML="";$("caRes").innerHTML="";$("caSteps").innerHTML="";return;}
+    var n=toInt(r.a),m=maskInt(p),net=netOf(n,p),bc=bcOf(n,p),h=32-p,blk=pw(h%8===0?8:h%8),oct=Math.floor(p/8);
+    $("caGrid").innerHTML=grid(n,p,"");
+    $("caMask").innerHTML=grid(m,p,"");
+    var rows=[["Συμβολισμός CIDR",dot(net)+"/"+p],["Μάσκα υποδικτύου",dot(m)],["Διεύθυνση δικτύου",dot(net)],["Πρώτος αξιοποιήσιμος κεντρικός υπολογιστής",dot(net+1)],["Τελευταίος αξιοποιήσιμος κεντρικός υπολογιστής",dot(bc-1)],["Διεύθυνση εκπομπής",dot(bc)],["Αξιοποιήσιμοι κεντρικοί υπολογιστές","2<sup>"+h+"</sup> − 2 = "+hostsOf(p).toLocaleString("en-GB")]];
+    var t="";for(var i=0;i<rows.length;i++)t+='<tr><th scope="row">'+rows[i][0]+'</th><td class="mono">'+rows[i][1]+'</td></tr>';
+    $("caRes").innerHTML=t;
+    var st=["/"+p+" σημαίνει "+p+" bit δικτύου, άρα υπάρχουν 32 − "+p+" = <b>"+h+" bit κεντρικού υπολογιστή<\/b>.","Η μάσκα έχει "+p+" άσσους και μετά "+h+" μηδενικά: <span class=\"mono\">"+dot(m)+"</span>."];
+    if(p%8!==0)st.push("Η ενδιαφέρουσα οκτάδα είναι η οκτάδα "+(oct+1)+". Block size = 256 − "+fromInt(m)[oct]+" = <b>"+blk+"<\/b>, οπότε τα δίκτυα ξεκινούν σε πολλαπλάσια του "+blk+" σε εκείνη την οκτάδα.");
+    st.push("Κάνε AND τη διεύθυνση με τη μάσκα (τα bit κεντρικού υπολογιστή γίνονται 0) για να βρεις τη διεύθυνση δικτύου <span class=\"mono\">"+dot(net)+"</span>.");
+    st.push("Κάνε όλα τα bit κεντρικού υπολογιστή 1 για να βρεις τη διεύθυνση εκπομπής <span class=\"mono\">"+dot(bc)+"<\/span>. Οι κεντρικοί υπολογιστές είναι όλες οι διευθύνσεις ανάμεσα.");
+    $("caSteps").innerHTML="<li>"+st.join("</li><li>")+"</li>";
+  }
+  $("caP").addEventListener("input",calc);
+  $("caIn").addEventListener("input",calc);
+  var caB=document.querySelectorAll("[data-ca]");
+  for(i=0;i<caB.length;i++)caB[i].addEventListener("click",function(){var v=this.getAttribute("data-ca").split("/");$("caIn").value=v[0];$("caP").value=v[1];calc();});
+
+  /* ---------- SAME NETWORK ---------- */
+  function same(){
+    var p=parseInt($("smP").value,10);$("smPv").textContent=p;
+    var A=parseIP($("smA").value),B=parseIP($("smB").value);
+    if(!A.ok||!B.ok){$("smRes").innerHTML="";$("smMsg").className="msg warn";$("smMsg").textContent="✗ "+(A.ok?"Συσκευή B: "+B.why:"Συσκευή A: "+A.why);return;}
+    var a=toInt(A.a),b=toInt(B.a),m=maskInt(p),na=netOf(a,p),nb=netOf(b,p);
+    var t='<tr><th scope="col"><\/th><th scope="col">Συσκευή A<\/th><th scope="col">Συσκευή B<\/th><\/tr>';
+    t+='<tr><th scope="row">Διεύθυνση<\/th><td class="mono">'+dot(a)+'</td><td class="mono">'+dot(b)+'</td></tr>';
+    t+='<tr><th scope="row">Μάσκα /'+p+'</th><td class="mono" colspan="2">'+dot(m)+'</td></tr>';
+    t+='<tr><th scope="row">Διεύθυνση AND μάσκα<\/th><td class="mono">'+dot(na)+'</td><td class="mono">'+dot(nb)+'</td></tr>';
+    $("smRes").innerHTML=t;
+    if(a===b){$("smMsg").className="msg warn";$("smMsg").textContent="✗ Και οι δύο συσκευές έχουν την ίδια διεύθυνση. Αυτό είναι σύγκρουση διευθύνσεων IP: κάθε συσκευή σε ένα δίκτυο χρειάζεται μοναδική διεύθυνση.";return;}
+    if(na===nb){$("smMsg").className="msg okk";$("smMsg").innerHTML="✓ Ίδιο δίκτυο (<span class=\"mono\">"+dot(na)+"/"+p+"<\/span>). Η A στέλνει το πλαίσιο απευθείας στη B μέσω του μεταγωγέα.";}
+    else{$("smMsg").className="msg warn";$("smMsg").innerHTML="↪ Διαφορετικά δίκτυα (<span class=\"mono\">"+dot(na)+"/"+p+"<\/span> και <span class=\"mono\">"+dot(nb)+"/"+p+"<\/span>). Η A πρέπει να στείλει το πακέτο στην προεπιλεγμένη πύλη της και ο δρομολογητής το προωθεί.";}
+  }
+  $("smGo").addEventListener("click",same);
+  $("smP").addEventListener("input",same);
+  var smB=document.querySelectorAll("[data-sm]");
+  for(i=0;i<smB.length;i++)smB[i].addEventListener("click",function(){var v=this.getAttribute("data-sm").split("|");$("smA").value=v[0];$("smB").value=v[1];$("smP").value=v[2];same();});
+  $("smRand").addEventListener("click",function(){var p=rnd(22,29),base=[192,168,rnd(0,15)*16,0],n=toInt(base),span=pw(32-p)*3;var a=n+rnd(1,span),b=n+rnd(1,span);if(a===b)b++;$("smA").value=dot(a);$("smB").value=dot(b);$("smP").value=p;same();});
+
+  /* ---------- SUBNET PLANNER ---------- */
+  function plan(){
+    var r=parseIP($("plNet").value),mode=$("plMode").value,N=parseInt($("plN").value,10);
+    $("plRes").innerHTML="";
+    if(!r.ok){$("plMsg").className="msg warn";$("plMsg").textContent="✗ "+r.why;return;}
+    if(r.a[3]!==0){$("plMsg").className="msg warn";$("plMsg").textContent="✗ Μια διεύθυνση δικτύου /24 τελειώνει σε .0, οπότε δοκίμασε "+r.a.slice(0,3).join(".")+".0";return;}
+    if(isNaN(N)||N<1){$("plMsg").className="msg warn";$("plMsg").textContent="✗ Γράψε έναν ακέραιο αριθμό.";return;}
+    var b,h;
+    if(mode==="s"){
+      if(N>64){$("plMsg").className="msg warn";$("plMsg").textContent="✗ Ένα /24 μπορεί να χωριστεί σε το πολύ 64 υποδίκτυα που έχουν ακόμα αξιοποιήσιμους κεντρικούς υπολογιστές (το /30 δίνει 2 στο καθένα).";return;}
+      b=0;while(pw(b)<N)b++;h=8-b;
+    }else{
+      if(N>254){$("plMsg").className="msg warn";$("plMsg").textContent="✗ Ένα /24 χωράει το πολύ 254 κεντρικούς υπολογιστές.";return;}
+      h=2;while(pw(h)-2<N)h++;b=8-h;
+    }
+    var p=24+b,blk=pw(h),cnt=pw(b),base=toInt([r.a[0],r.a[1],r.a[2],0]);
+    $("plMsg").className="msg okk";
+    $("plMsg").innerHTML=(mode==="s"?"Χρειάζεσαι "+N+" υποδίκτυο"+(N===1?"":"s")+": δανείσου <b>"+b+"<\/b> bit"+(b===1?"":"s")+" (2<sup>"+b+"</sup> = "+cnt+" ≥ "+N+").":"Χρειάζεσαι "+N+" host"+(N===1?"":"s")+" το καθένα: κράτα <b>"+h+"<\/b> bit κεντρικού υπολογιστή (2<sup>"+h+"</sup> − 2 = "+(blk-2)+" ≥ "+N+"), άρα δανείσου "+b+".")+"<br>Νέο πρόθεμα <b>/"+p+"<\/b>, μάσκα <span class=\"mono\">"+dot(maskInt(p))+"<\/span>, μέγεθος μπλοκ "+blk+", <b>"+cnt+"<\/b> υποδίκτυο"+(cnt===1?"":"s")+" με <b>"+(blk-2)+"<\/b> αξιοποιήσιμους κεντρικούς υπολογιστές.";
+    var t='<tr><th scope="col">#<\/th><th scope="col">Δίκτυο<\/th><th scope="col">Κεντρικοί υπολογιστές<\/th><th scope="col">Εκπομπή<\/th><\/tr>',show=Math.min(cnt,16);
+    for(var k=0;k<show;k++){var nn=base+k*blk;t+='<tr><td>'+(k+1)+'</td><td class="mono">'+dot(nn)+'/'+p+'</td><td class="mono">'+dot(nn+1)+' – '+dot(nn+blk-2)+'</td><td class="mono">'+dot(nn+blk-1)+'</td></tr>';}
+    if(cnt>show)t+='<tr><td colspan="4" class="muted">…και '+(cnt-show)+' ακόμα, κάθε '+blk+' διευθύνσεις.<\/td><\/tr>';
+    $("plRes").innerHTML=t;
+  }
+  $("plGo").addEventListener("click",plan);
+  $("plMode").addEventListener("change",function(){$("plN").value=this.value==="s"?4:50;plan();});
+  $("plN").addEventListener("keydown",function(e){if(e.key==="Enter")plan();});
+
+  /* ---------- QUIZ ---------- */
+  function uniq(ans,cands){var out=[],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<3;i++){var c=String(cands[i]);if(!seen[c]){seen[c]=1;out.push(c);}}return out;}
+  function randHost(){var a=[[10,rnd(0,255)],[172,rnd(16,31)],[192,168]][rnd(0,2)];return toInt([a[0],a[1],rnd(0,255),rnd(1,254)]);}
+  var GEN={
+    mask:function(){var p=rnd(17,30);var c=[maskInt(p-1),maskInt(p+1>32?p-2:p+1),maskInt(p-8>=8?p-8:p+2),maskInt(p+2>32?p-3:p+2)].map(dot);return {q:"Ποια είναι η μάσκα υποδικτύου για ένα δίκτυο /"+p+" ;",a:dot(maskInt(p)),w:uniq(dot(maskInt(p)),c),mono:true,why:"/"+p+" σημαίνει "+p+" άσσους ακολουθούμενους από "+(32-p)+" μηδενικά, δηλαδή "+dot(maskInt(p))+".",t:"mask",p:p};},
+    hosts:function(){var p=rnd(20,30),h=32-p,ans=hostsOf(p);var c=[pw(h),pw(h)-1,pw(h+1)-2,pw(h-1)>2?pw(h-1)-2:pw(h+2)-2];return {q:"Πόσες αξιοποιήσιμες διευθύνσεις κεντρικών υπολογιστών υπάρχουν σε ένα /"+p+" ;",a:String(ans),w:uniq(String(ans),c),why:"32 − "+p+" = "+h+" bit κεντρικού υπολογιστή. 2^"+h+" = "+pw(h)+", μείον τις διευθύνσεις δικτύου και εκπομπής = "+ans+".",t:"hosts",p:p};},
+    network:function(){var p=rnd(20,30),n=randHost(),net=netOf(n,p),blk=pw(32-p),bc=bcOf(n,p);if(n===net)n=net+1;var c=[dot(bc),dot(net+blk),dot(n),dot(net-blk>=0?net-blk:net+2*blk),dot(net+1)];return {q:"Ποια είναι η διεύθυνση δικτύου του "+dot(n)+"/"+p+"?",a:dot(net),w:uniq(dot(net),c),mono:true,why:"Κάνε AND τη διεύθυνση με τη μάσκα "+dot(maskInt(p))+": τα bit κεντρικού υπολογιστή γίνονται 0, και προκύπτει "+dot(net)+".",t:"network",n:n,p:p};},
+    broadcast:function(){var p=rnd(20,30),n=randHost(),net=netOf(n,p),blk=pw(32-p),bc=bcOf(n,p);var c=[dot(net),dot(bc-1),dot(bc+1),dot(bc+blk)];return {q:"Ποια είναι η διεύθυνση εκπομπής του "+dot(n)+"/"+p+"?",a:dot(bc),w:uniq(dot(bc),c),mono:true,why:"Το δίκτυο είναι "+dot(net)+" και κάθε μπλοκ έχει "+blk+" διευθύνσεις, οπότε η τελευταία (όλα τα bit κεντρικού υπολογιστή 1) είναι "+dot(bc)+".",t:"broadcast",n:n,p:p};},
+    samenet:function(){var p=rnd(22,29),n=randHost(),net=netOf(n,p),blk=pw(32-p),off;do{off=rnd(1,blk-2);}while(net+off===n);var ins=net+off;var outs=[net+blk+rnd(1,blk-2),net-blk+rnd(1,blk-2),net+2*blk+rnd(1,blk-2)];return {q:"Ποια διεύθυνση είναι στο ίδιο δίκτυο με το "+dot(n)+"/"+p+"?",a:dot(ins),w:uniq(dot(ins),outs.map(dot)),mono:true,why:dot(n)+"/"+p+" ανήκει στο δίκτυο "+dot(net)+" (κεντρικοί υπολογιστές "+dot(net+1)+" έως "+dot(net+blk-2)+").",t:"samenet",n:n,p:p,ins:ins};},
+    prefix:function(){var H=rnd(3,500),h=2;while(pw(h)-2<H)h++;var p=32-h;return {q:"Ένα δίκτυο χρειάζεται χώρο για "+H+" κεντρικούς υπολογιστές. Ποιο είναι το μεγαλύτερο πρόθεμα (το μικρότερο υποδίκτυο) που χωράει;",a:"/"+p,w:uniq("/"+p,["/"+(p+1),"/"+(p-1),"/"+(p-2),"/"+(p+2)]),mono:true,why:"/"+p+" αφήνει "+h+" bit κεντρικού υπολογιστή: 2^"+h+" − 2 = "+(pw(h)-2)+" κεντρικοί υπολογιστές. Το /"+(p+1)+" θα έδινε μόνο "+(pw(h-1)-2)+".",t:"prefix",H:H};},
+    octet:function(){var x=rnd(1,254),b=bin8(x),c=[];for(var i=0;i<8;i++){var f=b.substr(0,i)+(b.charAt(i)==="1"?"0":"1")+b.substr(i+1);c.push(f);}c=shuffle(c);return {q:"Ποια είναι η οκτάδα "+x+" στο δυαδικό;",a:b,w:uniq(b,c),mono:true,why:x+" = "+b.split("").map(function(d,i){return d==="1"?pw(7-i):null;}).filter(function(v){return v!==null;}).join(" + ")+".",t:"octet",x:x};},
+    split:function(){var p=rnd(25,30),ans=pw(p-24);var c=[pw(p-24)*2,pw(p-24)/2>=1&&pw(p-24)/2!==ans?pw(p-24)/2:pw(p-24)*4,pw(32-p),pw(32-p)-2,pw(p-24)*4];return {q:"Πόσα υποδίκτυα /"+p+" χωρούν μέσα σε ένα δίκτυο /24;",a:String(ans),w:uniq(String(ans),c),why:"Από το /24 στο /"+p+" δανειζόμαστε "+(p-24)+" bit, και 2^"+(p-24)+" = "+ans+" υποδίκτυα.",t:"split",p:p};}
+  };
+  var GKEYS=["mask","hosts","network","broadcast","samenet","prefix","octet","split"];
+  function genQuestion(k){return GEN[k]();}
+  var BANK=[
+    {q:"Πόσα bit έχει μια διεύθυνση IPv4;",a:"32",w:["16","64","128"],why:"Τέσσερις οκτάδες των 8 bit = 32 bit, περίπου 4,3 δισεκατομμύρια διευθύνσεις."},
+    {q:"Πόσα bit έχει μια διεύθυνση IPv6;",a:"128",w:["32","64","48"],why:"Το IPv6 χρησιμοποιεί 128 bit, γραμμένα ως οκτώ ομάδες των τεσσάρων δεκαεξαδικών ψηφίων."},
+    {q:"Ποια από αυτές είναι ιδιωτική διεύθυνση IP;",a:"192.168.4.20",w:["8.8.8.8","172.32.0.1","11.0.0.1"],mono:true,why:"Η 192.168.0.0/16 είναι ιδιωτική. Η 172.32.0.1 είναι μόλις έξω από την 172.16.0.0/12 (172.16 έως 172.31)."},
+    {q:"Σε τι αναφέρεται η διεύθυνση 127.0.0.1;",a:"Σε αυτή τη συσκευή (loopback)",w:["Στον δρομολογητή","Στον διακομιστή DNS","Σε κάθε συσκευή του δικτύου"],why:"Η 127.0.0.0/8 είναι η περιοχή loopback και χρησιμοποιείται για τον έλεγχο του λογισμικού δικτύου της ίδιας της συσκευής."},
+    {q:"Πού στέλνει ένας υπολογιστής ένα πακέτο για μια συσκευή σε άλλο δίκτυο;",a:"Στην προεπιλεγμένη πύλη του (δρομολογητή)",w:["Απευθείας στη συσκευή μέσω του μεταγωγέα","Στον διακομιστή DHCP","Στη διεύθυνση εκπομπής"],why:"Μόνο ο δρομολογητής μπορεί να προωθεί πακέτα ανάμεσα σε δίκτυα."},
+    {q:"Τι κάνει το DHCP;",a:"Δίνει αυτόματα διεύθυνση IP στις συσκευές",w:["Μετατρέπει ονόματα τομέων σε διευθύνσεις IP","Κρυπτογραφεί την κίνηση στο διαδίκτυο","Χωρίζει ένα δίκτυο σε υποδίκτυα"],why:"Το DHCP δίνει διεύθυνση, μάσκα, προεπιλεγμένη πύλη και διακομιστή DNS. Το DNS είναι αυτό που αναζητά ονόματα."},
+    {q:"Γιατί οι οικιακοί δρομολογητές χρησιμοποιούν NAT;",a:"Για να μοιράζονται πολλές ιδιωτικές συσκευές μία δημόσια διεύθυνση",w:["Για να γίνει το Wi-Fi πιο γρήγορο","Για να μπλοκάρουν όλους τους ιούς","Για να δώσουν σε κάθε συσκευή τη δική της δημόσια διεύθυνση"],why:"Το NAT αντικαθιστά τις ιδιωτικές διευθύνσεις με τη δημόσια διεύθυνση του δρομολογητή, κάτι που εξοικονομεί τις λιγοστές διευθύνσεις IPv4."},
+    {q:"Γιατί αφαιρούνται 2 διευθύνσεις όταν μετράμε τους αξιοποιήσιμους κεντρικούς υπολογιστές;",a:"Οι διευθύνσεις δικτύου και εκπομπής δεν μπορούν να δοθούν σε κεντρικούς υπολογιστές",w:["Κρατιούνται για τον μεταγωγέα","Η μία είναι για IPv6 και η άλλη για IPv4","Είναι εφεδρικές σε περίπτωση που χαλάσει κάποια"],why:"Όλα τα bit κεντρικού υπολογιστή 0 είναι η διεύθυνση δικτύου και όλα 1 η διεύθυνση εκπομπής."},
+    {q:"Τι σου λέει το /24 για τη διεύθυνση 10.1.2.3/24;",a:"Τα πρώτα 24 bit είναι το τμήμα δικτύου",w:["Υπάρχουν 24 κεντρικοί υπολογιστές","Η διεύθυνση έχει μήκος 24 bit","Είναι το 24ο υποδίκτυο"],why:"Το πρόθεμα είναι ο αριθμός των bit δικτύου, άρα η μάσκα είναι 255.255.255.0."},
+    {q:"Ποια από αυτές ΔΕΝ είναι έγκυρη μάσκα υποδικτύου;",a:"255.255.253.0",w:["255.255.252.0","255.255.255.128","255.255.240.0"],mono:true,why:"Το 253 είναι 11111101 στο δυαδικό. Μια μάσκα πρέπει να έχει πρώτα όλους τους άσσους και μετά όλα τα μηδενικά."},
+    {q:"Ποιο είναι ένα όφελος από τον χωρισμό ενός δικτύου σε υποδίκτυα;",a:"Λιγότερη κίνηση εκπομπής και καλύτερος έλεγχος ανάμεσα σε ομάδες",w:["Δίνει σε κάθε συσκευή δημόσια διεύθυνση","Δεν χρειάζεται πια δρομολογητής","Κάνει τη σύνδεση στο διαδίκτυο πιο γρήγορη δωρεάν"],why:"Οι εκπομπές μένουν μέσα στο δικό τους υποδίκτυο και ο δρομολογητής ανάμεσα στα υποδίκτυα μπορεί να φιλτράρει την κίνηση."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).slice(0,6).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,4)));qi=0;qRight=0;$("qScore").textContent="Βαθμολογία: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Ερώτηση "+(qi+1)+" από "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice"+(it.mono?" mono":"");b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok"+(it.mono?" mono":"");}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Σωστά!";$("qFb").className="fb ok";}else{btn.className="choice no"+(it.mono?" mono":"");$("qFb").textContent="✗ Όχι ακριβώς. Η απάντηση είναι: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Βαθμολογία: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Πρωταθλητής της υποδικτύωσης!":qRight>=7?"Εξαιρετική δουλειά!":qRight>=4?"Καλή προσπάθεια!":"Συνέχισε την εξάσκηση!")+" Πέτυχες "+qRight+" από "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  explore();calc();same();plan();
+  window.__ip={genQuestion:genQuestion,GKEYS:GKEYS,BANK:BANK,parseIP:parseIP,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
