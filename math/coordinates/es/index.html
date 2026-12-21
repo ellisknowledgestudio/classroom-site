@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 1360b7e0c97e">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuadrícula de coordenadas y cuestionario para ubicar puntos, gratis para niños | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva y gratuita de coordenadas para niños de 8 a 11 años. Ubica y lee puntos en uno o cuatro cuadrantes, deslízalos y refléjalos, y luego haz un cuestionario de coordenadas con corrección automática.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/math/coordinates/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/math/coordinates/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/math/coordinates/es/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/math/coordinates/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--sky:#6FB7FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 14px;min-width:48px}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.lvl:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.q .n{color:var(--gold)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.lvl{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.lvl[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.plot svg{display:block;width:100%;max-width:460px;margin:0 auto;background:var(--navy);border-radius:14px;touch-action:manipulation}
+.plot svg:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.plot .g{stroke:#2C3B72;stroke-width:1}
+.plot .ax{stroke:var(--ink);stroke-width:2.5}
+.plot .path{stroke:var(--sky);stroke-width:5;stroke-dasharray:8 5}
+.plot text{fill:var(--muted);font:700 12px "Nunito Sans",sans-serif;text-anchor:middle}
+.plot .nm{fill:var(--gold);font-size:16px}
+.plot .lb{fill:var(--ink);font-size:17px;font-weight:800}
+.plot .pt{stroke:#fff;stroke-width:2}
+.plot .a{fill:var(--gold)}.plot .k{fill:var(--good)}.plot .w{fill:var(--bad)}
+.plot .hit{fill:transparent;cursor:pointer}
+.plot .hit:hover{fill:rgba(111,183,255,.25)}
+.plot .cur{fill:none;stroke:var(--sky);stroke-width:3}
+.info{background:var(--navy);border-radius:14px;padding:12px 16px;margin:10px 0}
+.info p{margin:6px 0}
+.big{font:800 clamp(19px,4.6vw,24px) "Baloo 2",sans-serif}
+.big .n,.n{color:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/math/coordinates/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/math/coordinates/es/" lang="es" hreflang="es" aria-current="true">Español</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/es/" aria-current="page">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/es/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/es/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/es/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/es/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/es/">Historia</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/math/es/">Matemáticas</a> › Explorador de coordenadas</nav>
+  <h1>Explorador de coordenadas 📍</h1>
+  <p class="lead">Toca la cuadrícula para ubicar un punto y leer sus coordenadas; luego deslízalo y refléjalo en un eje de simetría. Cuando estés listo, ponte a prueba con el cuestionario. De 8 a 11 años.</p>
+
+  <div class="row" role="group" aria-label="Elige una cuadrícula">
+    <span class="muted">Cuadrícula:</span>
+    <button class="lvl gl" type="button" data-g="1" aria-pressed="true">Un cuadrante (de 0 a 10)</button>
+    <button class="lvl gl" type="button" data-g="4" aria-pressed="false">Cuatro cuadrantes (con negativos)</button>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Modos de coordenadas">
+    <button class="tab" role="tab" id="t-ex" aria-controls="ex" aria-selected="true" data-p="ex">Explorar</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+  </div>
+
+  <section class="panel on" id="ex" role="tabpanel" aria-labelledby="t-ex">
+    <div class="two">
+      <div class="plot" id="exPlot"></div>
+      <div>
+        <div class="info" id="info" aria-live="polite"></div>
+        <div class="row" role="group" aria-label="Desliza el punto">
+          <span class="muted">Deslizar:</span>
+          <button class="btn ghost sm mv" type="button" data-dx="-1" data-dy="0" aria-label="1 a la izquierda">←</button>
+          <button class="btn ghost sm mv" type="button" data-dx="1" data-dy="0" aria-label="1 a la derecha">→</button>
+          <button class="btn ghost sm mv" type="button" data-dx="0" data-dy="1" aria-label="1 hacia arriba">↑</button>
+          <button class="btn ghost sm mv" type="button" data-dx="0" data-dy="-1" aria-label="1 hacia abajo">↓</button>
+        </div>
+        <div class="row" id="flips" role="group" aria-label="Refleja el punto">
+          <span class="muted">Reflejar en:</span>
+          <button class="btn ghost sm" type="button" id="flipX">eje x</button>
+          <button class="btn ghost sm" type="button" id="flipY">eje y</button>
+        </div>
+      </div>
+    </div>
+    <p class="tip"><b>¡Primero por el pasillo y luego por la escalera!</b> El primer número (<b>x</b>) dice cuánto avanzar <b>de lado</b>. El segundo número (<b>y</b>) dice cuánto subir o <b>bajar</b>. Empieza siempre en (0, 0), que se llama el <b>origen</b>. El orden importa: (2, 5) y (5, 2) son lugares distintos.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario de coordenadas</h2>
+    <p class="muted">10 preguntas. <span class="score" id="qScore">Puntuación: 0</span> · <span id="qCount">Pregunta 1 de 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="q" id="qText"></p>
+      <div class="two">
+        <div class="plot" id="qPlot"></div>
+        <div>
+          <div class="choices" id="qChoices"></div>
+          <div class="fb" id="qFb" aria-live="polite"></div>
+          <button class="btn" id="qNext" type="button" style="display:none">Siguiente pregunta →</button>
+        </div>
+      </div>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain" type="button">Jugar otra vez</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Consigue paquetes de práctica de matemáticas imprimibles en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var quad=1;                       /* 1 = first quadrant 0..10, 4 = four quadrants -5..5 */
+  function lo(){return quad===1?0:-5;}
+  function hi(){return quad===1?10:5;}
+  function num(n){return n<0?"\u2212"+(-n):String(n);}
+  function pt(p){return "("+num(p[0])+", "+num(p[1])+")";}
+  function same(a,b){return a[0]===b[0]&&a[1]===b[1];}
+  function inside(p){return p[0]>=lo()&&p[0]<=hi()&&p[1]>=lo()&&p[1]<=hi();}
+  function route(p){
+    var a=p[0]===0?"no te muevas de lado":"ve "+Math.abs(p[0])+" "+(p[0]>0?"right":"left");
+    var b=p[1]===0?"no subas ni bajes":"ve "+Math.abs(p[1])+" "+(p[1]>0?"hacia arriba":"hacia abajo");
+    return "Empieza en (0, 0), "+a+", luego "+b+".";
+  }
+  function where(p){
+    if(p[0]===0&&p[1]===0){return "Este es el origen, donde se cruzan los dos ejes.";}
+    if(p[0]===0){return "Este punto está sobre el eje y, porque x es 0.";}
+    if(p[1]===0){return "Este punto está sobre el eje x, porque y es 0.";}
+    var q=p[0]>0?(p[1]>0?"primer":"cuarto"):(p[1]>0?"segundo":"tercer");
+    return "Este punto está en el "+q+" cuadrante.";
+  }
+
+  /* ---------- grid drawing ---------- */
+  var ST=30, PAD=26, SZ=PAD*2+ST*10;
+  function X(x){return PAD+(x-lo())*ST;}
+  function Y(y){return PAD+(hi()-y)*ST;}
+  function line(x1,y1,x2,y2,c){return "<line class=\""+c+"\" x1=\""+X(x1)+"\" y1=\""+Y(y1)+"\" x2=\""+X(x2)+"\" y2=\""+Y(y2)+"\"/>";}
+  /* pts: [{p:[x,y], c:class, t:label}]; onTap gets [x,y]; label is the accessible name */
+  function draw(box,pts,path,onTap,label){
+    var a=lo(),b=hi(),i,j,s="";
+    for(i=a;i<=b;i++){s+=line(i,a,i,b,"g")+line(a,i,b,i,"g");}
+    if(path){s+=line(0,0,path[0],0,"path")+line(path[0],0,path[0],path[1],"path");}
+    s+=line(a,0,b,0,"ax")+line(0,a,0,b,"ax");
+    for(i=a;i<=b;i++){
+      if(i===0){s+="<text x=\""+(X(0)-9)+"\" y=\""+(Y(0)+16)+"\">0</text>";continue;}
+      s+="<text x=\""+X(i)+"\" y=\""+(Y(0)+17)+"\">"+num(i)+"</text>";
+      s+="<text x=\""+(X(0)-12)+"\" y=\""+(Y(i)+4)+"\">"+num(i)+"</text>";
+    }
+    s+="<text class=\"nm\" x=\""+(X(b)+16)+"\" y=\""+(Y(0)+5)+"\">x</text><text class=\"nm\" x=\""+X(0)+"\" y=\""+(Y(b)-11)+"\">y</text>";
+    for(i=0;i<pts.length;i++){
+      s+="<circle class=\"pt "+pts[i].c+"\" cx=\""+X(pts[i].p[0])+"\" cy=\""+Y(pts[i].p[1])+"\" r=\"7\"/>";
+      if(pts[i].t){s+="<text class=\"lb\" x=\""+(X(pts[i].p[0])+13)+"\" y=\""+(Y(pts[i].p[1])-9)+"\">"+pts[i].t+"</text>";}
+    }
+    if(onTap){
+      s+="<circle class=\"cur\" cx=\"-50\" cy=\"-50\" r=\"11\"/>";
+      for(i=a;i<=b;i++){for(j=a;j<=b;j++){s+="<rect class=\"hit\" data-x=\""+i+"\" data-y=\""+j+"\" x=\""+(X(i)-ST/2)+"\" y=\""+(Y(j)-ST/2)+"\" width=\""+ST+"\" height=\""+ST+"\"/>";}}
+    }
+    box.innerHTML="<svg viewBox=\"0 0 "+SZ+" "+SZ+"\" role=\""+(onTap?"application":"img")+"\" aria-label=\""+label+"\""+(onTap?" tabindex=\"0\"":"")+">"+s+"</svg>";
+    if(!onTap){return;}
+    var svg=box.firstChild;
+    svg.addEventListener("click",function(e){
+      var t=e.target;
+      if(t.getAttribute("data-x")!==null){onTap([parseInt(t.getAttribute("data-x"),10),parseInt(t.getAttribute("data-y"),10)]);}
+    });
+    return svg;
+  }
+  var ARROWS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
+
+  /* ---------- explore ---------- */
+  var me=[3,5],note="";
+  function setMe(p,msg){me=p;note=msg||"";paint();}
+  function slide(dx,dy){
+    var n=[me[0]+dx,me[1]+dy];
+    if(!inside(n)){setMe(me,"¡Ese es el borde de esta cuadrícula!");return;}
+    setMe(n,"Se movió 1 "+(dx<0?"a la izquierda: x bajó en 1.":dx>0?"a la derecha: x subió en 1.":dy>0?"hacia arriba: y subió en 1.":"hacia abajo: y bajó en 1."));
+  }
+  function paint(){
+    var had=$("exPlot").contains(document.activeElement);
+    var svg=draw($("exPlot"),[{p:me,c:"a"}],me,function(p){setMe(p);},"Cuadrícula de coordenadas. Toca para ubicar un punto o usa las flechas del teclado para moverlo.");
+    svg.addEventListener("keydown",function(e){
+      var d=ARROWS[e.key];if(d){e.preventDefault();slide(d[0],d[1]);}
+    });
+    if(had){svg.focus();}
+    $("info").innerHTML="<p class=\"big\">Tu punto es <span class=\"n\">"+pt(me)+"</span></p><p>"+route(me)+"</p><p>"+where(me)+"</p>"+(note?"<p class=\"n\">"+note+"</p>":"");
+    $("flips").style.display=quad===4?"":"none";
+  }
+  var mv=document.querySelectorAll(".mv");
+  for(var mi=0;mi<mv.length;mi++){mv[mi].addEventListener("click",function(){slide(parseInt(this.getAttribute("data-dx"),10),parseInt(this.getAttribute("data-dy"),10));});}
+  function neg(n){return n===0?0:-n;}
+  $("flipX").addEventListener("click",function(){setMe([me[0],neg(me[1])],"Reflejado en el eje x: x se queda igual e y cambia de signo.");});
+  $("flipY").addEventListener("click",function(){setMe([neg(me[0]),me[1]],"Reflejado en el eje y: y se queda igual y x cambia de signo.");});
+
+  /* ---------- quiz ---------- */
+  var QN=10, qi=0, qRight=0, cur=null, answered=false, kb=[0,0];
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(l,h){return l+Math.floor(Math.random()*(h-l+1));}
+  function rp(){ /* a point whose two numbers differ, so swapping them is a real mistake */
+    var p;do{p=[rnd(lo(),hi()),rnd(lo(),hi())];}while(p[0]===p[1]||(quad===4&&(p[0]===0||p[1]===0)));
+    return p;
+  }
+  function options(ans,tries){
+    var out=[],i,k,ok;
+    shuffle(tries);
+    tries=[[ans[1],ans[0]]].concat(tries,[[ans[0]+1,ans[1]],[ans[0],ans[1]+1],[ans[0]-1,ans[1]],[ans[0],ans[1]-1],[ans[0]+1,ans[1]+1]]);
+    for(i=0;i<tries.length&&out.length<3;i++){
+      ok=inside(tries[i])&&!same(tries[i],ans);
+      for(k=0;k<out.length;k++){if(same(out[k],tries[i])){ok=false;}}
+      if(ok){out.push([tries[i][0]+0,tries[i][1]+0]);}
+    }
+    out.push(ans);
+    return shuffle(out);
+  }
+  function makeQuestion(type){
+    var p=rp(),q,a,dx,dy,b;
+    if(type===0){
+      q={html:"¿Cuáles son las coordenadas del punto <span class=\"n\">A<\/span>?",pts:[{p:p,c:"a",t:"A"}],ans:p,
+        opts:options(p,quad===4?[[-p[0],p[1]],[p[0],-p[1]],[-p[0],-p[1]]]:[]),why:route(p)+" Eso es "+pt(p)+"."};
+    } else if(type===1){
+      q={html:"Toca la cuadrícula para ubicar el punto <span class=\"n\">"+pt(p)+"</span>.",pts:[],ans:p,tap:true,why:route(p)};
+    } else if(type===2){
+      do{dx=rnd(-4,4);dy=rnd(-4,4);a=[p[0]+dx,p[1]+dy];}while(dx===0||dy===0||!inside(a));
+      var mvt=Math.abs(dx)+" "+(dx>0?"right":"left")+" y "+Math.abs(dy)+" "+(dy>0?"hacia arriba":"hacia abajo");
+      q={html:"El punto A se desliza <span class=\"n\">"+mvt+"<\/span>. ¿Dónde queda?",pts:[{p:p,c:"a",t:"A"}],ans:a,
+        opts:options(a,[[p[0]-dx,p[1]+dy],[p[0]+dx,p[1]-dy],[p[0]+dy,p[1]+dx]]),from:p,dx:dx,dy:dy,
+        why:"A empieza en "+pt(p)+". "+Math.abs(dx)+" "+(dx>0?"right":"left")+" hace que x sea "+num(a[0])+", y "+Math.abs(dy)+" "+(dy>0?"hacia arriba":"hacia abajo")+" hace que y sea "+num(a[1])+": "+pt(a)+"."};
+    } else if(type===3){
+      do{b=[rnd(lo(),hi()),rnd(lo(),hi())];}while(Math.abs(b[0]-p[0])<2||Math.abs(b[1]-p[1])<2);
+      a=[p[0],b[1]];
+      q={html:"A, B y C son tres esquinas de un rectángulo. ¿Dónde está la <span class=\"n\">cuarta esquina<\/span>?",
+        pts:[{p:p,c:"a",t:"A"},{p:[b[0],p[1]],c:"a",t:"B"},{p:b,c:"a",t:"C"}],ans:a,
+        opts:options(a,[[p[0],p[1]+(b[1]>p[1]?1:-1)],[Math.round((p[0]+b[0])/2),b[1]]]),
+        why:"Se alinea con A hacia arriba y hacia abajo (x es "+num(a[0])+") y con C de lado a lado (y es "+num(a[1])+"), así que es "+pt(a)+"."};
+    } else {
+      var inX=Math.random()<0.5;
+      a=inX?[p[0],-p[1]]:[-p[0],p[1]];
+      q={html:"El punto A se refleja en el eje <span class=\"n\">"+(inX?"x":"y")+"<\/span>. ¿Dónde está su reflejo?",pts:[{p:p,c:"a",t:"A"}],ans:a,axis:inX?"x":"y",from:p,
+        opts:options(a,[[-a[0],-a[1]],[-p[0],-p[1]]]),
+        why:"A está en "+pt(p)+". Reflecting in the "+(inX?"el eje x mantiene x igual y cambia el signo de y":"el eje y mantiene y igual y cambia el signo de x")+": "+pt(a)+"."};
+    }
+    q.type=type;q.quad=quad;
+    return q;
+  }
+  var plan=[];
+  function drawQ(extra){
+    var label=cur.tap?"Cuadrícula de coordenadas. Toca un punto o usa las flechas del teclado para mover el marcador y pulsa Enter para ubicarlo.":"Cuadrícula de coordenadas con "+cur.pts.length+" punto marcado"+(cur.pts.length===1?"":"s")+".";
+    var svg=draw($("qPlot"),cur.pts.concat(extra||[]),null,cur.tap&&!answered?function(p){answer(null,p);}:null,label);
+    if(!svg){return;}
+    kb=[0,0];
+    svg.addEventListener("keydown",function(e){
+      var d=ARROWS[e.key],n,c=svg.querySelector(".cur");
+      if(d){
+        e.preventDefault();n=[kb[0]+d[0],kb[1]+d[1]];
+        if(inside(n)){kb=n;}
+        c.setAttribute("cx",X(kb[0]));c.setAttribute("cy",Y(kb[1]));
+        $("qFb").textContent="Marcador en "+pt(kb)+". Press Enter to plot.";
+      } else if(e.key==="Enter"||e.key===" "){e.preventDefault();answer(null,kb);}
+    });
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion(plan[qi]);
+    $("qText").innerHTML=cur.html;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Pregunta "+(qi+1)+" de "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    drawQ();
+    var box=$("qChoices");box.innerHTML="";
+    if(cur.tap){return;}
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=pt(opt);
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var right=same(opt,cur.ans),bs=$("qChoices").getElementsByTagName("button"),k,ex=[];
+    for(k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===pt(cur.ans)){bs[k].className="choice ok";}}
+    if(right){qRight++;}else if(btn){btn.className="choice no";}
+    if(!right&&cur.tap){ex.push({p:opt,c:"w"});}
+    if(cur.type!==0){ex.push({p:cur.ans,c:"k"});}
+    drawQ(ex);
+    $("qFb").textContent=(right?"¡Correcto! ":cur.tap?"Casi. Tocaste "+pt(opt)+". ":"Casi. ")+cur.why;
+    $("qFb").className="fb "+(right?"ok":"no");
+    $("qScore").textContent="Puntuación: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"¡Ubicación perfecta! ":qRight>=7?"¡Excelente trabajo! ":qRight>=4?"¡Buen esfuerzo! ":"¡Sigue practicando! ";
+      $("qEndText").textContent=msg+"Obtuviste "+qRight+" de "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){
+    qi=0;qRight=0;
+    plan=quad===4?[0,1,0,1,2,3,4,1,4,2]:[0,1,0,1,2,3,0,1,2,3];
+    $("qScore").textContent="Puntuación: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();
+  }
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- grid choice ---------- */
+  var gl=document.querySelectorAll(".gl");
+  function setGrid(g){
+    quad=g;
+    for(var i=0;i<gl.length;i++){gl[i].setAttribute("aria-pressed",gl[i].getAttribute("data-g")===String(g)?"true":"false");}
+    setMe(g===4?[-3,2]:[3,5]);startQuiz();
+  }
+  for(var gi=0;gi<gl.length;gi++){gl[gi].addEventListener("click",function(){setGrid(parseInt(this.getAttribute("data-g"),10));});}
+  setGrid(1);
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__co={makeQuestion:makeQuestion,cur:function(){return cur;},setGrid:setGrid};
+})();
+</script>
+</body>
+</html>
