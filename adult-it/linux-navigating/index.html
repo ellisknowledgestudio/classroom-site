@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux Navigation: Paths, cd, ls and pwd: Free Practice Terminal | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive Linux tool for ages 16+, college and adult learners. Learn the Linux directory tree, absolute and relative paths, pwd, cd, ls, ~, . and .., then practise navigating in a safe in-browser terminal with ten missions.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/adult-it/linux-navigating/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adult-it/assets/terminal.css">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--line:#2C3B72;--good:#4CC38A;--hi:#8CC4FF;--grn:#6FE39A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.6}
+a{color:var(--gold)}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.2;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,40px)}
+h2{font-size:clamp(22px,4.5vw,28px);margin-top:1.6em}
+h3{font-size:19px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 0}
+.lead{color:var(--muted);margin-top:0;font-size:17px;max-width:66ch}
+.jump{display:inline-block;margin:4px 0 6px;font-weight:700}
+.panel{background:var(--navy2);border-radius:16px;padding:18px 20px;margin:14px 0}
+.panel p{margin:.5em 0}
+.panel>:first-child{margin-top:0}.panel>:last-child{margin-bottom:0}
+code,kbd,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace}
+code{background:#0B1530;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.93em;white-space:nowrap}
+kbd{background:#0B1530;border:1px solid #4a5d9e;border-bottom-width:3px;border-radius:6px;padding:0 6px;font-size:.88em;white-space:nowrap}
+.anat{background:#0B1020;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;overflow-x:auto}
+.anat .line{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;font-size:clamp(18px,4.6vw,26px);font-weight:700;white-space:nowrap}
+.p1{color:var(--grn)}.p2{color:#E7A6FF}.p3{color:var(--hi)}.p4{color:var(--gold)}.p5{color:#FF9E9E}
+.parts{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px}
+.parts li{padding-left:12px;border-left:4px solid currentColor;font-size:15px}
+.parts li span{color:var(--ink)}
+.parts b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table.ref{border-collapse:collapse;width:100%;margin:8px 0}
+table.ref th,table.ref td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.ref th{color:var(--muted);font-size:14px}
+table.ref td:first-child{white-space:nowrap}
+.tw{overflow-x:auto}
+.tip{background:#0B1530;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;color:var(--muted);font-size:15px;margin:12px 0}
+.tip b{color:var(--ink)}
+.pack{background:var(--navy2);border:1px solid var(--gold);border-radius:16px;padding:18px 20px;margin:28px 0 14px}
+.pack h2{margin-top:0}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;text-decoration:none;margin-top:6px}
+.btn:hover{background:#ffd06b}
+.next{display:flex;flex-wrap:wrap;gap:10px 24px;margin:18px 0 30px;font-weight:700}
+.muted{color:var(--muted)}
+.tree{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;background:#0B1020;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;white-space:pre;overflow-x:auto;font-size:15px;line-height:1.5}
+.tree .d{color:var(--hi);font-weight:700}.tree .c{color:var(--muted)}.tree .h{color:var(--gold);font-weight:700}
+noscript p{background:#4a1d27;border-radius:10px;padding:12px 14px}
+@media (max-width:520px){.panel{padding:14px}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/" aria-current="page">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a> › Navigating</nav>
+  <p class="kicker">Linux · Part 2 of 10 · Ages 16+</p>
+  <h1>Navigating the Linux File System</h1>
+  <p class="lead">Every file on a Linux machine sits somewhere in one big tree of directories. This part shows how that tree is laid out, how to write a path to any point in it, and how to move around and look around with <code>pwd</code>, <code>cd</code> and <code>ls</code>. Then you find your way round a practice server in a terminal that runs in this page.</p>
+  <a class="jump" href="#practice">Skip the reading and go to the practice terminal ↓</a>
+
+  <h2 id="tree">One tree, one root</h2>
+  <div class="panel">
+    <p>Windows gives each drive its own letter, such as <code>C:\</code>. Linux does not. There is a single tree, and it starts at the <b>root directory</b>, written as one forward slash: <code>/</code>. Everything else, including extra disks and USB sticks, hangs somewhere below it.</p>
+    <div class="tree" role="img" aria-label="Part of the Linux directory tree: the root directory contains etc, home, opt, root, tmp, usr and var. home contains learner, and var contains log."><span class="d">/</span>
+├── <span class="d">etc</span>        <span class="c">settings</span>
+├── <span class="d">home</span>
+│   └── <span class="h">learner</span>  <span class="c">your files</span>
+├── <span class="d">opt</span>        <span class="c">add-on software</span>
+├── <span class="d">root</span>       <span class="c">root user's home</span>
+├── <span class="d">tmp</span>        <span class="c">temporary files</span>
+├── <span class="d">usr</span>        <span class="c">installed programs</span>
+└── <span class="d">var</span>
+    └── <span class="d">log</span>    <span class="c">log files</span></div>
+    <p><code>/var/log</code> is the first place to look when something breaks. <code>/root</code> is the home directory of the root user: not the same thing as <code>/</code>, the root of the tree.</p>
+    <p class="tip"><b>"Directory" and "folder" mean the same thing.</b> Linux documentation and error messages say directory, so that is the word used here.</p>
+    <p class="tip"><b>Watch the slash.</b> Linux paths use a forward slash <code>/</code>, never the backslash <code>\</code> that Windows uses.</p>
+  </div>
+
+  <h2 id="where">Where am I?</h2>
+  <div class="panel">
+    <p>At any moment the shell has a <b>current working directory</b>: the place it treats as "here". Two things tell you where that is.</p>
+    <ul class="parts">
+      <li class="p3"><span>The <b>prompt</b> shows it, in short form: <code>learner@ellis:~/projects$</code> means you are in <code>projects</code> inside your home directory.</span></li>
+      <li class="p1"><span><b>pwd</b> (print working directory) prints the full path: <code>/home/learner/projects</code>.</span></li>
+    </ul>
+    <p>When you log in, you start in your <b>home directory</b>. The shell writes it as <code>~</code> (tilde), so <code>~</code> and <code>/home/learner</code> are the same place for the user learner.</p>
+  </div>
+
+  <h2 id="paths">Absolute and relative paths</h2>
+  <div class="panel">
+    <p>A <b>path</b> is directions to a file or directory. There are two kinds, and the first character tells you which.</p>
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Kind</th><th scope="col">Starts with</th><th scope="col">Means</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Absolute</b></td><td><code>/</code></td><td>Start from the root. Works the same wherever you are.</td><td><code>/var/log</code></td></tr>
+        <tr><td><b>Relative</b></td><td>anything else</td><td>Start from where you are now.</td><td><code>projects/website</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>If you are in <code>/home/learner</code>, then <code>projects/website</code> and <code>/home/learner/projects/website</code> lead to the same place. If you are in <code>/tmp</code>, the relative path <code>projects/website</code> leads nowhere, because there is no <code>/tmp/projects</code>.</p>
+    <p class="tip"><b>Rule of thumb:</b> use absolute paths in scripts and instructions you share, because they never depend on where someone happens to be. Use relative paths when you are moving around nearby.</p>
+  </div>
+
+  <h2 id="special">Special names</h2>
+  <div class="panel">
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Name</th><th scope="col">Means</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>.</code></td><td>This directory.</td><td><code>ls .</code> is the same as <code>ls</code></td></tr>
+        <tr><td><code>..</code></td><td>The parent directory: one level up.</td><td><code>cd ..</code></td></tr>
+        <tr><td><code>../..</code></td><td>Two levels up.</td><td><code>cd ../..</code></td></tr>
+        <tr><td><code>../NAME</code></td><td>A directory next to this one (a sibling).</td><td><code>cd ../scripts</code></td></tr>
+        <tr><td><code>~</code></td><td>Your home directory.</td><td><code>cd ~/projects</code></td></tr>
+        <tr><td><code>cd</code> on its own</td><td>Go straight home.</td><td><code>cd</code></td></tr>
+        <tr><td><code>cd -</code></td><td>Go back to the directory you were in before, and print its path.</td><td><code>cd -</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>Every directory contains <code>.</code> and <code>..</code>, even an empty one. You can see them with <code>ls -a</code>. The root directory is its own parent, so <code>cd ..</code> in <code>/</code> leaves you in <code>/</code>.</p>
+  </div>
+
+  <h2 id="looking">Looking without moving</h2>
+  <div class="panel">
+    <p>You do not have to go somewhere to see what is there. Give <code>ls</code> a path as its argument.</p>
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Command</th><th scope="col">Shows</th></tr></thead>
+      <tbody>
+        <tr><td><code>ls /etc</code></td><td>What is in /etc, while you stay where you are.</td></tr>
+        <tr><td><code>ls -a</code></td><td>Every entry, including hidden ones. A name that starts with a dot, such as <code>.bashrc</code>, is hidden from a plain <code>ls</code>.</td></tr>
+        <tr><td><code>ls -l ~/projects</code></td><td>Long format. A <code>d</code> at the start of a line means a directory; <code>-</code> means an ordinary file.</td></tr>
+        <tr><td><code>ls -d /etc</code></td><td>The directory itself rather than its contents. Useful with <code>-l</code> to see a directory's own details.</td></tr>
+        <tr><td><code>ls -R projects</code></td><td>Recursive: the directory, then every directory inside it, all the way down.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tip"><b>Use Tab with paths.</b> Type <code>cd pro</code> and press <kbd>Tab</kbd>: the shell completes <code>projects/</code>. Keep typing and press <kbd>Tab</kbd> again for the next level. If nothing completes, the path you are typing does not exist.</p>
+  </div>
+
+  <h2 id="practice">Practice terminal</h2>
+  <p class="muted">Ten missions on a practice server. Watch the prompt change as you move. You cannot break anything: Reset puts every file back. Your progress is saved in this browser.</p>
+  <noscript><p>The practice terminal needs JavaScript. Please turn it on in your browser to use this tool.</p></noscript>
+  <div id="terminal"></div>
+
+  <h2 id="recap">Quick reference</h2>
+  <div class="panel">
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>pwd</code></td><td>Prints the full path of the current directory.</td></tr>
+        <tr><td><code>cd PATH</code></td><td>Changes to that directory (absolute or relative path).</td></tr>
+        <tr><td><code>cd ..</code></td><td>Up one level.</td></tr>
+        <tr><td><code>cd</code> or <code>cd ~</code></td><td>Home.</td></tr>
+        <tr><td><code>cd -</code></td><td>Back to the previous directory.</td></tr>
+        <tr><td><code>ls PATH</code></td><td>Lists a directory without going there.</td></tr>
+        <tr><td><code>ls -a</code>, <code>ls -l</code>, <code>ls -R</code></td><td>Include hidden entries; long format; recursive.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="font-size:15px">The practice terminal behaves like bash on a Debian or Ubuntu system set to the C.UTF-8 locale and UTC time. Where it cannot do something that real Linux can, it tells you in a line starting <span class="mono">[practice terminal]</span>.</p>
+  </div>
+
+  <section class="pack" aria-labelledby="packTitle">
+    <h2 id="packTitle">Get the printable pack</h2>
+    <p>A printable A4 workbook to go with this tool is on its way: directory-tree diagrams, absolute and relative path exercises, "where do you end up?" puzzles and a full answer key. Until it is listed, you can browse the packs that are ready now.</p>
+    <!-- PACK LINK: when the pack for this tool is listed, replace the href below with the product URL. -->
+    <a class="btn" href="https://ellisknowledgestudio.com/educational-resources" target="_blank" rel="noopener">Get the printable pack →</a>
+  </section>
+
+  <p class="next"><a href="https://classroom.ellisknowledgestudio.com/adult-it/linux-shell/">← Linux 1: The Shell and Getting Help</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">All Adult IT Skills tools</a><span class="muted">Next in Linux: Files and Folders (coming soon)</span></p>
+</div>
+<script src="/adult-it/assets/terminal.js"></script>
+<script>
+(function () {
+  var T = window.EKSTerminal;
+  if (!T) { return; }
+
+  var DAY = 60 * 24;
+  var home = {
+    projects: T.dir({
+      website: T.dir({
+        'index.html': T.file('<!DOCTYPE html>\n<title>Ellis Bakery</title>\n<h1>Fresh bread every morning</h1>\n', { ageMinutes: DAY * 2 }),
+        css: T.dir({ 'style.css': T.file('body { font-family: sans-serif; }\n', { ageMinutes: DAY * 2 }) }, { ageMinutes: DAY * 2 }),
+        images: T.dir({ 'logo.png': T.file('(image data)\n', { ageMinutes: DAY * 6 }) }, { ageMinutes: DAY * 6 })
+      }, { ageMinutes: DAY * 2 }),
+      scripts: T.dir({
+        'backup.sh': T.file('#!/bin/bash\n# copies the website to /var/backups every night\n', { mode: parseInt('755', 8), ageMinutes: DAY * 5 })
+      }, { ageMinutes: DAY * 5 }),
+      'todo.txt': T.file('- fix the menu on the bakery website\n- check last night\'s backup\n', { ageMinutes: 90 })
+    }, { ageMinutes: 90 }),
+    Documents: T.dir({
+      reports: T.dir({ 'march.txt': T.file('Sales up 4% on February.\n', { ageMinutes: DAY * 20 }) }, { ageMinutes: DAY * 20 })
+    }, { ageMinutes: DAY * 20 }),
+    Downloads: T.dir({}, { ageMinutes: DAY * 9 })
+  };
+
+  function setup(shell) {
+    var root = function (p) { return shell.fs.lookup(p, '/', { user: 'root' }).node; };
+    shell.fs.build(root('/var/log'), {
+      'auth.log': T.file('Dec  1 09:12:01 ellis sshd[812]: Accepted publickey for learner\n', { ageMinutes: 30 }),
+      nginx: T.dir({
+        'access.log': T.file('203.0.113.7 - - "GET / HTTP/1.1" 200 512\n', { ageMinutes: 12 }),
+        'error.log': T.file('[error] open() "/var/www/html/favicon.ico" failed (2: No such file or directory)\n', { ageMinutes: 45 })
+      }, { ageMinutes: 12 })
+    }, 'root', 'root');
+    shell.fs.build(root('/opt'), {
+      archive: T.dir({
+        '2024': T.dir({ 'old-site.txt': T.file('The 2024 website was retired in March.\n', { ageMinutes: DAY * 200 }) }, { ageMinutes: DAY * 200 }),
+        '2025': T.dir({ 'old-site.txt': T.file('The 2025 website was retired in October.\n', { ageMinutes: DAY * 70 }) }, { ageMinutes: DAY * 70 }),
+        '.handover': T.dir({
+          'readme.txt': T.file('Found it! Hidden directories start with a dot.\nThe server password is NOT kept here: it is in the company password manager.\n', { ageMinutes: DAY * 40 })
+        }, { ageMinutes: DAY * 40 })
+      }, { owner: 'learner', group: 'learner', ageMinutes: DAY * 40 })
+    }, 'root', 'root');
+  }
+
+  function args(info) { return info.commands.length ? info.commands[0] : []; }
+  function isCd(info) { return args(info)[0] === 'cd' && info.status === 0; }
+  function to(state, rel) { state.shell.oldpwd = state.shell.cwd; state.shell.cwd = rel === '~' ? state.home : (rel.charAt(0) === '/' ? rel : state.home + '/' + rel); }
+  function path(state, p) {
+    var r = state.fs.lookup(p, state.cwd, { user: 'root' });
+    return r.node ? state.fs.pathOf(r.node) : null;
+  }
+
+  var missions = [
+    {
+      title: 'Where am I?',
+      task: 'Print the full path of the directory you are in now. The prompt shows it in short form as <code>~</code>; ask for the real thing with <code>pwd</code>.',
+      hint: 'Type <code>pwd</code> and press Enter. It stands for print working directory.',
+      success: '~ is short for /home/learner: your home directory.',
+      setup: function (state) { if (state.cwd !== state.home) { to(state, '~'); } },
+      check: function (state, cmd, out, info) { return args(info)[0] === 'pwd' && out.replace(/\n$/, '') === state.home; }
+    },
+    {
+      title: 'Step into a directory',
+      task: 'Move into the <code>projects</code> directory in your home directory, using a relative path. Watch the prompt change.',
+      hint: 'You are in your home directory, so the relative path is just the name: <code>cd projects</code>. Try typing <code>cd pro</code> and pressing Tab.',
+      success: 'The prompt now ends ~/projects$: you are one level down.',
+      setup: function (state) { if (state.cwd !== state.home) { to(state, '~'); } },
+      check: function (state, cmd, out, info) { return isCd(info) && state.cwd === state.home + '/projects'; }
+    },
+    {
+      title: 'Look without moving',
+      task: 'You are in <code>~/projects</code>. List what is inside the <code>website</code> directory <b>without</b> going into it.',
+      hint: 'Give ls the directory as an argument: <code>ls website</code>. Your prompt should stay the same.',
+      success: 'ls can look anywhere you give it a path to, while you stay put.',
+      setup: function (state) { if (state.cwd !== state.home + '/projects') { to(state, 'projects'); } },
+      check: function (state, cmd, out, info) {
+        var a = args(info), i;
+        if (a[0] !== 'ls' || info.status !== 0 || state.cwd !== state.home + '/projects') { return false; }
+        for (i = 1; i < a.length; i++) { if (a[i].charAt(0) !== '-' && path(state, a[i]) === state.home + '/projects/website') { return true; } }
+        return false;
+      }
+    },
+    {
+      title: 'Up one level',
+      task: 'You have been moved into <code>~/projects/website</code>. Go up one level, to its parent directory, using the special name for "parent".',
+      hint: 'Two dots mean the parent: <code>cd ..</code> (with a space after cd).',
+      success: '.. always means one level up, wherever you are.',
+      setup: function (state) { to(state, 'projects/website'); },
+      check: function (state, cmd, out, info) { var a = args(info); return isCd(info) && a[1] === '..' && state.cwd === state.home + '/projects'; }
+    },
+    {
+      title: 'An absolute path',
+      task: 'Something is wrong with the web server and you need its logs. Go to <code>/var/log</code> using an absolute path: one that starts at the root.',
+      hint: 'Absolute paths start with a slash: <code>cd /var/log</code>.',
+      success: 'An absolute path works from anywhere, because it always starts at /.',
+      check: function (state, cmd, out, info) { var a = args(info); return isCd(info) && a[1] && a[1].charAt(0) === '/' && state.cwd === '/var/log'; }
+    },
+    {
+      title: 'Straight home',
+      task: 'You are in <code>/var/log</code>. Get back to your home directory with the shortest command there is.',
+      hint: '<code>cd</code> on its own takes you home. <code>cd ~</code> does the same.',
+      success: 'cd with no argument always takes you home.',
+      setup: function (state) { if (state.cwd !== '/var/log') { to(state, '/var/log'); } },
+      check: function (state, cmd, out, info) { return isCd(info) && state.cwd === state.home; }
+    },
+    {
+      title: 'Several levels at once',
+      task: 'From your home directory, go straight into <code>projects/website/css</code> in <b>one</b> command.',
+      hint: 'A relative path can have several parts: <code>cd projects/website/css</code>. Press Tab after each part to complete it.',
+      success: 'One cd, three levels down. The prompt shows the whole route.',
+      setup: function (state) { if (state.cwd !== state.home) { to(state, '~'); } },
+      check: function (state, cmd, out, info) { var a = args(info); return isCd(info) && a[1] && a[1].indexOf('/') > 0 && state.cwd === state.home + '/projects/website/css'; }
+    },
+    {
+      title: 'Go sideways',
+      task: 'You are in <code>~/projects/website/css</code>. Get to <code>~/projects/scripts</code> in one command, using a relative path with <code>..</code> in it.',
+      hint: 'Go up two levels to projects, then down into scripts: <code>cd ../../scripts</code>.',
+      success: 'Up with .., then down by name: that is how you reach any directory nearby.',
+      setup: function (state) { to(state, 'projects/website/css'); },
+      check: function (state, cmd, out, info) { var a = args(info); return isCd(info) && a[1] && a[1].indexOf('..') >= 0 && state.cwd === state.home + '/projects/scripts'; }
+    },
+    {
+      title: 'Back to where you were',
+      task: 'Before this you were checking the logs in <code>/var/log</code>. Jump straight back there with the special "previous directory" shortcut. Do not type the path.',
+      hint: 'A hyphen means the previous directory: <code>cd -</code>. It prints where it took you.',
+      success: 'cd - toggles between your last two directories: run it again to swap back.',
+      setup: function (state) { state.shell.cwd = state.home + '/projects/scripts'; state.shell.oldpwd = '/var/log'; },
+      check: function (state, cmd, out, info) { var a = args(info); return isCd(info) && a[1] === '-' && state.cwd === '/var/log'; }
+    },
+    {
+      title: 'Find the hidden handover',
+      task: 'The last admin left a handover note in a <b>hidden</b> directory inside <code>/opt/archive</code>. Find the directory, then read the <code>readme.txt</code> inside it with <code>cat</code>.',
+      hint: 'A plain ls hides names that start with a dot. Use <code>ls -a /opt/archive</code> to see them all, then <code>cat /opt/archive/.handover/readme.txt</code>.',
+      success: 'Hidden is not secret: a leading dot only keeps a name out of a plain ls.',
+      check: function (state, cmd, out, info) { var a = args(info); return a[0] === 'cat' && info.status === 0 && /Found it!/.test(out); }
+    }
+  ];
+
+  T.mount(document.getElementById('terminal'), {
+    mode: 'bash',
+    storageKey: 'adult-it/linux-navigating',
+    home: home,
+    setup: setup,
+    missions: missions,
+    intro: 'Practice server. Type a command after the prompt and press Enter.',
+    doneTitle: 'All ten missions complete',
+    doneText: 'You can read a path, move anywhere in the tree with absolute and relative paths, and find hidden files. Keep exploring (try <code>ls -R ~/projects</code> or <code>ls -la /</code>), or press Reset to start again. Next: Files and Folders.'
+  });
+})();
+</script>
+</body>
+</html>
