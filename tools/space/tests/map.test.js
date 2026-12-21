@@ -35,7 +35,8 @@ test('zooming in on a planet fits its furthest moon; a moon is shown in its plan
   assert.equal(UI.mapFit('earth'), 384400 * 1.3);
   assert.ok(UI.mapFit('venus') > 12104);          /* no moons: a view a few planet-widths across */
   assert.equal(UI.mapLevelFor('phobos'), UI.mapLevelFor('mars'));
-  assert.equal(UI.mapLevelFor('jupiter'), UI.mapLevels()[0]);
+  assert.equal(UI.mapLevelFor('uranus'), UI.mapLevels()[0]);   /* the outermost world on the map needs the widest view */
+  assert.ok(UI.mapLevelFor('jupiter') <= UI.mapLevels()[0]);
   assert.ok(UI.mapLevelFor('mercury') < UI.mapLevels()[0]);
   assert.equal(UI.mapLevelFor('nowhere'), UI.mapLevels()[0]);
 });
