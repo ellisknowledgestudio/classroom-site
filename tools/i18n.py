@@ -39,9 +39,10 @@ HOME_SEG = {"it": "italiano"}          # /it/ is already the IT & Computing sect
 HOME_SEGS = {HOME_SEG.get(c, c): c for c in CODES}
 SKIP_DIRS = {".git", ".github", "eks2", "output", "templates", "fragments", "tools", "data",
              "assets", "node_modules"}
-# English-only for now: the English-language section, and Space Explorer (its words live
-# in shared data files, not in the page).
-EXCLUDE = ("english/", "space/explorer/")
+# English-only for now: the English-language section, Space Explorer (its words live
+# in shared data files, not in the page), and Adult IT Skills (real commands, error
+# messages and mission checks must stay in English).
+EXCLUDE = ("english/", "space/explorer/", "adult-it/")
 SECTION_ORDER = ["", "it", "science", "math", "geography", "electricity", "telephony", "space", "history"]
 
 NAV_START, NAV_END = "<!-- EKS-SITE-NAV:START -->", "<!-- EKS-SITE-NAV:END -->"
