@@ -18,7 +18,7 @@
  *    the fit is from the two dates it did not use (JD 2461405.5 and 2463285.5). Expect under 3 degrees.
  * 4. Add those two unused rows to HELD_OUT in tools/space/tests/orbits.test.js.
  *
- * Io, Europa, Ganymede, Callisto, Titan, Enceladus, Mimas, Tethys, Dione, Rhea, Iapetus, the five big moons of Uranus and Triton are already here.
+ * Io, Europa, Ganymede, Callisto, Titan, Enceladus, Mimas, Tethys, Dione, Rhea, Iapetus, the five big moons of Uranus, Triton and Charon are already here.
  * A moon with no R.A. and Dec. in sats/elem (Triton, the moons of Uranus) or with a tipped, swinging orbit (Miranda):
  * see the notes on their entries below.
  */
@@ -248,6 +248,21 @@ var MOONS = {
       [2462385.5, 4.294712537638763E+03, -2.629137039729379E+05, -2.382086081299887E+05],
       [2463285.5, -2.305115873784830E+05, -2.670893345541753E+05, -3.739181950778593E+04],
       [2464185.5, -2.897881539646169E+05, -6.929239018749374E+04, 1.925218600368494E+05]] },
+  /* Pluto's moons: Horizons centre 500@999.
+     Charon: JPL's sats/elem table leaves its R.A. and Dec. blank (its elements are given against Pluto's equator), so
+     the pole here is worked out from the Horizons rows themselves, as for Triton: the direction square to the plane
+     through the six rows used in the fit (our own arithmetic; the rows lie within 0.001 degrees of that plane). It
+     comes out within 0.1 degrees of Pluto's own pole of rotation on NASA's Pluto fact sheet (R.A. 132.99, Dec. -6.16),
+     as it should: Charon goes round above Pluto's equator. The period is from sats/elem. */
+  charon: { periodDays: 6.387222, poleRaDeg: 133.01, poleDecDeg: -6.24, rows: [
+      [2461385.5, 1.431706186547248E+04, 1.232360869760982E+04, -5.199224037850844E+03],
+      [2461395.5, -1.374350074628408E+04, -7.653218285827703E+03, 1.168849061291964E+04],
+      [2461405.5, 1.085621138561602E+04, 1.684888729618719E+03, -1.622524775322250E+04],
+      [2461415.5, -6.162018151961696E+03, 4.548452219706081E+03, 1.803675138790677E+04],
+      [2461485.5, -9.249207411460759E+03, 7.085966220691753E+02, 1.726164437283953E+04],
+      [2462385.5, -1.382335111255186E+04, -7.905328419208246E+03, 1.142363177951676E+04],
+      [2463285.5, -1.374707410967604E+04, -1.385988849966796E+04, 1.742360087682268E+03],
+      [2464185.5, -9.046611832545601E+03, -1.515230999729256E+04, -8.525007297339547E+03]] },
 };
 
 function wrap(d) { d = d % 360; return d < 0 ? d + 360 : d; }
