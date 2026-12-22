@@ -19,7 +19,7 @@
       year:        { value: null, unit: null, text: 'About 84 Earth years (30,685 Earth days). Because Uranus lies on its side, each pole gets about 21 years of sunshine and then a dark winter 21 years long.' },
       /* -195 matches Planet Explorer; the fact sheet's figure for the 1 bar level is 76 K, which is -197 C. */
       temperature: { value: -195, unit: '°C', text: 'About -195 °C at the cloud tops. Higher up it can be as cold as -224 °C, which makes Uranus colder than Neptune in places, even though Neptune is farther from the Sun.' },
-      moons:       { value: 28, unit: null, text: '28 known moons. They are named after characters in the plays of William Shakespeare and the poems of Alexander Pope. The inner moons are about half water ice and half rock.' },
+      moons:       { value: 29, unit: null, text: '29 known moons (NASA, August 2026). The five big ones are Miranda, Ariel, Umbriel, Titania and Oberon. They are named after characters in the plays of William Shakespeare and the poems of Alexander Pope. The inner moons are about half water ice and half rock.' },
       looksLike:   { value: null, unit: null, text: 'A smooth, pale blue-green ball with very faint stripes. Methane gas in the air soaks up red sunlight, and what is left looks blue-green. Uranus is tipped over by almost 98 degrees, so it rolls round the Sun on its side, perhaps because something the size of Earth crashed into it long ago. Its thin, dark rings circle it like the rings of a target.' },
       missions:    { value: null, unit: null, text: 'William Herschel discovered Uranus in 1781. It was the first planet found with a telescope, and at first he thought it was a comet or a star. Only one spacecraft has ever visited: Voyager 2 flew past in 1986. It saw just a few clouds and two dark spots.' },
       rings:       { value: null, unit: null, text: '13 known rings. Going outwards they are called Zeta, 6, 5, 4, Alpha, Beta, Eta, Gamma, Delta, Lambda, Epsilon, Nu and Mu. The inner rings are dark grey and very narrow: most are only a few kilometres wide. The brightest, the Epsilon ring, is 51,149 km from the centre of Uranus and between 20 and 96 km wide. Far outside it are two wide, very faint rings of dust: one reddish and one blue.' }
@@ -102,6 +102,7 @@
       aAu: [19.18916464, -0.00196176], e: [0.04725744, -0.00004397], incDeg: [0.77263783, -0.00242939],
       meanLongDeg: [313.23810451, 428.48202785], periLongDeg: [170.95427630, 0.40805281], nodeLongDeg: [74.01692503, 0.04240589] },
     sources: [
+      'https://science.nasa.gov/uranus/moons/',
       'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranringfact.html',

@@ -106,6 +106,11 @@
  *                                    // then measured from the March equinox
  * A moon on a stretched orbit may add  e: 0.0554, periDeg: 83.2, periDegPerDay: 0.1114  (how stretched, where
  * its closest point is on the epoch date, and how fast that point creeps round).
+ * A moon whose orbit is tipped to the steady plane it circles in, and swings slowly round it (Miranda), may add
+ *   swing: { tiltDeg: 4.4, nodeDeg: 12.3, nodeDegPerDay: -0.0554 }
+ * The pole is then the pole of the steady plane; the orbit is tipped tiltDeg to it, crossing it at nodeDeg (measured
+ * round the steady plane as angleDeg is, on the epoch date), and that crossing point creeps round at nodeDegPerDay.
+ * angleDeg is then measured round the tipped orbit from the crossing point.
  * tools/space/make-moon-orbits.js works out angleDeg and degPerDay from JPL Horizons positions.
  *
  * RULE: every number a visitor sees comes from a body file, and every number in
@@ -297,6 +302,8 @@
     if (!isNum(o.angleDeg) || !isNum(o.degPerDay) || o.degPerDay === 0) { return false; }
     if (!flat && !(isNum(o.poleRaDeg) && isNum(o.poleDecDeg) && Math.abs(o.poleDecDeg) <= 90)) { return false; }
     if (o.e !== undefined && !(isNum(o.e) && o.e >= 0 && o.e < 1 && isNum(o.periDeg) && isNum(o.periDegPerDay))) { return false; }
+    if (o.swing !== undefined && !(isObj(o.swing) && isNum(o.swing.tiltDeg) && o.swing.tiltDeg >= 0 && o.swing.tiltDeg <= 90 &&
+        isNum(o.swing.nodeDeg) && isNum(o.swing.nodeDegPerDay))) { return false; }
     return true;
   }
 
@@ -337,7 +344,21 @@
 
   /* The two directions that span a moon's orbit plane, in ecliptic coordinates: e1 points at the place where
      the orbit climbs through the ecliptic, e2 is a quarter-turn on in the direction the moon travels. */
-  function moonPlane(o) {
+  function moonPlane(o, days) {
+    var pl = steadyPlane(o);
+    if (!o.swing) { return pl; }
+    /* an orbit tipped to the steady plane: e1 becomes the point where it crosses that plane (which creeps round),
+       e2 a quarter-turn on round the tipped orbit */
+    var a = pl.e1, b = pl.e2, pole = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    var node = (o.swing.nodeDeg + o.swing.nodeDegPerDay * (days || 0)) * RAD, tilt = o.swing.tiltDeg * RAD;
+    var cn = Math.cos(node), sn = Math.sin(node), ct = Math.cos(tilt), st = Math.sin(tilt), e1 = [], e2 = [], i;
+    for (i = 0; i < 3; i++) {
+      e1.push(cn * a[i] + sn * b[i]);
+      e2.push(ct * (cn * b[i] - sn * a[i]) + st * pole[i]);
+    }
+    return { e1: e1, e2: e2 };
+  }
+  function steadyPlane(o) {
     if (o.poleRaDeg === null) { return { e1: [1, 0, 0], e2: [0, 1, 0] }; }
     var ra = o.poleRaDeg * RAD, dec = o.poleDecDeg * RAD, ob = OBLIQUITY_DEG * RAD;
     var qx = Math.cos(dec) * Math.cos(ra), qy = Math.cos(dec) * Math.sin(ra), qz = Math.sin(dec);
@@ -352,7 +373,7 @@
 
   /* A moon on a day; with atAngleDeg set it is put at that angle round the same orbit (to trace the outline). */
   function moonPoint(b, jd, atAngleDeg) {
-    var o = b.orbit, days = jd - o.epochJd, pl = moonPlane(o);
+    var o = b.orbit, days = jd - o.epochJd, pl = moonPlane(o, days);
     var u = (atAngleDeg === undefined ? o.angleDeg + o.degPerDay * days : atAngleDeg) * RAD, r = b.orbitKm;
     if (o.e !== undefined) {
       var peri = (o.periDeg + o.periDegPerDay * days) * RAD;
@@ -510,7 +531,7 @@
     if (b.orbit !== undefined && !orbitOk(b)) {
       p.push(b.parent === null
         ? 'orbit must be {epochJd, aAu, e, incDeg, meanLongDeg, periLongDeg, nodeLongDeg}, each figure a [value, change per century] pair'
-        : 'orbit must be {epochJd, angleDeg, degPerDay, poleRaDeg, poleDecDeg} (both poles numbers, or both null)');
+        : 'orbit must be {epochJd, angleDeg, degPerDay, poleRaDeg, poleDecDeg} (both poles numbers, or both null); swing, if given, {tiltDeg, nodeDeg, nodeDegPerDay}');
     }
 
     if (!Array.isArray(b.sources) || !b.sources.some(nasaUrl)) {
