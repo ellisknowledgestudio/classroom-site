@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="UTF-8">
-<meta name="eks-i18n" content="el; source a02beacdb983">
+<meta name="eks-i18n" content="el; source c190c0ca9f86">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Σύμβολα Κυκλωμάτων: Διαδραστικός Ηλεκτρισμός για Ηλικίες 9-12 | Ellis Knowledge Studio</title>
 <meta name="description" content="Δωρεάν διαδραστικό εργαλείο για τα σύμβολα κυκλωμάτων: μάθε τα σύμβολα για το στοιχείο, την μπαταρία, τη λάμπα, τον διακόπτη, τον κινητήρα, τον βομβητή, τον αντιστάτη και άλλα, ταίριαξε εικόνες με σύμβολα, διάβασε διαγράμματα κυκλωμάτων και κάνε το κουίζ. Ηλικίες 9-12.">
@@ -369,8 +369,8 @@
   /* ---------------- question makers (shared by Match it and the Quiz) ---------------- */
   function others(s, n, filter) { return shuffle(active().filter(function (x) { return x.k !== s.k && (!filter || filter(x)); })).slice(0, n); }
   function qSymbolToName(s) { return { kind: 'symToName', s: s, q: 'Τι σημαίνει αυτό το σύμβολο;', prompt: sym(s.k, 'Ένα σύμβολο κυκλώματος'), ans: s.n, opts: shuffle([s].concat(others(s, 3))).map(function (x) { return { v: x.n, html: null }; }) }; }
-  function qNameToSymbol(s) { return { kind: 'nameToSym', s: s, q: 'Ποιο είναι το σύμβολο για αυτό το εξάρτημα;', prompt: '<span class="word">' + s.n + '</span>', ans: s.n, opts: shuffle([s].concat(others(s, 3))).map(function (x) { return { v: x.n, html: sym(x.k, 'Option') }; }) }; }
-  function qPictureToSymbol(s) { return { kind: 'picToSym', s: s, q: 'Ποιο σύμβολο ταιριάζει με αυτή την εικόνα;', prompt: picture(s), ans: s.n, opts: shuffle([s].concat(others(s, 3, function (x) { return !(s.pic === 'switch' && x.pic === 'switch'); }))).map(function (x) { return { v: x.n, html: sym(x.k, 'Option') }; }) }; }
+  function qNameToSymbol(s) { return { kind: 'nameToSym', s: s, q: 'Ποιο είναι το σύμβολο για αυτό το εξάρτημα;', prompt: '<span class="word">' + s.n + '</span>', ans: s.n, opts: shuffle([s].concat(others(s, 3))).map(function (x) { return { v: x.n, html: sym(x.k, 'Επιλογή') }; }) }; }
+  function qPictureToSymbol(s) { return { kind: 'picToSym', s: s, q: 'Ποιο σύμβολο ταιριάζει με αυτή την εικόνα;', prompt: picture(s), ans: s.n, opts: shuffle([s].concat(others(s, 3, function (x) { return !(s.pic === 'switch' && x.pic === 'switch'); }))).map(function (x) { return { v: x.n, html: sym(x.k, 'Επιλογή') }; }) }; }
   function makeMatch() {
     var pool = active(), s = pool[rnd(pool.length)], t = rnd(3);
     if (t === 2 && hasPicture(s)) { return qPictureToSymbol(s); }
@@ -381,7 +381,7 @@
     var box = $(optsId); box.innerHTML = '';
     var btns = q.opts.map(function (o) {
       var b = el('button', 'cs-opt'); b.type = 'button'; b.setAttribute('data-v', o.v);
-      if (o.html) { b.innerHTML = o.html; b.setAttribute('aria-label', 'Option'); } else { b.textContent = o.v; }
+      if (o.html) { b.innerHTML = o.html; b.setAttribute('aria-label', 'Επιλογή'); } else { b.textContent = o.v; }
       b.addEventListener('click', function () {
         var ok = o.v === q.ans;
         btns.forEach(function (x) { x.disabled = true; if (x.getAttribute('data-v') === q.ans) { x.classList.add('right'); } });

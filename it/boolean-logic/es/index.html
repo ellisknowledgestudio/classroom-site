@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="eks-i18n" content="es; source ee9785f86db7">
+<meta name="eks-i18n" content="es; source 6bad080176a9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Herramienta gratuita de lógica booleana y tablas de verdad | Ellis Knowledge Studio</title>
 <meta name="description" content="Herramienta interactiva gratuita de lógica booleana para estudiantes de 14 a 16 años. Prueba las puertas AND, OR, NOT y XOR, escribe cualquier expresión para construir su tabla de verdad paso a paso, cambia entre notaciones de examen, completa tablas de verdad, relaciona tablas con expresiones y haz un cuestionario con corrección automática.">
@@ -336,7 +336,7 @@ input.ex{flex:1 1 260px;background:#0B1530;color:var(--ink);border:2px solid #3B
     var col=column(e,vs),ones=0;col.forEach(function(x){ones+=x;});
     $("exT").innerHTML=tableHtml(vs,cols,function(env){return '<td class="out">'+ev(e,env)+"</td>";},"Q = "+E(e));
     var m=$("exMsg");m.className="msg okk";
-    m.innerHTML="Q = "+E(e)+" · "+vs.length+" input"+(vs.length===1?"":"s")+" → "+col.length+" row"+(col.length===1?"":"s")+". Q is 1 in "+ones+" de "+col.length+" filas."+(vs.length===0?" (No hay entradas, así que la respuesta nunca cambia).":"");
+    m.innerHTML="Q = "+E(e)+" · "+vs.length+" entrada"+(vs.length===1?"":"s")+" → "+col.length+" fila"+(col.length===1?"":"s")+". Q es 1 en "+ones+" de "+col.length+" filas."+(vs.length===0?" (No hay entradas, así que la respuesta nunca cambia).":"");
   }
   $("exGo").addEventListener("click",build);
   $("exIn").addEventListener("keydown",function(e){if(e.key==="Enter")build();});
@@ -353,7 +353,7 @@ input.ex{flex:1 1 260px;background:#0B1530;color:var(--ink);border:2px solid #3B
   }
   $("fCheck").addEventListener("click",function(){var col=column(F.e,F.vs),right=0,blank=0;F.marks=col.map(function(v,i){if(F.u[i]===null)blank++;var ok=F.u[i]===v;if(ok)right++;return ok;});drawFill();
     var m=$("fMsg");if(right===col.length){m.className="msg okk";m.textContent="✓ ¡Perfecto! Las "+col.length+" filas son correctas.";}
-    else{m.className="msg warn";m.textContent=right+" de "+col.length+" filas correctas"+(blank?" ("+blank+" todavía en blanco)":"")+". Red rows need another look.";}});
+    else{m.className="msg warn";m.textContent=right+" de "+col.length+" filas correctas"+(blank?" ("+blank+" todavía en blanco)":"")+". Revisa otra vez las filas rojas.";}});
   $("fShow").addEventListener("click",function(){F.shown=true;F.marks=null;drawFill();$("fMsg").className="msg";$("fMsg").innerHTML="Esta es la respuesta completa. Activa las columnas intermedias en el Laboratorio de expresiones para ver cada paso de "+E(F.e)+".";});
   $("fNew").addEventListener("click",newFill);
 
@@ -369,7 +369,7 @@ input.ex{flex:1 1 260px;background:#0B1530;color:var(--ink);border:2px solid #3B
     W.opts.forEach(function(o){var b=document.createElement("button");b.className="choice";b.innerHTML=E(o);b.setAttribute("data-ok",o===W.e?"1":"0");
       b.addEventListener("click",function(){if(W.done)return;W.done=true;var bs=box.children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].getAttribute("data-ok")==="1")bs[i].className="choice ok";}
         var m=$("wMsg");if(o===W.e){m.className="msg okk";m.innerHTML="✓ ¡Correcto! "+E(W.e)+" da la columna de salida "+column(W.e,W.vs).join("")+".";}
-        else{b.className="choice no";m.className="msg warn";m.innerHTML="✗ "+E(o)+" da "+column(o,W.vs).join("")+", pero Q es "+column(W.e,W.vs).join("")+". The answer is "+E(W.e)+".";}});
+        else{b.className="choice no";m.className="msg warn";m.innerHTML="✗ "+E(o)+" da "+column(o,W.vs).join("")+", pero Q es "+column(W.e,W.vs).join("")+". La respuesta es "+E(W.e)+".";}});
       box.appendChild(b);});
   }
   $("wNew").addEventListener("click",newWhich);

@@ -306,7 +306,32 @@ def js_encode(s, q):
 _ATTR_VALUES = set()
 
 
+# Words on screen that look like code to js_is_text (they match a class, id or key), by page.
+# "*" = every page. Add to this list when a translated page still shows an English word.
+SCREEN_WORDS = {
+    "electricity/assets/circuit-ui.js": ["ON", "OFF"],
+    "it/binary/index.html": ["not in this code"],
+    "it/boolean-logic/index.html": [" input", " row"],
+    "it/cyber-threats/index.html": ["infected", "protected", "at risk", "Computer "],
+    "it/databases-sql/index.html": [" record", "String"],
+    "it/floating-point/index.html": [" right", " left"],
+    "it/how-computers-work/index.html": ["Input"],
+    "it/networks/index.html": [" number", " and "],
+    "it/pixels-images/index.html": [" row"],
+    "it/python-lists-functions/index.html": ["an empty line"],
+    "it/robot-algorithms/index.html": ["Grid ", "Left", "Right"],
+    "space/moon-phases/index.html": ["Middle"],
+    "space/solar-system/index.html": ["Rocky planet", "Gas giant", "Ice giant"],
+    "telephony/mobile-networks/index.html": ["None"],
+    "telephony/trader-voice/index.html": ["Off"],
+}
+_PAGE = ""
+
+
 def js_is_text(s, before, after):
+    if (s in SCREEN_WORDS.get(_PAGE, ()) or s in SCREEN_WORDS.get("*", ())) \
+            and not re.search(r"(className\s*\+?=|indexOf\(|classList\.\w+\()\s*$", before):
+        return True
     if s.strip() in _ATTR_VALUES:
         return False                                   # matches an id/class/data-/value in the page: a key
     if re.fullmatch(r"\s*(&\w+;|&#\d+;)\s*", s) or s.lstrip().startswith("[") and "=" in s:
@@ -314,7 +339,8 @@ def js_is_text(s, before, after):
     t = re.sub(r"<[^>]*>", " ", s)
     if not LETTERS.search(t):
         return False
-    if re.search(r"https?://|^[./#]|\.(html|png|jpe?g|svg|js|css|mp3|mp4|webp|json)\b", s):
+    # ". Your move." and "...h6, challenging the bishop" are sentences; "./x", "#id" and ".cls" are not
+    if re.search(r"https?://|^[./#](?!\s+[A-Za-z(\d]|\.\.\S+ [a-z]|\.\.\S+, [a-z])|\.(html|png|jpe?g|svg|js|css|mp3|mp4|webp|json)\b", s):
         return False
     if re.search(r"[;{}]|\b(px|rgba?|hsla?)\(|^\s*-?\d", s) and not re.search(r"[.!?]\s*$", t):
         if re.search(r":\s*[^ ]+;|[{}]|\brgba?\(|\d(px|em|rem|%)\b", s):
@@ -323,12 +349,14 @@ def js_is_text(s, before, after):
     a = after.lstrip()
     if JS_CODE_BEFORE.search(b):
         return False
+    if re.search(r"\$\(\s*[\w.]+\s*\+$", b):
+        return False                                   # an id built from pieces: $(px + "Text")
     if a.startswith(":") and (b.endswith("{") or b.endswith(",")):
         return False                                   # object key
     if re.fullmatch(r"[a-z0-9]+([_-][a-z0-9]+)+", s) or re.fullmatch(r"[a-z]+[A-Z]\w*", s):
         return False                                   # snake/kebab/camel identifiers
-    if s.strip().lower() in JS_STOP:
-        return False
+    if s.strip() in JS_STOP or s.isupper() and s.lower() in JS_STOP and s not in ("ON", "OFF"):
+        return False                                   # "show" is a key; "Show " and "ON" are words on screen
     if re.fullmatch(r"[a-z]+( [a-z-]+)*", s):
         if not re.search(r"[\[,(:?]$|\+$|return$", b):
             return False                               # bare lowercase words outside data
@@ -600,6 +628,8 @@ _UNITS = {}
 
 
 def units_of(en_rel):
+    global _PAGE
+    _PAGE = en_rel
     if en_rel in _UNITS:
         return _UNITS[en_rel]
     seen = {}

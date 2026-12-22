@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="eks-i18n" content="es; source ffc303b73211">
+<meta name="eks-i18n" content="es; source 963c05ebf5a7">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Herramienta gratuita de píxeles e imágenes para niños: resolución, profundidad de color y tamaño de archivo | Ellis Knowledge Studio</title>
 <meta name="description" content="Herramienta interactiva gratuita sobre píxeles e imágenes para niños de 9 a 13 años. Descubre cómo la resolución y la profundidad de color cambian una imagen, pinta pixel art en binario, descifra imágenes secretas, calcula el tamaño de archivos de imagen y haz un cuestionario que se corrige solo.">
@@ -473,12 +473,12 @@ input[type=range]{width:100%;accent-color:var(--gold)}
     for(var y=0;y<8;y++){var rb=false;for(var x=0;x<8;x++)if(String(dCells[y*8+x])!==pic[y][x]){wrong++;rb=true;}if(rb)badRows++;}
     if(!wrong){dSolved++;$("dScore").textContent="Resueltas: "+dSolved;finishD("✓ ¡Correcto! Es "+PICS[dOrder[di]][0]+".","ok");$("dNext").focus({preventScroll:true});}
     else{var rows=$("dCode").children;for(var y2=0;y2<8;y2++)if(rows[y2].className!=="done")rows[y2].className="bad";
-      $("dFb").textContent="✗ "+wrong+" píxel"+(wrong>1?"es están":" está")+" mal, en "+badRows+" row"+(badRows>1?"s":"")+". The red rows need fixing.";$("dFb").className="fb no";}
+      $("dFb").textContent="✗ "+wrong+" píxel"+(wrong>1?"es están":" está")+" mal, en "+badRows+" fila"+(badRows>1?"s":"")+". Corrige las filas rojas.";$("dFb").className="fb no";}
   });
   $("dClear").addEventListener("click",function(){if(dDone)return;for(var i=0;i<64;i++)dCells[i]=0;drawD();});
   $("dShow").addEventListener("click",function(){
     var pic=PICS[dOrder[di]][1];for(var i=0;i<64;i++)dCells[i]=+pic[Math.floor(i/8)][i%8];drawD();
-    finishD("Aquí está: "+PICS[dOrder[di]][0]+". Try the next one!","");
+    finishD("Aquí está: "+PICS[dOrder[di]][0]+". ¡Prueba con el siguiente!","");
   });
   $("dNext").addEventListener("click",function(){
     di++;if(di>=PICS.length){dOrder=shuffle(dOrder);di=0;dSolved=0;$("dScore").textContent="Resueltas: 0";}
@@ -506,13 +506,13 @@ input[type=range]{width:100%;accent-color:var(--gold)}
     if(type==="pix"){w=lv===1?pick([4,5,6,8,10]):pick([12,16,20,25,30]);h=lv===1?pick([3,4,5,6,8]):pick([10,12,15,20]);
       return {q:"Una imagen mide "+w+" píxeles de ancho y "+h+" píxeles de alto. ¿Cuántos píxeles tiene?",a:w*h,why:w+" × "+h+" = "+(w*h)+" píxeles."};}
     if(type==="col"){d=lv===1?pick([1,2,3,4]):pick([5,6,7,8]);
-      return {q:"Una imagen usa una profundidad de color de "+d+" bit"+(d>1?"s":"")+". How many different colours can each pixel be?",a:Math.pow(2,d),why:"2 elevado a "+d+" = "+Array(d+1).join("2 × ").replace(/ × $/,"")+" = "+Math.pow(2,d)+" colores."};}
+      return {q:"Una imagen usa una profundidad de color de "+d+" bit"+(d>1?"s":"")+". ¿Cuántos colores distintos puede tener cada píxel?",a:Math.pow(2,d),why:"2 elevado a "+d+" = "+Array(d+1).join("2 × ").replace(/ × $/,"")+" = "+Math.pow(2,d)+" colores."};}
     if(type==="need"){var opts=lv===1?[[2,1],[3,2],[4,2],[5,3],[8,3],[10,4],[16,4]]:[[20,5],[32,5],[50,6],[64,6],[100,7],[128,7],[200,8],[256,8]],o=pick(opts);
       return {q:"Un artista necesita "+o[0]+" colores diferentes. ¿Cuál es la menor profundidad de color (en bits) que puede usar?",a:o[1],why:o[1]+" bit"+(o[1]>1?"s":"")+" dan "+Math.pow(2,o[1])+" colores"+(o[1]>1?", pero "+(o[1]-1)+" bit"+(o[1]>2?"s":"")+" solo dan "+Math.pow(2,o[1]-1):"")+"."};}
     if(type==="bits"){w=lv===1?pick([4,5,6,8,10]):pick([10,12,16,20]);h=lv===1?pick([3,4,5,8]):pick([8,10,12,15]);d=lv===1?pick([1,2]):pick([2,4,8]);bits=w*h*d;
-      return {q:"Una imagen mide "+w+" × "+h+" píxeles con una profundidad de color de "+d+" bit"+(d>1?"s":"")+". What is its file size in bits?",a:bits,why:w+" × "+h+" = "+(w*h)+" píxeles, × "+d+" = "+bits+" bits."};}
+      return {q:"Una imagen mide "+w+" × "+h+" píxeles con una profundidad de color de "+d+" bit"+(d>1?"s":"")+". ¿Cuál es el tamaño del archivo en bits?",a:bits,why:w+" × "+h+" = "+(w*h)+" píxeles, × "+d+" = "+bits+" bits."};}
     do{w=lv===1?pick([4,8,10,16]):pick([16,20,24,32,40,50]);h=lv===1?pick([2,4,8]):pick([10,16,20,25]);d=lv===1?pick([1,2,4]):pick([1,2,4,8,24]);bits=w*h*d;}while(bits%8);
-    return {q:"Una imagen mide "+w+" × "+h+" píxeles con una profundidad de color de "+d+" bit"+(d>1?"s":"")+". What is its file size in bytes?",a:bits/8,why:w+" × "+h+" × "+d+" = "+bits+" bits, ÷ 8 = "+(bits/8)+" bytes."};
+    return {q:"Una imagen mide "+w+" × "+h+" píxeles con una profundidad de color de "+d+" bit"+(d>1?"s":"")+". ¿Cuál es el tamaño del archivo en bytes?",a:bits/8,why:w+" × "+h+" × "+d+" = "+bits+" bits, ÷ 8 = "+(bits/8)+" bytes."};
   }
   function showPQ(){
     var it=pqList[pqi];pqDone=false;

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="eks-i18n" content="es; source a77260d65f33">
+<meta name="eks-i18n" content="es; source eeed653e125c">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Herramienta gratuita de coma flotante en binario | Ellis Knowledge Studio</title>
 <meta name="description" content="Herramienta interactiva y gratuita de coma flotante en binario para estudiantes de 16 a 18 años (computación de nivel preuniversitario). Explora la coma fija, la mantisa y el exponente, normaliza números, mide el error absoluto y relativo, compara el rango y la precisión y haz un cuestionario con corrección automática.">
@@ -258,7 +258,7 @@ sup{font-size:.7em}
     $("mT").innerHTML=head(withPt(ML,0))+btns(bits(P.M,8),0,"Mantisa",ML);
     $("eT").innerHTML=head(EL)+btns(bits(P.e,4),99,"Exponente",EL);
     wire($("mT"),function(k){P.M=flip(P.M,k,8);drawFl();});wire($("eT"),function(k){P.e=flip(P.e,k,4);drawFl();});
-    var h="1. Exponente <span class=\"mono\">"+bits(P.e,4)+"</span> = "+neg(P.e)+", así que "+(P.e===0?"la coma se queda donde está":"mueve la coma "+Math.abs(P.e)+" casilla"+(Math.abs(P.e)>1?"s":"")+(P.e>0?" right":" left"))+".<br>2. <span class=\"mono\">"+man(P.M)+"<\/span> se convierte en <span class=\"mono\">"+trim0(moved(P.M,P.e))+"</span><br>3. "+terms(P.M,P.e)+" = <b>"+tidy(val(P.M,P.e))+"</b><br>";
+    var h="1. Exponente <span class=\"mono\">"+bits(P.e,4)+"</span> = "+neg(P.e)+", así que "+(P.e===0?"la coma se queda donde está":"mueve la coma "+Math.abs(P.e)+" casilla"+(Math.abs(P.e)>1?"s":"")+(P.e>0?" a la derecha":" a la izquierda"))+".<br>2. <span class=\"mono\">"+man(P.M)+"<\/span> se convierte en <span class=\"mono\">"+trim0(moved(P.M,P.e))+"</span><br>3. "+terms(P.M,P.e)+" = <b>"+tidy(val(P.M,P.e))+"</b><br>";
     h+=P.M===0?"Una mantisa formada solo por ceros vale cero, y cero no se puede normalizar.":isNorm(P.M)?"✓ Normalizada: los dos primeros bits son distintos.":"No normalizada: los dos primeros bits son iguales.";
     $("flMsg").innerHTML=h;$("flMsg").className="msg"+(isNorm(P.M)?" okk":"");
   }
@@ -269,7 +269,7 @@ sup{font-size:.7em}
   /* ---------- NORMALISE ---------- */
   var N={M:0,e:0,v:0,done:0,log:[]};
   function unnorm(){var k=rnd(1,4),s=rnd(0,1)?1:-1,M;do{M=s*rnd(1,Math.floor(127/pw(k)));}while(isNorm(M));var e=rnd(-1,5);return {M:M,e:e};}
-  function newNorm(){var u=unnorm();N.M=u.M;N.e=u.e;N.v=val(u.M,u.e);N.done=0;N.log=[man(N.M)+"  exponente "+bits(N.e,4)+" ("+neg(N.e)+")"];drawN("Valor: "+tidy(N.v)+". Are the first two bits different yet?","");}
+  function newNorm(){var u=unnorm();N.M=u.M;N.e=u.e;N.v=val(u.M,u.e);N.done=0;N.log=[man(N.M)+"  exponente "+bits(N.e,4)+" ("+neg(N.e)+")"];drawN("Valor: "+tidy(N.v)+". ¿Ya son distintos los dos primeros bits?","");}
   function drawN(msg,c){
     $("nT").innerHTML="<tr><th colspan=\"9\">Mantisa<\/th><\/tr><tr>"+cells(bits(N.M,8),0,1)+"<\/tr><tr><th colspan=\"9\">Exponente<\/th><\/tr><tr><td><\/td><td><\/td><td><\/td>"+cells(bits(N.e,4),99)+'<td colspan="2" class="den">= '+neg(N.e)+"</td></tr>";
     $("nMsg").className="msg"+(c?" "+c:"");$("nMsg").innerHTML=sup(msg);
@@ -292,8 +292,8 @@ sup{font-size:.7em}
     if(isNaN(x)||Math.abs(x)>1e12||(x!==0&&Math.abs(x)<1e-12)){m.className="msg warn";m.textContent="Escribe un número como 0.3, -6.5 o 100.3.";return;}
     var r=encode(x,mb,eb);
     if(r.zero){m.className="msg";m.textContent="El cero es un caso especial: todos los bits son 0. No se puede normalizar.";return;}
-    if(r.over){m.className="msg warn";m.textContent="⚠ ¡Desbordamiento! "+tidy(x)+" necesita un exponente de "+r.e+", pero "+eb+" bits solo llegan hasta "+(pw(eb-1)-1)+". The number is too large to store.";return;}
-    if(r.under){m.className="msg warn";m.textContent="⚠ ¡Subdesbordamiento! "+tidy(x)+" necesita un exponente de "+neg(r.e)+", pero "+eb+" bits solo bajan hasta "+neg(-pw(eb-1))+". The number is too close to zero to store.";return;}
+    if(r.over){m.className="msg warn";m.textContent="⚠ ¡Desbordamiento! "+tidy(x)+" necesita un exponente de "+r.e+", pero "+eb+" bits solo llegan hasta "+(pw(eb-1)-1)+". El número es demasiado grande para guardarlo.";return;}
+    if(r.under){m.className="msg warn";m.textContent="⚠ ¡Subdesbordamiento! "+tidy(x)+" necesita un exponente de "+neg(r.e)+", pero "+eb+" bits solo bajan hasta "+neg(-pw(eb-1))+". El número está demasiado cerca de cero para guardarlo.";return;}
     var h="<li>"+tidy(Math.abs(x))+" en binario es <span class=\"mono\">"+binOf(Math.abs(x),16)+"</span></li>";
     if(x<0)h+="<li>Hazlo negativo (complemento a dos), redondeado para que quepa: <span class=\"mono\">"+trim0(moved(r.M,r.e,mb))+"</span></li>";
     h+="<li>Mueve la coma para que la mantisa empiece por <span class=\"mono\">"+(x<0?"1.0":"0.1")+"<\/span> y conserva "+mb+" bits: <span class=\"mono\">"+man(r.M,mb)+"<\/span><\/li><li>El exponente es "+neg(r.e)+": <span class=\"mono\">"+bits(r.e,eb)+"</span></li>";
@@ -312,16 +312,16 @@ sup{font-size:.7em}
   function rndNorm(sign){var s=sign||(rnd(0,1)?1:-1);return s>0?rnd(4,7)*16+rnd(0,1)*8:-(rnd(5,8)*16-rnd(0,1)*8);}
   function fp(M,e){return man(M)+" exponente "+bits(e,4);}
   var GEN={
-    expo:function(){var e=rnd(-8,-1),s=bits(e,4);return {d:{e:e},q:"Un exponente se guarda como "+s+". What is its denary value?",a:neg(e),w:opts(neg(e),[neg(e+16),neg(-(e+8)),neg(e+1),neg(e-1),neg(-e)]),why:"El primer bit vale −8, así que "+s+" = −8 + "+(e+8)+" = "+neg(e)+"."};},
+    expo:function(){var e=rnd(-8,-1),s=bits(e,4);return {d:{e:e},q:"Un exponente se guarda como "+s+". ¿Cuál es su valor decimal?",a:neg(e),w:opts(neg(e),[neg(e+16),neg(-(e+8)),neg(e+1),neg(e-1),neg(-e)]),why:"El primer bit vale −8, así que "+s+" = −8 + "+(e+8)+" = "+neg(e)+"."};},
     decPos:function(){var M=rndNorm(1),e=rnd(1,5),v=val(M,e);return {d:{M:M,e:e},q:"¿Cuál es el valor decimal de la mantisa "+man(M)+" con el exponente "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy(v*2),tidy(v/2),tidy(val(M,-e)),tidy(v+1)]),why:"Exponente = "+e+", así que mueve la coma "+e+" a la derecha: "+trim0(moved(M,e))+" = "+tidy(v)+"."};},
     decNeg:function(){var M=rndNorm(-1),e=rnd(1,5),v=val(M,e);return {d:{M:M,e:e},q:"¿Cuál es el valor decimal de la mantisa "+man(M)+" con el exponente "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy((M+256)/128*pw(e)),tidy(v*2),tidy(-v),tidy(v/2),tidy(v-1)]),why:"Exponente = "+e+": "+trim0(moved(M,e))+" = "+terms(M,e)+" = "+tidy(v)+"."};},
     decSmall:function(){var M=[64,80,96,112][rnd(0,3)],e=-rnd(1,3),v=val(M,e);return {d:{M:M,e:e},q:"¿Cuál es el valor decimal de la mantisa "+man(M)+" con el exponente "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy(val(M,-e)),tidy(v*2),tidy(v/2),tidy(-v)]),why:"Exponente = "+neg(e)+", así que mueve la coma "+(-e)+" a la izquierda: "+trim0(moved(M,e))+" = "+tidy(v)+"."};},
     which:function(){var a=man(rndNorm()),w=[],M;while(w.length<3){M=rnd(0,1)?rnd(1,63):rnd(-64,-1);if(w.indexOf(man(M))<0)w.push(man(M));}return {d:{},q:"¿Cuál de estas mantisas está normalizada?",a:a,w:w,mono:1,why:a+" empieza con dos bits distintos. Las demás empiezan por 0.0 o 1.1."};},
     norm:function(){var M=rndNorm(1),e=rnd(0,4),k=rnd(1,2),U;M=Math.floor(M/8)*8;U=M/pw(k);var a=fp(M,e);return {d:{M:M,e:e,U:U,k:k},q:"Normaliza la mantisa "+man(U)+" con el exponente "+bits(e+k,4)+".",a:a,w:opts(a,[fp(M,e+k),fp(M,e+2*k),fp(U,e),fp(M,e+1),fp(M,e+3)]),mono:1,why:"Desplaza a la izquierda "+k+" casilla"+(k>1?"s":"")+" para que empiece por 0.1, y resta "+k+" al exponente: "+(e+k)+" − "+k+" = "+e+"."};},
-    enc:function(){var x=(rnd(0,1)?1:-1)*rnd(5,60)/4,r=encode(x,8,4),a=fp(r.M,r.e);return {d:{x:x},q:"¿Cuál es "+tidy(x)+" como número de coma flotante normalizado (mantisa de 8 bits, exponente de 4 bits)?",a:a,w:opts(a,[fp(r.M,r.e+1),fp(r.M,r.e-1),fp(r.M===-128?-72:-r.M===64?-72:-r.M,r.e),fp(r.M,-r.e)]),mono:1,why:(x<0?tidy(x)+" en complemento a dos es ":tidy(x)+" = ")+trim0(moved(r.M,r.e))+". Move the point "+r.e+" a la izquierda para obtener "+man(r.M)+", así que el exponente es "+r.e+"."};},
-    fixed:function(){var v=rnd(17,120),s=bits(v,8),x=v/16;return {d:{v:v},q:"Un número de coma fija se guarda como "+s.slice(0,4)+"."+s.slice(4)+". What is its denary value?",a:tidy(x),w:opts(tidy(x),[tidy(x*2),tidy(x+0.5),tidy(x/2),tidy(x-0.25),String(v)]),why:terms(v,3)+" = "+tidy(x)+"."};},
-    absErr:function(){var x=[2.1,3.3,5.7,9.2,12.6,6.9][rnd(0,5)],s=Math.round(x*4)/4;if(rnd(0,1))s=Math.floor(x*4)/4;var d=Math.round(Math.abs(x-s)*1000)/1000;return {d:{x:x,s:s},q:"El número "+x+" se guarda como "+s+". What is the absolute error?",a:tidy(d),w:opts(tidy(d),[tidy(Math.round(d*2000)/1000),tidy(Math.round((x+s)*1000)/1000),tidy(Math.round(d*10000)/1000),tidy(Math.round(d*500)/1000)]),why:"Error absoluto = |"+x+" − "+s+"| = "+d+"."};},
-    relErr:function(){var x=[10,20,40,50,80][rnd(0,4)],p=[1,2,5][rnd(0,2)],d=Math.round(x*p)/100,s=Math.round((x-d)*100)/100;return {d:{x:x,s:s},q:"El número "+x+" se guarda como "+s+". What is the relative error as a percentage?",a:p+"%",w:opts(p+"%",[p*2+"%",p*10+"%",p/2+"%",d+"%"]),why:"Error absoluto "+d+" ÷ "+x+" = "+p/100+" = "+p+"%."};}
+    enc:function(){var x=(rnd(0,1)?1:-1)*rnd(5,60)/4,r=encode(x,8,4),a=fp(r.M,r.e);return {d:{x:x},q:"¿Cuál es "+tidy(x)+" como número de coma flotante normalizado (mantisa de 8 bits, exponente de 4 bits)?",a:a,w:opts(a,[fp(r.M,r.e+1),fp(r.M,r.e-1),fp(r.M===-128?-72:-r.M===64?-72:-r.M,r.e),fp(r.M,-r.e)]),mono:1,why:(x<0?tidy(x)+" en complemento a dos es ":tidy(x)+" = ")+trim0(moved(r.M,r.e))+". Mueve la coma "+r.e+" a la izquierda para obtener "+man(r.M)+", así que el exponente es "+r.e+"."};},
+    fixed:function(){var v=rnd(17,120),s=bits(v,8),x=v/16;return {d:{v:v},q:"Un número de coma fija se guarda como "+s.slice(0,4)+"."+s.slice(4)+". ¿Cuál es su valor decimal?",a:tidy(x),w:opts(tidy(x),[tidy(x*2),tidy(x+0.5),tidy(x/2),tidy(x-0.25),String(v)]),why:terms(v,3)+" = "+tidy(x)+"."};},
+    absErr:function(){var x=[2.1,3.3,5.7,9.2,12.6,6.9][rnd(0,5)],s=Math.round(x*4)/4;if(rnd(0,1))s=Math.floor(x*4)/4;var d=Math.round(Math.abs(x-s)*1000)/1000;return {d:{x:x,s:s},q:"El número "+x+" se guarda como "+s+". ¿Cuál es el error absoluto?",a:tidy(d),w:opts(tidy(d),[tidy(Math.round(d*2000)/1000),tidy(Math.round((x+s)*1000)/1000),tidy(Math.round(d*10000)/1000),tidy(Math.round(d*500)/1000)]),why:"Error absoluto = |"+x+" − "+s+"| = "+d+"."};},
+    relErr:function(){var x=[10,20,40,50,80][rnd(0,4)],p=[1,2,5][rnd(0,2)],d=Math.round(x*p)/100,s=Math.round((x-d)*100)/100;return {d:{x:x,s:s},q:"El número "+x+" se guarda como "+s+". ¿Cuál es el error relativo en porcentaje?",a:p+"%",w:opts(p+"%",[p*2+"%",p*10+"%",p/2+"%",d+"%"]),why:"Error absoluto "+d+" ÷ "+x+" = "+p/100+" = "+p+"%."};}
   };
   var GKEYS=["expo","decPos","decNeg","decSmall","which","norm","enc","fixed","absErr","relErr"];
   function genQuestion(type){var q=null;while(!q){try{q=GEN[type]();}catch(e){q=null;}}q.type=type;return q;}

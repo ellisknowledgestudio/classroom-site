@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="eks-i18n" content="fr; source a77260d65f33">
+<meta name="eks-i18n" content="fr; source eeed653e125c">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Outil gratuit sur la virgule flottante en binaire | Ellis Knowledge Studio</title>
 <meta name="description" content="Outil interactif gratuit sur la virgule flottante en binaire pour les 16-18 ans (informatique au lycée). Explore la virgule fixe, la mantisse et l'exposant, normalise des nombres, mesure l'erreur absolue et l'erreur relative, compare l'étendue et la précision et réponds à un quiz corrigé automatiquement.">
@@ -258,7 +258,7 @@ sup{font-size:.7em}
     $("mT").innerHTML=head(withPt(ML,0))+btns(bits(P.M,8),0,"Mantisse",ML);
     $("eT").innerHTML=head(EL)+btns(bits(P.e,4),99,"Exposant",EL);
     wire($("mT"),function(k){P.M=flip(P.M,k,8);drawFl();});wire($("eT"),function(k){P.e=flip(P.e,k,4);drawFl();});
-    var h="1. Exposant <span class=\"mono\">"+bits(P.e,4)+"</span> = "+neg(P.e)+", donc "+(P.e===0?"la virgule reste à sa place":"déplace la virgule de "+Math.abs(P.e)+" rang"+(Math.abs(P.e)>1?"s":"")+(P.e>0?" right":" left"))+".<br>2. <span class=\"mono\">"+man(P.M)+"<\/span> devient <span class=\"mono\">"+trim0(moved(P.M,P.e))+"</span><br>3. "+terms(P.M,P.e)+" = <b>"+tidy(val(P.M,P.e))+"</b><br>";
+    var h="1. Exposant <span class=\"mono\">"+bits(P.e,4)+"</span> = "+neg(P.e)+", donc "+(P.e===0?"la virgule reste à sa place":"déplace la virgule de "+Math.abs(P.e)+" rang"+(Math.abs(P.e)>1?"s":"")+(P.e>0?" vers la droite":" vers la gauche"))+".<br>2. <span class=\"mono\">"+man(P.M)+"<\/span> devient <span class=\"mono\">"+trim0(moved(P.M,P.e))+"</span><br>3. "+terms(P.M,P.e)+" = <b>"+tidy(val(P.M,P.e))+"</b><br>";
     h+=P.M===0?"Une mantisse composée uniquement de 0 vaut zéro, qui ne peut pas être normalisé.":isNorm(P.M)?"✓ Normalisée : les deux premiers bits sont différents.":"Pas normalisée : les deux premiers bits sont identiques.";
     $("flMsg").innerHTML=h;$("flMsg").className="msg"+(isNorm(P.M)?" okk":"");
   }
@@ -269,7 +269,7 @@ sup{font-size:.7em}
   /* ---------- NORMALISE ---------- */
   var N={M:0,e:0,v:0,done:0,log:[]};
   function unnorm(){var k=rnd(1,4),s=rnd(0,1)?1:-1,M;do{M=s*rnd(1,Math.floor(127/pw(k)));}while(isNorm(M));var e=rnd(-1,5);return {M:M,e:e};}
-  function newNorm(){var u=unnorm();N.M=u.M;N.e=u.e;N.v=val(u.M,u.e);N.done=0;N.log=[man(N.M)+"  exposant "+bits(N.e,4)+" ("+neg(N.e)+")"];drawN("Valeur : "+tidy(N.v)+". Are the first two bits different yet?","");}
+  function newNorm(){var u=unnorm();N.M=u.M;N.e=u.e;N.v=val(u.M,u.e);N.done=0;N.log=[man(N.M)+"  exposant "+bits(N.e,4)+" ("+neg(N.e)+")"];drawN("Valeur : "+tidy(N.v)+". Les deux premiers bits sont-ils déjà différents ?","");}
   function drawN(msg,c){
     $("nT").innerHTML="<tr><th colspan=\"9\">Mantisse<\/th><\/tr><tr>"+cells(bits(N.M,8),0,1)+"<\/tr><tr><th colspan=\"9\">Exposant<\/th><\/tr><tr><td><\/td><td><\/td><td><\/td>"+cells(bits(N.e,4),99)+'<td colspan="2" class="den">= '+neg(N.e)+"</td></tr>";
     $("nMsg").className="msg"+(c?" "+c:"");$("nMsg").innerHTML=sup(msg);
@@ -292,8 +292,8 @@ sup{font-size:.7em}
     if(isNaN(x)||Math.abs(x)>1e12||(x!==0&&Math.abs(x)<1e-12)){m.className="msg warn";m.textContent="Tape un nombre comme 0.3, -6.5 ou 100.3.";return;}
     var r=encode(x,mb,eb);
     if(r.zero){m.className="msg";m.textContent="Zéro est un cas particulier : tous les bits valent 0. Il ne peut pas être normalisé.";return;}
-    if(r.over){m.className="msg warn";m.textContent="⚠ Dépassement ! "+tidy(x)+" nécessite un exposant de "+r.e+", mais "+eb+" bits ne montent que jusqu'à "+(pw(eb-1)-1)+". The number is too large to store.";return;}
-    if(r.under){m.className="msg warn";m.textContent="⚠ Soupassement ! "+tidy(x)+" nécessite un exposant de "+neg(r.e)+", mais "+eb+" bits ne descendent que jusqu'à "+neg(-pw(eb-1))+". The number is too close to zero to store.";return;}
+    if(r.over){m.className="msg warn";m.textContent="⚠ Dépassement ! "+tidy(x)+" nécessite un exposant de "+r.e+", mais "+eb+" bits ne montent que jusqu'à "+(pw(eb-1)-1)+". Le nombre est trop grand pour être stocké.";return;}
+    if(r.under){m.className="msg warn";m.textContent="⚠ Soupassement ! "+tidy(x)+" nécessite un exposant de "+neg(r.e)+", mais "+eb+" bits ne descendent que jusqu'à "+neg(-pw(eb-1))+". Le nombre est trop proche de zéro pour être stocké.";return;}
     var h="<li>"+tidy(Math.abs(x))+" en binaire s'écrit <span class=\"mono\">"+binOf(Math.abs(x),16)+"</span></li>";
     if(x<0)h+="<li>Rends-le négatif (complément à deux), arrondi pour tenir : <span class=\"mono\">"+trim0(moved(r.M,r.e,mb))+"</span></li>";
     h+="<li>Déplace la virgule pour que la mantisse commence par <span class=\"mono\">"+(x<0?"1.0":"0.1")+"<\/span> et garde "+mb+" bits : <span class=\"mono\">"+man(r.M,mb)+"<\/span><\/li><li>L'exposant est "+neg(r.e)+": <span class=\"mono\">"+bits(r.e,eb)+"</span></li>";
@@ -312,16 +312,16 @@ sup{font-size:.7em}
   function rndNorm(sign){var s=sign||(rnd(0,1)?1:-1);return s>0?rnd(4,7)*16+rnd(0,1)*8:-(rnd(5,8)*16-rnd(0,1)*8);}
   function fp(M,e){return man(M)+" exposant "+bits(e,4);}
   var GEN={
-    expo:function(){var e=rnd(-8,-1),s=bits(e,4);return {d:{e:e},q:"Un exposant est stocké sous la forme "+s+". What is its denary value?",a:neg(e),w:opts(neg(e),[neg(e+16),neg(-(e+8)),neg(e+1),neg(e-1),neg(-e)]),why:"Le premier bit vaut −8, donc "+s+" = −8 + "+(e+8)+" = "+neg(e)+"."};},
+    expo:function(){var e=rnd(-8,-1),s=bits(e,4);return {d:{e:e},q:"Un exposant est stocké sous la forme "+s+". Quelle est sa valeur décimale ?",a:neg(e),w:opts(neg(e),[neg(e+16),neg(-(e+8)),neg(e+1),neg(e-1),neg(-e)]),why:"Le premier bit vaut −8, donc "+s+" = −8 + "+(e+8)+" = "+neg(e)+"."};},
     decPos:function(){var M=rndNorm(1),e=rnd(1,5),v=val(M,e);return {d:{M:M,e:e},q:"Quelle est la valeur décimale de la mantisse "+man(M)+" avec l'exposant "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy(v*2),tidy(v/2),tidy(val(M,-e)),tidy(v+1)]),why:"Exposant = "+e+", donc déplace la virgule de "+e+" rang(s) vers la droite : "+trim0(moved(M,e))+" = "+tidy(v)+"."};},
     decNeg:function(){var M=rndNorm(-1),e=rnd(1,5),v=val(M,e);return {d:{M:M,e:e},q:"Quelle est la valeur décimale de la mantisse "+man(M)+" avec l'exposant "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy((M+256)/128*pw(e)),tidy(v*2),tidy(-v),tidy(v/2),tidy(v-1)]),why:"Exposant = "+e+": "+trim0(moved(M,e))+" = "+terms(M,e)+" = "+tidy(v)+"."};},
     decSmall:function(){var M=[64,80,96,112][rnd(0,3)],e=-rnd(1,3),v=val(M,e);return {d:{M:M,e:e},q:"Quelle est la valeur décimale de la mantisse "+man(M)+" avec l'exposant "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy(val(M,-e)),tidy(v*2),tidy(v/2),tidy(-v)]),why:"Exposant = "+neg(e)+", donc déplace la virgule de "+(-e)+" rang(s) vers la gauche : "+trim0(moved(M,e))+" = "+tidy(v)+"."};},
     which:function(){var a=man(rndNorm()),w=[],M;while(w.length<3){M=rnd(0,1)?rnd(1,63):rnd(-64,-1);if(w.indexOf(man(M))<0)w.push(man(M));}return {d:{},q:"Laquelle de ces mantisses est normalisée ?",a:a,w:w,mono:1,why:a+" commence par deux bits différents. Les autres commencent par 0.0 ou 1.1."};},
     norm:function(){var M=rndNorm(1),e=rnd(0,4),k=rnd(1,2),U;M=Math.floor(M/8)*8;U=M/pw(k);var a=fp(M,e);return {d:{M:M,e:e,U:U,k:k},q:"Normalise la mantisse "+man(U)+" avec l'exposant "+bits(e+k,4)+".",a:a,w:opts(a,[fp(M,e+k),fp(M,e+2*k),fp(U,e),fp(M,e+1),fp(M,e+3)]),mono:1,why:"Décale vers la gauche de "+k+" rang"+(k>1?"s":"")+" pour qu'elle commence par 0.1, et enlève "+k+" à l'exposant : "+(e+k)+" − "+k+" = "+e+"."};},
-    enc:function(){var x=(rnd(0,1)?1:-1)*rnd(5,60)/4,r=encode(x,8,4),a=fp(r.M,r.e);return {d:{x:x},q:"Quelle est l'écriture de "+tidy(x)+" en virgule flottante normalisée (mantisse de 8 bits, exposant de 4 bits) ?",a:a,w:opts(a,[fp(r.M,r.e+1),fp(r.M,r.e-1),fp(r.M===-128?-72:-r.M===64?-72:-r.M,r.e),fp(r.M,-r.e)]),mono:1,why:(x<0?tidy(x)+" en complément à deux s'écrit ":tidy(x)+" = ")+trim0(moved(r.M,r.e))+". Move the point "+r.e+" vers la gauche pour obtenir "+man(r.M)+", donc l'exposant vaut "+r.e+"."};},
-    fixed:function(){var v=rnd(17,120),s=bits(v,8),x=v/16;return {d:{v:v},q:"Un nombre à virgule fixe est stocké sous la forme "+s.slice(0,4)+"."+s.slice(4)+". What is its denary value?",a:tidy(x),w:opts(tidy(x),[tidy(x*2),tidy(x+0.5),tidy(x/2),tidy(x-0.25),String(v)]),why:terms(v,3)+" = "+tidy(x)+"."};},
-    absErr:function(){var x=[2.1,3.3,5.7,9.2,12.6,6.9][rnd(0,5)],s=Math.round(x*4)/4;if(rnd(0,1))s=Math.floor(x*4)/4;var d=Math.round(Math.abs(x-s)*1000)/1000;return {d:{x:x,s:s},q:"Le nombre "+x+" est stocké sous la forme "+s+". What is the absolute error?",a:tidy(d),w:opts(tidy(d),[tidy(Math.round(d*2000)/1000),tidy(Math.round((x+s)*1000)/1000),tidy(Math.round(d*10000)/1000),tidy(Math.round(d*500)/1000)]),why:"Erreur absolue = |"+x+" − "+s+"| = "+d+"."};},
-    relErr:function(){var x=[10,20,40,50,80][rnd(0,4)],p=[1,2,5][rnd(0,2)],d=Math.round(x*p)/100,s=Math.round((x-d)*100)/100;return {d:{x:x,s:s},q:"Le nombre "+x+" est stocké sous la forme "+s+". What is the relative error as a percentage?",a:p+"%",w:opts(p+"%",[p*2+"%",p*10+"%",p/2+"%",d+"%"]),why:"Erreur absolue "+d+" ÷ "+x+" = "+p/100+" = "+p+"%."};}
+    enc:function(){var x=(rnd(0,1)?1:-1)*rnd(5,60)/4,r=encode(x,8,4),a=fp(r.M,r.e);return {d:{x:x},q:"Quelle est l'écriture de "+tidy(x)+" en virgule flottante normalisée (mantisse de 8 bits, exposant de 4 bits) ?",a:a,w:opts(a,[fp(r.M,r.e+1),fp(r.M,r.e-1),fp(r.M===-128?-72:-r.M===64?-72:-r.M,r.e),fp(r.M,-r.e)]),mono:1,why:(x<0?tidy(x)+" en complément à deux s'écrit ":tidy(x)+" = ")+trim0(moved(r.M,r.e))+". Déplace la virgule de "+r.e+" vers la gauche pour obtenir "+man(r.M)+", donc l'exposant vaut "+r.e+"."};},
+    fixed:function(){var v=rnd(17,120),s=bits(v,8),x=v/16;return {d:{v:v},q:"Un nombre à virgule fixe est stocké sous la forme "+s.slice(0,4)+"."+s.slice(4)+". Quelle est sa valeur décimale ?",a:tidy(x),w:opts(tidy(x),[tidy(x*2),tidy(x+0.5),tidy(x/2),tidy(x-0.25),String(v)]),why:terms(v,3)+" = "+tidy(x)+"."};},
+    absErr:function(){var x=[2.1,3.3,5.7,9.2,12.6,6.9][rnd(0,5)],s=Math.round(x*4)/4;if(rnd(0,1))s=Math.floor(x*4)/4;var d=Math.round(Math.abs(x-s)*1000)/1000;return {d:{x:x,s:s},q:"Le nombre "+x+" est stocké sous la forme "+s+". Quelle est l'erreur absolue ?",a:tidy(d),w:opts(tidy(d),[tidy(Math.round(d*2000)/1000),tidy(Math.round((x+s)*1000)/1000),tidy(Math.round(d*10000)/1000),tidy(Math.round(d*500)/1000)]),why:"Erreur absolue = |"+x+" − "+s+"| = "+d+"."};},
+    relErr:function(){var x=[10,20,40,50,80][rnd(0,4)],p=[1,2,5][rnd(0,2)],d=Math.round(x*p)/100,s=Math.round((x-d)*100)/100;return {d:{x:x,s:s},q:"Le nombre "+x+" est stocké sous la forme "+s+". Quelle est l'erreur relative en pourcentage ?",a:p+"%",w:opts(p+"%",[p*2+"%",p*10+"%",p/2+"%",d+"%"]),why:"Erreur absolue "+d+" ÷ "+x+" = "+p/100+" = "+p+"%."};}
   };
   var GKEYS=["expo","decPos","decNeg","decSmall","which","norm","enc","fixed","absErr","relErr"];
   function genQuestion(type){var q=null;while(!q){try{q=GEN[type]();}catch(e){q=null;}}q.type=type;return q;}

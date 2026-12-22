@@ -1,4 +1,4 @@
-/* eks-i18n: el; source 910ca54b3b90 (translated from /electricity/assets/circuit-ui.js) */
+/* eks-i18n: el; source 6c353129538c (translated from /electricity/assets/circuit-ui.js) */
 /*!
  * circuit-ui.js  –  Ellis Knowledge Studio, Electricity & Electronics
  * Path: /electricity/assets/circuit-ui.js
