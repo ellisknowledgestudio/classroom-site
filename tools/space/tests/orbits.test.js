@@ -40,7 +40,9 @@ const SUN_CENTRED = {
   uranus:  [[2461485.5, 1.244996462134072E+09, 2.623255216468184E+09, -6.399812154255390E+06],
             [2463285.5, 2.201729653434415E+08, 2.844953985342290E+09, 7.700819586086988E+06]],
   neptune: [[2461485.5, 4.458544419334274E+09, 2.870413147420073E+08, -1.086587040458944E+08],
-            [2463285.5, 4.319486142717890E+09, 1.124538547737543E+09, -1.227134199497116E+08]]
+            [2463285.5, 4.319486142717890E+09, 1.124538547737543E+09, -1.227134199497116E+08]],
+  pluto:   [[2461485.5, 3.054888126302392E+09, -4.366174307108265E+09, -4.163746241561611E+08],
+            [2463285.5, 3.739152397204096E+09, -4.028817220035908E+09, -6.503720390647969E+08]]
 };
 /* Moons from their planet's centre. These two dates are the ones tools/space/make-moon-orbits.js leaves out of its fit. */
 const HELD_OUT = {
@@ -83,7 +85,9 @@ const HELD_OUT = {
   oberon: [[2461405.5, 3.940117213341932E+05, -2.480662047918056E+04, 4.295293979777652E+05],
            [2463285.5, -5.694902003760515E+05, 1.278544039625058E+05, 2.572101859677714E+04]],
   triton: [[2461405.5, -3.008006753467808E+05, -1.386982803549243E+05, 1.270103595103521E+05],
-           [2463285.5, -2.305115873784830E+05, -2.670893345541753E+05, -3.739181950778593E+04]]
+           [2463285.5, -2.305115873784830E+05, -2.670893345541753E+05, -3.739181950778593E+04]],
+  charon: [[2461405.5, 1.085621138561602E+04, 1.684888729618719E+03, -1.622524775322250E+04],
+           [2463285.5, -1.374707410967604E+04, -1.385988849966796E+04, 1.742360087682268E+03]]
 };
 
 test('every live world except the Sun has an orbit, with a JPL source for it', () => {
@@ -201,7 +205,7 @@ test('a world with no orbit has no position, and its distance today is not a num
   assert.equal(E.positionKm('nowhere-moon', 2461385.5), null);   /* its planet has no place, so nor does it */
   assert.equal(E.orbitPathKm('nowhere', 2461385.5, 48), null);
   assert.ok(isNaN(E.distanceTodayKm('earth', 'nowhere', 2461385.5)));
-  assert.ok(isNaN(E.distanceTodayKm('earth', 'pluto', 2461385.5)));
+  assert.ok(isNaN(E.distanceTodayKm('earth', 'no-such-world', 2461385.5)));
   assert.equal(E.positionKm('earth', NaN), null);
 });
 
@@ -223,7 +227,7 @@ test('julianDay turns a clock time into a Julian day', () => {
 
 test('destinations lists every other world, each planet followed by its moons', () => {
   loadAll();
-  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io', 'europa', 'ganymede', 'callisto', 'saturn', 'mimas', 'enceladus', 'tethys', 'dione', 'rhea', 'titan', 'iapetus', 'uranus', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'neptune', 'triton']);
+  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io', 'europa', 'ganymede', 'callisto', 'saturn', 'mimas', 'enceladus', 'tethys', 'dione', 'rhea', 'titan', 'iapetus', 'uranus', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'neptune', 'triton', 'pluto', 'charon']);
   assert.equal(E.destinations('phobos').indexOf('phobos'), -1);
-  assert.equal(E.destinations('phobos').length, 29);
+  assert.equal(E.destinations('phobos').length, 31);
 });
