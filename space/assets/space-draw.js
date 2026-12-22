@@ -1496,6 +1496,12 @@
 
     /* what is on it: the Solar System at the near end, then every stop with a place of its own */
     var here = Engine.get(view.hereId), homeId = (here && !Engine.isDeep(here)) ? here.id : 'sun';
+    /* a planet that goes round a star is not on the ruler itself: its star is marked for it */
+    function starOf(id) {
+      var s = Engine.get(id), st = (s && Engine.isDeep(s) && s.parent) ? Engine.get(s.parent) : null;
+      return Engine.isDeep(st) ? { star: st.id, planet: s.name } : null;
+    }
+    var hereVia = starOf(view.hereId), pickVia = starOf(view.pickId);
     var marks = [{ id: homeId, name: 'The Sun and its planets', x: x0, home: true }];
     var unplaced = [];
     Engine.route().forEach(function (id) {
@@ -1510,9 +1516,19 @@
        A stop that still cannot be named keeps its dot (and is in the list under the map). */
     var lanes = [-34, 36, -58, 60, -82, 84], boxes = [];
     ctx.font = "700 " + (narrow ? 11 : 13) + "px 'Nunito Sans', sans-serif";
+    /* the title and the "distance not known" labels have fixed places: keep the names off them */
+    var title = 'How long light takes to reach us, in years', ttw = ctx.measureText(title).width, titleY = (narrow ? 46 : 8) + 9;
+    boxes.push({ x: w - ttw - 11, y: titleY, w: ttw });
+    var lost = unplaced.map(function (s, n) {
+      var text = s.name.charAt(0).toUpperCase() + s.name.slice(1) + ': distance not known' + (s.id === view.hereId ? ' (you are here)' : '');
+      var tw = ctx.measureText(text).width, item = { s: s, text: text, tw: tw, bx: w - tw - 11, by: (narrow ? 74 : 40) + n * 22 };
+      boxes.push({ x: item.bx, y: item.by, w: tw });
+      return item;
+    });
     marks.forEach(function (mk) {
-      var chosen = mk.id === view.pickId, at = mk.id === view.hereId || (mk.home && homeId === view.hereId);
-      var text = mk.name + (at && !mk.home ? ' (you are here)' : (mk.home && at ? ' (you are here)' : ''));
+      var viaHere = hereVia && hereVia.star === mk.id, viaPick = pickVia && pickVia.star === mk.id;
+      var chosen = mk.id === view.pickId || viaPick, at = mk.id === view.hereId || (mk.home && homeId === view.hereId) || viaHere;
+      var text = mk.name + (viaHere ? ' (you are at ' + hereVia.planet + ')' : (at ? ' (you are here)' : (viaPick ? ' (' + pickVia.planet + ' chosen)' : '')));
       var tw = ctx.measureText(text).width, bx = Math.max(4, Math.min(w - tw - 4, mk.x - tw / 2)), k, by = null;
       for (k = 0; k < lanes.length; k++) {
         var cy = y + lanes[k];
@@ -1528,6 +1544,8 @@
         ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(bx - 3, by - 9, tw + 6, 18);
         ctx.fillStyle = colour;
         ctx.fillText(text, bx, by);
+        /* the name can be tapped as well as the dot, so two stops at the same distance can both be chosen */
+        hits.push({ id: mk.id, x: bx + tw / 2, y: by, r: 0, label: true });
       }
       if (mk.home) {
         softBlob(ctx, mk.x, y, 16, '#FFD678', 0.55);
@@ -1542,21 +1560,18 @@
     });
 
     /* a stop with no figure at all: named at the far end, never given a made-up place */
-    unplaced.forEach(function (s, n) {
-      var text = s.name.charAt(0).toUpperCase() + s.name.slice(1) + ': distance not known' + (s.id === view.hereId ? ' (you are here)' : '');
-      var tw = ctx.measureText(text).width, bx = w - tw - 11, by = (narrow ? 74 : 40) + n * 22;
-      ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(bx - 3, by - 9, tw + 6, 18);
-      ctx.fillStyle = (s.id === view.pickId || s.id === view.hereId) ? gold : pale;
-      ctx.fillText(text, bx, by);
-      hits.push({ id: s.id, x: bx + tw / 2, y: by, r: 0 });
+    lost.forEach(function (item) {
+      ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(item.bx - 3, item.by - 9, item.tw + 6, 18);
+      ctx.fillStyle = (item.s.id === view.pickId || item.s.id === view.hereId) ? gold : pale;
+      ctx.fillText(item.text, item.bx, item.by);
+      hits.push({ id: item.s.id, x: item.bx + item.tw / 2, y: item.by, r: 0 });
     });
 
     /* the title (top right, clear of the place name), and the note along the foot */
     ctx.font = "700 " + (narrow ? 11 : 13) + "px 'Nunito Sans', sans-serif";
-    var title = 'How long light takes to reach us, in years', ttw = ctx.measureText(title).width;
-    ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(w - ttw - 14, (narrow ? 46 : 8), ttw + 6, 18);
+    ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(w - ttw - 14, titleY - 9, ttw + 6, 18);
     ctx.fillStyle = pale;
-    ctx.fillText(title, w - ttw - 11, (narrow ? 46 : 8) + 9);
+    ctx.fillText(title, w - ttw - 11, titleY);
     ctx.font = "600 " + (narrow ? 10 : 12) + "px 'Nunito Sans', sans-serif";
     var lines = wrapText(ctx, LADDER_NOTE, w - 24), lh = narrow ? 13 : 15;
     lines.forEach(function (ln, n) {

@@ -235,7 +235,7 @@ test('the page words light-years, kinds and trips for deep-space stops', () => {
   assert.equal(UI.deepDistanceText(E.get('q')), 'Not known');
   assert.equal(UI.deepLightText(E.get('q')), 'Not known');
   assert.equal(UI.tripText('earth', 'z', E.C_KMH), 'Nobody can give a simple distance');
-  assert.equal(UI.tripText('earth', 'q', 39937), 'Nobody can give a simple distance');
+  assert.equal(UI.tripText('earth', 'q', 39937), 'Distance not known', 'no figure at all is not the same as no simple distance');
   assert.equal(UI.tripText('earth', 'a', E.C_KMH), '100 light-years · 100 years');
   assert.ok(UI.tripText('a', 'b', E.C_KMH).indexOf('about 140 light-years · ') === 0);
   assert.ok(/^7\.5 million km · /.test(UI.tripText('a', 'p', E.C_KMH)));
@@ -271,7 +271,7 @@ test('the ladder puts every stop at its light-travel time, ten times further at 
   E.register(variant(s => { s.id = 'lost'; s.name = 'Lost Star'; s.distanceLy = null; }));
   const ctx = fakeCtx();
   const hits = Draw.ladder(ctx, 820, 460, ladderView('earth', 'twin-a'));
-  const at = id => hits.filter(h => h.id === id)[0];
+  const at = id => hits.filter(h => h.id === id && !h.label)[0];   /* the dot; a name is a tap target too (label: true) */
   const x0 = 820 * 0.08, x1 = 820 * 0.94;
   ['near', 'twin-a', 'twin-b', 'old'].forEach(id =>
     assert.ok(Math.abs(at(id).x - (x0 + (x1 - x0) * UI.ladderFraction(E.lightYears(E.get(id))))) < 0.5, id));
@@ -305,8 +305,8 @@ test('the ladder puts every stop at its light-travel time, ten times further at 
 test('with no deep-space stops the ladder still draws, and the map is exactly as before', () => {
   loadAll(true);
   const hits = Draw.ladder(fakeCtx(), 820, 460, ladderView('earth', null));
-  assert.equal(hits.length, 1);
-  assert.equal(hits[0].id, 'earth');
+  assert.equal(hits.filter(h => !h.label).length, 1);
+  assert.ok(hits.every(h => h.id === 'earth'), 'only the Solar System marker and its name');
   assert.equal(Draw.ladder(fakeCtx(), 820, 460, ladderView('oort-cloud', null))[0].id, 'oort-cloud');
   assert.equal(UI.mapLevels().length, 5);
 });
@@ -353,4 +353,75 @@ test('every deep-space file registers, is named after its id, is loaded by the p
     if (s.parent !== null) { assert.ok(E.isDeep(E.get(s.parent)) && E.get(s.parent).kind === 'star', s.id + ' goes round a star that is a stop'); }
   });
   files.forEach(f => assert.ok(!fs.readFileSync(path.join(dir, f), 'utf8').includes('`'), f));
+});
+
+/* ---------- found by the review of the whole branch ---------- */
+
+test('what is announced when a stop is chosen uses the same words as the dials', () => {
+  loadAll(true);
+  E.register(variant(s => { s.id = 'a'; s.distanceLy = 100; s.sky = { raDeg: 0, decDeg: 0 }; }));
+  E.register(variant(s => { s.id = 'z'; s.kind = 'galaxy'; s.distanceLy = null; s.lightTravelYears = 13.5e9; }));
+  E.register(variant(s => { s.id = 'q'; s.distanceLy = null; }));
+  assert.equal(UI.gapSentence('a', 'moon'), 'Distance from the Sun: 100 light-years.');
+  assert.equal(UI.gapSentence('a', 'asteroid-belt'), 'Distance from the Sun: 100 light-years.');
+  assert.equal(UI.gapSentence('earth', 'a'), 'Distance from the Sun: 100 light-years.');
+  assert.equal(UI.gapSentence('z', 'earth'), 'Nobody can give a simple distance.');
+  assert.equal(UI.gapSentence('q', 'earth'), 'Distance not known.');
+  assert.equal(UI.gapSentence('earth', 'mars'), 'Distance between their orbits: ' + UI.km(E.distanceKm('earth', 'mars')) + '.');
+  assert.equal(UI.gapSentence('mars', 'asteroid-belt'), 'Distance to its nearer edge: ' + UI.km(E.distanceKm('mars', 'asteroid-belt')) + '.');
+});
+
+test('a stop with no figure at all says "not known", not that space has stretched', () => {
+  loadAll(true);
+  E.register(variant(s => { s.id = 'a'; s.distanceLy = 100; }));
+  E.register(variant(s => { s.id = 'z'; s.kind = 'galaxy'; s.distanceLy = null; s.lightTravelYears = 13.5e9; }));
+  E.register(variant(s => { s.id = 'q'; s.distanceLy = null; }));
+  E.register(variant(s => { s.id = 'orphan'; s.kind = 'planet'; s.parent = 'no-such-star'; s.orbitKm = 7e6; s.distanceLy = null; }));
+  assert.equal(E.distanceKind('earth', 'q'), 'not-known');
+  assert.equal(E.distanceKind('q', 'a'), 'not-known');
+  assert.equal(E.distanceKind('earth', 'orphan'), 'not-known');
+  assert.equal(E.distanceKind('earth', 'z'), 'not-simple');
+  assert.equal(E.distanceKind('z', 'a'), 'not-simple');
+  assert.equal(E.distanceKind('z', 'q'), 'not-simple');
+  assert.equal(UI.distanceLabel('not-known'), 'Distance');
+  assert.equal(UI.tripText('earth', 'orphan', 39937), 'Distance not known');
+  assert.equal(UI.tripText('earth', 'z', 39937), 'Nobody can give a simple distance');
+});
+
+test('on the ladder a name can be tapped too, so two stops at the same distance can both be chosen', () => {
+  loadAll(true);
+  E.register(variant(s => { s.id = 'same-a'; s.name = 'Same Place A'; s.distanceLy = 55e6; }));
+  E.register(variant(s => { s.id = 'same-b'; s.name = 'Same Place B'; s.distanceLy = 55e6; }));
+  const hits = Draw.ladder(fakeCtx(), 820, 460, ladderView('earth', null));
+  ['same-a', 'same-b'].forEach(id => {
+    const name = hits.filter(h => h.id === id && h.label)[0];
+    assert.ok(name, id + ' has a tap target on its name');
+    assert.equal(UI.mapHit(hits, name.x, name.y), id);
+  });
+});
+
+test('on a phone the names keep clear of the title and of the "distance not known" labels', () => {
+  loadAll(true);
+  for (let i = 0; i < 18; i++) {
+    E.register(variant(s => { s.id = 'crowd-' + i; s.name = 'Crowd ' + i; s.distanceLy = 4 * Math.pow(3.2, i); }));
+  }
+  E.register(variant(s => { s.id = 'lost'; s.name = 'Lost Star'; s.distanceLy = null; }));
+  [320, 340, 390].forEach(w => {
+    const ctx = fakeCtx(); Draw.ladder(ctx, w, 300, ladderView('earth', null));
+    const texts = ctx.calls.filter(c => c[0] === 'fillText').map(c => ({ t: String(c[1]), x: c[2], y: c[3], w: String(c[1]).length * 7 }));
+    const fixed = texts.filter(o => /^How long light takes|distance not known/.test(o.t));
+    assert.equal(fixed.length, 2);
+    texts.filter(o => /^Crowd /.test(o.t)).forEach(n => fixed.forEach(f =>
+      assert.ok(Math.abs(n.y - f.y) >= 18 || n.x + n.w <= f.x || f.x + f.w <= n.x, w + ' px: ' + n.t + ' is clear of ' + f.t)));
+  });
+});
+
+test('at a planet that goes round a star, the ladder marks that star', () => {
+  loadAll(true);
+  E.register(variant(s => { s.id = 'near'; s.name = 'Near Star'; s.distanceLy = 4.2; }));
+  E.register(variant(s => { s.id = 'near-p'; s.name = 'Near b'; s.kind = 'planet'; s.parent = 'near'; s.orbitKm = 7e6; }));
+  const here = fakeCtx(); Draw.ladder(here, 820, 460, ladderView('near-p', null));
+  assert.ok(here.calls.some(c => c[0] === 'fillText' && c[1] === 'Near Star (you are at Near b)'));
+  const picked = fakeCtx(); Draw.ladder(picked, 820, 460, ladderView('earth', 'near-p'));
+  assert.ok(picked.calls.some(c => c[0] === 'fillText' && c[1] === 'Near Star (Near b chosen)'));
 });

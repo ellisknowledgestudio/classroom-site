@@ -936,12 +936,17 @@
      and when either is a deep-space stop (see distanceLy):
        'from-sun'       a far stop and anything in the Solar System: the far stop's distance from the Sun
        'between-stops'  two far stops: the straight line between them, worked out by us
-       'not-simple'     a figure is missing (NaN), as for the stops whose light has crossed stretching space */
+       'not-simple'     no figure (NaN) because the stop's light has crossed stretching space (it has lightTravelYears)
+       'not-known'      no figure (NaN) because no source gives one */
   function distanceKind(idA, idB) {
     var a = get(idA), b = get(idB);
     if (a && b && (isDeep(a) || isDeep(b))) {
       if (a.parent === idB || b.parent === idA) { return 'average'; }
-      if (isNaN(distanceLy(idA, idB))) { return 'not-simple'; }
+      if (isNaN(distanceLy(idA, idB))) {
+        /* why there is no figure: the light has crossed stretching space, or simply nobody has one */
+        var fa = isDeep(a) ? anchor(a) : null, fb = isDeep(b) ? anchor(b) : null;
+        return ((fa && isNum(fa.lightTravelYears)) || (fb && isNum(fb.lightTravelYears))) ? 'not-simple' : 'not-known';
+      }
       return isDeep(a) && isDeep(b) ? 'between-stops' : 'from-sun';
     }
     if (a && b && isRegion(b)) { return 'edge'; }

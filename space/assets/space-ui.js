@@ -199,11 +199,13 @@
     if (typeof s.lightTravelYears === 'number') { return 'Its light set out ' + yearsText(s.lightTravelYears) + ' ago'; }
     return 'Not known';
   }
-  var NOT_SIMPLE = 'Nobody can give a simple distance';
-  /* How far apart two stops are, in the words the dials use; null when there is no simple distance. */
+  var NOT_SIMPLE = 'Nobody can give a simple distance', NOT_KNOWN = 'Distance not known';
+  /* what to say in place of a distance when there is none */
+  function noGapText(fromId, toId) { return Engine.distanceKind(fromId, toId) === 'not-simple' ? NOT_SIMPLE : NOT_KNOWN; }
+  /* How far apart two stops are, in the words the dials use; null when there is no figure. */
   function gapText(fromId, toId) {
     var kind = Engine.distanceKind(fromId, toId);
-    if (kind === 'not-simple') { return null; }
+    if (kind === 'not-simple' || kind === 'not-known') { return null; }
     if (kind === 'from-sun') { return lyText(Engine.distanceLy(fromId, toId)); }
     if (kind === 'between-stops') { return lyAbout(Engine.distanceLy(fromId, toId)); }
     return km(Engine.distanceKm(fromId, toId));
@@ -211,8 +213,14 @@
   /* The line under a route button: how far, and how long at this speed (km/h). */
   function tripText(fromId, toId, speedKmh) {
     var gap = gapText(fromId, toId);
-    if (gap === null) { return NOT_SIMPLE; }
+    if (gap === null) { return noGapText(fromId, toId); }
     return gap + ' · ' + Engine.formatDuration(Engine.travelSeconds(Engine.distanceKm(fromId, toId), speedKmh));
+  }
+
+  /* One sentence for the spoken status line, in the same words as the dials. */
+  function gapSentence(fromId, toId) {
+    var gap = gapText(fromId, toId);
+    return gap === null ? noGapText(fromId, toId) + '.' : distanceLabel(Engine.distanceKind(fromId, toId)) + ': ' + gap + '.';
   }
 
   function hasSunward(body) { return (isRegion(body) || body.parent === null) && body.type !== 'star'; }
@@ -221,7 +229,7 @@
     if (kind === 'from-edge') { return 'Distance from its nearer edge'; }
     if (kind === 'from-sun') { return 'Distance from the Sun'; }
     if (kind === 'between-stops') { return 'Distance between them'; }
-    if (kind === 'not-simple') { return 'Distance'; }
+    if (kind === 'not-simple' || kind === 'not-known') { return 'Distance'; }
     return kind === 'average' ? 'Average distance' : 'Distance between their orbits';
   }
   function cap(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
@@ -396,7 +404,7 @@
       if (isDeep(b)) {
         m.ladder = true;
         renderAll(cap(b.name) + ' chosen.' + (id === state.bodyId ? ' You are already here.'
-          : ' ' + (gapText(state.bodyId, id) === null ? NOT_SIMPLE + '.' : distanceLabel(Engine.distanceKind(state.bodyId, id)) + ': ' + gapText(state.bodyId, id) + '.')));
+          : ' ' + gapSentence(state.bodyId, id)));
         return;
       }
       if (m.ladder) { m.ladder = false; m.cur = null; m.from = null; m.focus = sunId(); m.reach = mapLevels()[0]; }   /* back from the ladder to the Solar System */
@@ -415,12 +423,12 @@
       if (id === state.bodyId) { say += ' You are already here.'; }
       else if (isRegion(b)) {
         say += ' It is a region of space, not a world, so it has no place of its own today. ' +
-          distanceLabel('edge') + ': ' + km(Engine.distanceKm(state.bodyId, id)) + '.';
+          (isDeep(body()) ? gapSentence(state.bodyId, id) : distanceLabel('edge') + ': ' + km(Engine.distanceKm(state.bodyId, id)) + '.');
       }
       else if (!Engine.positionKm(id, jd)) { say += ' It is not on the map yet, but you can still fly there.'; }
       else {
         var d = todayKm(id);
-        say += isNaN(d) ? ' ' + distanceLabel(Engine.distanceKind(state.bodyId, id)) + ': ' + km(Engine.distanceKm(state.bodyId, id)) + '.'
+        say += isNaN(d) ? ' ' + gapSentence(state.bodyId, id)
                         : ' Distance today: ' + km(d) + '. Journey time at this speed: ' + journey(d) + '.';
       }
       renderAll(say);
@@ -502,7 +510,7 @@
     function gapDials(kind, fromId, toId) {
       var gap = gapText(fromId, toId);
       if (gap === null) {
-        elDials.appendChild(dial('Distance', NOT_SIMPLE + ': space has stretched while the light was travelling', true));
+        elDials.appendChild(dial('Distance', kind === 'not-simple' ? NOT_SIMPLE + ': space has stretched while the light was travelling' : 'Not known', true));
         return;
       }
       elDials.appendChild(dial(distanceLabel(kind), gap));
@@ -753,14 +761,14 @@
       state.zipFrom = state.bodyId;
       state.zipJd = direct ? today() : NaN;
       state.zipSeconds = Engine.journeySeconds(isNaN(state.zipToday) ? state.zipKm : state.zipToday);
-      if (state.zipKind === 'not-simple') { state.zipSeconds = 9; }   /* the furthest stops: the longest trip on screen */
+      if (state.zipKind === 'not-simple' || state.zipKind === 'not-known') { state.zipSeconds = 9; }   /* the furthest stops: the longest trip on screen */
       state.zipEvents = Engine.journeyEvents(state.bodyId, id, state.zipJd);
       state.zipStart = now();
       state.mode = 'zip';
       state.wantFocus = !!direct;   /* the Fly button is about to go, so hand the keyboard on when we arrive */
       renderAll('Flying to ' + Engine.get(id).name + '. ' +
-        (isNaN(state.zipToday) ? (gapText(state.bodyId, id) === null ? NOT_SIMPLE + '.'
-            : distanceLabel(state.zipKind) + ': ' + gapText(state.bodyId, id) + '. Journey time at this speed: ' + journey(state.zipKm) + '.')
+        (isNaN(state.zipToday) ? (gapText(state.bodyId, id) === null ? gapSentence(state.bodyId, id)
+            : gapSentence(state.bodyId, id) + ' Journey time at this speed: ' + journey(state.zipKm) + '.')
                                : 'Distance today: ' + km(state.zipToday) + '. Journey time at this speed: ' + journey(state.zipToday) + '.') +
         journeySummary(state.zipEvents));
     }
@@ -894,7 +902,7 @@
     journeyCaption: journeyCaption, journeyLight: journeyLight, journeySummary: journeySummary,
     regionSunText: regionSunText, regionWidthText: regionWidthText,
     lyText: lyText, yearsText: yearsText, deepKindLabel: deepKindLabel, deepDistanceText: deepDistanceText,
-    deepLightText: deepLightText, tripText: tripText,
+    deepLightText: deepLightText, tripText: tripText, gapSentence: gapSentence,
     km: km, kmh: kmh, temp: temp, pressure: pressure
   };
 }));
