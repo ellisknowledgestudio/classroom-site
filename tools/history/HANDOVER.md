@@ -72,6 +72,10 @@ faced the visitor) and was given the same fix when the Space Explorer moved to t
    in the file, by month within a year. BC years are negative (`-2560`). A pin's year must sit inside its era.
 2. Run `node --test tools/history/tests/*.test.js`. It checks every pin: era, year, place on the globe,
    word count and that each `next` exists and is later in time.
+   Then run `python3 tools/history/globe_lang.py sync`: it keeps the Spanish, French and Greek copies
+   (`history/assets/<lang>/pins.json` and `trails.json`) in step. New or reworded cards need translating:
+   `globe_lang.py todo <lang>` lists them and `globe_lang.py apply <lang> <file>` adds them.
+   Only edit the words in those copies. Years, map places and `next` links always come from the English file.
 3. James checks every date and place before the pins go live. Keep to well-documented events and avoid
    recent or contested politics.
 
