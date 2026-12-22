@@ -266,13 +266,31 @@
     return false;
   }
 
-  /* Is a place inside an outline? Counts crossings on the flat longitude and latitude pairs, which is right
-     for land outlines because none of them crosses the 180 degree line. */
+  /* Is a place inside an outline? Counts crossings on the flat longitude and latitude pairs. An outline that
+     crosses the 180 degree line and comes back (a spot that straddles it, such as Pluto's heart) is first laid out
+     flat by carrying its longitudes on past 180; without that it looked like a band right round the globe. An
+     outline that never crosses the line, or that circles a pole, is counted exactly as before. */
   function inShape(pts, lon, lat) {
-    var hit = false;
-    for (var i = 0, j = pts.length - 2; i < pts.length; j = i, i += 2) {
-      if ((pts[i + 1] > lat) !== (pts[j + 1] > lat) &&
-          lon < (pts[j] - pts[i]) * (lat - pts[i + 1]) / (pts[j + 1] - pts[i + 1]) + pts[i]) { hit = !hit; }
+    var n = pts.length, i, j, d, jumps = 0, drift = 0;
+    for (i = 0, j = n - 2; i < n; j = i, i += 2) {
+      d = pts[i] - pts[j];
+      if (d > 180) { jumps++; drift -= 360; } else if (d < -180) { jumps++; drift += 360; }
+    }
+    if (!jumps || drift !== 0) { return crossings(pts, lon, lat, false); }
+    return crossings(pts, lon, lat, true) || crossings(pts, lon + 360, lat, true) || crossings(pts, lon - 360, lat, true);
+  }
+  function crossings(pts, lon, lat, unwrap) {
+    var hit = false, n = pts.length, off = 0, xj = pts[n - 2], yj = pts[n - 1], xi, yi, d, i;
+    if (unwrap) {
+      /* where the last point sits once the outline has been carried round from the first */
+      for (i = 2; i < n; i += 2) { d = pts[i] - pts[i - 2]; if (d > 180) { off -= 360; } else if (d < -180) { off += 360; } }
+      xj += off; off = 0;
+    }
+    for (i = 0; i < n; i += 2) {
+      if (unwrap && i > 0) { d = pts[i] - pts[i - 2]; if (d > 180) { off -= 360; } else if (d < -180) { off += 360; } }
+      xi = pts[i] + off; yi = pts[i + 1];
+      if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) { hit = !hit; }
+      xj = xi; yj = yi;
     }
     return hit;
   }
@@ -1090,5 +1108,5 @@
     return '#' + two(a[0] + (b[0] - a[0]) * t) + two(a[1] + (b[1] - a[1]) * t) + two(a[2] + (b[2] - a[2]) * t);
   }
 
-  return { orbit: orbit, journey: journey, descent: descent, map: map, scaleBar: scaleBar };
+  return { orbit: orbit, journey: journey, descent: descent, map: map, scaleBar: scaleBar, inShape: inShape };
 }));

@@ -91,3 +91,19 @@ test('Charon goes round Pluto once every 6.387 days, above Pluto\'s equator', ()
   const p = E.offsetKm('charon', 2461385.5);
   assert.ok(Math.abs(Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z) - 19596) < 1);
 });
+
+test('a spot that straddles the 180 degree line (Pluto\'s heart) is not mistaken for a band right round the globe', () => {
+  const Draw = require('../../../space/assets/space-draw.js');
+  const p = E.get('pluto');
+  const heart = E.mappedOutlines(p, p.look.features.find(f => (f.spots || []).some(s => s.name === 'Tombaugh Regio')))[0].points;
+  assert.equal(Draw.inShape(heart, 0, 0), false, 'the far side of Pluto is not inside the heart');
+  assert.equal(Draw.inShape(heart, 90, 5), false);
+  assert.equal(Draw.inShape(heart, 179, 5), true);
+  assert.equal(Draw.inShape(heart, -170, 5), true);
+  assert.equal(Draw.inShape(heart, -176.78, 60), false);
+  /* outlines that do not cross the line are counted exactly as before */
+  const box = [10, -10, 40, -10, 40, 20, 10, 20];
+  assert.equal(Draw.inShape(box, 20, 0), true);
+  assert.equal(Draw.inShape(box, 50, 0), false);
+  assert.equal(Draw.inShape(box, -170, 0), false);
+});

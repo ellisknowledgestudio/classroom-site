@@ -57,10 +57,12 @@
            length east-west is the IAU size; its north-south size, 1,000 km, is from that page's infobox.
            Safronov Regio is called a dark feature on Wikipedia's Tombaugh Regio page. Harrington Regio and Sharaf Regio
            lie on the equator in the row of dark spots Wikipedia's Geography of Pluto page describes between the heart
-           and the Whale's tail, so they are drawn dark too: that is our own reading of where they are. */
+           and the Whale's tail, so they are drawn dark too: that is our own reading of where they are. That page says
+           those dark spots average about 480 km across, so Harrington Regio (IAU size 1,213 km, its longest distance
+           across) is drawn 1,213 km east-west and 480 km north-south. */
         { kind: 'land', colour: '#5A3528', amount: 0.5, spots: [
           { name: 'Belton Regio', lon: 91.42, lat: -9.21, diameterKm: 3255, heightKm: 1000 },
-          { name: 'Harrington Regio', lon: -77.46, lat: -7.05, diameterKm: 1213 },
+          { name: 'Harrington Regio', lon: -77.46, lat: -7.05, diameterKm: 1213, heightKm: 480 },
           { name: 'Safronov Regio', lon: -150.51, lat: -13.36, diameterKm: 740 },
           { name: 'Sharaf Regio', lon: -121.33, lat: -11.38, diameterKm: 360 }
         ] },
@@ -77,7 +79,7 @@
           { name: 'Sputnik Planitia', lon: 178.69, lat: 19.51, diameterKm: 1000, heightKm: 1492 }
         ] },
         /* mountains of water ice (NASA: 2 to 3 km high), each drawn round and as wide as its IAU length */
-        { kind: 'land', colour: '#9C8F86', amount: 0.4, spots: [
+        { kind: 'land', colour: '#BDB2A8', amount: 0.4, spots: [
           { name: 'Al-Idrisi Montes', lon: 156.01, lat: 33.99, diameterKm: 383 },
           { name: 'Baret Montes', lon: 157.8, lat: 14.6, diameterKm: 170.39 },
           { name: 'Coleman Mons', lon: 167.98, lat: -24.17, diameterKm: 32 },
