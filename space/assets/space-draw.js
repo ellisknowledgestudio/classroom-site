@@ -8,6 +8,7 @@
  * body looks the same on every visit.
  *
  *   SpaceDraw.orbit(ctx, w, h, body, tSeconds)       the body from orbit, slowly turning
+ *   SpaceDraw.region(ctx, w, h, region, tSeconds, opts)  flying through a region: a few drifting rocks, the stars, the far-off Sun
  *   SpaceDraw.journey(ctx, w, h, scene)              the trip between bodies: still stars, the world ahead growing, the ship's hull
  *   SpaceDraw.descent(ctx, w, h, body, altitudeKm)   falling through the atmosphere to the end point
  *   SpaceDraw.map(ctx, w, h, view)                   the map: every world where it is on view.jd, seen from above
@@ -681,15 +682,69 @@
     ctx.beginPath(); ctx.arc(cx + w * 0.3, depth * 0.36, 1.8, 0, TAU); ctx.fill();
   }
 
-  function rock(ctx, x, y, r, seed) {
+  function rock(ctx, x, y, r, seed, fill) {
     var rand = rng(seed), n = 9;
-    ctx.fillStyle = 'rgba(128,124,118,0.75)';
+    ctx.fillStyle = fill || 'rgba(128,124,118,0.75)';
     ctx.beginPath();
     for (var k = 0; k < n; k++) {
       var a = k / n * TAU, rr = r * (0.7 + rand() * 0.45);
       if (k) { ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.8); } else { ctx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.8); }
     }
     ctx.closePath(); ctx.fill();
+  }
+
+  /* ---------- flying through a region ---------- */
+  /* A region (the asteroid belt and its like) is almost entirely empty space, so the scene is sparse: at most
+     a dozen bits, most of them specks, drifting slowly past. Where each one starts comes from the region's id,
+     so it looks the same on every visit. The bigger a bit looks the nearer it is, so the faster it drifts.
+     alpha fades them in and out at the ends of a journey. Returns how many were drawn. */
+  function regionRocks(ctx, w, h, region, t, alpha) {
+    var n = Math.round(clamp01(region.look.amount) * 12), rand = rng(seedFrom(region.id)), side = Math.min(w, h), drawn = 0;
+    if (!(alpha > 0)) { return 0; }
+    for (var i = 0; i < n; i++) {
+      var x0 = rand(), y0 = 0.2 + rand() * 0.72, big = rand(), dir = rand() < 0.5 ? -1 : 1, seed = Math.floor(rand() * 1e6);
+      /* one in four is near enough to show its shape; the rest are specks */
+      var r = side * (i % 4 === 0 ? 0.014 + big * 0.022 : 0.003 + big * 0.005);
+      var speed = (0.004 + r / side * 0.9) * dir;
+      var x = x0 + speed * t;
+      x = (x - Math.floor(x)) * 1.2 - 0.1;                     /* off one side and back on at the other */
+      var y = y0 + Math.sin(t * 0.05 + i) * 0.01;
+      /* the dark side first, then the sunlit face a little towards the Sun (up and to the right) */
+      rock(ctx, x * w, y * h, r, seed, rgba(mixHex(region.look.colour, '#000000', 0.62), alpha));
+      rock(ctx, x * w + r * 0.16, y * h - r * 0.12, r * 0.84, seed, rgba(region.look.colour, alpha));
+      drawn++;
+    }
+    return drawn;
+  }
+
+  /* The Sun as a small disc at the size it really looks from sunKm away, with a soft glow. Returns its radius. */
+  function farSun(ctx, w, h, sunKm, sunDiameterKm) {
+    if (!(sunKm > 0) || !(sunDiameterKm > 0)) { return 0; }
+    var side = Math.min(w, h), angle = Math.atan(sunDiameterKm / 2 / sunKm);
+    var sr = Math.max(1.5, angle / (JOURNEY_VIEW_DEG * Math.PI / 180) * side);
+    var sx = w * 0.8, sy = h * 0.36, reach = sr * 5 + side * 0.07;
+    var glow = ctx.createRadialGradient(sx, sy, sr * 0.6, sx, sy, reach);
+    glow.addColorStop(0, 'rgba(255,238,190,0.55)');
+    glow.addColorStop(1, 'rgba(255,238,190,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(sx, sy, reach, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#FFF7DC';
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.fill();
+    return sr;
+  }
+
+  /* The view while the ship flies through a region: not an orbit view, because there is no world to circle.
+     opts = { sunKm, sunDiameterKm, light 0..1 }: how far the Sun is (for its real apparent size) and how
+     brightly it lights the hull. Returns a report of what was drawn. */
+  function region(ctx, w, h, reg, t, opts) {
+    opts = opts || {};
+    var report = { sunRadius: 0, rocks: 0, hull: true };
+    space(ctx, w, h);
+    stars(ctx, w, h, t, 1);
+    report.sunRadius = farSun(ctx, w, h, opts.sunKm, opts.sunDiameterKm);
+    report.rocks = regionRocks(ctx, w, h, reg, t > 0 ? t : 0, 1);
+    hull(ctx, w, h, opts.light === undefined ? 1 : opts.light);
+    return report;
   }
 
   function journey(ctx, w, h, scene) {
@@ -732,15 +787,22 @@
     }
 
     /* the world we are leaving turns out of view as the ship swings round to face the way it is going */
-    if (p < 0.15 && scene.from) {
+    if (Engine.isRegion(scene.from)) {
+      /* leaving a region: its few rocks fall behind */
+      regionRocks(ctx, w, h, scene.from, turn, 1 - p / 0.15);
+    } else if (p < 0.15 && scene.from) {
       var k = p / 0.15, fr = orbitRadius(w, h, scene.from) * (1 - 0.35 * k);
       globe(ctx, cx - (w / 2 + fr) * k * 1.15, cy + side * 0.2 * k, fr, scene.from, 0);
       report.fromShown = true;
     }
 
     /* the world ahead: a point of light for most of the way, a globe as we close in */
-    var full = orbitRadius(w, h, scene.to), tr = p >= 1 ? full : 1.5 + (full - 1.5) * p * p * p;
-    var seen = clamp01((p - 0.08) / 0.1);
+    /* a region ahead has no globe to grow: its rocks come into view over the last part of the trip, where the
+       fly-through scene will show them on arrival */
+    var toRegion = Engine.isRegion(scene.to);
+    if (toRegion) { report.rocks += regionRocks(ctx, w, h, scene.to, turn, clamp01((p - 0.6) / 0.35)); }
+    var full = toRegion ? 0 : orbitRadius(w, h, scene.to), tr = toRegion ? 0 : (p >= 1 ? full : 1.5 + (full - 1.5) * p * p * p);
+    var seen = toRegion ? 0 : clamp01((p - 0.08) / 0.1);
     if (seen > 0 && scene.to) {
       if (tr < 5) {
         ctx.fillStyle = 'rgba(255,255,255,' + (0.9 * seen) + ')';
@@ -945,6 +1007,37 @@
     var pos = {};
     bodies.forEach(function (b) { pos[b.id] = Engine.positionKm(b.id, jd); });
 
+    /* --- regions: each a shaded ring round the Sun, from its inner edge to its outer edge. A region has no
+           place "today", so the ring is all there is to choose. One that lies wholly beyond this view is
+           listed at the top of the map, with an honest label, when the Sun is in view. --- */
+    var sun0 = { x: sx(0), y: sy(0) }, ringsShown = [], beyond = [];
+    function hyp(dx, dy) { return Math.sqrt(dx * dx + dy * dy); }
+    var farCorner = Math.max(hyp(sun0.x, sun0.y), hyp(w - sun0.x, sun0.y), hyp(sun0.x, h - sun0.y), hyp(w - sun0.x, h - sun0.y));
+    Engine.regions().forEach(function (rg) {
+      var ra = (rg.innerKm === null ? rg.outerKm : rg.innerKm) * scale, rb = (rg.outerKm === null ? rg.innerKm : rg.outerKm) * scale;
+      if (ra > farCorner) { if (onScreen(sun0.x, sun0.y, 0)) { beyond.push(rg); } return; }
+      if (rb < 4) { return; }                       /* too small to see at this zoom */
+      if (rb - ra < 2) { rb = ra + 2; }             /* a boundary, or a region with one known edge: a thin line */
+      var chosen = rg.id === view.pickId;
+      ctx.fillStyle = rgba(rg.look.colour, chosen ? 0.34 : 0.2);
+      ctx.beginPath();
+      ctx.arc(sun0.x, sun0.y, rb, 0, TAU, false);
+      ctx.arc(sun0.x, sun0.y, ra, 0, TAU, true);
+      ctx.fill('evenodd');
+      ctx.strokeStyle = chosen ? '#F4B942' : rgba(rg.look.colour, 0.55); ctx.lineWidth = chosen ? 2 : 1;
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath(); ctx.arc(sun0.x, sun0.y, ra, 0, TAU); ctx.stroke();
+      ctx.beginPath(); ctx.arc(sun0.x, sun0.y, rb, 0, TAU); ctx.stroke();
+      ctx.setLineDash([]);
+      ringsShown.push({ rg: rg, a: ra, b: rb });
+      hits.push({ id: rg.id, x: sun0.x, y: sun0.y, r: 0, ring: [ra, rb] });
+    });
+    /* the edge of a region nearest to a point r km from the Sun */
+    function nearEdge(rg, r) {
+      var a = rg.innerKm === null ? rg.outerKm : rg.innerKm, b2 = rg.outerKm === null ? rg.innerKm : rg.outerKm;
+      return Math.abs(r - a) <= Math.abs(r - b2) ? a : b2;
+    }
+
     /* --- orbits --- */
     bodies.forEach(function (b) {
       var p = pos[b.id], path = p && b.orbit ? Engine.orbitPathKm(b.id, jd, 180) : null;
@@ -994,6 +1087,16 @@
       ctx.beginPath(); ctx.moveTo(sx(here.x), sy(here.y)); ctx.lineTo(sx(pick.x), sy(pick.y)); ctx.stroke();
       ctx.setLineDash([]);
     }
+    /* to or from a region the route is the shortest way: straight out (or in) to the region's nearer edge */
+    var hereRg = Engine.get(view.hereId), pickRg = view.pickId ? Engine.get(view.pickId) : null;
+    var world = Engine.isRegion(pickRg) ? here : (Engine.isRegion(hereRg) ? pick : null);
+    var ringOf = Engine.isRegion(pickRg) ? pickRg : (Engine.isRegion(hereRg) && pick ? hereRg : null);
+    if (world && ringOf && view.pickId !== view.hereId) {
+      var wr = hyp(world.x, world.y), er = nearEdge(ringOf, wr), ux0 = wr > 0 ? world.x / wr : 0, uy0 = wr > 0 ? world.y / wr : 1;
+      ctx.strokeStyle = '#F4B942'; ctx.lineWidth = 2; ctx.setLineDash([7, 6]);
+      ctx.beginPath(); ctx.moveTo(sx(world.x), sy(world.y)); ctx.lineTo(sx(ux0 * er), sy(uy0 * er)); ctx.stroke();
+      ctx.setLineDash([]);
+    }
 
     /* --- the worlds --- */
     var sunAt = { x: sx(0), y: sy(0) };
@@ -1030,6 +1133,12 @@
     if (hb && !isShown(hereShown) && hb.parent !== null && isShown(hb.parent)) { hereShown = hb.parent; }
     var ship = null;
     shown.forEach(function (s) { if (s.b.id === hereShown) { ship = s; } });
+    /* in a region the ship is shown in the ring, up and to the right of the Sun */
+    ringsShown.forEach(function (r) {
+      if (r.rg.id !== view.hereId) { return; }
+      var mid = (r.a + r.b) / 2;
+      ship = { x: sun0.x + mid * 0.5, y: sun0.y - mid * 0.866, r: 0 };
+    });
     if (ship) {
       var tx = ship.x, ty = ship.y - ship.r - 5;
       ctx.fillStyle = '#F4B942'; ctx.strokeStyle = '#0F1C3F'; ctx.lineWidth = 1.5;
@@ -1061,6 +1170,39 @@
         break;
       }
     });
+
+    /* --- the regions' names, in italics: on the ring where there is room, after the worlds have had theirs --- */
+    ctx.font = "italic 700 13px 'Nunito Sans', sans-serif";
+    ringsShown.forEach(function (r) {
+      var text = r.rg.name.charAt(0).toUpperCase() + r.rg.name.slice(1) + (r.rg.id === view.hereId ? ' (you are here)' : '');
+      var tw = ctx.measureText(text).width, mid = (r.a + r.b) / 2, turns = [-90, 90, 180, 0, -135, -45, 135, 45], placed = false;
+      for (var k = 0; k < turns.length; k++) {
+        var an = turns[k] * Math.PI / 180, bx = sun0.x + Math.cos(an) * mid - tw / 2, by = sun0.y + Math.sin(an) * mid - 9;
+        if (bx < 4 || bx + tw > w - 4 || by < 4 || by + 18 > h - 36) { continue; }
+        if (boxes.some(function (o) { return bx < o.x + o.w && bx + tw > o.x && by < o.y + 18 && by + 18 > o.y; })) { continue; }
+        boxes.push({ x: bx - 3, y: by, w: tw + 6 });
+        ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(bx - 3, by, tw + 6, 18);
+        ctx.fillStyle = (r.rg.id === view.pickId || r.rg.id === view.hereId) ? '#F4B942' : '#C7D2EE';
+        ctx.fillText(text, bx, by + 9);
+        placed = true;
+        break;
+      }
+      if (!placed) { beyond.push({ rg: r.rg, onView: true }); }   /* only a corner of the ring is in view: name it at the top */
+    });
+    /* regions too far out for this view: named at the top right, so they can still be chosen, and never drawn
+       at a made-up distance */
+    beyond.forEach(function (item, n) {
+      var rg = item.rg || item, title = rg.name.charAt(0).toUpperCase() + rg.name.slice(1);
+      var text = title + (item.onView ? ': the shaded ring' : ': further out than this view shows') + (rg.id === view.hereId ? ' (you are here)' : '');
+      var tw = ctx.measureText(text).width;
+      if (tw > w - 16) { text = title + (item.onView ? '' : ': further out'); tw = ctx.measureText(text).width; }
+      var bx = w - tw - 11, by = (w < 560 ? 46 : 8) + n * 22;   /* on a narrow screen, below the place name */
+      ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(bx - 3, by, tw + 6, 18);
+      ctx.fillStyle = (rg.id === view.pickId || rg.id === view.hereId) ? '#F4B942' : '#C7D2EE';
+      ctx.fillText(text, bx, by + 9);
+      if (!item.onView) { hits.push({ id: rg.id, x: bx + tw / 2, y: by + 9, r: 0 }); }
+    });
+    ctx.font = "700 13px 'Nunito Sans', sans-serif";
 
     /* --- which way the Sun is, when it is off the edge --- */
     if (!onScreen(sunAt.x, sunAt.y, 0)) {
@@ -1108,5 +1250,5 @@
     return '#' + two(a[0] + (b[0] - a[0]) * t) + two(a[1] + (b[1] - a[1]) * t) + two(a[2] + (b[2] - a[2]) * t);
   }
 
-  return { orbit: orbit, journey: journey, descent: descent, map: map, scaleBar: scaleBar, inShape: inShape };
+  return { orbit: orbit, region: region, journey: journey, descent: descent, map: map, scaleBar: scaleBar, inShape: inShape };
 }));

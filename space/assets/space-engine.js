@@ -82,6 +82,33 @@
  *   }
  *
  * ===========================================================================
+ * ADDING A REGION (the asteroid belt, the Kuiper belt, the heliopause, the Oort Cloud)
+ * ===========================================================================
+ * A region is a stretch of space, not a world: there is no globe to orbit and nothing to dive into. Each is
+ * ONE file in /space/assets/regions/<id>.js that calls SpaceEngine.register({...}) with this short schema
+ * (plus its <script> tag in /space/explorer/index.html):
+ *
+ *   {
+ *     id: 'asteroid-belt',       // lowercase letters, digits and hyphens; same as the file name
+ *     name: 'the asteroid belt',
+ *     type: 'region',
+ *     innerKm: 329000000,        // its inner edge, km from the Sun
+ *     outerKm: 494000000,        // its outer edge, km from the Sun. Either edge may be null when no source gives
+ *                                // it, but not both; with both, inner must be less than outer
+ *     facts: [                   // the fact file: at least three rows, each {label, text}
+ *       {label: 'What it is', text: '...'}
+ *     ],
+ *     look: {colour: '#8C857B', amount: 0.5},   // the drifting bits in the fly-through scene: their colour, and
+ *                                // how many, 0 (none: only the stars and the far-off Sun) to 1. Keep it sparse.
+ *     sources: ['https://science.nasa.gov/solar-system/asteroids/facts/']   // at least one nasa.gov page
+ *   }
+ *
+ * A region takes its place on the route by its inner edge (its outer edge if the inner is null). It has no
+ * position "today", so every distance to or from it is measured to its NEARER EDGE (distanceKind says
+ * 'edge' or 'from-edge'), and on the map it is a shaded ring. Regions are kept apart from the bodies:
+ * all() lists only bodies, regions() only regions; get(), route(), neighbours() and destinations() know both.
+ *
+ * ===========================================================================
  * WHERE A BODY IS NOW (the map)
  * ===========================================================================
  * A body is drawn on the map, and gets a real "distance today", only if its file has an orbit.
@@ -121,11 +148,13 @@
  * ===========================================================================
  *   SpaceEngine.validate(body)            -> array of problems ([] when valid)
  *   SpaceEngine.register(body)            -> true, or false (with a console warning)
- *   SpaceEngine.get(id) / all() / reset()
- *   SpaceEngine.route()                   -> ids of the Sun and planets, nearest the Sun first
+ *   SpaceEngine.get(id) / all() / reset()   (all() is the bodies; get() finds a body or a region)
+ *   SpaceEngine.regions() / isRegion(x)   -> the registered regions; whether x is one
+ *   SpaceEngine.route()                   -> ids of the Sun, planets and regions, nearest the Sun first
  *   SpaceEngine.neighbours(id)            -> {sunward, outward, moons, parent}
  *   SpaceEngine.distanceKm(idA, idB)      -> km between the two (see distanceKind)
- *   SpaceEngine.distanceKind(idA, idB)    -> 'average' (moon and its planet) or 'orbit-gap'
+ *   SpaceEngine.distanceKind(idA, idB)    -> 'average' (moon and its planet), 'orbit-gap', or for a region
+ *                                            'edge' (flying to it) / 'from-edge' (flying from it to a world)
  *   SpaceEngine.travelSeconds(km, kmh)    -> seconds
  *   SpaceEngine.formatDuration(seconds)   -> '3 days 2 hours'
  *   SpaceEngine.journeySeconds(km)        -> how long the trip lasts on screen, 4 to 9 seconds
@@ -170,6 +199,9 @@
   var FEATURE_KINDS = ['land', 'bands', 'craters', 'clouds', 'rings', 'glow'];
 
   var bodies = {};
+  var regionList = {};
+
+  function isRegion(b) { return !!b && b.type === 'region'; }
 
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
   function isStr(v) { return typeof v === 'string' && v.length > 0; }
@@ -440,6 +472,7 @@
   function validate(b) {
     var p = [], i;
     if (!isObj(b)) { return ['body is not an object']; }
+    if (b.type === 'region') { return validateRegion(b); }
     if (!isStr(b.id) || !/^[a-z0-9-]+$/.test(b.id)) { p.push('id must be lowercase letters, digits and hyphens'); }
     if (!isStr(b.name)) { p.push('name is missing'); }
     if (TYPES.indexOf(b.type) < 0) { p.push('type must be one of ' + TYPES.join(', ')); }
@@ -540,33 +573,80 @@
     return p;
   }
 
+  /* A region: a stretch of space with an inner and an outer edge, a fact file and a simple look. */
+  function validateRegion(b) {
+    var p = [], i;
+    if (!isStr(b.id) || !/^[a-z0-9-]+$/.test(b.id)) { p.push('id must be lowercase letters, digits and hyphens'); }
+    if (!isStr(b.name)) { p.push('name is missing'); }
+    var edgeOk = function (v) { return v === null || (isNum(v) && v > 0); };
+    if (!edgeOk(b.innerKm) || !edgeOk(b.outerKm) || (b.innerKm === null && b.outerKm === null)) {
+      p.push('a region needs innerKm and outerKm in km from the Sun (either may be null, but not both)');
+    } else if (b.innerKm !== null && b.outerKm !== null && b.innerKm >= b.outerKm) {
+      p.push('innerKm must be less than outerKm');
+    }
+    if (!Array.isArray(b.facts) || b.facts.length < 3) { p.push('a region needs facts: at least three {label, text} rows'); }
+    else {
+      for (i = 0; i < b.facts.length; i++) {
+        if (!isObj(b.facts[i]) || !isStr(b.facts[i].label) || !isStr(b.facts[i].text)) { p.push('facts[' + i + '] must be {label, text}'); }
+      }
+    }
+    if (!isObj(b.look) || !isStr(b.look.colour) || !isNum(b.look.amount) || b.look.amount < 0 || b.look.amount > 1) {
+      p.push('look must be {colour, amount} with amount from 0 to 1');
+    }
+    if (!Array.isArray(b.sources) || !b.sources.some(nasaUrl)) {
+      p.push('sources needs at least one https nasa.gov page');
+    }
+    return p;
+  }
+
   function register(b) {
     var problems = validate(b);
-    if (!problems.length && bodies[b.id]) { problems = ['a body with id ' + b.id + ' is already registered']; }
+    if (!problems.length && (bodies[b.id] || regionList[b.id])) { problems = ['a body with id ' + b.id + ' is already registered']; }
     if (problems.length) {
       if (typeof console !== 'undefined' && console.warn) {
         console.warn('SpaceEngine: body ' + (b && b.id ? b.id : '(no id)') + ' was not added: ' + problems.join('; '));
       }
       return false;
     }
-    bodies[b.id] = b;
+    if (isRegion(b)) { regionList[b.id] = b; } else { bodies[b.id] = b; }
     return true;
   }
 
-  function get(id) { return Object.prototype.hasOwnProperty.call(bodies, id) ? bodies[id] : null; }
+  function get(id) {
+    if (Object.prototype.hasOwnProperty.call(bodies, id)) { return bodies[id]; }
+    return Object.prototype.hasOwnProperty.call(regionList, id) ? regionList[id] : null;
+  }
   function all() { return Object.keys(bodies).map(function (k) { return bodies[k]; }); }
-  function reset() { bodies = {}; }
+  function regions() { return Object.keys(regionList).map(function (k) { return regionList[k]; }); }
+  function reset() { bodies = {}; regionList = {}; }
+
+  /* A region's known edges, km from the Sun, nearer the Sun first. */
+  function edgesKm(r) { return [r.innerKm, r.outerKm].filter(isNum); }
+  /* Where a top-level stop sits on the route: a body's average distance from the Sun, a region's inner edge. */
+  function routeKm(b) { return isRegion(b) ? edgesKm(b)[0] : b.sunDistanceKm; }
+  /* The two ends of the gap between two top-level stops, as km from the Sun: [at a, at b]. For a region it is
+     the edge nearer the other stop, so a world inside a region is measured to the edge it is closer to. */
+  function gapEnds(a, b) {
+    var ea = isRegion(a) ? edgesKm(a) : [a.sunDistanceKm], eb = isRegion(b) ? edgesKm(b) : [b.sunDistanceKm];
+    var best = [ea[0], eb[0]], i, j;
+    for (i = 0; i < ea.length; i++) {
+      for (j = 0; j < eb.length; j++) {
+        if (Math.abs(ea[i] - eb[j]) < Math.abs(best[0] - best[1])) { best = [ea[i], eb[j]]; }
+      }
+    }
+    return best;
+  }
 
   function route() {
-    return all().filter(function (b) { return b.parent === null; })
-      .sort(function (a, b) { return a.sunDistanceKm - b.sunDistanceKm; })
+    return all().filter(function (b) { return b.parent === null; }).concat(regions())
+      .sort(function (a, b) { return routeKm(a) - routeKm(b); })
       .map(function (b) { return b.id; });
   }
 
   function neighbours(id) {
     var b = get(id), out = { sunward: null, outward: null, moons: [], parent: null };
     if (!b) { return out; }
-    if (b.parent !== null) { out.parent = get(b.parent) ? b.parent : null; return out; }
+    if (!isRegion(b) && b.parent !== null) { out.parent = get(b.parent) ? b.parent : null; return out; }
     var r = route(), i = r.indexOf(id);
     if (i > 0) { out.sunward = r[i - 1]; }
     if (i < r.length - 1) { out.outward = r[i + 1]; }
@@ -579,6 +659,7 @@
   /* The top-level body (Sun or planet) a body belongs to; null if its parent is not registered. */
   function anchor(b) {
     var seen = 0;
+    if (isRegion(b)) { return b; }
     while (b && b.parent !== null && seen++ < 5) { b = get(b.parent); }
     return b && b.parent === null ? b : null;
   }
@@ -591,6 +672,7 @@
     if (b.parent === idA) { return b.orbitKm; }
     var ra = anchor(a), rb = anchor(b);
     if (!ra || !rb) { return NaN; }
+    if (isRegion(ra) || isRegion(rb)) { var g = gapEnds(ra, rb); return Math.abs(g[0] - g[1]); }  /* to a region's nearer edge */
     if (ra === rb) { return Math.abs(a.orbitKm - b.orbitKm); }  /* two moons of one planet */
     return Math.abs(ra.sunDistanceKm - rb.sunDistanceKm);
   }
@@ -614,7 +696,8 @@
     var pa = isNum(jd) ? positionKm(a.id, jd) : null, pb = isNum(jd) ? positionKm(b.id, jd) : null;
     if (a.id === 'sun' || a.sunDistanceKm === 0) { pa = pa || { x: 0, y: 0, z: 0 }; }
     if (b.id === 'sun' || b.sunDistanceKm === 0) { pb = pb || { x: 0, y: 0, z: 0 }; }
-    return { a: a, b: b, pa: isNum(jd) && pa && pb ? pa : null, pb: isNum(jd) && pa && pb ? pb : null };
+    var g = gapEnds(a, b);   /* for two bodies these are just their average distances from the Sun */
+    return { a: a, b: b, ra: g[0], rb: g[1], pa: isNum(jd) && pa && pb ? pa : null, pb: isNum(jd) && pa && pb ? pb : null };
   }
 
   /* How far the ship is from the Sun, in km, a fraction f (0..1) of the way along the trip. */
@@ -627,7 +710,7 @@
           z = ends.pa.z + (ends.pb.z - ends.pa.z) * f;
       return Math.sqrt(x * x + y * y + z * z);
     }
-    return ends.a.sunDistanceKm + (ends.b.sunDistanceKm - ends.a.sunDistanceKm) * f;
+    return ends.ra + (ends.rb - ends.ra) * f;
   }
 
   /* What the trip passes: every time the ship crosses another planet's orbit, and the asteroid belt
@@ -679,9 +762,13 @@
   /* What distanceKm(a, b) means for this pair:
        'average'    a moon and its own planet: the true average distance between them
        'orbit-gap'  anything else: the gap between the two orbits, which is about as close as the two
-                    worlds ever get. Planets drift far further apart than this, so never call it an average. */
+                    worlds ever get. Planets drift far further apart than this, so never call it an average.
+       'edge'       flying to a region: the gap to its nearer edge (a region has no place "today")
+       'from-edge'  flying from a region to a world: the gap from the region's nearer edge */
   function distanceKind(idA, idB) {
     var a = get(idA), b = get(idB);
+    if (a && b && isRegion(b)) { return 'edge'; }
+    if (a && b && isRegion(a)) { return 'from-edge'; }
     return (a && b && (a.parent === idB || b.parent === idA)) ? 'average' : 'orbit-gap';
   }
 
@@ -743,6 +830,8 @@
     register: register,
     get: get,
     all: all,
+    regions: regions,
+    isRegion: isRegion,
     reset: reset,
     route: route,
     neighbours: neighbours,
