@@ -17,7 +17,7 @@ var CODES = { es: 1, fr: 1, pl: 1, el: 1, de: 1, it: 1, nl: 1, pt: 1 };
 function englishOf(rel) {
   var p = rel.split("/");
   if (p.length === 2 && HOME[p[0]]) return "index.html";
-  if (p.length >= 3 && CODES[p[p.length - 2]]) return p.slice(0, -2).concat("index.html").join("/");
+  if (p.length >= 3 && CODES[p[p.length - 2]]) return p.slice(0, -2).concat(p[p.length - 1]).join("/");
   throw new Error("not a translated page: " + rel);
 }
 
