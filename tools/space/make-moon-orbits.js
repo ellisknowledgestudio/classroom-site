@@ -18,7 +18,8 @@
  *    the fit is from the two dates it did not use (JD 2461405.5 and 2463285.5). Expect under 3 degrees.
  * 4. Add those two unused rows to HELD_OUT in tools/space/tests/orbits.test.js.
  *
- * Io, Europa, Ganymede, Callisto, Titan and Enceladus are already here.
+ * Io, Europa, Ganymede, Callisto, Titan, Enceladus and Triton are already here.
+ * A moon with no R.A. and Dec. in sats/elem (Triton): see the note on its entry below.
  */
 'use strict';
 var path = require('path');
@@ -120,6 +121,20 @@ var MOONS = {
       [2462385.5, -1.779006675766792E+05, 1.475712993554863E+05, -6.009384479039515E+04],
       [2463285.5, 5.091146969396766E+04, 2.045113472692952E+05, -1.120997386427131E+05],
       [2464185.5, 2.284094821811298E+05, 4.946681691276131E+04, -4.803656352995879E+04]] },
+  /* Neptune's moons: Horizons centre 500@899.
+     Triton goes round backwards (retrograde). JPL's sats/elem table leaves its R.A. and Dec. blank, so the pole here
+     is worked out from the Horizons rows themselves: the direction square to the plane through the six rows used in
+     the fit (our own arithmetic; the rows lie within 1 degree of that plane), pointing the way that makes Triton's
+     real, backwards motion a positive degPerDay. The period is from NASA's Neptunian satellite fact sheet (sats/elem prints 5.8792 days). */
+  triton: { periodDays: 5.876854, poleRaDeg: 125.09, poleDecDeg: -21.0, rows: [
+      [2461385.5, 2.555998933070491E+05, -3.314318003492254E+04, -2.438149693681896E+05],
+      [2461395.5, 7.553671276174155E+04, 2.866256389229691E+05, 1.948461945970673E+05],
+      [2461405.5, -3.008006753467808E+05, -1.386982803549243E+05, 1.270103595103521E+05],
+      [2461415.5, 1.046701972931085E+05, -2.036629547712049E+05, -2.710180484808751E+05],
+      [2461485.5, 2.382932391939813E+05, -6.187355045817924E+04, -2.554714800821701E+05],
+      [2462385.5, 4.294712537638763E+03, -2.629137039729379E+05, -2.382086081299887E+05],
+      [2463285.5, -2.305115873784830E+05, -2.670893345541753E+05, -3.739181950778593E+04],
+      [2464185.5, -2.897881539646169E+05, -6.929239018749374E+04, 1.925218600368494E+05]] },
 };
 
 function wrap(d) { d = d % 360; return d < 0 ? d + 360 : d; }
