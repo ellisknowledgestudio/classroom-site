@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="eks-i18n" content="es; source 9196461c15b6">
+<meta name="eks-i18n" content="es; source eb15e946ec61">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Herramienta gratuita «Cómo funciona la IA» para estudiantes: datos de entrenamiento, patrones y sesgos | Ellis Knowledge Studio</title>
 <meta name="description" content="Herramienta interactiva gratuita «Cómo funciona la IA» para estudiantes de 11 a 16 años. Entrena un clasificador de vecinos más cercanos, mira cómo un filtro de spam aprende puntuaciones de palabras, observa a un minichatbot predecir la siguiente palabra, descubre cómo los datos de entrenamiento sesgados causan errores y haz un cuestionario con corrección automática.">
@@ -357,14 +357,14 @@ table.t th{color:var(--gold);font-family:"Baloo 2",sans-serif;font-size:16px}
     return {q:"Una IA se probó con "+n+" imágenes nuevas y acertó con "+c+" de ellas. ¿Cuál es su precisión?",a:a,o:o,why:c+" ÷ "+n+" × 100 = "+pct+"%.",t:"acc",n:n,c:c};}
   function genVote(){var k=pick([3,5]),v=[],cats=0;for(var i=0;i<k;i++){var l=Math.random()<0.5?"cat":"dog";if(l==="cat")cats++;v.push(l);}
     var a=cats*2>k?"Gato":"Perro";
-    return {q:"Con k = "+k+", los vecinos más cercanos de un animal misterioso son: "+v.join(", ")+". What does the AI predict?",a:a,o:[a==="Gato"?"Perro":"Gato","No puede decidir","Necesita a una persona"],why:"Gana la mayoría: "+cats+" 🐱 voto"+(cats===1?"":"s")+", "+(k-cats)+" 🐶 voto"+(k-cats===1?"":"s")+".",t:"vote",votes:v};}
+    return {q:"Con k = "+k+", los vecinos más cercanos de un animal misterioso son: "+v.join(", ")+". ¿Qué predice la IA?",a:a,o:[a==="Gato"?"Perro":"Gato","No puede decidir","Necesita a una persona"],why:"Gana la mayoría: "+cats+" 🐱 voto"+(cats===1?"":"s")+", "+(k-cats)+" 🐶 voto"+(k-cats===1?"":"s")+".",t:"vote",votes:v};}
   function genSpam(){var pos=[["gana",3],["gratis",2],["premio",3],["dinero",2],["reclama",3]],neg=[["tarea",-2],["partido",-2],["madre",-1],["cena",-1],["gracias",-1]];
     var chosen=shuffle(pos).slice(0,rint(1,2)).concat(shuffle(neg).slice(0,rint(1,2)));chosen=shuffle(chosen);
     var tot=0,parts=[],msg=[];for(var i=0;i<chosen.length;i++){tot+=chosen[i][1];parts.push(chosen[i][0]+" "+sign(chosen[i][1]));msg.push(chosen[i][0]);}
     function lab(t){return "Puntuación "+sign(t)+": "+(t>0?"spam":"no es spam");}
     var a=lab(tot),c=uniq([lab(-tot),lab(tot+2),lab(tot-2),lab(tot+1),lab(tot-1)]).filter(function(x){return x!==a;});
     if(tot===0)c=c.filter(function(x){return x!==lab(0);});
-    return {q:"Puntuaciones de las palabras: "+parts.join(", ")+". Spam if the total is above 0. Message: “"+msg.join(" ")+"”",a:a,o:shuffle(c).slice(0,3),why:"Suma las puntuaciones: "+chosen.map(function(x){return sign(x[1]);}).join(" ")+" = "+sign(tot)+".",t:"spam",scores:chosen.map(function(x){return x[1];})};}
+    return {q:"Puntuaciones de las palabras: "+parts.join(", ")+". Es spam si el total es mayor que 0. Mensaje: “"+msg.join(" ")+"”",a:a,o:shuffle(c).slice(0,3),why:"Suma las puntuaciones: "+chosen.map(function(x){return sign(x[1]);}).join(" ")+" = "+sign(tot)+".",t:"spam",scores:chosen.map(function(x){return x[1];})};}
   function genNext(){var tot=pick([10,20]),words=shuffle(["cat","dog","sun","bus","park","ball"]).slice(0,3),a1,a2,a3;
     do{a1=rint(1,tot-2);a2=rint(1,tot-a1-1);a3=tot-a1-a2;}while(a3<1||a1===a2||a2===a3||a1===a3);
     var cnt=[a1,a2,a3],ask=rint(0,2),p=cnt[ask]*100/tot;

@@ -1,4 +1,4 @@
-/* eks-i18n: es; source 910ca54b3b90 (translated from /electricity/assets/circuit-ui.js) */
+/* eks-i18n: es; source 6c353129538c (translated from /electricity/assets/circuit-ui.js) */
 /*!
  * circuit-ui.js  –  Ellis Knowledge Studio, Electricity & Electronics
  * Path: /electricity/assets/circuit-ui.js
@@ -125,11 +125,11 @@
     undo: 'Deshacer',
     clear: 'Borrar todo',
     check: 'Comprobar mi circuito',
-    on: 'ON',
-    off: 'OFF',
+    on: 'ENCENDIDO',
+    off: 'APAGADO',
     open: 'abierto',
     closed: 'cerrado',
-    brightness: { 'off': 'OFF', 'very dim': 'muy tenue', 'dim': 'tenue', 'normal': '', 'bright': 'brillante', 'very bright': 'muy brillante' },
+    brightness: { 'off': 'APAGADO', 'very dim': 'muy tenue', 'dim': 'tenue', 'normal': '', 'bright': 'brillante', 'very bright': 'muy brillante' },
     tooMuch: '¡demasiado!',
     help: 'Arrastra piezas al tablero o toca una pieza para agregarla. Para agregar un cable, toca un terminal (los extremos redondos) y luego otro. Toca un interruptor para abrirlo o cerrarlo.',
     helpNoWire: 'Toca un interruptor para abrirlo o cerrarlo.',

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="eks-i18n" content="es; source 0ea189b881ba">
+<meta name="eks-i18n" content="es; source 2a1752993ab1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Juego gratuito de algoritmos: programa un robot | Ellis Knowledge Studio</title>
 <meta name="description" content="Juego interactivo y gratuito de algoritmos para niños de 7 a 11 años. Programa un robot para cruzar laberintos con instrucciones paso a paso, encuentra y corrige errores, usa bucles de repetición y haz un cuestionario con corrección automática. Sin registro.">
@@ -225,7 +225,7 @@ h1{font-size:clamp(28px,6vw,42px)}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DIRS=[[0,-1],[1,0],[0,1],[-1,0]]; /* N E S W */
-  var DIRNAME=["arriba","right","abajo","left"];
+  var DIRNAME=["arriba","la derecha","abajo","la izquierda"];
   var CMD={F:{cls:"f",ic:"⬆",name:"Avanzar"},L:{cls:"l",ic:"↺",name:"Girar a la izquierda"},R:{cls:"r",ic:"↻",name:"Girar a la derecha"}};
 
   /* ---------- levels: S start, G goal, # wall, . empty ---------- */
@@ -312,7 +312,7 @@ h1{font-size:clamp(28px,6vw,42px)}
   function Board(box){this.box=box;}
   Board.prototype.draw=function(g){
     this.g=g;this.box.innerHTML="";
-    var C=60,svg=el("svg",{viewBox:"0 0 "+(g.w*C)+" "+(g.h*C),role:"img","aria-label":"Grid "+g.w+" por "+g.h+". Robot starts facing "+DIRNAME[g.dir]+"."},this.box);
+    var C=60,svg=el("svg",{viewBox:"0 0 "+(g.w*C)+" "+(g.h*C),role:"img","aria-label":"Cuadrícula de "+g.w+" por "+g.h+". El robot empieza mirando hacia "+DIRNAME[g.dir]+"."},this.box);
     this.svg=svg;this.C=C;
     for(var y=0;y<g.h;y++)for(var x=0;x<g.w;x++){
       var w=g.cells[y].charAt(x)==="#";
@@ -493,7 +493,7 @@ h1{font-size:clamp(28px,6vw,42px)}
   function dRender(){renderProg($("dProg"),D.blocks,function(b){
     if(D.runner.timer)return;
     b.t=b.t==="F"?"L":b.t==="L"?"R":"F";D.runner.stepIdx=-1;D.board.reset();dRender();
-    dSay("Cambiaste el bloque "+(D.blocks.indexOf(b)+1)+" a "+CMD[b.t].name+". Run it to test.","");
+    dSay("Cambiaste el bloque "+(D.blocks.indexOf(b)+1)+" a "+CMD[b.t].name+". Ejecútalo para probarlo.","");
   },"");}
   levelButtons($("dLvls"),DEBUG.length,dLoad);
   $("dRun").addEventListener("click",function(){D.runner.run();});
@@ -508,7 +508,7 @@ h1{font-size:clamp(28px,6vw,42px)}
   Lp.runner=new Runner({board:Lp.board,progBox:$("lProg"),blocks:function(){return Lp.blocks;},say:lSay,
     check:function(){
       if(lOpen()>0){lSay("Cada Repetir necesita un Fin de repetir. Añade uno antes de ejecutar.","no");return false;}
-      if(lCount()>LOOPS[Lp.i].limit){lSay("¡Demasiados bloques! Este nivel permite "+LOOPS[Lp.i].limit+". Use a loop to shorten it.","no");return false;}
+      if(lCount()>LOOPS[Lp.i].limit){lSay("¡Demasiados bloques! Este nivel permite "+LOOPS[Lp.i].limit+". Usa un bucle para acortarlo.","no");return false;}
       return true;
     },
     busy:function(b){["lRun","lUndo","lClear"].forEach(function(id){$(id).disabled=b;});},
@@ -549,8 +549,8 @@ h1{font-size:clamp(28px,6vw,42px)}
     {q:"¿Qué es un bug?",a:"Un error en un programa",w:["Una pieza dentro de la computadora","Un robot rápido","Un tipo de bucle"],why:"Los bugs son errores que hacen que un programa haga algo incorrecto."},
     {q:"¿Qué es depurar?",a:"Encontrar y corregir errores en un programa",w:["Escribir un programa nuevo","Limpiar el teclado","Apagar la computadora"],why:"Depurar significa encontrar el error y corregirlo."},
     {q:"¿Qué hace un bucle?",a:"Repite algunas instrucciones",w:["Detiene el programa","Borra el programa","Da la vuelta al robot"],why:"Un bucle repite instrucciones, así que los programas pueden ser más cortos."},
-    {q:"Un robot mira hacia arriba y gira a la derecha dos veces. ¿Hacia dónde mira ahora?",a:"Abajo",w:["Arriba","Left","Right"],why:"Dos cuartos de vuelta hacen media vuelta, así que mira hacia el lado contrario."},
-    {q:"Un robot mira hacia la derecha y gira a la izquierda una vez. ¿Hacia dónde mira ahora?",a:"Arriba",w:["Abajo","Left","Right"],why:"Si mira a la derecha, un cuarto de vuelta a la izquierda lo hace mirar hacia arriba."},
+    {q:"Un robot mira hacia arriba y gira a la derecha dos veces. ¿Hacia dónde mira ahora?",a:"Abajo",w:["Arriba","Izquierda","Derecha"],why:"Dos cuartos de vuelta hacen media vuelta, así que mira hacia el lado contrario."},
+    {q:"Un robot mira hacia la derecha y gira a la izquierda una vez. ¿Hacia dónde mira ahora?",a:"Arriba",w:["Abajo","Izquierda","Derecha"],why:"Si mira a la derecha, un cuarto de vuelta a la izquierda lo hace mirar hacia arriba."},
     {q:"¿Por qué importa el orden de las instrucciones?",a:"Las computadoras hacen cada paso exactamente en el orden dado",w:["No importa en absoluto","Las computadoras ordenan los pasos por ti","Solo cuenta el primer paso"],why:"Si intercambias dos pasos, el resultado puede ser totalmente distinto."},
     {q:"¿Qué es lo mismo que Avanzar, Avanzar, Avanzar, Avanzar?",a:"Repetir 4 veces: Avanzar",w:["Repetir 2 veces: Avanzar","Repetir 4 veces: Girar a la derecha","Avanzar"],why:"El bucle repite Avanzar 4 veces."},
     {q:"Repetir 3 veces: Avanzar, Girar a la derecha. ¿Cuántas instrucciones realiza el robot?",a:"6",w:["3","2","9"],why:"2 instrucciones en el bucle × 3 repeticiones = 6."},

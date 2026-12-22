@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="eks-i18n" content="es; source 533d4041ad7c">
+<meta name="eks-i18n" content="es; source 25b87fe7edc3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Herramienta gratuita de aritmética binaria y complemento a dos | Ellis Knowledge Studio</title>
 <meta name="description" content="Herramienta interactiva gratuita de aritmética binaria para jóvenes de 14 a 16 años (Ciencias de la Computación). Suma números binarios de 8 bits con acarreos, detecta el desbordamiento, prueba desplazamientos binarios a la izquierda y a la derecha, explora los números negativos en complemento a dos, resta sumando y haz un cuestionario con corrección automática.">
@@ -208,12 +208,12 @@ input.num{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-ra
     h+='<td class="den">'+(full?(r.sum):"")+'</td></tr>';
     $("addT").innerHTML=h;wireBits($("addT"),function(row,i){var m=1<<(7-i);if(row==="a")A.a^=m;else A.b^=m;A.step=0;drawAdd();});
     var msg=$("aMsg");
-    if(k===0){msg.className="msg";msg.textContent="A = "+A.a+" y B = "+A.b+". Press Next column to add from the right.";$("aStep").disabled=false;}
+    if(k===0){msg.className="msg";msg.textContent="A = "+A.a+" y B = "+A.b+". Presiona Siguiente columna para sumar desde la derecha.";$("aStep").disabled=false;}
     else if(!full){var c=k-1,x=(A.a>>c)&1,y=(A.b>>c)&1,ci=r.carries[c],t=x+y+ci,co=t>>1;msg.className="msg";
       msg.textContent="Columna de valor "+PV[7-c]+": "+x+" + "+y+(ci?" + 1 que llevas":"")+" = "+t.toString(2)+" en binario, así que escribe "+(t&1)+(co?" y llevas 1 a la siguiente columna.":" y no llevas nada.");$("aStep").disabled=false;}
     else{$("aStep").disabled=true;
       if(r.carryOut){msg.className="msg warn";msg.textContent="⚠ ¡Desbordamiento! "+A.a+" + "+A.b+" = "+(A.a+A.b)+", que es más que 255. El 9.º bit se pierde, así que el resultado de 8 bits "+fmt(r.sum)+" muestra "+r.sum+" en su lugar.";}
-      else{msg.className="msg okk";msg.textContent="✓ "+fmt(A.a)+" + "+fmt(A.b)+" = "+fmt(r.sum)+". Check in denary: "+A.a+" + "+A.b+" = "+r.sum+". No overflow.";}}
+      else{msg.className="msg okk";msg.textContent="✓ "+fmt(A.a)+" + "+fmt(A.b)+" = "+fmt(r.sum)+". Comprobación en decimal: "+A.a+" + "+A.b+" = "+r.sum+". Sin desbordamiento.";}}
   }
   $("aStep").addEventListener("click",function(){if(A.step<8){A.step++;drawAdd();}});
   $("aAll").addEventListener("click",function(){A.step=8;drawAdd();});
@@ -227,7 +227,7 @@ input.num{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-ra
     h+='<tr><th class="lab">Bits<\/th>'+bitButtons("s",S.v,null,"Desplazamiento",PV)+'<td class="den">'+S.v+'</td></tr>';
     $("shT").innerHTML=h;wireBits($("shT"),function(row,i){S.v^=1<<(7-i);S.start=S.v;S.moves=[];S.lost=0;drawSh();});
     var m=$("shMsg");
-    if(!S.moves.length){m.className="msg";m.textContent="Inicio: "+fmt(S.v)+" = "+S.v+". Try a shift.";return;}
+    if(!S.moves.length){m.className="msg";m.textContent="Inicio: "+fmt(S.v)+" = "+S.v+". Prueba un desplazamiento.";return;}
     var L=0,R=0;for(i=0;i<S.moves.length;i++){if(S.moves[i]==="L")L++;else R++;}
     var last=S.moves[S.moves.length-1],txt=(last==="L"?"Desplazamiento a la izquierda: ":"Desplazamiento a la derecha: ")+fmt(S.v)+" = "+S.v+". ";
     if(S.lost){m.className="msg warn";txt+="⚠ Un 1 se ha salido por el extremo, así que el resultado ya no es exacto"+(last==="L"?" (desbordamiento).":" (el resto se pierde).");}
@@ -275,7 +275,7 @@ input.num{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-ra
     h+='<tr><th class="lab">+ (−B)</th><td></td>'+plain(nb)+'<td class="den">−'+b+'</td></tr>';
     h+='<tr class="sumline"><th class="lab">Resultado<\/th><td><span class="cell '+(r.carryOut?"lost":"blank")+'">'+r.carryOut+'</span></td>'+plain(r.sum).replace(/class="cell"/g,'class="cell res"')+'<td class="den">'+res+'</td></tr>';
     $("subT").innerHTML=h;
-    $("sMsg").className="msg okk";$("sMsg").textContent=a+" − "+b+" = "+res+". In binary: "+fmt(a)+" + "+fmt(nb)+" = "+fmt(r.sum)+(r.carryOut?" (el acarreo que sale no se tiene en cuenta).":".")+(res<0?" El bit de más a la izquierda es 1, así que el resultado es negativo.":"");
+    $("sMsg").className="msg okk";$("sMsg").textContent=a+" − "+b+" = "+res+". En binario: "+fmt(a)+" + "+fmt(nb)+" = "+fmt(r.sum)+(r.carryOut?" (el acarreo que sale no se tiene en cuenta).":".")+(res<0?" El bit de más a la izquierda es 1, así que el resultado es negativo.":"");
   }
   $("sGo").addEventListener("click",doSub);
   $("sRand").addEventListener("click",function(){$("sA").value=rnd(0,127);$("sB").value=rnd(0,127);doSub();});

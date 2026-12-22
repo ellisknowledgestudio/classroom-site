@@ -1,4 +1,4 @@
-/* eks-i18n: fr; source 910ca54b3b90 (translated from /electricity/assets/circuit-ui.js) */
+/* eks-i18n: fr; source 6c353129538c (translated from /electricity/assets/circuit-ui.js) */
 /*!
  * circuit-ui.js  –  Ellis Knowledge Studio, Electricity & Electronics
  * Path: /electricity/assets/circuit-ui.js
@@ -125,11 +125,11 @@
     undo: 'Annuler',
     clear: 'Tout effacer',
     check: 'Vérifier mon circuit',
-    on: 'ON',
-    off: 'OFF',
+    on: 'ALLUMÉ',
+    off: 'ÉTEINT',
     open: 'ouvert',
     closed: 'fermé',
-    brightness: { 'off': 'OFF', 'very dim': 'très faible', 'dim': 'faible', 'normal': '', 'bright': 'forte', 'very bright': 'très forte' },
+    brightness: { 'off': 'ÉTEINT', 'very dim': 'très faible', 'dim': 'faible', 'normal': '', 'bright': 'forte', 'very bright': 'très forte' },
     tooMuch: 'trop !',
     help: 'Fais glisser des pièces sur le plateau, ou touche une pièce pour l\'ajouter. Pour ajouter un fil, touche une borne (les bouts ronds), puis une autre. Touche un interrupteur pour l\'ouvrir ou le fermer.',
     helpNoWire: 'Touche un interrupteur pour l\'ouvrir ou le fermer.',

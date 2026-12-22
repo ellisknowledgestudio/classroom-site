@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="eks-i18n" content="fr; source da05ec0e0ed1">
+<meta name="eks-i18n" content="fr; source 732ed2044b84">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Outil gratuit sur l'adressage IP et les sous-réseaux | Ellis Knowledge Studio</title>
 <meta name="description" content="Outil interactif gratuit sur l'adressage IP et les sous-réseaux pour les 16-18 ans (informatique au lycée et métiers de l'informatique). Vois les adresses IPv4 en binaire, calcule les masques de sous-réseau, les adresses de réseau et de diffusion, vérifie si deux appareils sont sur le même réseau, planifie des sous-réseaux et réponds à un quiz corrigé automatiquement.">
@@ -207,7 +207,7 @@ sup{font-size:.7em}
     for(var i=0;i<4;i++){
       if(!/^\d{1,3}$/.test(p[i]))return {ok:false,why:"Octet "+(i+1)+" (\""+p[i]+"\") doit être un nombre entier de 0 à 255."};
       var v=parseInt(p[i],10);
-      if(v>255)return {ok:false,why:"Octet "+(i+1)+" vaut "+v+". 8 bits can only hold 0 to 255, so this is not a valid address."};
+      if(v>255)return {ok:false,why:"Octet "+(i+1)+" vaut "+v+". 8 bits ne peuvent contenir que des valeurs de 0 à 255, donc cette adresse n'est pas valide."};
       a.push(v);
     }
     return {ok:true,a:a};
@@ -267,7 +267,7 @@ sup{font-size:.7em}
     var t="";for(var i=0;i<rows.length;i++)t+='<tr><th scope="row">'+rows[i][0]+'</th><td class="mono">'+rows[i][1]+'</td></tr>';
     $("caRes").innerHTML=t;
     var st=["/"+p+" signifie "+p+" bits de réseau, donc il y a 32 − "+p+" = <b>"+h+" bits d'hôte<\/b>.","Le masque a "+p+" uns puis "+h+" zéros : <span class=\"mono\">"+dot(m)+"</span>."];
-    if(p%8!==0)st.push("L'octet intéressant est l'octet "+(oct+1)+". Block size = 256 − "+fromInt(m)[oct]+" = <b>"+blk+"<\/b>, donc les réseaux commencent aux multiples de "+blk+" dans cet octet.");
+    if(p%8!==0)st.push("L'octet intéressant est l'octet "+(oct+1)+". Taille du bloc = 256 − "+fromInt(m)[oct]+" = <b>"+blk+"<\/b>, donc les réseaux commencent aux multiples de "+blk+" dans cet octet.");
     st.push("Fais un ET entre l'adresse et le masque (les bits d'hôte passent à 0) pour obtenir l'adresse de réseau <span class=\"mono\">"+dot(net)+"</span>.");
     st.push("Mets tous les bits d'hôte à 1 pour obtenir l'adresse de diffusion <span class=\"mono\">"+dot(bc)+"<\/span>. Les hôtes sont tout ce qui se trouve entre les deux.");
     $("caSteps").innerHTML="<li>"+st.join("</li><li>")+"</li>";
