@@ -39,12 +39,16 @@ Everything under `tools/` is kept out of the live site by the deploy workflow.
 - Pluto (`space/assets/bodies/pluto.js`)
 - Charon (`space/assets/bodies/charon.js`)
 
+## Live regions
+
+Regions are stretches of space, not worlds (see "Regions" under "Agreed designs"). They are kept out of the "Live" list above on purpose: the pack task builds a planet-style pack for everything in "Live", and that format does not suit a region.
+
+- the asteroid belt (`space/assets/regions/asteroid-belt.js`), between Mars and Ceres on the route
+
 ## Next, in order
 
-1. Kuiper belt, heliopause, Oort Cloud (regions: need the region type below)
+1. Kuiper belt, heliopause, Oort Cloud (regions: data files only, see "How to add a region")
 2. Interstellar space and the galaxy: plan this stage when 1 is done
-
-The asteroid belt is not in this list: it waits for the region type (see "Agreed designs") and is slotted in between Mars and Jupiter when that is built. The nightly run skips it and does not stop for it.
 
 Which smaller moons count as significant is decided when the route reaches their planet.
 A body too big for one run (the Sun, Jupiter) is built across days on a branch and only joins the page when complete.
@@ -93,13 +97,24 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
   - Not built: the small ring outline for Saturn on the map (the design says "may"), and finer `steps` have only been tried with made-up figures. Real rings on a world with a solid surface would not tip its land map; no such world is on the route.
   - Tests are in `tools/space/tests/rings.test.js`. One of them needs NASA's ring fact sheet for the planet in `sources` and a `facts.rings` entry.
 
-### Regions: the asteroid belt, Kuiper belt, heliopause, Oort Cloud (not built yet)
+### Regions: the asteroid belt, Kuiper belt, heliopause, Oort Cloud (BUILT 22 December 2026, with the asteroid belt as the first region)
 
 - A new kind of stop, `type: 'region'`, with its own short schema: name, inner and outer edge in km from the Sun, fact file, sources and a simple look.
 - The view is a fly-through scene, not an orbit view: sparse drifting rocks against the stars with the Sun small in the distance. Keep it sparse: the real belt is mostly empty space.
 - Dials: where you are, how wide the region is, distance from the Sun. No dive.
 - The asteroid belt sits on the route between Mars and Jupiter. Ceres stays its own stop on the main route, as it is now.
-- This touches the engine, the drawing code and the page, so it is built in a chat session with James, not by the nightly run.
+- This touches the engine, the drawing code and the page, so it was to be built in a chat session with James. On 21 December 2026 he asked for the solar system to be finished to its edge before Christmas, so the scheduled run built it; he judges the look from the screenshots in the pull request.
+- How it was built, and the choices made where the design left one open:
+  - A region file lives in `space/assets/regions/<id>.js` (not `bodies/`, because several tests count the files in `bodies/` as worlds) and calls `SpaceEngine.register` with `type: 'region'`. The schema is under "ADDING A REGION" at the top of `space-engine.js`: `id`, `name`, `innerKm`, `outerKm` (km from the Sun; either may be `null`, not both), `facts` (a list of `{label, text}` rows, at least three, so each region can have the rows that suit it), `look: {colour, amount}` and `sources`.
+  - The engine keeps regions apart from bodies: `all()` is still only the worlds, `regions()` is the regions, and `get`, `route`, `neighbours` and `destinations` know both. So every loop over the worlds (the map's discs, the tests of bodies) is untouched.
+  - A region takes its place on the route by its inner edge, so the order is Mars, the asteroid belt, Ceres, Jupiter.
+  - It has no place "today", so every distance to or from it is the gap to its NEARER EDGE, and the dial says "Distance to its nearer edge" (or "from" when leaving it). A world inside a region (Ceres) is measured to whichever edge it is closer to. `distanceKind` returns `'edge'` or `'from-edge'`.
+  - The scene (`SpaceDraw.region`): the stars, the Sun at its real apparent size from the middle of the region, the ship's hull as on a journey, and up to 12 drifting bits (`look.amount` times 12, so the belt's 0.5 gives six; one in four is near enough to show a shape, the rest are specks). `amount: 0` draws none, which suits the heliopause. Places come from the region's id, so it looks the same each visit. With reduced motion nothing drifts.
+  - A journey to a region grows no globe: its rocks fade in over the last part of the trip. Leaving one, they fall behind.
+  - Dials: "You are in", "Type: Region of space", "How wide it is" and "Distance from the Sun" (both edges). There is no Dive button. The fact file shows those and then the region's own rows.
+  - On the map a region is a shaded ring round the Sun between its edges, with dotted edges and its name in italics; choose it by tapping the ring (a world under the finger wins) or from the list, and the map goes to the closest Sun-centred view that holds it. The route is drawn straight out to its nearer edge. Regions do NOT add views to the map (`mapLevels` is unchanged). A region wholly beyond the view is named at the top right ("...: further out than this view shows") and can be tapped there: it is never drawn at a made-up distance. So the heliopause and the Oort Cloud, which lie beyond the widest view (out to Pluto's farthest point), will show that label; a wider view for the heliopause would be a change to `mapLevels` and to the line of `map.test.js` that names the outermost world.
+  - A region with one known edge, or a boundary with its edges close together, is drawn as a thin ring.
+  - Tests are in `tools/space/tests/regions.test.js`. No existing test was changed: the older tests load only `bodies/`.
 
 ## How to add a body
 
@@ -113,6 +128,14 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
 8. Move the body from "Next" to "Live" in this file, commit, and open a pull request for James to merge.
 
 No engine, drawing or UI code changes are needed to add a body. If one seems needed, stop and say so in the pull request.
+
+## How to add a region
+
+1. Look up its figures on NASA, as for a body. Its edges need a page in `sources`; an edge no source gives is `null`.
+2. Create `space/assets/regions/<id>.js`, copying `asteroid-belt.js`. The schema is under "ADDING A REGION" at the top of `space/assets/space-engine.js`.
+3. Add its `<script src="/space/assets/regions/<id>.js"></script>` line to `space/explorer/index.html`, after the engine and before `space-draw.js`.
+4. Run the tests, then open `/space/explorer/?body=<id>` (the scene, the dials, the fact file) and `/space/explorer/?body=earth&map=1` (choose it in the list).
+5. Add it under "Live regions" in this file (not "Live"), update the card text in `space/index.html`, and open a pull request.
 
 ## The map: where each world is today
 
@@ -129,7 +152,7 @@ No engine, drawing or UI code changes are needed to add a body. If one seems nee
 - Add two Horizons positions for the new body to `SUN_CENTRED` or `HELD_OUT` in `tools/space/tests/orbits.test.js`; a test fails until you do. Planets must come within half a degree, moons within 3 degrees.
 - **Distances.** The neighbour buttons are unchanged: an average for a moon and its own planet, otherwise the distance between the orbits. These match the printed packs. A trip chosen on the map shows "Distance today" (the straight line between the two worlds now) with the journey time worked from it, and the distance between their orbits beside it. A moon and its own planet always show the average.
 - How good the positions are: planets within about a tenth of a degree until 2050 (JPL's own figure); Phobos, Deimos and the big moons of Jupiter within about a degree; the Moon within about 2 degrees (the Sun's pull makes it wander); Ceres within about a degree for a few years, so refresh its figures from Horizons every few years.
-- Regions (asteroid belt, Kuiper belt and so on) are not on the map yet; draw them as shaded rings when the region type is built.
+- Regions (the asteroid belt and so on) are shaded rings round the Sun, drawn from the region's two edges, with no "today" position: see "Regions" under "Agreed designs".
 
 ## Printable pack links
 
@@ -178,6 +201,6 @@ Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box u
 - Charon: names, centres and sizes are from the IAU gazetteer's list of all 15 features on Charon (read this time), and all 15 are drawn. The well-known informal names (Vulcan Planitia, Serenity Chasma, Oz Terra, Mordor Macula) are not official and are not used. Neverland Regio is drawn as the dark reddish north polar cap: NASA describes a "reddish north (top) polar region" and Wikipedia's Geography of Charon page says Neverland Regio is the official name for what was nicknamed Mordor Macula; its colour is a drawing choice. The gazetteer gives no direction for a chasma or dorsum, so each is drawn east-west through its real centre with its real length, 30 km wide (our own estimate): the directions are not real. Away from the 15 named features the globe is random fine texture. NASA's pages read give no temperature, no atmosphere and nothing on what Charon is made of, so the temperature is `null`, there are no layers and the dive dial says "No air here". The diameter is twice the fact sheet's radius (1,212 km); `science.nasa.gov` says 1,214 km, and gives the distance from Pluto as 19,640 km (the fact sheet's 19,596 km is used). NASA's Pluto page says Charon is named after the boatman of the river Styx and its Charon page says the river Acheron, so the fact file names no river. Nothing has landed there, so the dive comes down at Kubrick Mons. JPL's `sats/elem` table gives no pole for Charon's orbit, so it is worked out from the Horizons positions (it matches Pluto's pole of rotation on the fact sheet to 0.1 degrees); the orbit is fitted as a circle (0.04 degrees off on the held-out dates). The map draws Charon going round Pluto's centre; really both go round a point between them, just outside Pluto. Pluto's four small moons (Nix, Hydra, Kerberos, Styx) are not stops: the gazetteer was not read for them and they are tiny.
 - The speed slider's spacecraft and their sources are in `SPEEDS` at the top of `space-engine.js`.
 - The Sun: `space-draw.js` now skips the night-side shading on the globe when `type` is `star` (tested in `sun.test.js`). The dive into a star also gets brighter as you fall, not darker like other worlds with no solid surface (James agreed this on 1 December 2026). Sunspots are not drawn, because they come and go and have no fixed map; the globe has only random fine texture. NASA gives no pressure for the top of the chromosphere and no wind figure, so those are `null`. The fact sheet's thicknesses (photosphere about 500 km, chromosphere about 2,500 km) set the layers; `science.nasa.gov` says the photosphere is about 400 km thick.
-- The asteroid belt, Kuiper belt, heliopause and Oort Cloud are regions, not bodies, and the body schema cannot describe them yet. The design is agreed (see "Agreed designs") but not built.
+- The asteroid belt: `science.nasa.gov` says only "between Mars and Jupiter", so the edges are from a NASA/JPL news page of 1991 about Galileo's Gaspra flyby (inner edge 2.2 AU, outer "about 3.3 AU"), turned into km and rounded to the nearest million (our own arithmetic). NASA's Basics of Space Flight puts an inner belt at 2.8 AU and an outer one at 3.2 AU, which is not drawn. The Kirkwood gaps are in the fact file but not drawn on the map ring (no NASA page read gives their distances). No NASA page read gives a temperature, a count of all known asteroids as a figure on the page (one says "more than one million", from 2021, and is left out), or sizes for Pallas and Hygiea, so the fact file leaves them out. NASA's pages disagree on Ceres's size (about 950 km, 966 km, 570 miles); the fact file uses about 950 km to match `ceres.js`. A JPL classroom sheet says Dawn reached Ceres in February 2015 and `ceres.js` (from NASA) says 6 March 2015, so the belt's fact file gives no arrival date. The trip from the belt to Ceres is measured from the belt's outer edge (81 million km), because that is the edge Ceres is nearer to. The rocks in the scene are a drawing: their sizes and speeds are not real, and far more are shown than you would really see. On a journey to the belt the Sun appears only on arrival, unless the trip is towards the Sun. The Kuiper belt, heliopause and Oort Cloud are not built yet: they need only data files now.
 - `validate` does not yet check that `look.features[].amount` is between 0 and 1 or that colours are hex. Keep amounts between 0 and 1 and colours as `#rrggbb`.
 - In reduced-motion mode the dive steps from layer floor to layer floor, so it never shows a reading part-way through a layer.

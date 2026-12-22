@@ -8,6 +8,7 @@
  *            while the dials show the real distance and journey time
  *   descent  falling through the atmosphere, dials changing as you go
  *   facts    orbit, with the fact file open
+ *            (at a region, such as the asteroid belt, "orbit" is a fly-through scene and there is no dive)
  *   map      every world where it is today; choose any of them and fly straight there
  *
  * SpaceUI.start(rootElement) wires everything up. The page supplies the markup
@@ -25,7 +26,9 @@
   var DESCENT_SECONDS = 20;
   var MAP_SECONDS = 1.4;          /* how long the map takes to zoom from one view to another */
   var DASH = '—';
-  var TYPE_LABEL = { 'star': 'Star', 'planet': 'Planet', 'dwarf-planet': 'Dwarf planet', 'moon': 'Moon' };
+  var TYPE_LABEL = { 'star': 'Star', 'planet': 'Planet', 'dwarf-planet': 'Dwarf planet', 'moon': 'Moon', 'region': 'Region of space' };
+  function isRegion(b) { return !!b && b.type === 'region'; }
+  function isMoon(b) { return !!b && !isRegion(b) && b.parent !== null; }
 
   /* ---------- pure helpers (tested in tools/space/tests/page.test.js) ---------- */
 
@@ -33,7 +36,7 @@
     var m = /[?&]body=([a-z0-9-]+)/.exec(String(search || ''));
     var asked = m ? Engine.get(m[1]) : null;
     /* a moon whose planet failed to load has nowhere to fly back to, so it is not a starting point */
-    if (asked && (asked.parent === null || Engine.get(asked.parent))) { return asked.id; }
+    if (asked && (isRegion(asked) || asked.parent === null || Engine.get(asked.parent))) { return asked.id; }
     if (Engine.get('earth')) { return 'earth'; }
     var r = Engine.route();
     return r.length ? r[0] : null;
@@ -99,8 +102,9 @@
   /* The closest Sun-centred view that still shows a body (a moon counts as its planet). */
   function mapLevelFor(id) {
     var b = Engine.get(id), levels = mapLevels(), i;
-    if (b && b.parent !== null) { b = Engine.get(b.parent); }
-    var need = b ? reachKm(b) * 1.02 : 0;
+    if (isMoon(b)) { b = Engine.get(b.parent); }
+    /* a region needs a view that reaches its outer edge; one further out than every view gets the widest */
+    var need = isRegion(b) ? (b.outerKm === null ? b.innerKm : b.outerKm) * 1.02 : (b ? reachKm(b) * 1.02 : 0);
     if (!(need > 0)) { return levels[0]; }   /* the Sun, or a world with no place on the map: the whole system */
     for (i = levels.length - 1; i >= 0; i--) { if (levels[i] >= need) { return levels[i]; } }
     return levels[0];
@@ -120,12 +124,25 @@
   /* Which drawn world a tap at (x, y) lands on: the nearest one whose disc, or a finger-sized 22 px circle
      round it, covers the tap. null for empty space. */
   function mapHit(hits, x, y) {
-    var best = null, bestD = Infinity;
+    var best = null, bestD = Infinity, ring = null;
     (hits || []).forEach(function (h) {
       var d = Math.sqrt((h.x - x) * (h.x - x) + (h.y - y) * (h.y - y));
+      /* a region is a ring round the Sun: a tap in the ring (or within a finger of it) chooses it, but only
+         when no world is under the finger */
+      if (h.ring) { if (!ring && d >= h.ring[0] - 10 && d <= h.ring[1] + 10) { ring = h; } return; }
       if (d <= Math.max(h.r, 22) && (d < bestD || (d === bestD && best && h.r < best.r))) { best = h; bestD = d; }
     });
-    return best ? best.id : null;
+    return best ? best.id : (ring ? ring.id : null);
+  }
+
+  /* ---------- a region's dials (pure, tested in tools/space/tests/regions.test.js) ---------- */
+  function regionSunText(r) {
+    if (r.innerKm !== null && r.outerKm !== null) { return km(r.innerKm) + ' to ' + km(r.outerKm); }
+    return r.innerKm !== null ? 'It starts about ' + km(r.innerKm) + ' out. Nobody knows where it ends.'
+                              : 'It ends about ' + km(r.outerKm) + ' out. Nobody knows where it starts.';
+  }
+  function regionWidthText(r) {
+    return (r.innerKm !== null && r.outerKm !== null) ? km(r.outerKm - r.innerKm) + ' from its inner edge to its outer edge' : 'Not known';
   }
 
   function trim(n, dp) { return String(parseFloat(n.toFixed(dp))); }
@@ -140,8 +157,12 @@
     if (v >= 1e6) { return trim(v / 1e6, 1) + ' million km/h'; }
     return Math.round(v).toLocaleString('en-GB') + ' km/h';
   }
-  function hasSunward(body) { return body.parent === null && body.type !== 'star'; }
-  function distanceLabel(kind) { return kind === 'average' ? 'Average distance' : 'Distance between their orbits'; }
+  function hasSunward(body) { return (isRegion(body) || body.parent === null) && body.type !== 'star'; }
+  function distanceLabel(kind) {
+    if (kind === 'edge') { return 'Distance to its nearer edge'; }
+    if (kind === 'from-edge') { return 'Distance from its nearer edge'; }
+    return kind === 'average' ? 'Average distance' : 'Distance between their orbits';
+  }
   function cap(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
 
   /* ---------- the journey's words and light (tested in tools/space/tests/journey-ui.test.js) ---------- */
@@ -225,6 +246,8 @@
     if (!state.bodyId) { elStatus.textContent = 'Space Explorer could not load its worlds. Please refresh the page.'; return; }
 
     function body() { return Engine.get(state.bodyId); }
+    /* 'in orbit around Mars', or 'flying through the asteroid belt' */
+    function atText(b) { return (isRegion(b) ? 'flying through ' : 'in orbit around ') + b.name; }
     function parentName(b) { var p = Engine.get(b.parent); return p ? p.name : 'its planet'; }
     function speed() { return Engine.SPEEDS[state.speed]; }
     function journey(kmAway) { return Engine.formatDuration(Engine.travelSeconds(kmAway, speed().kmh)); }
@@ -260,7 +283,7 @@
       catch (e) { text = d.toDateString(); }
       return (size.w < 420 ? 'Today, ' : 'Where everything is today, ') + text;
     }
-    function topOf(id) { var b = Engine.get(id); return (b && b.parent !== null) ? b.parent : id; }
+    function topOf(id) { var b = Engine.get(id); return isMoon(b) ? b.parent : id; }
     function sunId() { var r = Engine.route(); return (r.length && isSun(Engine.get(r[0]))) ? r[0] : null; }
     /* 'Mars and its moons', or 'Earth and the Moon' when there is only one */
     function systemName(id) {
@@ -301,13 +324,17 @@
       buildWorlds();
       renderAll('Map open. It shows where every world is today. Choose a world to fly to.');
     }
-    function closeMap() { state.mode = 'orbit'; renderAll('Map closed. Back in orbit around ' + body().name + '.'); }
+    function closeMap() { state.mode = 'orbit'; renderAll('Map closed. Back ' + atText(body()) + '.'); }
     function pickWorld(id) {
       var m = state.map, b = Engine.get(id), jd = today();
       if (!b) { return; }
       m.pick = id;
-      if (Engine.positionKm(id, jd)) {
-        if (b.parent !== null) {
+      if (isRegion(b)) {
+        /* a region is a ring round the Sun: go to the closest Sun-centred view that holds it, so the ring is
+           big enough to see */
+        if (m.focus !== sunId() || Math.abs(m.reach - mapLevelFor(id)) > 1e-9 * m.reach) { mapGo(sunId(), mapLevelFor(id)); }
+      } else if (Engine.positionKm(id, jd)) {
+        if (isMoon(b)) {
           if (m.focus !== b.parent) { mapGo(b.parent, mapFit(b.parent)); }
         } else if (m.focus !== id && (m.focus !== sunId() || m.reach < mapLevelFor(id))) {
           mapGo(sunId(), mapLevelFor(id));
@@ -315,6 +342,10 @@
       }
       var say = cap(b.name) + ' chosen.';
       if (id === state.bodyId) { say += ' You are already here.'; }
+      else if (isRegion(b)) {
+        say += ' It is a region of space, not a world, so it has no place of its own today. ' +
+          distanceLabel('edge') + ': ' + km(Engine.distanceKm(state.bodyId, id)) + '.';
+      }
       else if (!Engine.positionKm(id, jd)) { say += ' It is not on the map yet, but you can still fly there.'; }
       else {
         var d = todayKm(id);
@@ -345,7 +376,7 @@
       var list = el('div', 'sx-worlds-list');
       Engine.destinations(null).forEach(function (id) {
         var b = Engine.get(id);
-        var chip = el('button', 'sx-chip' + (b.parent !== null ? ' sx-chip-moon' : ''), cap(b.name));
+        var chip = el('button', 'sx-chip' + (isMoon(b) ? ' sx-chip-moon' : ''), cap(b.name));
         chip.type = 'button';
         chip.setAttribute('data-world', id);
         chip.addEventListener('click', function () { pickWorld(id); });
@@ -361,12 +392,13 @@
       for (i = 0; i < chips.length; i++) {
         id = chips[i].getAttribute('data-world'); b = Engine.get(id);
         label = cap(b.name);
-        if (b.parent !== null) { label += ', a moon of ' + parentName(b); }
+        if (isMoon(b)) { label += ', a moon of ' + parentName(b); }
+        if (isRegion(b)) { label += ', a region of space'; }
         if (id === state.bodyId) { label += ' (you are here)'; }
-        if (!Engine.positionKm(id, today())) { label += ' (not on the map yet)'; }
+        if (!isRegion(b) && !Engine.positionKm(id, today())) { label += ' (not on the map yet)'; }
         chips[i].setAttribute('aria-label', label);
         chips[i].setAttribute('aria-pressed', id === state.map.pick ? 'true' : 'false');
-        chips[i].className = 'sx-chip' + (b.parent !== null ? ' sx-chip-moon' : '') + (id === state.bodyId ? ' sx-chip-here' : '');
+        chips[i].className = 'sx-chip' + (isMoon(b) ? ' sx-chip-moon' : '') + (id === state.bodyId ? ' sx-chip-here' : '');
       }
     }
 
@@ -392,8 +424,8 @@
         elDials.appendChild(dial('Ship speed', kmh(speed().kmh)));
       } else if (state.mode === 'map') {
         var pick = state.map.pick ? Engine.get(state.map.pick) : null;
-        elDials.appendChild(dial('You are at', cap(b.name)));
-        elDials.appendChild(dial('Chosen world', pick ? cap(pick.name) : 'None yet'));
+        elDials.appendChild(dial(isRegion(b) ? 'You are in' : 'You are at', cap(b.name)));
+        elDials.appendChild(dial(isRegion(pick) ? 'Chosen region' : 'Chosen world', pick ? cap(pick.name) : 'None yet'));
         if (pick && pick.id !== b.id) {
           var dToday = todayKm(pick.id), kind = Engine.distanceKind(b.id, pick.id), gap = Engine.distanceKm(b.id, pick.id);
           if (!isNaN(dToday)) {
@@ -420,6 +452,12 @@
           if (r.madeOf) { elDials.appendChild(dial('Made of', r.madeOf, true)); }
           if (r.note) { elDials.appendChild(dial('What happens here', r.note, true)); }
         }
+      } else if (isRegion(b)) {
+        /* a region: where you are, how wide it is and how far from the Sun. There is nothing to dive into. */
+        elDials.appendChild(dial('You are in', cap(b.name)));
+        elDials.appendChild(dial('Type', TYPE_LABEL[b.type]));
+        elDials.appendChild(dial('How wide it is', regionWidthText(b), true));
+        elDials.appendChild(dial('Distance from the Sun', regionSunText(b), true));
       } else {
         elDials.appendChild(dial('You are at', cap(b.name)));
         elDials.appendChild(dial('Type', TYPE_LABEL[b.type]));
@@ -454,7 +492,7 @@
         }
         elRoute.appendChild(canZoom(1) ? button('Zoom in', 'A closer look at the inner worlds', function () { zoomStep(1); }) : button('Zoom in', null, null));
         elRoute.appendChild(canZoom(-1) ? button('Zoom out', m.focus !== sunId() ? 'Back to the planets' : 'Towards the whole solar system', function () { zoomStep(-1); }) : button('Zoom out', null, null));
-        elRoute.appendChild(button('Close map', 'Back to orbit round ' + b.name, closeMap));
+        elRoute.appendChild(button('Close map', isRegion(b) ? 'Back to ' + b.name : 'Back to orbit round ' + b.name, closeMap));
       } else if (state.mode === 'descent') {
         var atEnd = state.altitude <= b.descent.endKm;
         if (reduce && !atEnd) {
@@ -468,7 +506,7 @@
         }
         elRoute.appendChild(button('Back to orbit', null, toOrbit, atEnd ? 'main' : null));
       } else {
-        if (b.parent !== null) {
+        if (isMoon(b)) {
           elRoute.appendChild((Engine.get(b.parent) ? button('Back to ' + parentName(b), tripText(b.parent), function () { zipTo(b.parent); }, 'main') : button('Back to ' + parentName(b), 'Coming soon', null)));
         } else {
           if (hasSunward(b)) {
@@ -484,7 +522,8 @@
             : button('Away from the Sun', 'Coming soon', null));
         }
         elRoute.appendChild(button('Open the map', 'See where every world is today and fly straight to any of them', openMap));
-        elRoute.appendChild(button('Dive in', b.atmosphere.layers.length ? 'Fall through the atmosphere' : 'Fall to the surface', dive));
+        /* a region is open space: there is nothing to dive into, so it has no Dive button */
+        if (!isRegion(b)) { elRoute.appendChild(button('Dive in', b.atmosphere.layers.length ? 'Fall through the atmosphere' : 'Fall to the surface', dive)); }
         var ff = button(state.mode === 'facts' ? 'Close fact file' : 'Fact file', null, toggleFacts);
         ff.setAttribute('aria-expanded', state.mode === 'facts' ? 'true' : 'false');
         elRoute.appendChild(ff);
@@ -512,6 +551,11 @@
       var dl = el('dl', 'sx-facts-list');
       function row(label, value) { dl.appendChild(el('dt', null, label)); dl.appendChild(el('dd', null, value)); }
       row('Type', TYPE_LABEL[b.type]);
+      if (isRegion(b)) {
+        row('Distance from the Sun', regionSunText(b));
+        row('How wide it is', regionWidthText(b));
+        b.facts.forEach(function (f) { row(f.label, f.text); });
+      } else {
       if (b.parent !== null) { row('Average distance from ' + parentName(b), km(b.orbitKm)); }
       else if (b.sunDistanceKm > 0) { row('Average distance from the Sun', km(b.sunDistanceKm)); }
       row('How big', b.facts.diameter.text);
@@ -525,6 +569,7 @@
       row('Moons', b.facts.moons.text);
       if (b.facts.rings) { row('Rings', b.facts.rings.text); }
       row('Visitors', b.facts.missions.text);
+      }
       elFactsBody.appendChild(dl);
       elFactsBody.appendChild(el('h3', null, 'Sources'));
       var ul = el('ul', 'sx-sources');
@@ -571,7 +616,7 @@
       if (state.mode === 'map') {
         return state.map.focus && state.map.focus !== sunId() ? 'Map: ' + systemName(state.map.focus) : 'Map of the solar system';
       }
-      return cap(b.name) + ' from orbit';
+      return isRegion(b) ? 'Flying through ' + b.name : cap(b.name) + ' from orbit';
     }
 
     function renderAll(announce) {
@@ -698,13 +743,16 @@
           jd: today(), cxKm: v.x, cyKm: v.y, radiusKm: v.r,
           hereId: state.bodyId, pickId: state.map.pick, dateText: dateText(), kmText: km
         });
+      } else if (isRegion(b)) {
+        var star = Engine.get('sun'), mid = ((b.innerKm === null ? b.outerKm : b.innerKm) + (b.outerKm === null ? b.innerKm : b.outerKm)) / 2;
+        Draw.region(ctx, size.w, size.h, b, reduce ? 0 : t, { sunKm: mid, sunDiameterKm: star ? star.facts.diameter.value : 0, light: journeyLight(mid) });
       } else {
         Draw.orbit(ctx, size.w, size.h, b, reduce ? 0 : t);
       }
       win.requestAnimationFrame(frame);
     }
 
-    renderAll('You are in orbit around ' + body().name + '.');
+    renderAll('You are ' + atText(body()) + '.');
     if (/[?&]map=1(&|$)/.test(String(win.location.search || ''))) { openMap(); }   /* a link straight to the map */
     win.requestAnimationFrame(frame);
   }
@@ -718,6 +766,7 @@
     distanceLabel: distanceLabel,
     mapLevels: mapLevels, mapFit: mapFit, mapLevelFor: mapLevelFor, mapTween: mapTween, mapHit: mapHit,
     journeyCaption: journeyCaption, journeyLight: journeyLight, journeySummary: journeySummary,
+    regionSunText: regionSunText, regionWidthText: regionWidthText,
     km: km, kmh: kmh, temp: temp, pressure: pressure
   };
 }));
