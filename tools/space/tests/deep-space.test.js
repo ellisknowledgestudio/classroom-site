@@ -139,3 +139,58 @@ test('very long and very short journey times read as words', () => {
   assert.equal(E.formatDuration(0.4), '0.4 seconds');
   assert.equal(E.formatDuration(NaN), '');
 });
+
+/* ---------- the scenes ---------- */
+
+const LOOKS = {
+  star: { colour: '#FFB07A', size: 0.2, companions: [{ colour: '#FFFFFF', size: 0.02, offset: [0.3, 0.1] }] },
+  planet: { colour: '#6688AA', size: 0.25, starColour: '#FFB07A' },
+  nebula: { colours: ['#88CCEE', '#EE8866'], shape: 'ring', size: 0.3 },
+  supernova: { colours: ['#EE8866', '#88CCEE', '#FFFFFF'], shape: 'tangle', size: 0.3, pulsar: true },
+  'black-hole': { colour: '#FFB347', size: 0.15, disc: true, companion: { colour: '#AACCFF', size: 0.1 } },
+  galaxy: { colours: ['#CCDDFF', '#FFEEBB'], shape: 'spiral', size: 0.35, tiltDeg: 30 },
+  edge: { colour: '#553322' }
+};
+function sample(kind) {
+  return variant(s => {
+    s.id = 'sample-' + kind; s.kind = kind; s.look = Object.assign({ picture: 'impression' }, LOOKS[kind]);
+    if (kind === 'edge') { s.sky = null; }
+  });
+}
+
+test('every kind of stop has a scene, the same on every visit, with an honest caption', () => {
+  E.DEEP_KINDS.forEach(kind => {
+    const s = sample(kind); assert.deepEqual(E.validate(s), [], kind);
+    const a = fakeCtx(), b = fakeCtx();
+    const rep = Draw.deep(a, 820, 460, s, 3, { light: 0 });
+    Draw.deep(b, 820, 460, s, 3, { light: 0 });
+    assert.deepEqual(b.calls, a.calls, kind);
+    assert.equal(rep.kind, kind); assert.equal(rep.hull, true);
+    assert.ok(kind === 'edge' ? rep.radius === 0 : rep.radius > 0 && rep.radius < 230, kind);
+    assert.ok(rep.caption.indexOf('Artist\'s impression') === 0, kind);
+    assert.ok(a.calls.some(c => c[0] === 'fillText' && c[1] === rep.caption), 'the caption is painted: ' + kind);
+  });
+  assert.equal(Draw.deep(fakeCtx(), 820, 460, sample('star'), 3, {}).parts, 1, 'one companion');
+  assert.ok(Draw.deep(fakeCtx(), 820, 460, sample('galaxy'), 3, {}).parts >= 100);
+  assert.equal(Draw.deep(fakeCtx(), 820, 460, sample('edge'), 3, {}).caption, 'Artist\'s impression: the oldest light is in every direction');
+  const img = sample('black-hole'); img.look.picture = 'from-image'; img.look.pictureCredit = 'the Event Horizon Telescope';
+  assert.equal(Draw.deep(fakeCtx(), 820, 460, img, 3, {}).caption, 'Drawn from a picture by the Event Horizon Telescope');
+  assert.ok(Draw.deep(fakeCtx(), 820, 460, sample('star'), 3, {}).radius >
+    Draw.deep(fakeCtx(), 820, 460, variant(s => { s.look.size = 0.05; }), 3, {}).radius, 'a giant fills more of the window than a dwarf');
+  /* a look with nothing but its picture still draws: every other field has a fallback */
+  E.DEEP_KINDS.forEach(kind => {
+    const bare = variant(s => { s.id = 'bare-' + kind; s.kind = kind; s.look = { picture: 'impression' }; if (kind === 'edge') { s.sky = null; } });
+    assert.doesNotThrow(() => Draw.deep(fakeCtx(), 390, 300, bare, 0, {}), kind);
+  });
+});
+
+test('a journey to or from a deep-space stop grows no globe', () => {
+  loadAll(true);
+  const base = { still: false, sunKm: 3e8, sunInView: false, sunDiameterKm: 1391400, t: 2, light: 0, caption: null, rocks: false };
+  const to = Draw.journey(fakeCtx(), 820, 460, Object.assign({ progress: 0.95, from: E.get('oort-cloud'), to: sample('star') }, base));
+  assert.equal(to.toRadius, 0); assert.equal(to.hull, true);
+  const from = Draw.journey(fakeCtx(), 820, 460, Object.assign({ progress: 0.05, from: sample('star'), to: E.get('earth') }, base));
+  assert.equal(from.fromShown, false);
+  const between = Draw.journey(fakeCtx(), 820, 460, Object.assign({ progress: 0.5, from: sample('star'), to: sample('galaxy') }, base));
+  assert.equal(between.toRadius, 0);
+});
