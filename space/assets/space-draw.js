@@ -747,6 +747,203 @@
     return report;
   }
 
+  /* ---------- a deep-space stop: something beyond the Oort Cloud that you fly up to and look at ---------- */
+  /* Nobody has been to any of these, so each scene is a drawing made from the stop's look: its kind picks the
+     scene, and colours and sizes come from the file (the fallbacks below are drawing choices, not data).
+     Where each blob or point goes comes from the stop's id, so it looks the same on every visit, and nothing
+     in the object moves: only the stars behind it twinkle. */
+  var DEEP_CAPTION = 'Artist\'s impression: nobody has seen this close up';
+  var DEEP_EDGE_CAPTION = 'Artist\'s impression: the oldest light is in every direction';
+  function deepCaption(stop) {
+    if (stop.look.picture === 'from-image') { return 'Drawn from a picture by ' + stop.look.pictureCredit; }
+    return stop.kind === 'edge' ? DEEP_EDGE_CAPTION : DEEP_CAPTION;
+  }
+  function softBlob(ctx, x, y, r, colour, alpha) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rgba(colour, alpha));
+    g.addColorStop(1, rgba(colour, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+  }
+  /* a star: a glowing disc with no night side */
+  function deepStar(ctx, x, y, r, colour, a) {
+    softBlob(ctx, x, y, r * 2.6, colour, 0.35 * a);
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rgba(mixHex(colour, '#FFFFFF', 0.7), a));
+    g.addColorStop(0.7, rgba(colour, a));
+    g.addColorStop(1, rgba(mixHex(colour, '#000000', 0.25), a));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+  }
+  function deepSize(look, fallback, side) { return side * Math.max(0.02, Math.min(0.6, look.size > 0 ? look.size : fallback)); }
+  function deepColours(look, fallback) {
+    return (Array.isArray(look.colours) && look.colours.length) ? look.colours : (look.colour ? [look.colour] : fallback);
+  }
+  /* Paints the object itself (no sky, no hull) at strength a (0..1). Returns {radius, parts}. */
+  function deepObject(ctx, w, h, stop, a) {
+    var look = stop.look, side = Math.min(w, h), cx = w / 2, cy = h * 0.56, rand = rng(seedFrom(stop.id));
+    var out = { radius: 0, parts: 0 }, R, i, cols, ang, d, x, y;
+    if (!(a > 0)) { return out; }
+    if (stop.kind === 'star') {
+      R = deepSize(look, 0.15, side);
+      deepStar(ctx, cx, cy, R, look.colour || '#FFE9B0', a);
+      (look.companions || []).forEach(function (c) {
+        var off = c.offset || [0.3, 0];
+        deepStar(ctx, cx + off[0] * side, cy + off[1] * side, deepSize(c, 0.03, side), c.colour || '#FFFFFF', a);
+        out.parts++;
+      });
+    } else if (stop.kind === 'planet') {
+      R = deepSize(look, 0.22, side);
+      var pc = look.colour || '#7C8CA0', sx = cx - side * 0.62, sy = cy - side * 0.3;
+      deepStar(ctx, sx, sy, Math.max(2, side * 0.012), look.starColour || '#FFE9B0', a);   /* its star, far off on the lit side */
+      out.parts++;
+      var pg = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.3, R * 0.1, cx, cy, R);
+      pg.addColorStop(0, rgba(mixHex(pc, '#FFFFFF', 0.35), a));
+      pg.addColorStop(0.55, rgba(pc, a));
+      pg.addColorStop(1, rgba(mixHex(pc, '#000000', 0.85), a));
+      ctx.fillStyle = pg;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+    } else if (stop.kind === 'nebula' || stop.kind === 'supernova') {
+      R = deepSize(look, 0.3, side);
+      cols = deepColours(look, ['#E07A5F', '#81B5D9']);
+      var n = 44, shape = look.shape || 'cloud';
+      for (i = 0; i < n; i++) {
+        ang = rand() * TAU; d = rand();
+        if (shape === 'ring') { d = 0.72 + (d - 0.5) * 0.3; }
+        else if (shape === 'shell') { d = 0.85 + (d - 0.5) * 0.22; }
+        else if (shape === 'tangle') { d = Math.sqrt(d) * 0.9; }
+        else { d = d * 0.95; }
+        x = cx + Math.cos(ang) * d * R * (shape === 'ring' ? 1.15 : 1); y = cy + Math.sin(ang) * d * R * (shape === 'cloud' ? 0.7 : 0.9);
+        softBlob(ctx, x, y, R * (shape === 'tangle' ? 0.16 + rand() * 0.2 : 0.2 + rand() * 0.26), cols[i % cols.length], (0.1 + rand() * 0.16) * a);
+        out.parts++;
+      }
+      if (shape === 'tangle') {
+        /* the threads of a torn-up star */
+        ctx.lineWidth = 1;
+        for (i = 0; i < 26; i++) {
+          ang = rand() * TAU; d = 0.25 + rand() * 0.7;
+          ctx.strokeStyle = rgba(cols[i % cols.length], 0.3 * a);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ang) * d * R * 0.3, cy + Math.sin(ang) * d * R * 0.3);
+          ctx.quadraticCurveTo(cx + Math.cos(ang + 0.5) * d * R * 0.8, cy + Math.sin(ang + 0.5) * d * R * 0.7, cx + Math.cos(ang + 0.2) * d * R, cy + Math.sin(ang + 0.2) * d * R * 0.9);
+          ctx.stroke();
+        }
+      }
+      if (look.pulsar) { deepStar(ctx, cx, cy, Math.max(1.6, side * 0.006), '#E8F4FF', a); out.parts++; }
+    } else if (stop.kind === 'black-hole') {
+      R = deepSize(look, 0.12, side);
+      var bc = look.colour || '#FFB347';
+      if (look.companion) {
+        deepStar(ctx, cx + side * 0.5, cy - side * 0.16, deepSize(look.companion, 0.08, side), look.companion.colour || '#AACCFF', a);
+        out.parts++;
+      }
+      softBlob(ctx, cx, cy, R * 3, bc, 0.22 * a);
+      if (look.disc) {
+        /* the far half of the disc of hot gas, then the hole, then the near half in front of it */
+        ctx.strokeStyle = rgba(bc, 0.75 * a); ctx.lineWidth = Math.max(2, R * 0.22);
+        ctx.beginPath(); ctx.ellipse(cx, cy, R * 2.4, R * 0.5, -0.18, Math.PI, TAU); ctx.stroke();
+        out.parts++;
+      }
+      ctx.strokeStyle = rgba(mixHex(bc, '#FFFFFF', 0.35), a); ctx.lineWidth = Math.max(1.5, R * 0.14);
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, TAU); ctx.stroke();
+      ctx.fillStyle = 'rgba(0,0,0,' + a + ')';
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+      if (look.disc) {
+        ctx.strokeStyle = rgba(mixHex(bc, '#FFFFFF', 0.2), 0.9 * a); ctx.lineWidth = Math.max(2, R * 0.22);
+        ctx.beginPath(); ctx.ellipse(cx, cy, R * 2.4, R * 0.5, -0.18, 0, Math.PI); ctx.stroke();
+      }
+    } else if (stop.kind === 'galaxy') {
+      R = deepSize(look, 0.32, side);
+      cols = deepColours(look, ['#CFDcff', '#FFE9B0']);
+      var gs = look.shape || 'spiral', tilt = Math.cos((look.tiltDeg > 0 ? look.tiltDeg : 0) * Math.PI / 180), lean = rand() * Math.PI;
+      if (gs === 'smudge') {
+        R = Math.max(3, Math.min(R, side * 0.04));
+        softBlob(ctx, cx, cy, R * 2.2, cols[0], 0.5 * a);
+        softBlob(ctx, cx, cy, R, cols[cols.length - 1], 0.9 * a);
+        out.parts = 1;
+      } else {
+        softBlob(ctx, cx, cy, R * 1.1, cols[0], 0.16 * a);
+        softBlob(ctx, cx, cy, R * 0.32, cols[cols.length - 1], 0.7 * a);
+        var count = 320;
+        for (i = 0; i < count; i++) {
+          var u = rand(), px, py;
+          if (gs === 'irregular') {
+            ang = rand() * TAU; d = Math.sqrt(u) * R;
+            px = Math.cos(ang) * d * (0.7 + rand() * 0.6); py = Math.sin(ang) * d * 0.55;
+          } else {
+            /* two arms winding out from the middle, with the points scattered a little off each arm */
+            d = (0.08 + u * 0.92) * R; ang = (i % 2) * Math.PI + u * 4.4 + (rand() - 0.5) * 0.7;
+            px = Math.cos(ang) * d; py = Math.sin(ang) * d * tilt;
+          }
+          x = cx + px * Math.cos(lean) - py * Math.sin(lean); y = cy + px * Math.sin(lean) + py * Math.cos(lean);
+          ctx.fillStyle = rgba(cols[i % cols.length], (0.35 + rand() * 0.5) * a);
+          ctx.beginPath(); ctx.arc(x, y, 0.6 + rand() * 1.1, 0, TAU); ctx.fill();
+          out.parts++;
+        }
+      }
+    } else {
+      /* the edge of what we can see: no object, only a faint mottled glow right across the sky */
+      var ec = look.colour || '#5A3A2A';
+      for (i = 0; i < 70; i++) {
+        softBlob(ctx, rand() * w, rand() * h, side * (0.08 + rand() * 0.16), i % 3 ? ec : mixHex(ec, '#FFFFFF', 0.25), (0.05 + rand() * 0.09) * a);
+        out.parts++;
+      }
+      R = 0;
+    }
+    out.radius = R;
+    return out;
+  }
+  /* The object is painted once into a saved picture and put down each frame, so a slow tablet does not redo
+     hundreds of soft blobs sixty times a second. Returns null where a picture cannot be kept. */
+  var deepLayer = null;
+  function deepPicture(ctx, w, h, stop) {
+    if (typeof document === 'undefined' || !ctx.getTransform) { return null; }
+    var m = ctx.getTransform(), scale = m && Math.sqrt(m.a * m.a + m.b * m.b);
+    if (!scale || !isFinite(scale)) { return null; }
+    var pw = Math.ceil(w * scale), ph = Math.ceil(h * scale);
+    if (pw < 8 || ph < 8 || pw > 4096 || ph > 4096) { return null; }
+    if (!deepLayer) {
+      deepLayer = { canvas: document.createElement('canvas') };
+      deepLayer.ctx = deepLayer.canvas.getContext && deepLayer.canvas.getContext('2d');
+    }
+    if (!deepLayer.ctx) { return null; }
+    if (deepLayer.stop !== stop || deepLayer.pw !== pw || deepLayer.ph !== ph) {
+      deepLayer.canvas.width = pw; deepLayer.canvas.height = ph;
+      deepLayer.ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      deepLayer.report = deepObject(deepLayer.ctx, w, h, stop, 1);
+      deepLayer.stop = stop; deepLayer.pw = pw; deepLayer.ph = ph;
+    }
+    return deepLayer;
+  }
+  function deepPaint(ctx, w, h, stop, a) {
+    if (!(a > 0)) { return { radius: 0, parts: 0 }; }
+    var pic = deepPicture(ctx, w, h, stop);
+    if (!pic) { return deepObject(ctx, w, h, stop, a); }
+    ctx.save(); ctx.globalAlpha = a; ctx.drawImage(pic.canvas, 0, 0, w, h); ctx.restore();
+    return pic.report;
+  }
+  /* The caption sits at the foot of the window, small and plain, so nobody takes the drawing for a photograph. */
+  function deepCaptionLine(ctx, w, h, text) {
+    var size = Math.max(11, Math.min(14, w / 34));
+    ctx.font = '600 ' + size + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+    while (ctx.measureText(text).width > w - 24 && size > 9) { size -= 1; ctx.font = '600 ' + size + 'px system-ui, -apple-system, "Segoe UI", sans-serif'; }
+    var tw = ctx.measureText(text).width, x = (w - tw) / 2, y = h - 14;
+    ctx.fillStyle = 'rgba(2,4,12,0.62)';
+    ctx.fillRect(x - 8, y - size * 0.8 - 2, tw + 16, size * 1.6 + 4);
+    ctx.fillStyle = '#C7D2EE'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y);
+  }
+  /* The view at a deep-space stop. opts = { light 0..1 } for the hull. Returns what was drawn. */
+  function deep(ctx, w, h, stop, t, opts) {
+    opts = opts || {};
+    space(ctx, w, h);
+    stars(ctx, w, h, t > 0 ? t : 0, 1);
+    var drawn = deepPaint(ctx, w, h, stop, 1), caption = deepCaption(stop);
+    hull(ctx, w, h, opts.light === undefined ? 0 : opts.light);
+    deepCaptionLine(ctx, w, h, caption);
+    return { kind: stop.kind, radius: drawn.radius, parts: drawn.parts, caption: caption, hull: true };
+  }
+
   function journey(ctx, w, h, scene) {
     var p = scene.progress > 0 ? Math.min(1, scene.progress) : 0;      /* NaN and negatives count as the start */
     var report = { stars: 'still', toRadius: 0, fromShown: false, sunRadius: 0, rocks: 0, hull: false, caption: null, bar: false };
@@ -787,7 +984,10 @@
     }
 
     /* the world we are leaving turns out of view as the ship swings round to face the way it is going */
-    if (Engine.isRegion(scene.from)) {
+    if (Engine.isDeep(scene.from)) {
+      /* leaving a far stop: it fades behind, with no globe to turn away from */
+      deepPaint(ctx, w, h, scene.from, 1 - p / 0.15);
+    } else if (Engine.isRegion(scene.from)) {
       /* leaving a region: its few rocks fall behind */
       regionRocks(ctx, w, h, scene.from, turn, 1 - p / 0.15);
     } else if (p < 0.15 && scene.from) {
@@ -799,8 +999,9 @@
     /* the world ahead: a point of light for most of the way, a globe as we close in */
     /* a region ahead has no globe to grow: its rocks come into view over the last part of the trip, where the
        fly-through scene will show them on arrival */
-    var toRegion = Engine.isRegion(scene.to);
-    if (toRegion) { report.rocks += regionRocks(ctx, w, h, scene.to, turn, clamp01((p - 0.6) / 0.35)); }
+    var toDeep = Engine.isDeep(scene.to), toRegion = Engine.isRegion(scene.to) || toDeep;
+    if (toDeep) { deepPaint(ctx, w, h, scene.to, clamp01((p - 0.8) / 0.2)); }   /* it fades in over the last fifth */
+    else if (toRegion) { report.rocks += regionRocks(ctx, w, h, scene.to, turn, clamp01((p - 0.6) / 0.35)); }
     var full = toRegion ? 0 : orbitRadius(w, h, scene.to), tr = toRegion ? 0 : (p >= 1 ? full : 1.5 + (full - 1.5) * p * p * p);
     var seen = toRegion ? 0 : clamp01((p - 0.08) / 0.1);
     if (seen > 0 && scene.to) {
@@ -1250,5 +1451,135 @@
     return '#' + two(a[0] + (b[0] - a[0]) * t) + two(a[1] + (b[1] - a[1]) * t) + two(a[2] + (b[2] - a[2]) * t);
   }
 
-  return { orbit: orbit, region: region, journey: journey, descent: descent, map: map, scaleBar: scaleBar, inShape: inShape };
+  /* ---------- the ladder: the map beyond the Solar System ---------- */
+  /* No picture can hold both the nearest star (4 light-years) and the far galaxies (billions), so beyond the
+     Oort Cloud the map becomes a ruler on which each step is ten times further than the last. Its scale is how
+     long the light takes to reach us, in years, from 1 to 100 billion: for everything in and near our galaxy
+     that is the same number as the distance in light-years, and it gives the furthest stops (which have no
+     simple distance) an honest place. It shows how far, not which way.
+       view = { hereId, pickId }   where the ship is, and the stop chosen (or null)
+     Returns [{id, x, y, r}] for the page's mapHit(): one for each stop drawn, and one for the Solar System. */
+  var LADDER_DECADES = Engine.LADDER_DECADES, ladderFraction = Engine.ladderFraction;
+  var LADDER_TICKS = ['1', '10', '100', '1,000', '10,000', '100,000', '1 million', '10 million', '100 million', '1 billion', '10 billion', '100 billion'];
+  var LADDER_NOTE = 'Each step is ten times further. For everything in and near our galaxy, years of light travel is the same as light-years of distance. This shows how far, not which way.';
+  function wrapText(ctx, text, room) {
+    var words = text.split(' '), lines = [], line = '';
+    words.forEach(function (wd) {
+      var next = line ? line + ' ' + wd : wd;
+      if (line && ctx.measureText(next).width > room) { lines.push(line); line = wd; } else { line = next; }
+    });
+    if (line) { lines.push(line); }
+    return lines;
+  }
+  function ladder(ctx, w, h, view) {
+    var hits = [], narrow = w < 560, x0 = w * 0.08, x1 = w * 0.94, y = h * (narrow ? 0.46 : 0.5), i;
+    var gold = '#F4B942', pale = '#C7D2EE';
+    space(ctx, w, h);
+    stars(ctx, w, h, 0, 0.7);
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+
+    /* the ruler and its tenfold steps */
+    ctx.strokeStyle = 'rgba(199,210,238,0.7)'; ctx.lineWidth = 2; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+    ctx.font = "600 " + (narrow ? 9 : 11) + "px 'Nunito Sans', sans-serif";
+    for (i = 0; i <= LADDER_DECADES; i++) {
+      var tx = x0 + (x1 - x0) * i / LADDER_DECADES;
+      ctx.strokeStyle = 'rgba(199,210,238,0.7)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(tx, y - 5); ctx.lineTo(tx, y + 5); ctx.stroke();
+      /* on a narrow screen there is room to name the thousandfold steps only */
+      if (!narrow || i % 3 === 0) {
+        var tl = LADDER_TICKS[i], tlw = ctx.measureText(tl).width;
+        ctx.fillStyle = 'rgba(199,210,238,0.85)';
+        ctx.fillText(tl, Math.max(2, Math.min(w - tlw - 2, tx - tlw / 2)), y + 14);
+      }
+    }
+
+    /* what is on it: the Solar System at the near end, then every stop with a place of its own */
+    var here = Engine.get(view.hereId), homeId = (here && !Engine.isDeep(here)) ? here.id : 'sun';
+    /* a planet that goes round a star is not on the ruler itself: its star is marked for it */
+    function starOf(id) {
+      var s = Engine.get(id), st = (s && Engine.isDeep(s) && s.parent) ? Engine.get(s.parent) : null;
+      return Engine.isDeep(st) ? { star: st.id, planet: s.name } : null;
+    }
+    var hereVia = starOf(view.hereId), pickVia = starOf(view.pickId);
+    var marks = [{ id: homeId, name: 'The Sun and its planets', x: x0, home: true }];
+    var unplaced = [];
+    Engine.route().forEach(function (id) {
+      var s = Engine.get(id);
+      if (!Engine.isDeep(s)) { return; }
+      var f = ladderFraction(Engine.lightYears(s));
+      if (f === null) { unplaced.push(s); return; }
+      marks.push({ id: s.id, name: s.name.charAt(0).toUpperCase() + s.name.slice(1), x: x0 + (x1 - x0) * f });
+    });
+
+    /* names go in four lanes, above and below the ruler, so stops at nearly the same distance do not overlap.
+       A stop that still cannot be named keeps its dot (and is in the list under the map). */
+    var lanes = [-34, 36, -58, 60, -82, 84], boxes = [];
+    ctx.font = "700 " + (narrow ? 11 : 13) + "px 'Nunito Sans', sans-serif";
+    /* the title and the "distance not known" labels have fixed places: keep the names off them */
+    var title = 'How long light takes to reach us, in years', ttw = ctx.measureText(title).width, titleY = (narrow ? 46 : 8) + 9;
+    boxes.push({ x: w - ttw - 11, y: titleY, w: ttw });
+    var lost = unplaced.map(function (s, n) {
+      var text = s.name.charAt(0).toUpperCase() + s.name.slice(1) + ': distance not known' + (s.id === view.hereId ? ' (you are here)' : '');
+      var tw = ctx.measureText(text).width, item = { s: s, text: text, tw: tw, bx: w - tw - 11, by: (narrow ? 74 : 40) + n * 22 };
+      boxes.push({ x: item.bx, y: item.by, w: tw });
+      return item;
+    });
+    marks.forEach(function (mk) {
+      var viaHere = hereVia && hereVia.star === mk.id, viaPick = pickVia && pickVia.star === mk.id;
+      var chosen = mk.id === view.pickId || viaPick, at = mk.id === view.hereId || (mk.home && homeId === view.hereId) || viaHere;
+      var text = mk.name + (viaHere ? ' (you are at ' + hereVia.planet + ')' : (at ? ' (you are here)' : (viaPick ? ' (' + pickVia.planet + ' chosen)' : '')));
+      var tw = ctx.measureText(text).width, bx = Math.max(4, Math.min(w - tw - 4, mk.x - tw / 2)), k, by = null;
+      for (k = 0; k < lanes.length; k++) {
+        var cy = y + lanes[k];
+        if (cy - 9 < 4 || cy + 9 > h - 4) { continue; }
+        if (boxes.some(function (o) { return bx < o.x + o.w + 6 && bx + tw + 6 > o.x && Math.abs(cy - o.y) < 18; })) { continue; }
+        by = cy; break;
+      }
+      var colour = (chosen || at) ? gold : pale;
+      if (by !== null) {
+        boxes.push({ x: bx, y: by, w: tw });
+        ctx.strokeStyle = rgba(colour, 0.5); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(mk.x, y); ctx.lineTo(mk.x, by + (by < y ? 9 : -9)); ctx.stroke();
+        ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(bx - 3, by - 9, tw + 6, 18);
+        ctx.fillStyle = colour;
+        ctx.fillText(text, bx, by);
+        /* the name can be tapped as well as the dot, so two stops at the same distance can both be chosen */
+        hits.push({ id: mk.id, x: bx + tw / 2, y: by, r: 0, label: true });
+      }
+      if (mk.home) {
+        softBlob(ctx, mk.x, y, 16, '#FFD678', 0.55);
+        ctx.fillStyle = '#FFF7DC';
+        ctx.beginPath(); ctx.arc(mk.x, y, 4, 0, TAU); ctx.fill();
+      } else {
+        ctx.fillStyle = colour;
+        ctx.beginPath(); ctx.arc(mk.x, y, chosen ? 6 : 4.5, 0, TAU); ctx.fill();
+        if (chosen) { ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mk.x, y, 10, 0, TAU); ctx.stroke(); }
+      }
+      hits.push({ id: mk.id, x: mk.x, y: y, r: 6 });
+    });
+
+    /* a stop with no figure at all: named at the far end, never given a made-up place */
+    lost.forEach(function (item) {
+      ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(item.bx - 3, item.by - 9, item.tw + 6, 18);
+      ctx.fillStyle = (item.s.id === view.pickId || item.s.id === view.hereId) ? gold : pale;
+      ctx.fillText(item.text, item.bx, item.by);
+      hits.push({ id: item.s.id, x: item.bx + item.tw / 2, y: item.by, r: 0 });
+    });
+
+    /* the title (top right, clear of the place name), and the note along the foot */
+    ctx.font = "700 " + (narrow ? 11 : 13) + "px 'Nunito Sans', sans-serif";
+    ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(w - ttw - 14, titleY - 9, ttw + 6, 18);
+    ctx.fillStyle = pale;
+    ctx.fillText(title, w - ttw - 11, titleY);
+    ctx.font = "600 " + (narrow ? 10 : 12) + "px 'Nunito Sans', sans-serif";
+    var lines = wrapText(ctx, LADDER_NOTE, w - 24), lh = narrow ? 13 : 15;
+    lines.forEach(function (ln, n) {
+      ctx.fillStyle = 'rgba(199,210,238,0.9)';
+      ctx.fillText(ln, 12, h - 10 - (lines.length - 1 - n) * lh);
+    });
+    return hits;
+  }
+
+  return { orbit: orbit, region: region, deep: deep, ladder: ladder, journey: journey, descent: descent, map: map, scaleBar: scaleBar, inShape: inShape };
 }));
