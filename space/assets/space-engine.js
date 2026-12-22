@@ -109,6 +109,41 @@
  * all() lists only bodies, regions() only regions; get(), route(), neighbours() and destinations() know both.
  *
  * ===========================================================================
+ * ADDING A DEEP-SPACE STOP (the stars, and everything beyond the Oort Cloud)
+ * ===========================================================================
+ * A deep-space stop is something you fly up to and look at: a star, a planet round another star, a nebula,
+ * the remains of a supernova, a black hole, a galaxy, or the edge of what we can see. There is no dive and no
+ * printable pack. Each is ONE file in /space/assets/deep/<id>.js that calls SpaceEngine.register({...}) with
+ * this schema (plus its <script> tag in /space/explorer/index.html):
+ *
+ *   {
+ *     id: 'proxima-centauri',    // lowercase letters, digits and hyphens; same as the file name
+ *     name: 'Proxima Centauri',
+ *     type: 'deep-space',
+ *     kind: 'star',              // 'star', 'planet', 'nebula', 'supernova', 'black-hole', 'galaxy' or 'edge'
+ *     distanceLy: 4.2,           // light-years from the Sun, from a page in sources; null if there is no figure
+ *     lightTravelYears: 13.5e9,  // optional: how long ago its light set out. ONLY for a stop so far away that
+ *                                // the stretching of space leaves no simple distance (then distanceLy is null)
+ *     sky: {raDeg: 217.4, decDeg: -62.7},   // where it is in the sky (from SIMBAD); null only for kind 'edge'
+ *     parent: null,              // a planet whose star is also a stop: that star's id, and then
+ *     orbitKm: null,             //   its average distance from that star in km. Otherwise both null or absent
+ *     facts: [                   // the fact file: at least three rows, each {label, text}
+ *       {label: 'What it is', text: '...'}
+ *     ],
+ *     look: {                    // what the scene draws: see deep() in space-draw.js for each kind's fields
+ *       picture: 'impression',   // 'impression' (an artist's impression), or 'from-image' (shape and colours
+ *       pictureCredit: null,     //   taken from a named telescope picture in sources: then give the credit)
+ *       colour: '#E8704A', size: 0.1
+ *     },
+ *     sources: ['https://science.nasa.gov/...']   // at least one nasa.gov page
+ *   }
+ *
+ * Deep-space stops follow the Oort Cloud on the route, nearest first (by lightYears(stop): its distance, or
+ * its light-travel time); the edge of what we can see is always last. They are kept apart from the bodies and
+ * the regions: deepStops() lists them, and get(), route(), neighbours() and destinations() know all three.
+ * Distances to and between them are in light-years: see distanceLy() and distanceKind().
+ *
+ * ===========================================================================
  * WHERE A BODY IS NOW (the map)
  * ===========================================================================
  * A body is drawn on the map, and gets a real "distance today", only if its file has an orbit.
@@ -150,6 +185,10 @@
  *   SpaceEngine.register(body)            -> true, or false (with a console warning)
  *   SpaceEngine.get(id) / all() / reset()   (all() is the bodies; get() finds a body or a region)
  *   SpaceEngine.regions() / isRegion(x)   -> the registered regions; whether x is one
+ *   SpaceEngine.deepStops() / isDeep(x)   -> the registered deep-space stops; whether x is one
+ *   SpaceEngine.lightYears(stop)          -> a deep-space stop's place on the route: its distance in light-years,
+ *                                            or the years its light took; null if neither is known
+ *   SpaceEngine.distanceLy(idA, idB)      -> light-years between the two when either is a deep-space stop (or NaN)
  *   SpaceEngine.route()                   -> ids of the Sun, planets and regions, nearest the Sun first
  *   SpaceEngine.neighbours(id)            -> {sunward, outward, moons, parent}
  *   SpaceEngine.distanceKm(idA, idB)      -> km between the two (see distanceKind)
@@ -200,8 +239,11 @@
 
   var bodies = {};
   var regionList = {};
+  var deepList = {};
+  var DEEP_KINDS = ['star', 'planet', 'nebula', 'supernova', 'black-hole', 'galaxy', 'edge'];
 
   function isRegion(b) { return !!b && b.type === 'region'; }
+  function isDeep(b) { return !!b && b.type === 'deep-space'; }
 
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
   function isStr(v) { return typeof v === 'string' && v.length > 0; }
@@ -462,6 +504,8 @@
       out.push(id);
       neighbours(id).moons.forEach(function (m) { out.push(m); });
     });
+    /* a planet whose star's file is missing has no place on the route: it is still listed, at the very end */
+    deepStops().forEach(function (s) { if (hasStar(s) && !isDeep(get(s.parent))) { out.push(s.id); } });
     return out.filter(function (id) { return id !== fromId; });
   }
 
@@ -473,6 +517,7 @@
     var p = [], i;
     if (!isObj(b)) { return ['body is not an object']; }
     if (b.type === 'region') { return validateRegion(b); }
+    if (b.type === 'deep-space') { return validateDeep(b); }
     if (!isStr(b.id) || !/^[a-z0-9-]+$/.test(b.id)) { p.push('id must be lowercase letters, digits and hyphens'); }
     if (!isStr(b.name)) { p.push('name is missing'); }
     if (TYPES.indexOf(b.type) < 0) { p.push('type must be one of ' + TYPES.join(', ')); }
@@ -599,26 +644,85 @@
     return p;
   }
 
+  /* A deep-space stop: something beyond the Oort Cloud that you fly up to and look at. */
+  function validateDeep(b) {
+    var p = [], i;
+    if (!isStr(b.id) || !/^[a-z0-9-]+$/.test(b.id)) { p.push('id must be lowercase letters, digits and hyphens'); }
+    if (!isStr(b.name)) { p.push('name is missing'); }
+    if (DEEP_KINDS.indexOf(b.kind) < 0) { p.push('kind must be one of ' + DEEP_KINDS.join(', ')); }
+    if (!(b.distanceLy === null || (isNum(b.distanceLy) && b.distanceLy > 0))) {
+      p.push('distanceLy must be light-years from the Sun (more than 0), or null when no source gives one');
+    }
+    if (b.lightTravelYears !== undefined && b.lightTravelYears !== null && !(isNum(b.lightTravelYears) && b.lightTravelYears > 0)) {
+      p.push('lightTravelYears must be a number of years, or left out');
+    }
+    if (b.sky === null) {
+      if (b.kind !== 'edge') { p.push('sky may be null only for kind edge'); }
+    } else if (!isObj(b.sky) || !isNum(b.sky.raDeg) || b.sky.raDeg < 0 || b.sky.raDeg > 360 ||
+               !isNum(b.sky.decDeg) || b.sky.decDeg < -90 || b.sky.decDeg > 90) {
+      p.push('sky must be {raDeg 0 to 360, decDeg -90 to 90}');
+    }
+    if (b.parent !== null && b.parent !== undefined) {
+      if (b.kind !== 'planet' || !isStr(b.parent)) { p.push('only a planet may have a parent (the id of its star)'); }
+      else if (!isNum(b.orbitKm) || b.orbitKm <= 0) { p.push('a planet with a parent needs orbitKm, its average distance from its star'); }
+    }
+    if (!Array.isArray(b.facts) || b.facts.length < 3) { p.push('a deep-space stop needs facts: at least three {label, text} rows'); }
+    else {
+      for (i = 0; i < b.facts.length; i++) {
+        if (!isObj(b.facts[i]) || !isStr(b.facts[i].label) || !isStr(b.facts[i].text)) { p.push('facts[' + i + '] must be {label, text}'); }
+      }
+    }
+    if (!isObj(b.look) || (b.look.picture !== 'impression' && b.look.picture !== 'from-image')) {
+      p.push('look.picture must be impression or from-image');
+    } else if (b.look.picture === 'from-image' && !isStr(b.look.pictureCredit)) {
+      p.push('a look drawn from a picture needs look.pictureCredit, the telescope or team that took it');
+    }
+    if (!Array.isArray(b.sources) || !b.sources.some(nasaUrl)) {
+      p.push('sources needs at least one https nasa.gov page');
+    }
+    return p;
+  }
+
   function register(b) {
     var problems = validate(b);
-    if (!problems.length && (bodies[b.id] || regionList[b.id])) { problems = ['a body with id ' + b.id + ' is already registered']; }
+    if (!problems.length && (bodies[b.id] || regionList[b.id] || deepList[b.id])) { problems = ['a body with id ' + b.id + ' is already registered']; }
     if (problems.length) {
       if (typeof console !== 'undefined' && console.warn) {
         console.warn('SpaceEngine: body ' + (b && b.id ? b.id : '(no id)') + ' was not added: ' + problems.join('; '));
       }
       return false;
     }
-    if (isRegion(b)) { regionList[b.id] = b; } else { bodies[b.id] = b; }
+    if (isRegion(b)) { regionList[b.id] = b; } else if (isDeep(b)) { deepList[b.id] = b; } else { bodies[b.id] = b; }
     return true;
   }
 
   function get(id) {
     if (Object.prototype.hasOwnProperty.call(bodies, id)) { return bodies[id]; }
-    return Object.prototype.hasOwnProperty.call(regionList, id) ? regionList[id] : null;
+    if (Object.prototype.hasOwnProperty.call(regionList, id)) { return regionList[id]; }
+    return Object.prototype.hasOwnProperty.call(deepList, id) ? deepList[id] : null;
   }
   function all() { return Object.keys(bodies).map(function (k) { return bodies[k]; }); }
   function regions() { return Object.keys(regionList).map(function (k) { return regionList[k]; }); }
-  function reset() { bodies = {}; regionList = {}; }
+  function deepStops() { return Object.keys(deepList).map(function (k) { return deepList[k]; }); }
+  function reset() { bodies = {}; regionList = {}; deepList = {}; }
+
+  /* A deep-space stop's place on the route and on the ladder: its distance in light-years, or, for the few
+     with no simple distance, the years its light took to get here. null if neither is known. */
+  function lightYears(s) {
+    if (!isDeep(s)) { return null; }
+    return isNum(s.lightTravelYears) ? s.lightTravelYears : (isNum(s.distanceLy) ? s.distanceLy : null);
+  }
+  /* A planet round another star that is visited from its star, as a moon is from its planet. */
+  function hasStar(s) { return isDeep(s) && isStr(s.parent); }
+  /* The deep-space stops that take a place on the route: nearest first, an unknown distance after the known
+     ones, and the edge of what we can see last of all. */
+  function deepRoute() {
+    function rank(s) { return s.kind === 'edge' ? 2 : (lightYears(s) === null ? 1 : 0); }
+    return deepStops().filter(function (s) { return !hasStar(s); }).sort(function (a, b) {
+      if (rank(a) !== rank(b)) { return rank(a) - rank(b); }
+      return (lightYears(a) || 0) - (lightYears(b) || 0);
+    });
+  }
 
   /* A region's known edges, km from the Sun, nearer the Sun first. */
   function edgesKm(r) { return [r.innerKm, r.outerKm].filter(isNum); }
@@ -640,17 +744,19 @@
   function route() {
     return all().filter(function (b) { return b.parent === null; }).concat(regions())
       .sort(function (a, b) { return routeKm(a) - routeKm(b); })
+      .concat(deepRoute())   /* everything beyond the Oort Cloud comes after it, in its own order */
       .map(function (b) { return b.id; });
   }
 
   function neighbours(id) {
     var b = get(id), out = { sunward: null, outward: null, moons: [], parent: null };
     if (!b) { return out; }
-    if (!isRegion(b) && b.parent !== null) { out.parent = get(b.parent) ? b.parent : null; return out; }
+    if (hasStar(b)) { out.parent = isDeep(get(b.parent)) ? b.parent : null; return out; }
+    if (!isRegion(b) && !isDeep(b) && b.parent !== null) { out.parent = get(b.parent) ? b.parent : null; return out; }
     var r = route(), i = r.indexOf(id);
     if (i > 0) { out.sunward = r[i - 1]; }
     if (i < r.length - 1) { out.outward = r[i + 1]; }
-    out.moons = all().filter(function (m) { return m.parent === id; })
+    out.moons = (isDeep(b) ? deepStops() : all()).filter(function (m) { return m.parent === id; })
       .sort(function (a, c) { return a.orbitKm - c.orbitKm; })
       .map(function (m) { return m.id; });
     return out;
@@ -660,6 +766,7 @@
   function anchor(b) {
     var seen = 0;
     if (isRegion(b)) { return b; }
+    if (isDeep(b)) { return hasStar(b) && isDeep(get(b.parent)) ? get(b.parent) : b; }
     while (b && b.parent !== null && seen++ < 5) { b = get(b.parent); }
     return b && b.parent === null ? b : null;
   }
@@ -832,6 +939,10 @@
     all: all,
     regions: regions,
     isRegion: isRegion,
+    deepStops: deepStops,
+    isDeep: isDeep,
+    DEEP_KINDS: DEEP_KINDS,
+    lightYears: lightYears,
     reset: reset,
     route: route,
     neighbours: neighbours,
