@@ -62,6 +62,16 @@ const HELD_OUT = {
            [2463285.5, -6.105596557712237E+05, -9.269970443038145E+05, 5.381865603209960E+05]],
   enceladus: [[2461405.5, 1.153009802922932E+05, 1.786672249004649E+05, -1.047506729425365E+05],
            [2463285.5, 5.091146969396766E+04, 2.045113472692952E+05, -1.120997386427131E+05]],
+  mimas: [[2461405.5, -1.298115750282272E+05, -1.135872940293493E+05, 7.707068086939791E+04],
+           [2463285.5, -1.811411349926876E+05, 2.132280469199199E+03, 2.211974760382538E+04]],
+  tethys: [[2461405.5, 1.557814642908835E+05, 2.151441982436916E+05, -1.276251277421777E+05],
+           [2463285.5, 2.896320358384296E+05, 3.427331198849859E+04, -4.210648435306303E+04]],
+  dione: [[2461405.5, -2.516367917471933E+05, -2.391890276140549E+05, 1.494934411729540E+05],
+           [2463285.5, -3.656297922511115E+05, -6.206811781832675E+04, 6.811432644999473E+04]],
+  rhea: [[2461405.5, 2.951716927756273E+04, 4.639384050711035E+05, -2.485586601501184E+05],
+           [2463285.5, -4.252911727525056E+05, 2.914601364823515E+05, -1.120844430287414E+05]],
+  iapetus: [[2461405.5, 2.723322692050100E+06, -2.187369687258411E+06, -4.411229527347407E+04],
+           [2463285.5, -2.930093781611732E+06, -1.925265998512032E+06, 1.029012059598838E+06]],
   miranda: [[2461405.5, -1.188478253834089E+05, 2.989282793550783E+04, -4.295239528414955E+04],
            [2463285.5, -1.275272644291237E+05, 2.526895062640283E+04, -5.189712451860069E+02]],
   ariel: [[2461405.5, -1.216756392782906E+05, 6.218548658615524E+03, -1.469369364978699E+05],
@@ -213,7 +223,7 @@ test('julianDay turns a clock time into a Julian day', () => {
 
 test('destinations lists every other world, each planet followed by its moons', () => {
   loadAll();
-  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io', 'europa', 'ganymede', 'callisto', 'saturn', 'enceladus', 'titan', 'uranus', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'neptune', 'triton']);
+  assert.deepEqual(E.destinations('mercury'), ['sun', 'venus', 'earth', 'moon', 'mars', 'phobos', 'deimos', 'ceres', 'jupiter', 'io', 'europa', 'ganymede', 'callisto', 'saturn', 'mimas', 'enceladus', 'tethys', 'dione', 'rhea', 'titan', 'iapetus', 'uranus', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'neptune', 'triton']);
   assert.equal(E.destinations('phobos').indexOf('phobos'), -1);
-  assert.equal(E.destinations('phobos').length, 24);
+  assert.equal(E.destinations('phobos').length, 29);
 });

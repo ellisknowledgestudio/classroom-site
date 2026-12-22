@@ -18,7 +18,7 @@
  *    the fit is from the two dates it did not use (JD 2461405.5 and 2463285.5). Expect under 3 degrees.
  * 4. Add those two unused rows to HELD_OUT in tools/space/tests/orbits.test.js.
  *
- * Io, Europa, Ganymede, Callisto, Titan, Enceladus, the five big moons of Uranus and Triton are already here.
+ * Io, Europa, Ganymede, Callisto, Titan, Enceladus, Mimas, Tethys, Dione, Rhea, Iapetus, the five big moons of Uranus and Triton are already here.
  * A moon with no R.A. and Dec. in sats/elem (Triton, the moons of Uranus) or with a tipped, swinging orbit (Miranda):
  * see the notes on their entries below.
  */
@@ -122,6 +122,64 @@ var MOONS = {
       [2462385.5, -1.779006675766792E+05, 1.475712993554863E+05, -6.009384479039515E+04],
       [2463285.5, 5.091146969396766E+04, 2.045113472692952E+05, -1.120997386427131E+05],
       [2464185.5, 2.284094821811298E+05, 4.946681691276131E+04, -4.803656352995879E+04]] },
+  /* Saturn's other round moons. Poles, tilts, e and the periods of the swings are from JPL's sats/elem table (R.A., Dec.,
+     i, e, Papsis, Pnode); periods are from NASA's Saturnian satellite fact sheet.
+     Mimas: tipped 1.6 degrees, swinging round once every 0.986 years, and stretched (e 0.020), its closest point going
+     round the orbit every 0.493 years. Both move too fast to work forward from J2000, so the crossing point and the
+     closest point on the epoch date are found by this file from the Horizons rows.
+     Tethys: tipped 1.1 degrees, swinging round every 4.982 years.
+     Iapetus: its steady (Laplace) plane is JPL's pole; the orbit is tipped 7.6 degrees to it, swinging round every
+     3,130.302 years, and stretched (e 0.028), its closest point going round every 1,662.9 years. */
+  mimas: { periodDays: 0.9424218, poleRaDeg: 40.6, poleDecDeg: 83.5,
+    swing: { tiltDeg: 1.6, nodeDeg: null, nodeDegPerDay: -360 / 0.986 / 365.25 },
+    e: 0.020, periEpochDeg: null, periDegPerDay: 360 / 0.493 / 365.25, rows: [
+      [2461385.5, -1.573803968618485E+05, 9.247556809325954E+04, -3.698092025328567E+04],
+      [2461395.5, 1.821389759804940E+05, 3.368882739093055E+03, -1.994555436663459E+04],
+      [2461405.5, -1.298115750282272E+05, -1.135872940293493E+05, 7.707068086939791E+04],
+      [2461415.5, 1.293943380038192E+04, 1.579630503444964E+05, -8.943266870834719E+04],
+      [2461485.5, -1.803968265160378E+05, -8.655907583946153E+03, 2.764714148412280E+04],
+      [2462385.5, -1.882042468175780E+05, 2.193049618573782E+03, 1.121325750350770E+04],
+      [2463285.5, -1.811411349926876E+05, 2.132280469199199E+03, 2.211974760382538E+04],
+      [2464185.5, -1.882656330545199E+05, 2.212841996035717E+03, 1.119359072274795E+04]] },
+  tethys: { periodDays: 1.887802, poleRaDeg: 40.6, poleDecDeg: 83.5,
+    swing: { tiltDeg: 1.1, nodeDeg: null, nodeDegPerDay: -360 / 4.982 / 365.25 }, rows: [
+      [2461385.5, -2.684590744229913E+05, -9.712848062833685E+04, 7.284187308479124E+04],
+      [2461395.5, 1.930193979155101E+05, -2.022056166890688E+05, 9.319654722596011E+04],
+      [2461405.5, 1.557814642908835E+05, 2.151441982436916E+05, -1.276251277421777E+05],
+      [2461415.5, -2.838720104159593E+05, 7.667500774013130E+04, -1.874662642893658E+04],
+      [2461485.5, -2.853583429347999E+05, -5.214306731349057E+04, 5.177750201049844E+04],
+      [2462385.5, -5.971762525974847E+04, 2.599718905965741E+05, -1.251565926423768E+05],
+      [2463285.5, 2.896320358384296E+05, 3.427331198849859E+04, -4.210648435306303E+04],
+      [2464185.5, 3.822061098442133E+04, -2.622228525587268E+05, 1.289699213340609E+05]] },
+  dione: { periodDays: 2.736915, poleRaDeg: 40.6, poleDecDeg: 83.5, rows: [
+      [2461385.5, -1.722153824993010E+05, 3.033748747893816E+05, -1.421898058453479E+05],
+      [2461395.5, 3.727865335932578E+05, -5.962181939264135E+04, -4.763278916307670E+03],
+      [2461405.5, -2.516367917471933E+05, -2.391890276140549E+05, 1.494934411729540E+05],
+      [2461415.5, -8.631375047791959E+04, 3.281363854529585E+05, -1.634479635080052E+05],
+      [2461485.5, 2.450074115975369E+05, -2.642117685295807E+05, 1.146921518757301E+05],
+      [2462385.5, -1.140236874503765E+05, -3.137795696858637E+05, 1.755403345140889E+05],
+      [2463285.5, -3.656297922511115E+05, -6.206811781832675E+04, 6.811432644999473E+04],
+      [2464185.5, -2.666562898374862E+05, 2.474427851966550E+05, -1.036175456896387E+05]] },
+  rhea: { periodDays: 4.5175, poleRaDeg: 40.6, poleDecDeg: 83.5, rows: [
+      [2461385.5, 2.031392296997354E+05, -4.370645491318176E+05, 2.124684059827104E+05],
+      [2461395.5, 5.171382655319856E+05, 5.926524029808584E+04, -7.995025272649332E+04],
+      [2461405.5, 2.951716927756273E+04, 4.639384050711035E+05, -2.485586601501184E+05],
+      [2461415.5, -5.042937789511692E+05, 1.515431387548060E+05, -3.291234198658738E+04],
+      [2461485.5, 4.987086060793986E+05, -1.641963237756474E+05, 4.006133247785729E+04],
+      [2462385.5, 2.381289315620695E+05, 4.052836988936456E+05, -2.381665573438387E+05],
+      [2463285.5, -4.252911727525056E+05, 2.914601364823515E+05, -1.120844430287414E+05],
+      [2464185.5, -3.720924301588365E+05, -3.133733991949935E+05, 2.035898671894620E+05]] },
+  iapetus: { periodDays: 79.330183, poleRaDeg: 288.7, poleDecDeg: 78.9,
+    swing: { tiltDeg: 7.6, nodeDeg: null, nodeDegPerDay: -360 / 3130.302 / 365.25 },
+    e: 0.028, periEpochDeg: null, periDegPerDay: 360 / 1662.9 / 365.25, rows: [
+      [2461385.5, -2.188935937514571E+06, -2.706072268766211E+06, 1.061447508455266E+06],
+      [2461395.5, 3.922380149741746E+05, -3.473488847426252E+06, 7.194464342845113E+05],
+      [2461405.5, 2.723322692050100E+06, -2.187369687258411E+06, -4.411229527347407E+04],
+      [2461415.5, 3.338170154122119E+06, 4.595023468702075E+05, -7.759364880809790E+05],
+      [2461485.5, 2.830582832141630E+06, -2.037991352573808E+06, -1.001647440333941E+05],
+      [2462385.5, -3.341357124490697E+05, 3.453938125265371E+06, -7.208782861792390E+05],
+      [2463285.5, -2.930093781611732E+06, -1.925265998512032E+06, 1.029012059598838E+06],
+      [2464185.5, 3.179572988255877E+06, -1.367860976512419E+06, -3.331075967984974E+05]] },
   /* Uranus's moons: Horizons centre 500@799.
      JPL's sats/elem table leaves R.A. and Dec. blank for all five, so each pole is worked out from the Horizons rows
      themselves, as for Triton below: the direction square to the plane through the six rows used in the fit (our own
@@ -201,10 +259,29 @@ function meanAngle(m, row) {
   var u = Math.atan2(row[1] * pl.e2[0] + row[2] * pl.e2[1] + row[3] * pl.e2[2],
                      row[1] * pl.e1[0] + row[2] * pl.e1[1] + row[3] * pl.e1[2]) / RAD;
   if (m.e === undefined) { return u; }
-  var peri = m.periJ2000Deg + m.periDegPerDay * (row[0] - 2451545.0);
+  var peri = periAt(m, row[0]);
   var v = (u - peri) * RAD;
   var Ecc = 2 * Math.atan2(Math.sqrt(1 - m.e) * Math.sin(v / 2), Math.sqrt(1 + m.e) * Math.cos(v / 2));
   return peri + (Ecc - m.e * Math.sin(Ecc)) / RAD;
+}
+
+/* Where the closest point of a stretched orbit is on a date: worked forward from J2000 (periJ2000Deg), or, where the
+   closest point moves too fast for that to be safe (Mimas) or the orbit has a swing, from the epoch (periEpochDeg). */
+function periAt(m, jd) {
+  if (m.periEpochDeg !== undefined) { return m.periEpochDeg + m.periDegPerDay * (jd - EPOCH); }
+  return m.periJ2000Deg + m.periDegPerDay * (jd - 2451545.0);
+}
+
+/* For a stretched orbit with periEpochDeg: null, the closest point on the epoch date that makes the fitted rows lie
+   closest to a steady rate. */
+function findPeri(m) {
+  var best = null, bestRss = Infinity, p;
+  for (p = 0; p < 360; p += 0.5) {
+    m.periEpochDeg = p;
+    var f = fitLine(m);
+    if (f.rss < bestRss) { bestRss = f.rss; best = p; }
+  }
+  m.periEpochDeg = best;
 }
 
 /* For a swinging orbit: the crossing point on the epoch date that brings the fitted rows closest to the tipped plane. */
@@ -227,6 +304,11 @@ function findNode(m) {
 
 function fit(m) {
   if (m.swing && m.swing.nodeDeg === null) { findNode(m); }
+  if (m.e !== undefined && m.periEpochDeg === null) { findPeri(m); }
+  return fitLine(m);
+}
+
+function fitLine(m) {
   var rows = m.rows.filter(function (r) { return HELD_OUT.indexOf(r[0]) < 0; })
     .sort(function (a, b) { return a[0] - b[0]; });
   var rate = 360 / m.periodDays, t = [], u = [], i;
@@ -242,7 +324,9 @@ function fit(m) {
   var n = t.length, st = 0, su = 0, stt = 0, stu = 0;
   for (i = 0; i < n; i++) { st += t[i]; su += u[i]; stt += t[i] * t[i]; stu += t[i] * u[i]; }
   var slope = (n * stu - st * su) / (n * stt - st * st);
-  return { angleDeg: wrap((su - slope * st) / n), degPerDay: slope };
+  var icpt = (su - slope * st) / n, rss = 0;
+  for (i = 0; i < n; i++) { rss += Math.pow(u[i] - icpt - slope * t[i], 2); }
+  return { angleDeg: wrap(icpt), degPerDay: slope, rss: rss };
 }
 
 function check(m, f, jd) {
@@ -253,7 +337,7 @@ function check(m, f, jd) {
   E.register(planet());
   var o = { epochJd: EPOCH, angleDeg: f.angleDeg, degPerDay: f.degPerDay, poleRaDeg: m.poleRaDeg, poleDecDeg: m.poleDecDeg };
   if (m.swing) { o.swing = { tiltDeg: m.swing.tiltDeg, nodeDeg: m.swing.nodeDeg, nodeDegPerDay: m.swing.nodeDegPerDay }; }
-  if (m.e !== undefined) { o.e = m.e; o.periDeg = wrap(m.periJ2000Deg + m.periDegPerDay * (EPOCH - 2451545.0)); o.periDegPerDay = m.periDegPerDay; }
+  if (m.e !== undefined) { o.e = m.e; o.periDeg = wrap(periAt(m, EPOCH)); o.periDegPerDay = m.periDegPerDay; }
   var b = planet(); b.id = id; b.type = 'moon'; b.parent = 'p'; b.sunDistanceKm = null; b.orbitKm = 1000; b.orbit = o;
   if (!E.register(b)) { throw new Error('fit rejected'); }
   var p = E.offsetKm(id, jd);
@@ -273,7 +357,7 @@ Object.keys(MOONS).forEach(function (id) {
   var line = 'orbit: { epochJd: ' + EPOCH + ', angleDeg: ' + f.angleDeg.toFixed(2) + ', degPerDay: ' + f.degPerDay.toFixed(6) +
     ', poleRaDeg: ' + m.poleRaDeg + ', poleDecDeg: ' + m.poleDecDeg;
   if (m.e !== undefined) {
-    line += ', e: ' + m.e + ', periDeg: ' + wrap(m.periJ2000Deg + m.periDegPerDay * (EPOCH - 2451545.0)).toFixed(2) +
+    line += ', e: ' + m.e + ', periDeg: ' + wrap(periAt(m, EPOCH)).toFixed(2) +
       ', periDegPerDay: ' + m.periDegPerDay.toFixed(6);
   }
   if (m.swing) {
