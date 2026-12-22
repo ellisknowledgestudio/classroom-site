@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="fr; source 30606869d9e5">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorateur et quiz gratuits sur les roches, les fossiles et les sols pour enfants | Ellis Knowledge Studio</title>
+<meta name="description" content="Outil interactif gratuit sur les roches pour les 7-11 ans. Explore les roches magmatiques, sédimentaires et métamorphiques, teste lesquelles sont perméables, suis pas à pas la formation d'un fossile, puis fais un quiz corrigé automatiquement sur les roches et les sols.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/science/rocks/fr/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/science/rocks/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/science/rocks/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/science/rocks/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/science/rocks/el/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/science/rocks/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--ign:#FF8A5B;--sed:#E8C872;--met:#A78BFA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.rock:focus-visible,.choice:focus-visible,.fil:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.type{background:var(--navy);border-radius:14px;padding:12px 14px;border-left:6px solid}
+.type h3{margin:0 0 4px;font-size:20px}
+.type p{margin:0;font-size:15px;color:var(--muted)}
+.fil{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.fil[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.rocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.rock{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 6px;cursor:pointer;font:800 16px "Baloo 2",sans-serif;text-align:center}
+.rock svg{width:80px;height:60px;display:block;margin:0 auto 4px}
+.rock .tg{display:block;font:700 12px "Nunito Sans",sans-serif}
+.rock[aria-pressed="true"]{border-color:var(--gold)}
+.card{background:var(--navy);border-radius:16px;padding:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.card svg{width:140px;height:105px;flex:0 0 auto}
+.card .info{flex:1 1 240px}
+.card h3{font-size:26px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--navy2)}
+.test{margin-top:10px;font-weight:700}
+.stage{background:var(--navy);border-radius:16px;padding:14px;overflow:hidden}
+.stage svg{width:100%;height:auto;display:block}
+.step{font:800 clamp(18px,4.5vw,22px) "Baloo 2",sans-serif;margin:10px 0 2px}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qpic svg{width:120px;height:90px;display:block}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/fr/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a><span class="eksn-label eksn-push">Plus d&#x27;Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Boutique</a><a href="https://chess.ellisknowledgestudio.com/">Échecs</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Langue">&#127760; Français</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/science/rocks/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/science/rocks/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/science/rocks/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="https://classroom.ellisknowledgestudio.com/science/rocks/el/" lang="el" hreflang="el">Ελληνικά</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matières</span><a href="https://classroom.ellisknowledgestudio.com/math/fr/">Mathématiques</a><a href="https://classroom.ellisknowledgestudio.com/science/fr/" aria-current="page">Sciences</a><a href="https://classroom.ellisknowledgestudio.com/geography/fr/">Géographie</a><a href="https://classroom.ellisknowledgestudio.com/space/fr/">L&#x27;espace</a><a href="https://classroom.ellisknowledgestudio.com/it/fr/">Informatique</a><a href="https://classroom.ellisknowledgestudio.com/electricity/fr/">Électricité et électronique</a><a href="https://classroom.ellisknowledgestudio.com/telephony/fr/">Téléphonie et voix</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/fr/">Histoire</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="https://classroom.ellisknowledgestudio.com/fr/">Accueil</a> › <a href="https://classroom.ellisknowledgestudio.com/science/fr/">Sciences</a> › Roches, fossiles et sols</nav>
+  <h1>Roches, fossiles et sols 🪨</h1>
+  <p class="lead">Comment les roches se forment-elles, et pourquoi certaines sont-elles pleines de fossiles ? Explore les trois types de roches, teste lesquelles laissent passer l'eau, regarde un fossile se former étape par étape, puis fais le quiz. De 7 à 11 ans.</p>
+
+  <div class="tabs" role="tablist" aria-label="Modes des roches">
+    <button class="tab" role="tab" id="t-explore" aria-controls="explore" aria-selected="true" data-p="explore">Explorateur de roches</button>
+    <button class="tab" role="tab" id="t-fossil" aria-controls="fossil" aria-selected="false" tabindex="-1" data-p="fossil">Comment se forme un fossile</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz sur les roches</button>
+  </div>
+
+  <section class="panel on" id="explore" role="tabpanel" aria-labelledby="t-explore">
+    <h2>Les trois types de roches</h2>
+    <div class="types">
+      <div class="type" style="border-color:var(--ign)"><h3 style="color:var(--ign)">🔥 Igneous (magmatique)</h3><p>Elle se forme quand de la roche chaude et fondue (le magma sous terre ou la lave d'un volcan) refroidit et durcit. Elle contient souvent des cristaux. Pas de fossiles.</p></div>
+      <div class="type" style="border-color:var(--sed)"><h3 style="color:var(--sed)">🌊 Sedimentary (sédimentaire)</h3><p>Elle se forme à partir de couches de sable, de boue et de coquillages qui se déposent (souvent sous l'eau) et sont écrasées pendant des millions d'années. Elle peut contenir des fossiles.</p></div>
+      <div class="type" style="border-color:var(--met)"><h3 style="color:var(--met)">💎 Metamorphic (métamorphique)</h3><p>Elle se forme quand d'autres roches sont transformées par une très forte chaleur et une forte pression, en profondeur, sans fondre. Elle est généralement très dure.</p></div>
+    </div>
+    <div class="row" role="group" aria-label="Afficher le type de roche">
+      <button class="fil" type="button" data-f="all" aria-pressed="true">Toutes les roches</button>
+      <button class="fil" type="button" data-f="igneous" aria-pressed="false">Igneous</button>
+      <button class="fil" type="button" data-f="sedimentary" aria-pressed="false">Sedimentary</button>
+      <button class="fil" type="button" data-f="metamorphic" aria-pressed="false">Metamorphic</button>
+    </div>
+    <div class="rocks" id="rocks"></div>
+    <div class="card" id="rockCard" aria-live="polite"></div>
+    <p class="tip"><b>Perméable ou imperméable ?</b> Une roche <b>perméable</b> laisse l'eau s'infiltrer en elle ou la traverser. Une roche <b>imperméable</b>, non. Appuie sur <b>Test de la goutte</b> sur une roche pour le découvrir. Le <b>sol</b> est fait de minuscules morceaux de roche usée mélangés à de l'<b>humus</b> (restes pourris de plantes et d'animaux), de l'air et de l'eau.</p>
+  </section>
+
+  <section class="panel" id="fossil" role="tabpanel" aria-labelledby="t-fossil">
+    <h2>Comment se forme un fossile</h2>
+    <p>Les fossiles sont les restes ou les traces de plantes et d'animaux qui ont vécu il y a très longtemps, conservés dans la roche. Suis pas à pas l'histoire d'une ammonite, un animal marin qui vivait à l'époque des dinosaures.</p>
+    <div class="stage"><div id="fossilSvg"></div></div>
+    <p class="step" id="fossilTitle" aria-live="polite"></p>
+    <p id="fossilText"></p>
+    <div class="row">
+      <button class="btn ghost" id="fPrev" type="button">← Retour</button>
+      <button class="btn" id="fNext" type="button">Étape suivante →</button>
+      <span class="muted" id="fCount"></span>
+    </div>
+    <p class="tip"><b>Chasseuse de fossiles :</b> Mary Anning (1799-1847) a trouvé des fossiles célèbres, dont un ichtyosaure et un plésiosaure, sur les plages de Lyme Regis, en Angleterre. On trouve les fossiles dans les roches <b>sédimentaires</b>, car la chaleur des roches magmatiques et métamorphiques les détruit.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz sur les roches</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score : 0</span> · <span id="qCount">Question 1 sur 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="qpic" id="qPic"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Question suivante →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Rejouer</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Trouve des fiches de sciences à imprimer dans la boutique (en anglais) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+  /* ---------- data ---------- */
+  var TYPE_COL={igneous:"#FF8A5B",sedimentary:"#E8C872",metamorphic:"#A78BFA"};
+  var ROCKS=[
+    {n:"Granite",t:"igneous",perm:false,c1:"#C9B8AE",c2:"#3B3B3B",c3:"#E9A8A0",
+     made:"Le magma a refroidi lentement en profondeur, c'est pourquoi il a de gros cristaux visibles.",
+     looks:"Cristaux mouchetés gris, roses et noirs.",use:"Plans de travail de cuisine, bâtiments et bordures de trottoir.",
+     clue:"J'ai refroidi lentement sous terre et tu peux voir mes gros cristaux mouchetés."},
+    {n:"Basalte",t:"igneous",perm:false,c1:"#3E4148",c2:"#2A2C31",c3:"#55585F",
+     made:"La lave d'un volcan a refroidi rapidement en surface, c'est pourquoi ses cristaux sont minuscules.",
+     looks:"Gris foncé à noir, à grain fin.",use:"Pierre pour les routes. La Chaussée des Géants, en Irlande du Nord, est faite de colonnes de basalte.",
+     clue:"Je suis une roche sombre formée quand la lave a refroidi rapidement. La Chaussée des Géants est faite de moi."},
+    {n:"Obsidienne",t:"igneous",perm:false,c1:"#14151A",c2:"#3A3F55",c3:"#22242E",
+     made:"La lave a refroidi si vite qu'aucun cristal n'a pu se former : c'est un verre naturel.",
+     looks:"Brillante, noire et vitreuse, aux bords tranchants.",use:"Autrefois, les gens la taillaient pour faire des couteaux et des pointes de flèche.",
+     clue:"Je suis un verre volcanique noir et brillant. La lave a refroidi si vite que je n'ai pas de cristaux."},
+    {n:"Grès",t:"sedimentary",perm:true,c1:"#D9A35F",c2:"#B9803F",c3:"#EAC48A",
+     made:"Des grains de sable ont été pressés et collés ensemble en couches.",
+     looks:"Sableux, rugueux et montre souvent des couches.",use:"Bâtiments et dallage de jardin.",
+     clue:"Je suis fait de grains de sable collés ensemble et je suis rugueux au toucher."},
+    {n:"Craie",t:"sedimentary",perm:true,c1:"#F4F1E8",c2:"#D8D3C4",c3:"#FFFFFF",
+     made:"De minuscules coquilles d'animaux marins se sont entassées au fond de la mer et ont été pressées.",
+     looks:"Blanche et très tendre. Elle laisse une trace quand on la frotte.",use:"Les falaises blanches de Douvres, en Angleterre, sont faites de craie.",
+     clue:"Je suis blanche et tendre, faite de minuscules coquillages. Les falaises blanches de Douvres sont faites de moi."},
+    {n:"Calcaire",t:"sedimentary",perm:true,c1:"#CFC6AE",c2:"#A79D82",c3:"#E2DBC6",
+     made:"Des coquilles et des squelettes d'animaux marins se sont accumulés en couches et ont été pressés.",
+     looks:"Gris clair ou crème. Contient souvent des fossiles.",use:"Bâtiments, ciment et murs.",
+     clue:"Je suis une roche claire faite de coquilles d'animaux marins, et je contiens souvent des fossiles."},
+    {n:"Marble",t:"metamorphic",perm:false,c1:"#F2EEF0",c2:"#9C97A6",c3:"#FFFFFF",
+     made:"Du calcaire a été transformé par une très forte chaleur et une forte pression sous terre. (En français : marbre.)",
+     looks:"Lisse et souvent blanc, avec des veines ondulées. On peut le polir.",use:"Statues et beaux bâtiments, comme le Taj Mahal.",
+     clue:"J'étais du calcaire jusqu'à ce que la chaleur et la pression me transforment. Les sculpteurs taillent des statues dans ma roche."},
+    {n:"Slate",t:"metamorphic",perm:false,c1:"#4B5563",c2:"#374151",c3:"#6B7280",
+     made:"De l'argilite ou du schiste argileux a été transformé par la chaleur et la pression sous terre. (En français : ardoise.)",
+     looks:"Gris foncé, elle se fend en feuilles fines et plates.",use:"Tuiles de toit, car l'eau ruisselle dessus.",
+     clue:"Je me fends en feuilles fines et plates, et on m'utilise pour couvrir les toits."},
+    {n:"Quartzite",t:"metamorphic",perm:false,c1:"#E8DCD0",c2:"#C7B3A3",c3:"#F7EFE7",
+     made:"Du grès a été transformé par une très forte chaleur et une forte pression sous terre. (En français : quartzite.)",
+     looks:"Claire, scintillante et très, très dure.",use:"Plans de travail de cuisine et murs.",
+     clue:"J'étais du grès jusqu'à ce que la chaleur et la pression me rendent très, très dure."}
+  ];
+  var PARENT={Marble:"Calcaire",Slate:"Argilite",Quartzite:"Grès"};
+
+  function rockSVG(r,label){
+    var s='<svg viewBox="0 0 80 60" role="img" aria-label="'+label+'">'+
+      '<path d="M10 44 Q6 30 16 20 Q26 8 44 10 Q62 8 70 22 Q78 36 68 46 Q56 54 38 52 Q18 54 10 44Z" fill="'+r.c1+'" stroke="#0A1330" stroke-width="2"/>';
+    if(r.t==="sedimentary"){
+      s+='<path d="M12 30 Q40 26 72 30 M10 38 Q40 34 72 39 M18 22 Q42 18 66 21" stroke="'+r.c2+'" stroke-width="2.5" fill="none"/>';
+    } else if(r.t==="metamorphic"){
+      s+='<path d="M14 40 Q26 28 38 36 T62 26 M20 24 Q32 18 44 26 T68 34" stroke="'+r.c2+'" stroke-width="2" fill="none"/>';
+    } else {
+      var dots=[[22,30],[34,22],[48,18],[58,30],[44,40],[28,42],[54,44],[38,30],[62,22]];
+      for(var i=0;i<dots.length;i++){s+='<circle cx="'+dots[i][0]+'" cy="'+dots[i][1]+'" r="'+(r.n==="Granite"?3.2:1.6)+'" fill="'+(i%2?r.c2:r.c3)+'"/>';}
+      if(r.n==="Obsidienne"){s+='<path d="M24 20 Q34 14 46 16" stroke="#9AA4C8" stroke-width="3" fill="none" stroke-linecap="round"/>';}
+    }
+    if(r.n==="Calcaire"){s+='<path d="M48 40 m-6 0 a6 6 0 1 0 12 0 a4 4 0 1 0 -8 0 a2 2 0 1 0 4 0" stroke="#7A6F55" stroke-width="1.5" fill="none"/>';}
+    return s+'</svg>';
+  }
+
+  /* ---------- explorer ---------- */
+  var filter="all", selected=null;
+  function buildRocks(){
+    var box=$("rocks");box.innerHTML="";
+    for(var i=0;i<ROCKS.length;i++){
+      (function(r){
+        if(filter!=="all"&&r.t!==filter){return;}
+        var b=document.createElement("button");b.type="button";b.className="rock";
+        b.setAttribute("aria-pressed",selected===r?"true":"false");
+        b.innerHTML=rockSVG(r,"")+r.n+'<span class="tg" style="color:'+TYPE_COL[r.t]+'">'+cap(r.t)+'</span>';
+        b.addEventListener("click",function(){selected=r;buildRocks();showRock(r);});
+        box.appendChild(b);
+      })(ROCKS[i]);
+    }
+  }
+  function showRock(r){
+    var c=$("rockCard");
+    c.innerHTML=rockSVG(r,"Dessin de "+r.n)+'<div class="info"><h3>'+r.n+'</h3>'+
+      '<div class="chips"><span class="chip" style="color:'+TYPE_COL[r.t]+'">'+cap(r.t)+' (type de roche)<\/span><\/div>'+
+      '<p><b>Comment elle s\'est formée :<\/b> '+r.made+'<\/p><p><b>À quoi elle ressemble :<\/b> '+r.looks+'<\/p><p><b>Utilisée pour :<\/b> '+r.use+'</p>'+
+      '<button class="btn ghost" type="button" id="drip">💧 Test de la goutte<\/button><p class="test" id="dripRes"><\/p><\/div>';
+    $("drip").addEventListener("click",function(){
+      $("dripRes").style.color=r.perm?"#7EC8FF":"#4CC38A";
+      $("dripRes").textContent=r.perm?"L'eau s'infiltre ! "+r.n+" est perméable.":"L'eau ruisselle. "+r.n+" est imperméable.";
+    });
+  }
+  var fils=document.querySelectorAll(".fil");
+  for(var fi=0;fi<fils.length;fi++){
+    fils[fi].addEventListener("click",function(){
+      filter=this.getAttribute("data-f");
+      for(var k=0;k<fils.length;k++){fils[k].setAttribute("aria-pressed",fils[k]===this?"true":"false");}
+      buildRocks();
+    });
+  }
+  selected=ROCKS[0];buildRocks();showRock(ROCKS[0]);
+
+  /* ---------- fossil stepper ---------- */
+  var STEPS=[
+    {t:"1. Une ammonite meurt",d:"Il y a environ 150 millions d'années, une ammonite meurt et coule au fond de la mer."},
+    {t:"2. Elle est enfouie",d:"Son corps mou pourrit et il ne reste que la coquille dure. Du sable et de la boue (des sédiments) recouvrent vite la coquille."},
+    {t:"3. Les couches s'accumulent",d:"Pendant des millions d'années, de plus en plus de couches de sédiments s'empilent et écrasent les couches du dessous, qui deviennent de la roche sédimentaire."},
+    {t:"4. La coquille devient pierre",d:"L'eau s'infiltre dans la roche. Les minéraux de l'eau remplacent lentement la coquille et en font une copie en pierre : un fossile."},
+    {t:"5. Le fossile est découvert",d:"Le sol s'élève et la mer se retire. Le vent, la pluie et les vagues usent la roche jusqu'à ce que quelqu'un trouve le fossile."}
+  ];
+  var fs=0;
+  function ammonite(x,y,col){
+    return '<g transform="translate('+x+' '+y+')"><path d="M0 0 m-14 0 a14 14 0 1 0 28 0 a10 10 0 1 0 -20 0 a6 6 0 1 0 12 0 a3 3 0 1 0 -6 0" stroke="'+col+'" stroke-width="3" fill="none"/><\/g>';
+  }
+  function fossilSVG(s){
+    var sea=s<4?'<rect x="0" y="0" width="400" height="'+(s<2?150:110)+'" fill="#1E4E8C"/>':'<rect x="0" y="0" width="400" height="90" fill="#7EC8FF"/>';
+    var out='<svg viewBox="0 0 400 220" role="img" aria-label="'+STEPS[s].t+'">'+sea;
+    var layers=s===0?1:s===1?2:5, top=s<2?150:s<4?110:90, h=(220-top)/layers;
+    var cols=["#C9A46A","#B88F55","#D8B57E","#A97E46","#C29A60"];
+    for(var i=0;i<layers;i++){out+='<rect x="0" y="'+(top+i*h)+'" width="400" height="'+(h+1)+'" fill="'+cols[i%5]+'"/>';}
+    if(s===4){out+='<path d="M0 90 L140 90 L170 140 L400 140 L400 90 L400 220 L0 220Z" fill="#7EC8FF"/>';
+      for(var j=0;j<4;j++){out+='<rect x="0" y="'+(140+j*20)+'" width="400" height="21" fill="'+cols[j]+'"/>';}
+      out+='<path d="M0 90 L140 90 L170 140 L0 140Z" fill="#C9A46A"/>';}
+    if(s===0){out+='<path d="M200 140 m-16 0 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0" fill="#E8C872"/><path d="M216 140 q14 -2 20 6 M216 144 q12 4 16 12" stroke="#F4B942" stroke-width="3" fill="none"/>'+ammonite(200,140,"#7A4B1E");}
+    else if(s===1){out+=ammonite(200,160,"#F5F7FF");}
+    else if(s===2){out+=ammonite(200,200,"#F5F7FF")+'<path d="M200 70 v30 M192 92 l8 10 l8 -10" stroke="#F5F7FF" stroke-width="3" fill="none"/>';}
+    else if(s===3){out+=ammonite(200,200,"#8E8E99");}
+    else {out+=ammonite(160,128,"#5B5B66")+'<text x="190" y="118" font-family="Nunito Sans,sans-serif" font-size="14" font-weight="700" fill="#0F1C3F">Fossile trouvé !<\/text>';}
+    return out+'</svg>';
+  }
+  function drawFossil(){
+    $("fossilSvg").innerHTML=fossilSVG(fs);
+    $("fossilTitle").textContent=STEPS[fs].t;
+    $("fossilText").textContent=STEPS[fs].d;
+    $("fCount").textContent="Étape "+(fs+1)+" sur "+STEPS.length;
+    $("fPrev").disabled=fs===0;$("fNext").disabled=fs===STEPS.length-1;
+  }
+  $("fPrev").addEventListener("click",function(){if(fs>0){fs--;drawFossil();}});
+  $("fNext").addEventListener("click",function(){if(fs<STEPS.length-1){fs++;drawFossil();}});
+  drawFossil();
+
+  /* ---------- quiz ---------- */
+  var FACTS=[
+    {q:"Quel type de roche peut contenir des fossiles ?",a:"Sedimentary",o:["Igneous","Metamorphic"]},
+    {q:"La roche magmatique se forme quand quoi refroidit et durcit ?",a:"De la roche fondue (magma ou lave)",o:["Du sable et de la boue","Des coquillages","De la glace"]},
+    {q:"Qu'est-ce qui forme la roche métamorphique ?",a:"Une forte chaleur et une forte pression qui transforment d'autres roches",o:["De la lave qui refroidit vite","Du sable qui se dépose dans une rivière","Des plantes qui pourrissent"]},
+    {q:"De quoi le sol est-il fait ?",a:"De petits morceaux de roche, d'humus, d'air et d'eau",o:["Seulement de sable","Seulement de feuilles mortes","De lave fondue"]},
+    {q:"Qu'est-ce que l'humus ?",a:"Les restes pourris de plantes et d'animaux dans le sol",o:["Un type de roche","Une sorte de cristal","De l'eau en profondeur"]},
+    {q:"Quel sol laisse passer l'eau rapidement et est rugueux au toucher ?",a:"Le sol sableux",o:["Le sol argileux","La tourbe","La boue crayeuse"]},
+    {q:"Quel sol est collant et retient beaucoup d'eau ?",a:"Le sol argileux",o:["Le sol sableux","Le gravier","Le sable meuble"]},
+    {q:"Que veut dire « perméable » ?",a:"Elle laisse l'eau s'infiltrer ou la traverser",o:["Elle est très dure","Elle est brillante","Elle flotte sur l'eau"]},
+    {q:"Qui a trouvé des fossiles célèbres à Lyme Regis ?",a:"Mary Anning",o:["Isaac Newton","Florence Nightingale","Charles Dickens"]},
+    {q:"Qu'est-ce qu'un fossile ?",a:"Les restes ou les traces d'un être vivant conservés dans la roche",o:["Une roche faite de lave","Un cristal brillant","Un type de sol"]},
+    {q:"Lors de la formation d'un fossile, que se passe-t-il juste après que l'animal meurt et que ses parties molles pourrissent ?",a:"Des sédiments recouvrent les parties dures",o:["Des gens le déterrent","Il fond et devient de la lave","Il devient de la roche métamorphique"]},
+    {q:"Pourquoi ne trouve-t-on pas de fossiles dans la roche magmatique ?",a:"La chaleur de la roche fondue les détruit",o:["La roche magmatique est trop tendre","Les animaux n'ont jamais vécu près des volcans","La roche magmatique est toujours sous l'eau"]}
+  ];
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function pickOthers(r,n){
+    var pool=[];for(var i=0;i<ROCKS.length;i++){if(ROCKS[i]!==r){pool.push(ROCKS[i].n);}}
+    return shuffle(pool).slice(0,n);
+  }
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*5), q, r=ROCKS[Math.floor(Math.random()*ROCKS.length)];
+    if(type===0){
+      var others=["Igneous","Sedimentary","Metamorphic"];others.splice(others.indexOf(cap(r.t)),1);
+      q={pic:rockSVG(r,"Dessin de "+r.n),text:"Quel est le type de cette roche : "+r.n.toLowerCase()+"?",ans:cap(r.t),opts:others,
+         why:r.n+" est de type "+r.t+". "+r.made,rock:r,kind:"type"};
+    } else if(type===1){
+      q={text:"Quelle roche suis-je ? “"+r.clue+"\u201D",ans:r.n,opts:pickOthers(r,3),why:"La réponse est "+r.n.toLowerCase()+". "+r.made,rock:r,kind:"clue"};
+    } else if(type===2){
+      var a=r.perm?"Perméable":"Imperméable";
+      q={pic:rockSVG(r,"Dessin de "+r.n),text:"Roche : "+r.n.toLowerCase()+" — est-elle perméable ou imperméable ?",ans:a,opts:[r.perm?"Imperméable":"Perméable"],
+         why:r.perm?r.n+" laisse l'eau s'infiltrer, donc elle est perméable.":"L'eau ne peut pas s'infiltrer dans cette roche ( "+r.n.toLowerCase()+"), donc elle est imperméable.",rock:r,kind:"perm"};
+    } else if(type===3){
+      var keys=["Marble","Slate","Quartzite"], m=keys[Math.floor(Math.random()*3)], p=PARENT[m];
+      var opts=["Calcaire","Argilite","Grès","Granite"];opts.splice(opts.indexOf(p),1);
+      q={text:m+" est une roche métamorphique. Quelle roche était-ce avant que la chaleur et la pression ne la transforment ?",ans:p,opts:opts,
+         why:m+" se forme quand la roche "+p.toLowerCase()+" est transformée par la chaleur et la pression.",meta:m,kind:"parent"};
+    } else {
+      var F=FACTS[Math.floor(Math.random()*FACTS.length)];
+      q={text:F.q,ans:F.a,opts:F.o.slice(0),why:"La réponse est : "+F.a+".",fact:F,kind:"fact"};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    $("qPic").innerHTML=cur.pic||"";
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" sur "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Bravo ! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Pas tout à fait. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score : "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Tu es une star des roches ! ":qRight>=7?"Brillant géologue ! ":qRight>=4?"Bon travail ! ":"Continue d'explorer ! ";
+      $("qEndText").textContent=msg+"Tu as obtenu "+qRight+" sur "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score : 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__rocks={ROCKS:ROCKS,FACTS:FACTS,PARENT:PARENT,makeQuestion:makeQuestion,current:function(){return cur;}};
+})();
+</script>
+</body>
+</html>
