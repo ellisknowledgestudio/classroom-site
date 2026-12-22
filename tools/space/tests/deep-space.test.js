@@ -310,3 +310,47 @@ test('with no deep-space stops the ladder still draws, and the map is exactly as
   assert.equal(Draw.ladder(fakeCtx(), 820, 460, ladderView('oort-cloud', null))[0].id, 'oort-cloud');
   assert.equal(UI.mapLevels().length, 5);
 });
+
+/* ---------- the stops themselves ---------- */
+
+test('Proxima Centauri is the first stop beyond the Oort Cloud', () => {
+  loadAll();
+  const p = E.get('proxima-centauri'), r = E.route();
+  assert.ok(E.isDeep(p)); assert.equal(p.kind, 'star'); assert.equal(p.parent, null);
+  assert.ok(p.distanceLy >= 4.2 && p.distanceLy <= 4.25);          /* NASA's pages: 4.2, 4.24 and 4.25 light-years */
+  assert.equal(UI.lyText(p.distanceLy), '4.2 light-years');
+  assert.ok(Math.abs(p.sky.raDeg - 217.4) < 0.2 && Math.abs(p.sky.decDeg + 62.7) < 0.2);
+  assert.equal(r[r.indexOf('oort-cloud') + 1], 'proxima-centauri');
+  assert.equal(E.neighbours('oort-cloud').outward, 'proxima-centauri');
+  assert.equal(E.neighbours('proxima-centauri').sunward, 'oort-cloud');
+  assert.equal(p.look.picture, 'impression');
+  assert.ok(p.look.size <= 0.15, 'a small red dwarf, not a giant');
+  ['What it is', 'How far away', 'What it looks like', 'Solid surface', 'Visitors'].forEach(l => assert.ok(p.facts.some(f => f.label === l), l));
+  assert.ok(p.sources.some(u => /nasa\.gov/.test(u)));
+  assert.ok(p.sources.some(u => /uni-heidelberg\.de/.test(u)), 'the page its place in the sky comes from');
+  assert.equal(UI.tripText('oort-cloud', 'proxima-centauri', E.C_KMH), '4.2 light-years · 4 years 88 days');
+});
+
+test('every deep-space file registers, is named after its id, is loaded by the page and has no pack', () => {
+  loadAll();
+  const dir = path.join(root, 'space/assets/deep'), files = fs.readdirSync(dir).filter(f => f.endsWith('.js'));
+  const page = fs.readFileSync(path.join(root, 'space/explorer/index.html'), 'utf8');
+  const packs = fs.readFileSync(path.join(root, 'space/assets/packs.js'), 'utf8');
+  const handover = fs.readFileSync(path.join(root, 'tools/space/HANDOVER.md'), 'utf8');
+  const live = handover.slice(handover.indexOf('## Live\n'), handover.indexOf('## Live regions'));
+  assert.ok(files.length >= 1);
+  assert.equal(E.deepStops().length, files.length);
+  E.deepStops().forEach(s => {
+    assert.deepEqual(E.validate(s), []);
+    assert.ok(files.includes(s.id + '.js'), s.id);
+    const at = page.indexOf('/space/assets/deep/' + s.id + '.js');
+    assert.ok(at > page.indexOf('/space/assets/space-engine.js') && at < page.indexOf('/space/assets/space-draw.js'), s.id);
+    assert.ok(!packs.includes('\'' + s.id + '\'') && !packs.includes('"' + s.id + '"'), s.id + ' has no pack');
+    assert.ok(!live.includes(s.id + '.js'), s.id + ' is not under "## Live"');
+    assert.ok(handover.includes('space/assets/deep/' + s.id + '.js'), s.id + ' is listed in the handover file');
+    assert.ok(['impression', 'from-image'].includes(s.look.picture));
+    if (s.look.picture === 'from-image') { assert.ok(s.look.pictureCredit && s.sources.length >= 2, s.id); }
+    if (s.parent !== null) { assert.ok(E.isDeep(E.get(s.parent)) && E.get(s.parent).kind === 'star', s.id + ' goes round a star that is a stop'); }
+  });
+  files.forEach(f => assert.ok(!fs.readFileSync(path.join(dir, f), 'utf8').includes('`'), f));
+});

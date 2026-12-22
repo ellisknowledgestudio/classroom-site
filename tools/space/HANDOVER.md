@@ -48,9 +48,26 @@ Regions are stretches of space, not worlds (see "Regions" under "Agreed designs"
 - the heliopause (`space/assets/regions/heliopause.js`), after Pluto
 - the Oort Cloud (`space/assets/regions/oort-cloud.js`), the last stop
 
+## Live deep-space stops
+
+Everything beyond the Oort Cloud (see "Beyond the Solar System" under "Agreed designs"). These are kept out of the "Live" list above on purpose: James decided they get no printable pack, and the pack task builds one for everything in "Live".
+
+- Proxima Centauri (`space/assets/deep/proxima-centauri.js`), a star: the first stop after the Oort Cloud
+
+## Deep-space stops waiting
+
+**Not to be built by a scheduled run until James says who builds them.** Each batch is data files only (see "How to add a deep-space stop") and is one pull request. All 24 stops were chosen by James on 22 December 2026.
+
+1. Stars: Alpha Centauri A and B (`alpha-centauri`), Sirius (`sirius`), TRAPPIST-1 (`trappist-1`), Betelgeuse (`betelgeuse`), Rigel (`rigel`)
+2. Planets round other stars: Proxima b (`proxima-b`, parent `proxima-centauri`), TRAPPIST-1e (`trappist-1e`, parent `trappist-1`), 51 Pegasi b (`51-pegasi-b`), HD 189733 b (`hd-189733-b`), Kepler-186f (`kepler-186f`)
+3. Nebulae and supernovas: the Helix Nebula (`helix-nebula`), the Orion Nebula (`orion-nebula`), the Crab Nebula (`crab-nebula`), Cassiopeia A (`cassiopeia-a`), Supernova 1987A (`supernova-1987a`)
+4. Black holes: Cygnus X-1 (`cygnus-x-1`), Sagittarius A* (`sagittarius-a`), the black hole in M87 (`m87-black-hole`)
+5. Galaxies and the edge: the Large Magellanic Cloud (`large-magellanic-cloud`), the Andromeda Galaxy (`andromeda`), the Whirlpool Galaxy (`whirlpool-galaxy`), the most distant galaxy Webb has seen (`most-distant-galaxy`: name whichever galaxy NASA's pages give as the record when it is built), the edge of what we can see (`edge-of-sight`)
+
 ## Next, in order
 
-1. Interstellar space and the galaxy (the stars): every stop out to the Oort Cloud is live, so plan this stage with James
+1. The deep-space stops waiting (above), when James says who builds them
+2. The two star maps (the nearby stars; our galaxy from above): designed in detail once the stops are live. See `tools/space/plans/2026-12-22-deep-space-design.md`
 
 Which smaller moons count as significant is decided when the route reaches their planet.
 A body too big for one run (the Sun, Jupiter) is built across days on a branch and only joins the page when complete.
@@ -118,6 +135,24 @@ A body too big for one run (the Sun, Jupiter) is built across days on a branch a
   - A region with one known edge, or a boundary with its edges close together, is drawn as a thin ring.
   - Tests are in `tools/space/tests/regions.test.js`. No existing test was changed: the older tests load only `bodies/`.
 
+### Beyond the Solar System: deep-space stops and the distance ladder (James, 22 December 2026. BUILT in the first pull request, with Proxima Centauri)
+
+Design: `tools/space/plans/2026-12-22-deep-space-design.md`. Build plan for the first pull request: `tools/space/plans/2026-12-22-deep-space.md`.
+
+- What James decided: the journey carries on past the Oort Cloud to 24 stops (stars, planets round other stars, nebulae, supernova remains, black holes, galaxies, the edge of what we can see). At each one you arrive and look, read the dials and open the fact file. **No dives** (here or anywhere new) and **no printable packs**. The stops are found on a distance ladder first; two star maps come later.
+- How it was built, and the choices made where the design left one open:
+  - A third kind of stop, `type: 'deep-space'`, in `space/assets/deep/<id>.js`, with its own schema under "ADDING A DEEP-SPACE STOP" at the top of `space-engine.js`. The engine keeps them apart, as it does regions: `all()` is the worlds, `regions()` the regions, `deepStops()` these; `get`, `route`, `neighbours` and `destinations` know all three. They follow the Oort Cloud on the route, nearest first; a stop with no figure comes after the ones with, and the edge of what we can see is always last.
+  - `parent` must always be written: `null`, or for a planet the id of its star's stop (with `orbitKm`). Such a planet is visited from its star with a "Visit ..." button and leaves with "Back to ...", exactly as a moon does, and is not on the ladder (choose it from the list).
+  - **Distances** are in light-years (`distanceLy`, `SpaceEngine.distanceLy`, `UI.lyText`). To or from anywhere in the Solar System a far stop shows its own distance from the Sun ("Distance from the Sun"). Between two far stops it is the real straight line, worked out from the two distances and the angle between their `sky` positions, shown to two significant figures with "about" ("Distance between them"). A planet and its own star show `orbitKm` in km ("Average distance"). Where a figure is missing the kind is `'not-simple'` and the page says "Nobody can give a simple distance" and gives no trip time.
+  - **The two furthest stops** (the most distant galaxy and the edge) will have `distanceLy: null` and `lightTravelYears`: the dial reads "Its light set out N years ago", and the light-travel time is never shown as a distance.
+  - The km in a light-year (`LY_KM`) is worked out from the speed of light and a 365.25 day year (9.4607 trillion km; NASA prints 9.46 trillion), so that N light-years at light speed reads exactly N years.
+  - Journey times from 10,000 years up are worded "about 110,000 years", "about 1.2 million years", "about 3.4 billion years". Shorter ones are worded as before.
+  - **The scenes** (`SpaceDraw.deep`): one per `kind`, drawn from `look` (the fields each kind reads are in the comment above `deepObject()` in `space-draw.js` and in the table in the build plan). Nothing in the object moves; where each blob or point goes comes from the stop's id. The object is painted once into a saved picture and reused. A caption is always painted at the foot of the window: "Artist's impression: nobody has seen this close up", or "Drawn from a picture by ..." when `look.picture` is `'from-image'` (then `look.pictureCredit` is needed and the picture's page goes in `sources`). On a journey no globe grows: the object fades in over the last fifth of the trip.
+  - **The ladder** (`SpaceDraw.ladder`): "Zoom out" at the widest view of the Solar System turns the map into a ruler of eleven tenfold steps, from 1 year of light travel to 100 billion (fixed, so no figure is needed to draw it). Each stop is a dot at `SpaceEngine.lightYears(stop)` with its name in one of six lanes above and below the ruler; a stop that still cannot be named keeps its dot. "Zoom in" returns to the Solar System, as does tapping "The Sun and its planets" or choosing a world from the list. Opening the map while at a far stop opens the ladder. The list under the map shows the far stops after the regions, under a small heading for each kind.
+  - `mapLevels()` and the Solar System map are unchanged.
+  - Tests are in `tools/space/tests/deep-space.test.js`. No existing test was changed: the older tests do not load `deep/`.
+- Not built yet: the two star maps. `sky` is recorded in every file from the start so that nothing is revisited for them.
+
 ## How to add a body
 
 1. Look up its figures on NASA: the planetary fact sheet at `https://nssdc.gsfc.nasa.gov/planetary/factsheet/` first, then `science.nasa.gov`.
@@ -138,6 +173,16 @@ No engine, drawing or UI code changes are needed to add a body. If one seems nee
 3. Add its `<script src="/space/assets/regions/<id>.js"></script>` line to `space/explorer/index.html`, after the engine and before `space-draw.js`.
 4. Run the tests, then open `/space/explorer/?body=<id>` (the scene, the dials, the fact file) and `/space/explorer/?body=earth&map=1` (choose it in the list).
 5. Add it under "Live regions" in this file (not "Live"), update the card text in `space/index.html`, and open a pull request.
+
+## How to add a deep-space stop
+
+1. Look up its figures on NASA (`science.nasa.gov`, the Exoplanet Catalog, the Hubble, Webb and Chandra pages). Search first and fetch the pages the search returns. No NASA figure means `null` or left out, never a guess. Where NASA prints a range, use the middle, give the range in the fact file and note it under "Known gaps".
+2. Find its place in the sky (right ascension and declination, J2000, turned into degrees) from SIMBAD (`https://simbad.cds.unistra.fr/`), or, if SIMBAD cannot be fetched, from a NASA page's own position or another published catalogue. List the page in `sources` and name it in a comment beside `sky`.
+3. Create `space/assets/deep/<id>.js`, copying `proxima-centauri.js`. Write `parent: null`, or for a planet whose star is a stop, the star's id and `orbitKm`.
+4. Choose its `look` for its kind (see `deepObject()` in `space-draw.js`). `picture: 'impression'` unless the shape and colours are taken from a named telescope picture.
+5. Add its `<script src="/space/assets/deep/<id>.js"></script>` line to `space/explorer/index.html`, after the regions and before `space-draw.js`.
+6. Run the tests, then open `/space/explorer/?body=<id>` (the scene, the dials, the fact file) and `/space/explorer/?body=<id>&map=1` (the ladder).
+7. Move it from "Deep-space stops waiting" to "Live deep-space stops" in this file (never "Live": no pack), add its known gaps, update the card text in `space/index.html`, and open a pull request.
 
 ## The map: where each world is today
 
@@ -208,5 +253,7 @@ Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box u
 - The heliopause: a boundary, not a belt, so its two "edges" are the two Voyager crossings and the map draws a thin ring. Voyager 1's distance is NASA's (122 AU, 18.3 billion km from the Sun on 25 August 2012). No NASA page read gives Voyager 2's distance from the Sun on the day it crossed (5 November 2018): the figure used is "around 119 AU from the Sun" from a NASA photojournal page dated five weeks later (10 December 2018), turned into km (17.8 billion, our own arithmetic). Replace it if NASA's figure for the day is found. The "How wide it is" dial therefore says 500 million km, which is only the gap between the two crossings; the fact file says so in a row of its own, but the dial's wording comes from the page code. One NASA article says "the heliopause crossing happened at 120 AU" without naming the probe; it is not used. No NASA page read gives a temperature in figures for the gas on either side, so there is none. Nothing drifts in the scene (`amount: 0`).
 - The Oort Cloud: nobody has seen it, and the fact file says so first. Both edges are NASA's estimates: the inner edge "between 2,000 and 5,000 AU" and the outer "between 10,000 and 100,000 AU"; the file uses the nearest and the farthest (our own choice), at NASA's rough 150 million km to the AU, so 300 billion km and 15 trillion km. Other NASA pages say the inner edge could be as close as 1,000 AU, and the facts page's own opening says "between 5,000 and 100,000". The dials print the far edge as "15000 billion km" (the page code has no word for a trillion and no comma in that number); the fact file gives it as 15 trillion. NASA's facts page calls the cloud "theorized" but does not say in so many words that nobody has seen it; that sentence is James's instruction and is true. The page does not give the Sun's look from there, a temperature, a mass or what nudges the comets, so those are left out or kept general. The single drifting speck is a drawing (nobody has seen an Oort Cloud body in place), and the scene's Sun has the same glow as at the Kuiper belt because the drawing code gives a far-off Sun a smallest size: really it would be a point.
 - The map and the outer regions: the widest view still ends at Pluto's farthest point (no `mapLevels` change). The Kuiper belt is a full ring in it. The heliopause is a little beyond it: on a wide screen its thin ring shows in the corners at true scale and is named at the top right; on a square or narrow screen it is named "further out than this view shows". The Oort Cloud is always named that way and is never drawn at a made-up distance. All three can be chosen from the list.
+- Proxima Centauri: NASA's pages print its distance as 4.2, 4.24 and 4.25 light-years; 4.24 is in the file and all three read as 4.2 on the dials. SIMBAD could not be fetched from the session that built it, so its place in the sky is the Hipparcos position on the Heidelberg ARICNS page: replace the source with SIMBAD when it can be read (the figures agree to a fraction of an arcsecond). NASA's pages read give no size, mass, temperature or age for the star as figures (only "far smaller and cooler than our Sun"), no distance from Alpha Centauri A and B, and no name for who found it in 1915, so the fact file leaves them out. They disagree on Proxima b's mass (1.07, 1.27 and "at least 1.3" times Earth's), so the fact file says only "a little heavier than Earth"; settle the figure when Proxima b gets its own stop. The star's orange-red tint and its size in the window are drawing choices. From the Oort Cloud the trip is shown as 4.2 light-years, labelled "Distance from the Sun": that is the star's distance from the Sun, not from the Oort Cloud's far edge, which NASA's estimates put up to about a light and a half out.
+- Deep-space stops in general: on the ladder, "Chosen world" is the dial's label until a stop is chosen. The "Open the map" button still says "See where every world is today" at a far stop. The six scene kinds other than a star have only been seen with made-up sample looks: judge each from its first real stop.
 - `validate` does not yet check that `look.features[].amount` is between 0 and 1 or that colours are hex. Keep amounts between 0 and 1 and colours as `#rrggbb`.
 - In reduced-motion mode the dive steps from layer floor to layer floor, so it never shows a reading part-way through a layer.
