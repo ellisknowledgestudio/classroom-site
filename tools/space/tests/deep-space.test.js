@@ -86,3 +86,56 @@ test('with no deep-space stops loaded the route and the destinations are exactly
   assert.equal(d[d.length - 1], 'oort-cloud');
   assert.deepEqual(E.deepStops(), []);
 });
+
+/* ---------- distances in light-years, and very long journeys ---------- */
+
+test('distances to and between deep-space stops are in light-years', () => {
+  loadAll(true);
+  E.register(variant(s => { s.id = 'a'; s.distanceLy = 100; s.sky = { raDeg: 0, decDeg: 0 }; }));
+  E.register(variant(s => { s.id = 'b'; s.distanceLy = 100; s.sky = { raDeg: 90, decDeg: 0 }; }));
+  E.register(variant(s => { s.id = 'p'; s.kind = 'planet'; s.parent = 'a'; s.orbitKm = 7.5e6; }));
+  E.register(variant(s => { s.id = 'z'; s.kind = 'galaxy'; s.distanceLy = null; s.lightTravelYears = 13e9; }));
+  assert.equal(E.distanceLy('earth', 'a'), 100);
+  assert.equal(E.distanceLy('a', 'oort-cloud'), 100);
+  assert.equal(E.distanceLy('charon', 'p'), 100);
+  assert.ok(Math.abs(E.distanceLy('a', 'b') - 100 * Math.SQRT2) < 1e-9);
+  assert.ok(Math.abs(E.distanceLy('p', 'b') - 100 * Math.SQRT2) < 1e-9);
+  assert.equal(E.distanceLy('a', 'a'), 0);
+  assert.equal(E.distanceKm('a', 'p'), 7.5e6);
+  assert.equal(E.distanceKm('p', 'a'), 7.5e6);
+  assert.equal(E.distanceKm('earth', 'a'), 100 * E.LY_KM);
+  assert.ok(isNaN(E.distanceLy('earth', 'z')) && isNaN(E.distanceKm('a', 'z')));
+  assert.ok(isNaN(E.distanceLy('earth', 'no-such-stop')));
+  assert.equal(E.distanceKind('earth', 'a'), 'from-sun');
+  assert.equal(E.distanceKind('a', 'earth'), 'from-sun');
+  assert.equal(E.distanceKind('oort-cloud', 'a'), 'from-sun');
+  assert.equal(E.distanceKind('a', 'b'), 'between-stops');
+  assert.equal(E.distanceKind('a', 'p'), 'average');
+  assert.equal(E.distanceKind('earth', 'z'), 'not-simple');
+  assert.equal(E.distanceKind('a', 'z'), 'not-simple');
+  assert.equal(E.distanceKind('earth', 'mars'), 'orbit-gap');
+  assert.equal(E.distanceKind('mars', 'asteroid-belt'), 'edge');
+  assert.ok(E.LY_KM > 9.4e12 && E.LY_KM < 9.5e12);
+  assert.equal(E.journeySeconds(NaN), 4, 'unchanged: the page gives a trip with no simple distance its own length');
+  assert.equal(E.journeySeconds(100 * E.LY_KM), 9, 'a trip to the stars is the longest on screen');
+  assert.equal(E.journeySeconds(5e4), 4, 'short hops are as before');
+  assert.deepEqual(E.journeyEvents('earth', 'a', NaN), []);
+  assert.deepEqual(E.journeyEvents('a', 'b', NaN), []);
+  [0, 0.5, 1].forEach(f => assert.ok(E.journeySunKm('earth', 'a', NaN, f) > 0, 'no NaN at ' + f));
+  assert.ok(E.journeySunKm('earth', 'a', NaN, 1) > E.journeySunKm('earth', 'a', NaN, 0));
+  assert.ok(E.journeySunKm('earth', 'z', NaN, 0.5) > 0, 'even with no simple distance');
+  assert.ok(isNaN(E.distanceTodayKm('earth', 'a', 2461385.5)), 'a far stop has no place today');
+});
+
+test('very long and very short journey times read as words', () => {
+  const Y = 365.25 * 86400;
+  assert.equal(E.formatDuration(804 * Y + 239 * 86400), '804 years 239 days');   /* as before */
+  assert.equal(E.formatDuration(9999 * Y), '9,999 years');                          /* as before */
+  assert.equal(E.formatDuration(100 * Y), '100 years');
+  assert.equal(E.formatDuration(12345 * Y), 'about 12,000 years');
+  assert.equal(E.formatDuration(1.23e6 * Y), 'about 1.2 million years');
+  assert.equal(E.formatDuration(3.44e9 * Y), 'about 3.4 billion years');
+  assert.equal(E.formatDuration(999999 * Y), 'about 1 million years');
+  assert.equal(E.formatDuration(0.4), '0.4 seconds');
+  assert.equal(E.formatDuration(NaN), '');
+});

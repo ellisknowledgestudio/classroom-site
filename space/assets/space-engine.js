@@ -218,6 +218,9 @@
   'use strict';
 
   var C_KMH = 299792.458 * 3600;
+  /* The km in one light-year. NASA ("What is a light-year?", https://science.nasa.gov/exoplanets/what-is-a-light-year/)
+     gives it as 9.46 trillion kilometres. */
+  var LY_KM = 9.46e12;
 
   var SPEEDS = [
     { id: 'apollo', label: 'Apollo 10 (fastest crewed flight)', kmh: 39937,
@@ -771,10 +774,42 @@
     return b && b.parent === null ? b : null;
   }
 
+  /* Light-years between two stops when at least one is a deep-space stop; NaN when a figure is missing.
+       a planet and its own star        its orbit, turned into light-years
+       a far stop and anything in the   the far stop's distance from the Sun (nothing in the Solar System is
+         Solar System                     far enough from the Sun to change the figure)
+       two far stops                    the real straight-line distance, from the two distances and the angle
+                                          between their places in the sky. This is our own arithmetic, so the
+                                          page shows it rounded, with "about". */
+  function distanceLy(idA, idB) {
+    var a = get(idA), b = get(idB);
+    if (!a || !b || (!isDeep(a) && !isDeep(b))) { return NaN; }
+    if (idA === idB) { return 0; }
+    if (isDeep(a) && isDeep(b)) {
+      if (a.parent === idB) { return a.orbitKm / LY_KM; }
+      if (b.parent === idA) { return b.orbitKm / LY_KM; }
+      var sa = anchor(a), sb = anchor(b);
+      if (sa === sb) { return Math.abs(a.orbitKm - b.orbitKm) / LY_KM; }   /* two planets of one star */
+      if (!isNum(sa.distanceLy) || !isNum(sb.distanceLy) || !sa.sky || !sb.sky) { return NaN; }
+      var D = Math.PI / 180;
+      var cosAngle = Math.sin(sa.sky.decDeg * D) * Math.sin(sb.sky.decDeg * D) +
+        Math.cos(sa.sky.decDeg * D) * Math.cos(sb.sky.decDeg * D) * Math.cos((sa.sky.raDeg - sb.sky.raDeg) * D);
+      var sq = sa.distanceLy * sa.distanceLy + sb.distanceLy * sb.distanceLy - 2 * sa.distanceLy * sb.distanceLy * cosAngle;
+      return Math.sqrt(Math.max(0, sq));
+    }
+    var far = anchor(isDeep(a) ? a : b);
+    return isNum(far.distanceLy) ? far.distanceLy : NaN;
+  }
+
   function distanceKm(idA, idB) {
     var a = get(idA), b = get(idB);
     if (!a || !b) { return NaN; }
     if (idA === idB) { return 0; }
+    if (isDeep(a) || isDeep(b)) {
+      if (isDeep(a) && a.parent === idB) { return a.orbitKm; }
+      if (isDeep(b) && b.parent === idA) { return b.orbitKm; }
+      return distanceLy(idA, idB) * LY_KM;
+    }
     if (a.parent === idB) { return a.orbitKm; }
     if (b.parent === idA) { return b.orbitKm; }
     var ra = anchor(a), rb = anchor(b);
@@ -812,6 +847,12 @@
     var ends = journeyEnds(fromId, toId, jd);
     if (!ends) { return NaN; }
     f = f < 0 ? 0 : f > 1 ? 1 : (isNum(f) ? f : 0);
+    if (isDeep(ends.a) || isDeep(ends.b)) {
+      /* out among the stars the Sun is only a point of light: all the scene needs is a distance that is
+         never NaN and grows on the way out. A stop with no simple distance counts as its light-travel years. */
+      var endKm = function (x) { return isDeep(x) ? (lightYears(x) || 1) * LY_KM : (isRegion(x) ? edgesKm(x)[0] : x.sunDistanceKm); };
+      return endKm(ends.a) + (endKm(ends.b) - endKm(ends.a)) * f;
+    }
     if (ends.pa) {
       var x = ends.pa.x + (ends.pb.x - ends.pa.x) * f, y = ends.pa.y + (ends.pb.y - ends.pa.y) * f,
           z = ends.pa.z + (ends.pb.z - ends.pa.z) * f;
@@ -825,6 +866,7 @@
   function journeyEvents(fromId, toId, jd) {
     var ends = journeyEnds(fromId, toId, jd), out = [], N = 200;
     if (!ends || ends.a === ends.b) { return out; }
+    if (isDeep(ends.a) || isDeep(ends.b)) { return out; }   /* a trip to the stars names no orbits on the way */
     var others = all().filter(function (b) {
       return b.parent === null && b.sunDistanceKm > 0 && b !== ends.a && b !== ends.b;
     });
@@ -854,6 +896,14 @@
       var t = Math.round(seconds * 10) / 10;
       return (t === Math.round(t) ? String(t) : t.toFixed(1)) + (t === 1 ? ' second' : ' seconds');
     }
+    /* from ten thousand years up, the exact count means nothing: two significant figures, in words */
+    var years = seconds / UNITS[0][1];
+    if (years >= 10000) {
+      var two = parseFloat(years.toPrecision(2));
+      if (two >= 1e9) { return 'about ' + parseFloat((two / 1e9).toPrecision(2)) + ' billion years'; }
+      if (two >= 1e6) { return 'about ' + parseFloat((two / 1e6).toPrecision(2)) + ' million years'; }
+      return 'about ' + two.toLocaleString('en-GB') + ' years';
+    }
     var total = Math.round(seconds), i = 0;
     while (total < UNITS[i][1]) { i++; }
     if (i === UNITS.length - 1) { return plural(total, 'second'); }
@@ -871,9 +921,18 @@
        'orbit-gap'  anything else: the gap between the two orbits, which is about as close as the two
                     worlds ever get. Planets drift far further apart than this, so never call it an average.
        'edge'       flying to a region: the gap to its nearer edge (a region has no place "today")
-       'from-edge'  flying from a region to a world: the gap from the region's nearer edge */
+       'from-edge'  flying from a region to a world: the gap from the region's nearer edge
+     and when either is a deep-space stop (see distanceLy):
+       'from-sun'       a far stop and anything in the Solar System: the far stop's distance from the Sun
+       'between-stops'  two far stops: the straight line between them, worked out by us
+       'not-simple'     a figure is missing (NaN), as for the stops whose light has crossed stretching space */
   function distanceKind(idA, idB) {
     var a = get(idA), b = get(idB);
+    if (a && b && (isDeep(a) || isDeep(b))) {
+      if (a.parent === idB || b.parent === idA) { return 'average'; }
+      if (isNaN(distanceLy(idA, idB))) { return 'not-simple'; }
+      return isDeep(a) && isDeep(b) ? 'between-stops' : 'from-sun';
+    }
     if (a && b && isRegion(b)) { return 'edge'; }
     if (a && b && isRegion(a)) { return 'from-edge'; }
     return (a && b && (a.parent === idB || b.parent === idA)) ? 'average' : 'orbit-gap';
@@ -947,6 +1006,8 @@
     route: route,
     neighbours: neighbours,
     distanceKm: distanceKm,
+    distanceLy: distanceLy,
+    LY_KM: LY_KM,
     distanceKind: distanceKind,
     spotOutline: spotOutline,
     mappedOutlines: mappedOutlines,
