@@ -202,3 +202,94 @@ test('with no regions loaded the map and the route are exactly as before', () =>
   const hits = Draw.map(fakeCtx(), 820, 460, { jd: 2461385.5, cxKm: 0, cyKm: 0, radiusKm: UI.mapLevels()[0], hereId: 'earth', pickId: null });
   assert.ok(hits.every(h => !h.ring));
 });
+
+/* ---------- the outer regions: the Kuiper belt, the heliopause and the Oort Cloud (data files only) ---------- */
+
+test('the outer regions follow Neptune in order, with Pluto inside the Kuiper belt', () => {
+  loadAll();
+  const r = E.route();
+  assert.deepEqual(r.slice(r.indexOf('neptune')), ['neptune', 'kuiper-belt', 'pluto', 'heliopause', 'oort-cloud']);
+  const d = E.destinations('earth');
+  assert.deepEqual(d.slice(d.indexOf('triton')), ['triton', 'kuiper-belt', 'pluto', 'charon', 'heliopause', 'oort-cloud']);
+  assert.equal(E.neighbours('pluto').sunward, 'kuiper-belt');
+  assert.equal(E.neighbours('pluto').outward, 'heliopause');
+  assert.deepEqual(E.neighbours('oort-cloud'), { sunward: 'heliopause', outward: null, moons: [], parent: null });
+  ['kuiper-belt', 'heliopause', 'oort-cloud'].forEach(id => {
+    const reg = E.get(id);
+    assert.equal(reg.type, 'region', id);
+    assert.ok(reg.innerKm !== null && reg.outerKm !== null, id);
+    ['What it is', 'How far away', 'What it looks like', 'Solid surface', 'Visitors'].forEach(label =>
+      assert.ok(reg.facts.some(f => f.label === label), id + ' needs the row ' + label));
+    assert.ok(reg.sources.every(u => /^https:\/\/([a-z0-9-]+\.)*nasa\.gov\//.test(u)), id + ': every figure is from a NASA page');
+  });
+});
+
+test('the Kuiper belt runs from the orbit of Neptune to about 50 AU (NASA)', () => {
+  loadAll();
+  const kb = E.get('kuiper-belt'), neptune = E.get('neptune'), pluto = E.get('pluto');
+  assert.equal(kb.innerKm, neptune.sunDistanceKm, 'NASA: its inner edge begins at the orbit of Neptune');
+  assert.ok(Math.abs(kb.innerKm / E.AU_KM - 30) < 0.5, 'which is about 30 AU');
+  assert.ok(Math.abs(kb.outerKm / E.AU_KM - 50) < 0.05);
+  assert.ok(pluto.sunDistanceKm > kb.innerKm && pluto.sunDistanceKm < kb.outerKm, 'Pluto is a Kuiper belt object');
+  assert.equal(E.distanceKm('kuiper-belt', 'pluto'), pluto.sunDistanceKm - kb.innerKm);
+  assert.ok(kb.look.amount > 0 && kb.look.amount < E.get('asteroid-belt').look.amount, 'sparser than the asteroid belt');
+  assert.ok(kb.sources.some(u => u.includes('science.nasa.gov/solar-system/kuiper-belt/facts')));
+});
+
+test('the heliopause is a boundary: its edges are the two Voyager crossings, and nothing drifts there', () => {
+  loadAll();
+  const h = E.get('heliopause');
+  /* NASA: Voyager 2 around 119 AU, Voyager 1 at 122 AU (18.3 billion km) */
+  assert.ok(Math.abs(h.innerKm / E.AU_KM - 119) < 0.05);
+  assert.equal(h.outerKm, 18300000000);
+  assert.ok(Math.abs(h.outerKm / E.AU_KM - 122) < 0.5);
+  assert.equal(h.look.amount, 0);
+  assert.equal(Draw.region(fakeCtx(), 820, 460, h, 3, { sunKm: (h.innerKm + h.outerKm) / 2, sunDiameterKm: 1391400, light: 0 }).rocks, 0);
+  const text = h.facts.map(f => f.text).join(' ');
+  ['Voyager 1', 'Voyager 2', '25 August 2012', '5 November 2018', 'boundary, not a belt'].forEach(s => assert.ok(text.includes(s), s));
+  assert.ok(h.sources.some(u => u.includes('questions-and-answers-with-dr-ed-stone')), 'the page Voyager 1\'s distance comes from');
+  assert.ok(h.sources.some(u => u.includes('voyager-2-and-the-scale-of-the-solar-system')), 'the page Voyager 2\'s distance comes from');
+});
+
+test('the Oort Cloud is given as estimates, and the fact file says nobody has seen it', () => {
+  loadAll();
+  const o = E.get('oort-cloud');
+  /* NASA: inner edge 2,000 to 5,000 AU, outer edge 10,000 to 100,000 AU, at roughly 150 million km to the AU */
+  assert.equal(o.innerKm, 2000 * 150e6);
+  assert.equal(o.outerKm, 100000 * 150e6);
+  const what = o.facts.filter(f => f.label === 'What it is')[0].text;
+  assert.ok(what.includes('Nobody has ever seen'));
+  assert.ok(what.includes('estimate'));
+  const far = o.facts.filter(f => f.label === 'How far away')[0].text;
+  ['2,000', '5,000', '10,000', '100,000'].forEach(s => assert.ok(far.includes(s), 'the whole of NASA\'s range: ' + s));
+  assert.ok(o.sources.some(u => u.includes('science.nasa.gov/solar-system/oort-cloud/facts')));
+  const rep = Draw.region(fakeCtx(), 820, 460, o, 3, { sunKm: (o.innerKm + o.outerKm) / 2, sunDiameterKm: 1391400, light: 0 });
+  assert.ok(rep.rocks <= 2, 'almost nothing to see');
+});
+
+test('the map stays usable: the Kuiper belt is a ring in the widest view, and the two beyond it are named at the edge, never drawn at a made-up distance', () => {
+  loadAll();
+  const jd = 2461385.5, widest = UI.mapLevels()[0];
+  ['kuiper-belt', 'heliopause', 'oort-cloud'].forEach(id => assert.equal(UI.mapLevelFor(id), widest, id));
+  const hits = Draw.map(fakeCtx(), 820, 460, { jd, cxKm: 0, cyKm: 0, radiusKm: widest, hereId: 'earth', pickId: 'kuiper-belt', dateText: 'x', kmText: UI.km });
+  const kb = hits.filter(h => h.id === 'kuiper-belt')[0], scale = Math.min(820, 460) / 2 * 0.86 / widest;
+  assert.ok(kb && kb.ring, 'the Kuiper belt is drawn as a ring');
+  assert.ok(Math.abs(kb.ring[0] - E.get('kuiper-belt').innerKm * scale) < 1e-6, 'to scale');
+  /* the Oort Cloud is far beyond every view: it is named at the top of the map and can be chosen there */
+  const oort = hits.filter(x => x.id === 'oort-cloud')[0];
+  assert.ok(oort && !oort.ring && oort.y < 60);
+  assert.equal(UI.mapHit(hits, oort.x, oort.y), 'oort-cloud');
+  /* the heliopause is a little beyond the widest view: in a wide window its thin ring shows in the corners, at
+     its true scale; in a square one it is named at the top like the Oort Cloud */
+  const wide = hits.filter(x => x.id === 'heliopause')[0];
+  assert.ok(wide && wide.ring && Math.abs(wide.ring[0] - E.get('heliopause').innerKm * scale) < 1e-6);
+  const square = Draw.map(fakeCtx(), 460, 460, { jd, cxKm: 0, cyKm: 0, radiusKm: widest, hereId: 'earth', pickId: null, dateText: 'x', kmText: UI.km });
+  ['heliopause', 'oort-cloud'].forEach(id => {
+    const h = square.filter(x => x.id === id)[0];
+    assert.ok(h && !h.ring && h.y < 100, id + ' is named at the top of a square map');
+    assert.equal(UI.mapHit(square, h.x, h.y), id);
+  });
+  /* every world is still on the map and can still be chosen */
+  E.all().filter(b => b.parent === null && b.type !== 'star').forEach(b =>
+    assert.ok(hits.some(h => h.id === b.id && !h.ring), b.id));
+});
