@@ -712,6 +712,21 @@ def target_page(path):
     return rel if exists(rel) else None
 
 
+# The History Globe reads its cards and trails from JSON files, one set per language (tools/history/globe_lang.py).
+GLOBE_DATA_RE = re.compile(r'(data-(?:pins|trails)=")/history/assets/(?:[a-z]{2}/)?((?:pins|trails)\.json)(")')
+
+
+def globe_data(m, lang):
+    own = "history/assets/%s/%s" % (lang, m.group(2))
+    return m.group(1) + "/" + (own if exists(own) else "history/assets/" + m.group(2)) + m.group(3)
+
+
+def globe_lang():
+    sys.path.insert(0, os.path.join(ROOT, "tools", "history"))
+    import globe_lang as g
+    return g
+
+
 def refresh_page(rel, en_rel, lang):
     h = read(rel)
     old = h
@@ -734,6 +749,7 @@ def refresh_page(rel, en_rel, lang):
             dest = lang_rel(en_path, lang)
             return m.group(1) + "/" + (dest if exists(dest) else en_path) + m.group(3)
         h = re.sub(r'(<script\b[^>]*\bsrc=")/([a-z0-9_/-]+/assets/(?:[a-z]{2}/)?[a-z0-9_.-]+\.js)(")', script, h)
+        h = GLOBE_DATA_RE.sub(lambda m: globe_data(m, lang), h)
     vs = versions(en_rel)
     h = ALT_RE.sub("", h)
     if len(vs) > 1:
@@ -759,6 +775,7 @@ def all_pages():
 
 
 def cmd_refresh():
+    globe_lang().sync()
     n = 0
     for rel, en, lang in all_pages():
         if refresh_page(rel, en, lang):
@@ -843,6 +860,10 @@ def cmd_check():
                     errs.append("%s: missing hreflang %s" % (rel, c))
         if LANG_LINK_RE.search(h):
             errs.append("%s: old one-language toggle still there" % rel)
+        if lang and any(m.group(0) != globe_data(m, lang) for m in GLOBE_DATA_RE.finditer(h)):
+            errs.append("%s: the globe is not reading its own language's cards" % rel)
+    globe_errs, globe_work = globe_lang().check()
+    errs += globe_errs
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import site_nav
     try:
@@ -853,6 +874,8 @@ def cmd_check():
     if errs:
         sys.exit("ERROR:\n  " + "\n  ".join(errs[:40]) + "\nRun: python3 tools/i18n.py refresh")
     print("i18n OK")
+    for w in globe_work:
+        print("To do: " + w + " (tools/history/globe_lang.py todo <lang>)")
 
 
 def main(argv):
