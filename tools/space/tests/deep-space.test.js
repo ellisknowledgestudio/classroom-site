@@ -194,3 +194,59 @@ test('a journey to or from a deep-space stop grows no globe', () => {
   const between = Draw.journey(fakeCtx(), 820, 460, Object.assign({ progress: 0.5, from: sample('star'), to: sample('galaxy') }, base));
   assert.equal(between.toRadius, 0);
 });
+
+/* ---------- the words on the page ---------- */
+
+test('the page words light-years, kinds and trips for deep-space stops', () => {
+  assert.equal(UI.lyText(4.24), '4.2 light-years');
+  assert.equal(UI.lyText(1), '1 light-year');
+  assert.equal(UI.lyText(860), '860 light-years');
+  assert.equal(UI.lyText(6500), '6,500 light-years');
+  assert.equal(UI.lyText(26000), '26,000 light-years');
+  assert.equal(UI.lyText(168000), '168,000 light-years', 'a figure from NASA is not rounded away');
+  assert.equal(UI.lyText(2537000), '2.5 million light-years');
+  assert.equal(UI.lyText(13.5e9), '13.5 billion light-years');
+  assert.equal(UI.lyText(null), 'Not known');
+  assert.equal(UI.lyText(NaN), 'Not known');
+  assert.equal(UI.lyText(7.5e6 / E.LY_KM), '7.5 million km');
+  assert.equal(UI.yearsText(13.5e9), '13.5 billion years');
+  assert.equal(UI.yearsText(1), '1 year');
+  assert.equal(UI.deepKindLabel('black-hole'), 'Black hole');
+  assert.equal(UI.deepKindLabel('planet'), 'Planet round another star');
+  assert.equal(UI.deepKindLabel('edge'), 'The edge of what we can see');
+  E.DEEP_KINDS.forEach(k => assert.ok(UI.deepKindLabel(k), k));
+  assert.equal(UI.distanceLabel('from-sun'), 'Distance from the Sun');
+  assert.equal(UI.distanceLabel('between-stops'), 'Distance between them');
+  assert.equal(UI.distanceLabel('not-simple'), 'Distance');
+  assert.equal(UI.distanceLabel('orbit-gap'), 'Distance between their orbits');
+  assert.equal(UI.distanceLabel('average'), 'Average distance');
+  loadAll(true);
+  E.register(variant(s => { s.id = 'a'; s.distanceLy = 100; s.sky = { raDeg: 0, decDeg: 0 }; }));
+  E.register(variant(s => { s.id = 'b'; s.distanceLy = 100; s.sky = { raDeg: 90, decDeg: 0 }; }));
+  E.register(variant(s => { s.id = 'p'; s.kind = 'planet'; s.parent = 'a'; s.orbitKm = 7.5e6; }));
+  E.register(variant(s => { s.id = 'z'; s.kind = 'galaxy'; s.distanceLy = null; s.lightTravelYears = 13.5e9; }));
+  E.register(variant(s => { s.id = 'q'; s.distanceLy = null; }));
+  assert.equal(UI.deepDistanceText(E.get('a')), '100 light-years');
+  assert.equal(UI.deepDistanceText(E.get('p')), '100 light-years', 'a planet is as far away as its star');
+  assert.equal(UI.deepLightText(E.get('a')), '100 years to reach us');
+  assert.equal(UI.deepLightText(E.get('p')), '100 years to reach us');
+  assert.equal(UI.deepLightText(E.get('z')), 'Its light set out 13.5 billion years ago');
+  assert.ok(UI.deepDistanceText(E.get('z')).indexOf('No simple distance') === 0);
+  assert.equal(UI.deepDistanceText(E.get('q')), 'Not known');
+  assert.equal(UI.deepLightText(E.get('q')), 'Not known');
+  assert.equal(UI.tripText('earth', 'z', E.C_KMH), 'Nobody can give a simple distance');
+  assert.equal(UI.tripText('earth', 'q', 39937), 'Nobody can give a simple distance');
+  assert.equal(UI.tripText('earth', 'a', E.C_KMH), '100 light-years · 100 years');
+  assert.ok(UI.tripText('a', 'b', E.C_KMH).indexOf('about 140 light-years · ') === 0);
+  assert.ok(/^7\.5 million km · /.test(UI.tripText('a', 'p', E.C_KMH)));
+  assert.ok(/^7\.5 million km · /.test(UI.tripText('p', 'a', E.C_KMH)));
+  assert.ok(/ km · /.test(UI.tripText('earth', 'mars', E.C_KMH)), 'worlds are worded as before');
+  assert.equal(UI.tripText('earth', 'mars', 39937), UI.km(E.distanceKm('earth', 'mars')) + ' · ' + E.formatDuration(E.travelSeconds(E.distanceKm('earth', 'mars'), 39937)));
+  assert.equal(UI.startBodyId('?body=a'), 'a');
+  assert.equal(UI.startBodyId('?body=p'), 'p');
+  assert.equal(UI.hasSunward(E.get('a')), true);
+  [UI.tripText('earth', 'z', 39937), UI.tripText('earth', 'a', 39937), UI.tripText('a', 'p', E.C_KMH),
+   UI.deepDistanceText(E.get('z')), UI.deepLightText(E.get('z'))]
+    .forEach(t => assert.ok(!/NaN|undefined|^0 |—/.test(t), t));
+  assert.ok(E.validate(variant(s => { delete s.parent; })).length, 'parent must be written, as null or a star');
+});

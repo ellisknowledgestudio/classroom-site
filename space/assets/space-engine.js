@@ -126,7 +126,7 @@
  *                                // the stretching of space leaves no simple distance (then distanceLy is null)
  *     sky: {raDeg: 217.4, decDeg: -62.7},   // where it is in the sky (from SIMBAD); null only for kind 'edge'
  *     parent: null,              // a planet whose star is also a stop: that star's id, and then
- *     orbitKm: null,             //   its average distance from that star in km. Otherwise both null or absent
+ *     orbitKm: null,             //   its average distance from that star in km. Otherwise parent is null
  *     facts: [                   // the fact file: at least three rows, each {label, text}
  *       {label: 'What it is', text: '...'}
  *     ],
@@ -218,9 +218,11 @@
   'use strict';
 
   var C_KMH = 299792.458 * 3600;
-  /* The km in one light-year. NASA ("What is a light-year?", https://science.nasa.gov/exoplanets/what-is-a-light-year/)
-     gives it as 9.46 trillion kilometres. */
-  var LY_KM = 9.46e12;
+  /* The km in one light-year. NASA ("What is a light-year?", https://science.nasa.gov/exoplanets/what-is-a-light-year/):
+     "Light-year is the distance light travels in one year", which it gives as 9.46 trillion kilometres. It is
+     worked out here from the speed of light and a year of 365.25 days (9.4607 trillion km), so that a trip
+     of N light-years at light speed takes exactly N years. */
+  var LY_KM = C_KMH * 24 * 365.25;
 
   var SPEEDS = [
     { id: 'apollo', label: 'Apollo 10 (fastest crewed flight)', kmh: 39937,
@@ -665,7 +667,8 @@
                !isNum(b.sky.decDeg) || b.sky.decDeg < -90 || b.sky.decDeg > 90) {
       p.push('sky must be {raDeg 0 to 360, decDeg -90 to 90}');
     }
-    if (b.parent !== null && b.parent !== undefined) {
+    if (b.parent === undefined) { p.push('parent must be written: null, or for a planet the id of its star'); }
+    else if (b.parent !== null) {
       if (b.kind !== 'planet' || !isStr(b.parent)) { p.push('only a planet may have a parent (the id of its star)'); }
       else if (!isNum(b.orbitKm) || b.orbitKm <= 0) { p.push('a planet with a parent needs orbitKm, its average distance from its star'); }
     }

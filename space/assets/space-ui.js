@@ -28,7 +28,13 @@
   var DASH = '—';
   var TYPE_LABEL = { 'star': 'Star', 'planet': 'Planet', 'dwarf-planet': 'Dwarf planet', 'moon': 'Moon', 'region': 'Region of space' };
   function isRegion(b) { return !!b && b.type === 'region'; }
+  function isDeep(b) { return Engine.isDeep(b); }
+  /* a moon of a planet, or a planet round another star that is visited from its star */
   function isMoon(b) { return !!b && !isRegion(b) && b.parent !== null; }
+  var DEEP_KIND_LABEL = { 'star': 'Star', 'planet': 'Planet round another star', 'nebula': 'Nebula', 'supernova': 'Supernova remains',
+    'black-hole': 'Black hole', 'galaxy': 'Galaxy', 'edge': 'The edge of what we can see' };
+  function deepKindLabel(kind) { return DEEP_KIND_LABEL[kind] || 'Far-off object'; }
+  function typeLabel(b) { return isDeep(b) ? deepKindLabel(b.kind) : TYPE_LABEL[b.type]; }
 
   /* ---------- pure helpers (tested in tools/space/tests/page.test.js) ---------- */
 
@@ -157,10 +163,63 @@
     if (v >= 1e6) { return trim(v / 1e6, 1) + ' million km/h'; }
     return Math.round(v).toLocaleString('en-GB') + ' km/h';
   }
+  /* ---------- light-years (pure, tested in tools/space/tests/deep-space.test.js) ---------- */
+  /* A number of light-years or years in words. Under 100 it keeps one decimal place; thousands keep three
+     significant figures, so a figure such as NASA's 168,000 is shown as given; millions and billions keep one
+     decimal place. */
+  function bigCount(v) {
+    if (v >= 1e9) { return trim(v / 1e9, 1) + ' billion'; }
+    if (v >= 1e6) { return trim(v / 1e6, 1) + ' million'; }
+    if (v >= 1000) { return parseFloat(v.toPrecision(3)).toLocaleString('en-GB'); }
+    if (v >= 100) { return String(Math.round(v)); }
+    return trim(v, 1);
+  }
+  function counted(v, word) { var n = bigCount(v); return n + ' ' + word + (n === '1' ? '' : 's'); }
+  function lyText(ly) {
+    if (typeof ly !== 'number' || !isFinite(ly)) { return 'Not known'; }
+    if (ly < 0.01) { return km(ly * Engine.LY_KM); }   /* a planet and its own star */
+    return counted(ly, 'light-year');
+  }
+  function yearsText(y) { return (typeof y !== 'number' || !isFinite(y)) ? 'Not known' : counted(y, 'year'); }
+  /* a distance we worked out ourselves (between two far stops): two significant figures, with "about" */
+  function lyAbout(ly) { return 'about ' + lyText(parseFloat(ly.toPrecision(2))); }
+  /* a planet that goes round a star which is itself a stop is as far from us as that star */
+  function deepStar(stop) { var s = stop && stop.parent ? Engine.get(stop.parent) : null; return isDeep(s) ? s : stop; }
+  function deepDistanceText(stop) {
+    var s = deepStar(stop);
+    if (typeof s.distanceLy === 'number') { return lyText(s.distanceLy); }
+    if (typeof s.lightTravelYears === 'number') { return 'No simple distance: space has stretched while its light was travelling'; }
+    return 'Not known';
+  }
+  function deepLightText(stop) {
+    var s = deepStar(stop);
+    if (typeof s.distanceLy === 'number') { return yearsText(s.distanceLy) + ' to reach us'; }
+    if (typeof s.lightTravelYears === 'number') { return 'Its light set out ' + yearsText(s.lightTravelYears) + ' ago'; }
+    return 'Not known';
+  }
+  var NOT_SIMPLE = 'Nobody can give a simple distance';
+  /* How far apart two stops are, in the words the dials use; null when there is no simple distance. */
+  function gapText(fromId, toId) {
+    var kind = Engine.distanceKind(fromId, toId);
+    if (kind === 'not-simple') { return null; }
+    if (kind === 'from-sun') { return lyText(Engine.distanceLy(fromId, toId)); }
+    if (kind === 'between-stops') { return lyAbout(Engine.distanceLy(fromId, toId)); }
+    return km(Engine.distanceKm(fromId, toId));
+  }
+  /* The line under a route button: how far, and how long at this speed (km/h). */
+  function tripText(fromId, toId, speedKmh) {
+    var gap = gapText(fromId, toId);
+    if (gap === null) { return NOT_SIMPLE; }
+    return gap + ' · ' + Engine.formatDuration(Engine.travelSeconds(Engine.distanceKm(fromId, toId), speedKmh));
+  }
+
   function hasSunward(body) { return (isRegion(body) || body.parent === null) && body.type !== 'star'; }
   function distanceLabel(kind) {
     if (kind === 'edge') { return 'Distance to its nearer edge'; }
     if (kind === 'from-edge') { return 'Distance from its nearer edge'; }
+    if (kind === 'from-sun') { return 'Distance from the Sun'; }
+    if (kind === 'between-stops') { return 'Distance between them'; }
+    if (kind === 'not-simple') { return 'Distance'; }
     return kind === 'average' ? 'Average distance' : 'Distance between their orbits';
   }
   function cap(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
@@ -247,8 +306,8 @@
 
     function body() { return Engine.get(state.bodyId); }
     /* 'in orbit around Mars', or 'flying through the asteroid belt' */
-    function atText(b) { return (isRegion(b) ? 'flying through ' : 'in orbit around ') + b.name; }
-    function parentName(b) { var p = Engine.get(b.parent); return p ? p.name : 'its planet'; }
+    function atText(b) { return (isDeep(b) ? 'at ' : isRegion(b) ? 'flying through ' : 'in orbit around ') + b.name; }
+    function parentName(b) { var p = Engine.get(b.parent); return p ? p.name : (isDeep(b) ? 'its star' : 'its planet'); }
     function speed() { return Engine.SPEEDS[state.speed]; }
     function journey(kmAway) { return Engine.formatDuration(Engine.travelSeconds(kmAway, speed().kmh)); }
 
@@ -311,7 +370,7 @@
     }
     function directText(toId) {
       var d = todayKm(toId);
-      if (isNaN(d)) { return tripText(toId); }
+      if (isNaN(d)) { return tripHere(toId); }
       return km(d) + ' today · ' + journey(d);
     }
     function openMap() {
@@ -392,10 +451,11 @@
       for (i = 0; i < chips.length; i++) {
         id = chips[i].getAttribute('data-world'); b = Engine.get(id);
         label = cap(b.name);
-        if (isMoon(b)) { label += ', a moon of ' + parentName(b); }
+        if (isDeep(b)) { label += ', ' + deepKindLabel(b.kind).toLowerCase() + (isMoon(b) ? ' ' + parentName(b) : ''); }
+        else if (isMoon(b)) { label += ', a moon of ' + parentName(b); }
         if (isRegion(b)) { label += ', a region of space'; }
         if (id === state.bodyId) { label += ' (you are here)'; }
-        if (!isRegion(b) && !Engine.positionKm(id, today())) { label += ' (not on the map yet)'; }
+        if (!isRegion(b) && !isDeep(b) && !Engine.positionKm(id, today())) { label += ' (not on the map yet)'; }
         chips[i].setAttribute('aria-label', label);
         chips[i].setAttribute('aria-pressed', id === state.map.pick ? 'true' : 'false');
         chips[i].className = 'sx-chip' + (isMoon(b) ? ' sx-chip-moon' : '') + (id === state.bodyId ? ' sx-chip-here' : '');
@@ -403,9 +463,16 @@
     }
 
     /* --- what the dials and buttons show in each state --- */
-    function tripText(toId) {
-      var d = Engine.distanceKm(state.bodyId, toId);
-      return km(d) + ' · ' + journey(d);
+    function tripHere(toId) { return tripText(state.bodyId, toId, speed().kmh); }
+    /* the two dials for a trip with no real distance today: how far (in km or light-years), and how long */
+    function gapDials(kind, fromId, toId) {
+      var gap = gapText(fromId, toId);
+      if (gap === null) {
+        elDials.appendChild(dial('Distance', NOT_SIMPLE + ': space has stretched while the light was travelling', true));
+        return;
+      }
+      elDials.appendChild(dial(distanceLabel(kind), gap));
+      elDials.appendChild(dial('Journey time at this speed', journey(Engine.distanceKm(fromId, toId)), true));
     }
 
     function renderDials() {
@@ -418,14 +485,13 @@
           elDials.appendChild(dial('Journey time at this speed', journey(state.zipToday), true));
           elDials.appendChild(dial(distanceLabel(state.zipKind), km(state.zipKm)));
         } else {
-          elDials.appendChild(dial(distanceLabel(state.zipKind), km(state.zipKm)));
-          elDials.appendChild(dial('Journey time at this speed', journey(state.zipKm), true));
+          gapDials(state.zipKind, state.zipFrom, state.zipTo);
         }
         elDials.appendChild(dial('Ship speed', kmh(speed().kmh)));
       } else if (state.mode === 'map') {
         var pick = state.map.pick ? Engine.get(state.map.pick) : null;
         elDials.appendChild(dial(isRegion(b) ? 'You are in' : 'You are at', cap(b.name)));
-        elDials.appendChild(dial(isRegion(pick) ? 'Chosen region' : 'Chosen world', pick ? cap(pick.name) : 'None yet'));
+        elDials.appendChild(dial(isRegion(pick) ? 'Chosen region' : (isDeep(pick) ? 'Chosen stop' : 'Chosen world'), pick ? cap(pick.name) : 'None yet'));
         if (pick && pick.id !== b.id) {
           var dToday = todayKm(pick.id), kind = Engine.distanceKind(b.id, pick.id), gap = Engine.distanceKm(b.id, pick.id);
           if (!isNaN(dToday)) {
@@ -433,8 +499,7 @@
             elDials.appendChild(dial('Journey time at this speed', journey(dToday), true));
             elDials.appendChild(dial(distanceLabel(kind), km(gap)));
           } else {
-            elDials.appendChild(dial(distanceLabel(kind), km(gap)));
-            elDials.appendChild(dial('Journey time at this speed', journey(gap), true));
+            gapDials(kind, b.id, pick.id);
           }
         }
       } else if (state.mode === 'descent') {
@@ -452,6 +517,13 @@
           if (r.madeOf) { elDials.appendChild(dial('Made of', r.madeOf, true)); }
           if (r.note) { elDials.appendChild(dial('What happens here', r.note, true)); }
         }
+      } else if (isDeep(b)) {
+        /* a far stop: what it is, how far away, and how old the light is that we see it by. No dive. */
+        elDials.appendChild(dial('You are at', cap(b.name)));
+        elDials.appendChild(dial('Type', typeLabel(b)));
+        elDials.appendChild(dial('Distance from the Sun', deepDistanceText(b), true));
+        elDials.appendChild(dial(lightLabel(b), deepLightText(b), true));
+        if (isMoon(b) && Engine.get(b.parent)) { elDials.appendChild(dial('Average distance from ' + parentName(b), km(b.orbitKm), true)); }
       } else if (isRegion(b)) {
         /* a region: where you are, how wide it is and how far from the Sun. There is nothing to dive into. */
         elDials.appendChild(dial('You are in', cap(b.name)));
@@ -468,6 +540,9 @@
         }
       }
     }
+
+    /* 'Its light takes' 4.2 years to reach us, or 'Its light': set out 13 billion years ago */
+    function lightLabel(b) { return deepLightText(b).indexOf('Its light') === 0 ? 'How old its light is' : 'Its light takes'; }
 
     function renderRoute() {
       var b = body(), n = Engine.neighbours(state.bodyId);
@@ -507,23 +582,23 @@
         elRoute.appendChild(button('Back to orbit', null, toOrbit, atEnd ? 'main' : null));
       } else {
         if (isMoon(b)) {
-          elRoute.appendChild((Engine.get(b.parent) ? button('Back to ' + parentName(b), tripText(b.parent), function () { zipTo(b.parent); }, 'main') : button('Back to ' + parentName(b), 'Coming soon', null)));
+          elRoute.appendChild((Engine.get(b.parent) ? button('Back to ' + parentName(b), tripHere(b.parent), function () { zipTo(b.parent); }, 'main') : button('Back to ' + parentName(b), 'Coming soon', null)));
         } else {
           if (hasSunward(b)) {
             elRoute.appendChild(n.sunward
-              ? button('Towards the Sun: ' + Engine.get(n.sunward).name, tripText(n.sunward), function () { zipTo(n.sunward); }, 'main')
+              ? button('Towards the Sun: ' + Engine.get(n.sunward).name, tripHere(n.sunward), function () { zipTo(n.sunward); }, 'main')
               : button('Towards the Sun', 'Coming soon', null));
           }
           n.moons.forEach(function (id) {
-            elRoute.appendChild(button('Visit ' + Engine.get(id).name, tripText(id), function () { zipTo(id); }, 'main'));
+            elRoute.appendChild(button('Visit ' + Engine.get(id).name, tripHere(id), function () { zipTo(id); }, 'main'));
           });
           elRoute.appendChild(n.outward
-            ? button('Away from the Sun: ' + Engine.get(n.outward).name, tripText(n.outward), function () { zipTo(n.outward); }, 'main')
-            : button('Away from the Sun', 'Coming soon', null));
+            ? button('Away from the Sun: ' + Engine.get(n.outward).name, tripHere(n.outward), function () { zipTo(n.outward); }, 'main')
+            : button('Away from the Sun', isDeep(b) && b.kind === 'edge' ? 'Nothing beyond: this is as far as anyone can see' : 'Coming soon', null));
         }
         elRoute.appendChild(button('Open the map', 'See where every world is today and fly straight to any of them', openMap));
         /* a region is open space: there is nothing to dive into, so it has no Dive button */
-        if (!isRegion(b)) { elRoute.appendChild(button('Dive in', b.atmosphere.layers.length ? 'Fall through the atmosphere' : 'Fall to the surface', dive)); }
+        if (!isRegion(b) && !isDeep(b)) { elRoute.appendChild(button('Dive in', b.atmosphere.layers.length ? 'Fall through the atmosphere' : 'Fall to the surface', dive)); }
         var ff = button(state.mode === 'facts' ? 'Close fact file' : 'Fact file', null, toggleFacts);
         ff.setAttribute('aria-expanded', state.mode === 'facts' ? 'true' : 'false');
         elRoute.appendChild(ff);
@@ -550,8 +625,13 @@
       clear(elFactsBody);
       var dl = el('dl', 'sx-facts-list');
       function row(label, value) { dl.appendChild(el('dt', null, label)); dl.appendChild(el('dd', null, value)); }
-      row('Type', TYPE_LABEL[b.type]);
-      if (isRegion(b)) {
+      row('Type', typeLabel(b));
+      if (isDeep(b)) {
+        row('Distance from the Sun', deepDistanceText(b));
+        row(lightLabel(b), deepLightText(b));
+        if (isMoon(b) && Engine.get(b.parent)) { row('Average distance from ' + parentName(b), km(b.orbitKm)); }
+        b.facts.forEach(function (f) { row(f.label, f.text); });
+      } else if (isRegion(b)) {
         row('Distance from the Sun', regionSunText(b));
         row('How wide it is', regionWidthText(b));
         b.facts.forEach(function (f) { row(f.label, f.text); });
@@ -616,6 +696,7 @@
       if (state.mode === 'map') {
         return state.map.focus && state.map.focus !== sunId() ? 'Map: ' + systemName(state.map.focus) : 'Map of the solar system';
       }
+      if (isDeep(b)) { return 'At ' + b.name; }
       return isRegion(b) ? 'Flying through ' + b.name : cap(b.name) + ' from orbit';
     }
 
@@ -637,12 +718,14 @@
       state.zipFrom = state.bodyId;
       state.zipJd = direct ? today() : NaN;
       state.zipSeconds = Engine.journeySeconds(isNaN(state.zipToday) ? state.zipKm : state.zipToday);
+      if (state.zipKind === 'not-simple') { state.zipSeconds = 9; }   /* the furthest stops: the longest trip on screen */
       state.zipEvents = Engine.journeyEvents(state.bodyId, id, state.zipJd);
       state.zipStart = now();
       state.mode = 'zip';
       state.wantFocus = !!direct;   /* the Fly button is about to go, so hand the keyboard on when we arrive */
       renderAll('Flying to ' + Engine.get(id).name + '. ' +
-        (isNaN(state.zipToday) ? distanceLabel(state.zipKind) + ': ' + km(state.zipKm) + '. Journey time at this speed: ' + journey(state.zipKm) + '.'
+        (isNaN(state.zipToday) ? (gapText(state.bodyId, id) === null ? NOT_SIMPLE + '.'
+            : distanceLabel(state.zipKind) + ': ' + gapText(state.bodyId, id) + '. Journey time at this speed: ' + journey(state.zipKm) + '.')
                                : 'Distance today: ' + km(state.zipToday) + '. Journey time at this speed: ' + journey(state.zipToday) + '.') +
         journeySummary(state.zipEvents));
     }
@@ -743,6 +826,8 @@
           jd: today(), cxKm: v.x, cyKm: v.y, radiusKm: v.r,
           hereId: state.bodyId, pickId: state.map.pick, dateText: dateText(), kmText: km
         });
+      } else if (isDeep(b)) {
+        Draw.deep(ctx, size.w, size.h, b, reduce ? 0 : t, { light: 0.05 });
       } else if (isRegion(b)) {
         var star = Engine.get('sun'), mid = ((b.innerKm === null ? b.outerKm : b.innerKm) + (b.outerKm === null ? b.innerKm : b.outerKm)) / 2;
         Draw.region(ctx, size.w, size.h, b, reduce ? 0 : t, { sunKm: mid, sunDiameterKm: star ? star.facts.diameter.value : 0, light: journeyLight(mid) });
@@ -767,6 +852,8 @@
     mapLevels: mapLevels, mapFit: mapFit, mapLevelFor: mapLevelFor, mapTween: mapTween, mapHit: mapHit,
     journeyCaption: journeyCaption, journeyLight: journeyLight, journeySummary: journeySummary,
     regionSunText: regionSunText, regionWidthText: regionWidthText,
+    lyText: lyText, yearsText: yearsText, deepKindLabel: deepKindLabel, deepDistanceText: deepDistanceText,
+    deepLightText: deepLightText, tripText: tripText,
     km: km, kmh: kmh, temp: temp, pressure: pressure
   };
 }));
