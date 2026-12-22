@@ -43,6 +43,9 @@ SKIP_DIRS = {".git", ".github", "eks2", "output", "templates", "fragments", "too
 # in shared data files, not in the page), and Adult IT Skills (real commands, error
 # messages and mission checks must stay in English).
 EXCLUDE = ("english/", "space/explorer/", "adult-it/")
+# Folders whose other .html files are translated too, to <dir>/<lang>/<same name>:
+# the framed tool and the element pages of the periodic table.
+PART_DIRS = ("science/periodic-table/",)
 SECTION_ORDER = ["", "it", "science", "math", "geography", "electricity", "telephony", "space", "history"]
 
 NAV_START, NAV_END = "<!-- EKS-SITE-NAV:START -->", "<!-- EKS-SITE-NAV:END -->"
@@ -65,6 +68,8 @@ def english_pages():
                          and not is_lang_dir(rel_dir, d))
         if "index.html" in files:
             out.append((rel_dir + "/" if rel_dir else "") + "index.html")
+        if rel_dir + "/" in PART_DIRS:
+            out += sorted(rel_dir + "/" + f for f in files if f.endswith(".html") and f != "index.html")
     return out
 
 
@@ -92,7 +97,7 @@ def lang_rel(en_rel, lang):
     d = os.path.dirname(en_rel)
     if not d:
         return HOME_SEG.get(lang, lang) + "/index.html"
-    return d + "/" + lang + "/index.html"
+    return d + "/" + lang + "/" + os.path.basename(en_rel)
 
 
 def en_of(rel):
@@ -101,13 +106,14 @@ def en_of(rel):
     if len(parts) == 2 and parts[0] in HOME_SEGS:
         return "index.html", HOME_SEGS[parts[0]]
     if len(parts) >= 3 and parts[-2] in CODES and os.path.isfile(os.path.join(ROOT, *parts[:-2], "index.html")):
-        return "/".join(parts[:-2] + ["index.html"]), parts[-2]
+        return "/".join(parts[:-2] + parts[-1:]), parts[-2]
     return rel, None
 
 
 def url_of(rel):
     d = os.path.dirname(rel)
-    return SITE + "/" + (d + "/" if d else "")
+    page = os.path.basename(rel)
+    return SITE + "/" + (d + "/" if d else "") + ("" if page == "index.html" else page)
 
 
 def exists(rel):
@@ -734,6 +740,17 @@ LANG_LINK_RE = re.compile(r'<a class="lang"[^>]*>.*?</a>', re.S)
 HREF_RE = re.compile(r'(href=\\?["\'])(https://classroom\.ellisknowledgestudio\.com)?(/[a-z0-9/_-]*?)(/?)(#[^"\'\\]*)?(\\?["\'])')
 
 
+PART_RE = re.compile(r'(\b(?:href|src)=["\'](?:https://classroom\.ellisknowledgestudio\.com)?)/((?:%s)(?:[a-z]{2}/)?[a-z0-9-]+\.html)(["\'])'
+                     % "|".join(map(re.escape, PART_DIRS)))
+
+
+def part_link(m, lang):
+    """A link to a part page: the same-language file where there is one."""
+    en, _ = en_of(m.group(2))
+    own = lang_rel(en, lang)
+    return m.group(1) + "/" + (own if exists(own) else en) + m.group(3)
+
+
 def target_page(path):
     """'/it/binary' -> 'it/binary/index.html' if that English page exists."""
     p = path.strip("/")
@@ -757,6 +774,7 @@ def refresh_page(rel, en_rel, lang):
             return m.group(1) + url_of(dest) + (m.group(5) or "") + m.group(6)
         parts = re.split("(%s.*?%s)" % (re.escape(NAV_START), re.escape(NAV_END)), h, flags=re.S)
         h = "".join(p if p.startswith(NAV_START) else HREF_RE.sub(link, p) for p in parts)
+        h = PART_RE.sub(lambda m: part_link(m, lang), h)
 
         def script(m):
             path = m.group(2)

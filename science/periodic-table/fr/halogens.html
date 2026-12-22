@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="fr; source 2f24c36013bb">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halogènes | Ellis Knowledge Studio</title>
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/science/periodic-table/fr/halogens.html">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/science/periodic-table/halogens.html">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/science/periodic-table/es/halogens.html">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/science/periodic-table/fr/halogens.html">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/science/periodic-table/el/halogens.html">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/science/periodic-table/halogens.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1C3F;
+    --bg-raised: #16234E;
+    --ink: #F7F9FC;
+    --ink-dim: #9FB0DE;
+    --line: #26356b;
+    --gold: #F4B942;
+    --ink-strong: #0A1330;
+
+    --f:  #F5E36B;
+    --cl: #B7D96B;
+    --br: #C4553B;
+    --i:  #9463C7;
+    --at: #6B6F76;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Nunito Sans', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px 80px; }
+
+  header.top { padding: 28px 0 8px; }
+
+  .crumb { font-size: 14px; color: var(--ink-dim); letter-spacing: 0.01em; }
+  .crumb a { color: var(--ink-dim); text-decoration: none; border-bottom: 1px solid transparent; }
+  .crumb a:hover { border-bottom-color: var(--ink-dim); }
+
+  h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 700; margin: 6px 0 4px; letter-spacing: -0.01em; }
+
+  .subhead { color: var(--ink-dim); font-size: 17px; max-width: 58ch; margin: 0 0 12px; }
+
+  .state-key {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--ink-dim);
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .state-key span { display: flex; align-items: center; gap: 6px; }
+  .key-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-dim); }
+  .key-dot.gas { filter: blur(0.5px); opacity: 0.6; }
+  .key-dot.solid { border-radius: 2px; }
+
+  /* ---- State rack ---- */
+  .rack {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(16px, 3.4vw, 34px);
+    padding: 20px 0 8px;
+    flex-wrap: wrap;
+  }
+
+  .state-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .shape {
+    width: 54px;
+    height: 54px;
+    background: var(--glow);
+    opacity: 0.3;
+    transition: opacity 0.35s ease, transform 0.2s ease, filter 0.35s ease;
+  }
+
+  /* gas: soft blurred blob */
+  .shape.gas {
+    border-radius: 46% 54% 40% 60% / 55% 45% 55% 45%;
+    filter: blur(3px);
+  }
+  /* liquid: droplet */
+  .shape.liquid {
+    border-radius: 50% 50% 50% 0%;
+    transform: rotate(45deg);
+  }
+  /* solid: crystal */
+  .shape.solid {
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  }
+
+  .state-btn:hover .shape { transform: translateY(-3px); }
+  .state-btn:hover .shape.liquid { transform: translateY(-3px) rotate(45deg); }
+
+  .state-btn[aria-pressed="true"] .shape {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px var(--glow));
+  }
+  .state-btn[aria-pressed="true"] .shape.gas {
+    filter: blur(1.5px) drop-shadow(0 0 12px var(--glow));
+  }
+
+  .state-symbol { font-size: 15px; font-weight: 600; color: var(--ink-dim); transition: color 0.35s ease; }
+  .state-btn[aria-pressed="true"] .state-symbol { color: var(--glow); }
+
+  .state-btn[data-el="f"]  .shape { --glow: var(--f); }
+  .state-btn[data-el="cl"] .shape { --glow: var(--cl); }
+  .state-btn[data-el="br"] .shape { --glow: var(--br); }
+  .state-btn[data-el="i"]  .shape { --glow: var(--i); }
+  .state-btn[data-el="at"] .shape { --glow: var(--at); }
+
+  /* ---- Detail card ---- */
+  .detail {
+    margin-top: 44px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 30px;
+    border-left: 4px solid var(--glow, var(--ink-dim));
+  }
+
+  .detail-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .detail-symbol { font-family: 'Baloo 2', sans-serif; font-size: 40px; font-weight: 800; color: var(--glow, var(--ink)); }
+  .detail-name { font-family: 'Baloo 2', sans-serif; font-size: 24px; font-weight: 700; }
+  .detail-meta { color: var(--ink-dim); font-size: 15px; }
+  .detail-fact { margin-top: 14px; font-size: 16px; max-width: 62ch; }
+
+  .stat-row { display: flex; gap: 28px; margin-top: 18px; flex-wrap: wrap; }
+  .stat-label { font-size: 12px; color: var(--ink-dim); }
+  .stat-value { font-size: 18px; font-weight: 600; }
+
+  /* ---- Callout ---- */
+  .callout {
+    margin-top: 28px;
+    padding: 20px 24px;
+    border-radius: 14px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    font-size: 15.5px;
+    max-width: 62ch;
+  }
+  .callout strong { color: var(--gold); }
+
+  /* ---- Quiz ---- */
+  .quiz-toggle {
+    margin-top: 40px;
+    background: var(--gold);
+    border: none;
+    color: var(--ink-strong);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 14px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .quiz-toggle:hover { opacity: 0.9; }
+
+  .quiz { display: none; margin-top: 24px; }
+  .quiz.open { display: block; }
+
+  .q {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+  .q-text { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    text-align: left;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .q-opt:hover { border-color: var(--ink-dim); }
+  .q-opt.correct { border-color: #6FCF97; background: #16261E; }
+  .q-opt.wrong { border-color: #E85D5D; background: #2A1818; }
+
+  .score-line { margin-top: 18px; font-size: 16px; color: var(--ink-dim); }
+  .score-line strong { color: var(--ink); }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-dim);
+    font-size: 14px;
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="crumb"><a href="https://classroom.ellisknowledgestudio.com/science/periodic-table/fr/">Tableau périodique</a> / Halogènes</div>
+    <h1>Halogènes</h1>
+    <p class="subhead">Le seul groupe où l'on trouve côte à côte un gaz, un liquide et un solide à température ambiante. Touche une forme pour voir l'état et la couleur réels de chaque élément.</p>
+  </header>
+
+  <div class="state-key">
+    <span><span class="key-dot gas"></span>Gaz</span> <span><span class="key-dot liquid" style="border-radius:50% 50% 50% 0%; transform:rotate(45deg);"></span>Liquide</span> <span><span class="key-dot solid"></span>Solide</span>
+  </div>
+
+  <div class="rack" id="rack">
+    <button class="state-btn" data-el="f" aria-pressed="false">
+      <div class="shape gas"></div>
+      <span class="state-symbol">F</span>
+    </button>
+    <button class="state-btn" data-el="cl" aria-pressed="false">
+      <div class="shape gas"></div>
+      <span class="state-symbol">Cl</span>
+    </button>
+    <button class="state-btn" data-el="br" aria-pressed="false">
+      <div class="shape liquid"></div>
+      <span class="state-symbol">Br</span>
+    </button>
+    <button class="state-btn" data-el="i" aria-pressed="false">
+      <div class="shape solid"></div>
+      <span class="state-symbol">I</span>
+    </button>
+    <button class="state-btn" data-el="at" aria-pressed="false">
+      <div class="shape solid"></div>
+      <span class="state-symbol">At</span>
+    </button>
+  </div>
+
+  <div class="detail" id="detail">
+    <div class="detail-head">
+      <span class="detail-symbol" id="d-symbol">F</span> <span class="detail-name" id="d-name">Fluor</span> <span class="detail-meta" id="d-meta">Gaz jaune pâle</span>
+    </div>
+    <div class="stat-row">
+      <div><div class="stat-label">Numéro atomique</div><div class="stat-value" id="d-num">9</div></div>
+      <div><div class="stat-label">Masse atomique</div><div class="stat-value" id="d-mass">19.0</div></div>
+    </div>
+    <p class="detail-fact" id="d-fact">L'élément le plus réactif de tout le tableau périodique&nbsp;: il réagit même avec le verre. En quantités minuscules et sans danger, on l'ajoute au dentifrice et à l'eau potable pour protéger les dents.</p>
+  </div>
+
+  <div class="callout">
+    <strong>Pourquoi sont-ils si réactifs&nbsp;?</strong> Les halogènes ont sept électrons sur leur couche externe&nbsp;: il ne leur en manque qu'un pour la compléter. Prendre un seul électron à un autre atome suffit, alors les halogènes réagissent volontiers avec presque tout ce qui peut leur en céder un.
+  </div>
+
+  <button class="quiz-toggle" id="quizToggle">Teste-toi →</button>
+
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1">
+      <div class="q-text">1. Quel est le seul halogène liquide à température ambiante&nbsp;?</div>
+      <div class="q-opts">
+        <button class="q-opt">Chlore</button>
+        <button class="q-opt">Brome</button>
+        <button class="q-opt">Iode</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2">
+      <div class="q-text">2. Quel halogène est un solide qui dégage une vapeur violette&nbsp;?</div>
+      <div class="q-opts">
+        <button class="q-opt">Fluor</button>
+        <button class="q-opt">Brome</button>
+        <button class="q-opt">Iode</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0">
+      <div class="q-text">3. Combien d'électrons un halogène a-t-il sur sa couche externe&nbsp;?</div>
+      <div class="q-opts">
+        <button class="q-opt">7</button>
+        <button class="q-opt">1</button>
+        <button class="q-opt">8</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1">
+      <div class="q-text">4. Quel halogène réagit si fort qu'il peut même attaquer le verre&nbsp;?</div>
+      <div class="q-opts">
+        <button class="q-opt">Chlore</button>
+        <button class="q-opt">Fluor</button>
+        <button class="q-opt">Astate</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2">
+      <div class="q-text">5. Quel halogène est le gaz jaune-vert pâle autrefois utilisé pour désinfecter les piscines&nbsp;?</div>
+      <div class="q-opts">
+        <button class="q-opt">Fluor</button>
+        <button class="q-opt">Brome</button>
+        <button class="q-opt">Chlore</button>
+      </div>
+    </div>
+    <div class="score-line" id="scoreLine">Score&nbsp;: <strong>0 / 5</strong></div>
+  </div>
+
+  <footer>
+    Fait partie de la série sur le tableau périodique, par Ellis Knowledge Studio. Autres catégories&nbsp;: gaz nobles, métaux alcalins, métaux de transition, métalloïdes, non-métaux.
+  </footer>
+
+</div>
+
+<script>
+  const data = {
+    f:  { symbol: "F", name: "Fluor", meta: "Gaz jaune pâle", num: 9, mass: "19.0",
+      fact: "L'élément le plus réactif de tout le tableau périodique : il réagit même avec le verre. En quantités minuscules et sans danger, on l'ajoute au dentifrice et à l'eau potable pour protéger les dents." },
+    cl: { symbol: "Cl", name: "Chlore", meta: "Gaz jaune-vert", num: 17, mass: "35.5",
+      fact: "On l'utilise pour désinfecter l'eau potable et les piscines, car il tue les bactéries. Seul, ce gaz est toxique : il a même servi d'arme chimique pendant la Première Guerre mondiale." },
+    br: { symbol: "Br", name: "Brome", meta: "Liquide brun rougeâtre", num: 35, mass: "79.9",
+      fact: "L'un des deux seuls éléments liquides à température ambiante (l'autre, le mercure, est un métal). Il dégage une vapeur brun orangé à l'odeur piquante." },
+    i:  { symbol: "I", name: "Iode", meta: "Solide gris-noir, vapeur violette", num: 53, mass: "126.9",
+      fact: "Un solide terne gris-noir qui saute l'étape liquide et se transforme directement, quand on le chauffe, en une étonnante vapeur violette. Ton corps en a besoin en petites quantités pour fabriquer les hormones de la thyroïde." },
+    at: { symbol: "At", name: "Astate", meta: "Extrêmement rare : couleur non confirmée", num: 85, mass: "210",
+      fact: "Si rare et si radioactif qu'on pense qu'il en existe moins d'un gramme à la fois dans la croûte terrestre : il se désintègre presque aussi vite qu'il se forme." }
+  };
+
+  const rack = document.getElementById('rack');
+  const buttons = rack.querySelectorAll('.state-btn');
+
+  function selectElement(el) {
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.el === el ? 'true' : 'false'));
+    const d = data[el];
+    document.getElementById('d-symbol').textContent = d.symbol;
+    document.getElementById('d-name').textContent = d.name;
+    document.getElementById('d-meta').textContent = d.meta;
+    document.getElementById('d-num').textContent = d.num;
+    document.getElementById('d-mass').textContent = /^(fr|el)/.test(document.documentElement.lang) ? d.mass.replace('.', ',') : d.mass;
+    document.getElementById('d-fact').textContent = d.fact;
+    document.getElementById('detail').style.setProperty('--glow', `var(--${el})`);
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => selectElement(b.dataset.el)));
+  selectElement('f');
+
+  const quizToggle = document.getElementById('quizToggle');
+  const quiz = document.getElementById('quiz');
+  quizToggle.addEventListener('click', () => {
+    quiz.classList.toggle('open');
+    quizToggle.textContent = quiz.classList.contains('open') ? 'Masquer le quiz' : 'Teste-toi →';
+  });
+
+  let score = 0;
+  const answered = new Set();
+  document.querySelectorAll('.q').forEach((q, qIndex) => {
+    const correctIndex = parseInt(q.dataset.answer, 10);
+    const opts = q.querySelectorAll('.q-opt');
+    opts.forEach((opt, i) => {
+      opt.addEventListener('click', () => {
+        if (answered.has(qIndex)) return;
+        answered.add(qIndex);
+        opts.forEach((o, j) => {
+          if (j === correctIndex) o.classList.add('correct');
+          else if (j === i) o.classList.add('wrong');
+        });
+        if (i === correctIndex) score++;
+        document.querySelector('#scoreLine strong').textContent = `${score} / 5`;
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
