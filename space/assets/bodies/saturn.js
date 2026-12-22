@@ -19,7 +19,7 @@
       year:        { value: null, unit: null, text: 'About 29.4 Earth years (10,756 Earth days)' },
       /* -140 matches Planet Explorer; the fact sheet's figure for the 1 bar level is 134 K, which is -139 C. */
       temperature: { value: -140, unit: '°C', text: 'About -140 °C at the cloud tops, where the air presses about as hard as it does on Earth. Higher up it is colder still, about -189 °C.' },
-      moons:       { value: 274, unit: null, text: '274 confirmed moons (counted in March 2025), more than any other planet. The biggest is Titan. Enceladus is a small icy moon that orbits inside the faint E ring.' },
+      moons:       { value: 293, unit: null, text: '293 confirmed moons (NASA, August 2026), more than any other planet. The biggest is Titan, and six more are big enough to be round: Mimas, Enceladus, Tethys, Dione, Rhea and Iapetus. Enceladus is a small icy moon that orbits inside the faint E ring.' },
       looksLike:   { value: null, unit: null, text: 'A pale gold ball wrapped in bright rings. Its clouds make faint stripes in shades of yellow, brown and grey, much softer than Jupiter\'s. Around the north pole is a six-sided jet stream called the hexagon, about 30,000 km across, with a huge storm turning at its centre.' },
       missions:    { value: null, unit: null, text: 'The Voyager spacecraft first saw the hexagon in the early 1980s. Cassini launched in 1997, arrived in 2004 and explored Saturn for 13 years. In 2017 it made 22 dives through the gap between the rings and the planet: on the first, on 26 April, it flew about 3,000 km above the cloud tops at about 124,000 km/h. On 15 September 2017 it plunged into Saturn, sending data to the very end.' },
       rings:       { value: null, unit: null, text: 'Billions of chunks of ice and rock, from pieces as small as dust to pieces as big as a house (a few are as big as mountains). The rings reach up to 282,000 km from the planet, yet the main rings are only about 10 metres thick. Going outwards, the rings are called D, C, B, A, F, G and E. The dark gap between the B and A rings is the Cassini Division, 4,700 km wide.' }
@@ -107,6 +107,7 @@
       aAu: [9.53667594, -0.00125060], e: [0.05386179, -0.00050991], incDeg: [2.48599187, 0.00193609],
       meanLongDeg: [49.95424423, 1222.49362201], periLongDeg: [92.59887831, -0.41897216], nodeLongDeg: [113.66242448, -0.28867794] },
     sources: [
+      'https://science.nasa.gov/saturn/moons/',
       'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html',
       'https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html',
