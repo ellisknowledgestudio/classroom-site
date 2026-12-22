@@ -31,6 +31,8 @@
   function isDeep(b) { return Engine.isDeep(b); }
   /* a moon of a planet, or a planet round another star that is visited from its star */
   function isMoon(b) { return !!b && !isRegion(b) && b.parent !== null; }
+  var DEEP_KIND_ORDER = [['star', 'Stars'], ['planet', 'Planets round other stars'], ['nebula', 'Nebulae'], ['supernova', 'Supernova remains'],
+    ['black-hole', 'Black holes'], ['galaxy', 'Galaxies'], ['edge', 'The edge of what we can see']];
   var DEEP_KIND_LABEL = { 'star': 'Star', 'planet': 'Planet round another star', 'nebula': 'Nebula', 'supernova': 'Supernova remains',
     'black-hole': 'Black hole', 'galaxy': 'Galaxy', 'edge': 'The edge of what we can see' };
   function deepKindLabel(kind) { return DEEP_KIND_LABEL[kind] || 'Far-off object'; }
@@ -300,7 +302,8 @@
       fallStart: 0, fallStep: 0, altitude: 0, lastLayer: null, wantFocus: false,
       zipToday: NaN,
       /* the map: which world it is centred on, how far it reaches (km), the chosen world, where it is zooming from */
-      map: { focus: null, reach: 0, pick: null, from: null, start: 0, cur: null, hits: [] }
+      /* ladder: true once the map has zoomed out past the Solar System to the ruler of far stops */
+      map: { focus: null, reach: 0, pick: null, from: null, start: 0, cur: null, hits: [], ladder: false }
     };
     if (!state.bodyId) { elStatus.textContent = 'Space Explorer could not load its worlds. Please refresh the page.'; return; }
 
@@ -376,18 +379,27 @@
     function openMap() {
       var m = state.map, top = topOf(state.bodyId);
       state.mode = 'map'; m.pick = null; m.cur = null; m.from = null;
+      m.ladder = isDeep(body());   /* out among the stars the map opens on the ladder */
       /* start close in on where the ship is, then open out to the whole solar system */
       var at = Engine.positionKm(top, today());
       if (at && !reduce) { m.cur = { x: at.x, y: at.y, r: mapFit(top) }; }
       mapGo(sunId(), mapLevels()[0]);
       buildWorlds();
-      renderAll('Map open. It shows where every world is today. Choose a world to fly to.');
+      renderAll(m.ladder ? 'Map open. Beyond the Solar System it is a ruler: each step is ten times further. Choose a stop to fly to.'
+                         : 'Map open. It shows where every world is today. Choose a world to fly to.');
     }
     function closeMap() { state.mode = 'orbit'; renderAll('Map closed. Back ' + atText(body()) + '.'); }
     function pickWorld(id) {
       var m = state.map, b = Engine.get(id), jd = today();
       if (!b) { return; }
       m.pick = id;
+      if (isDeep(b)) {
+        m.ladder = true;
+        renderAll(cap(b.name) + ' chosen.' + (id === state.bodyId ? ' You are already here.'
+          : ' ' + (gapText(state.bodyId, id) === null ? NOT_SIMPLE + '.' : distanceLabel(Engine.distanceKind(state.bodyId, id)) + ': ' + gapText(state.bodyId, id) + '.')));
+        return;
+      }
+      if (m.ladder) { m.ladder = false; m.cur = null; m.from = null; m.focus = sunId(); m.reach = mapLevels()[0]; }   /* back from the ladder to the Solar System */
       if (isRegion(b)) {
         /* a region is a ring round the Sun: go to the closest Sun-centred view that holds it, so the ring is
            big enough to see */
@@ -416,16 +428,27 @@
     function zoomTo(id) { mapGo(id, mapFit(id)); renderAll('Zooming in on ' + systemName(id) + '.'); }
     function zoomStep(dir) {
       var m = state.map, levels = mapLevels(), i = 0, k;
+      if (m.ladder) {
+        if (dir > 0) { m.ladder = false; m.cur = null; m.from = null; m.focus = sunId(); m.reach = levels[0]; renderAll('Back to the map of the Solar System.'); }
+        return;
+      }
       if (m.focus !== sunId()) { mapGo(sunId(), mapLevelFor(m.focus)); renderAll('Zooming out.'); return; }
+      if (dir < 0 && atWidest()) { m.ladder = true; renderAll('Out to the stars and galaxies. Each step along the ruler is ten times further.'); return; }
       for (k = 0; k < levels.length; k++) { if (Math.abs(levels[k] - m.reach) < Math.abs(levels[i] - m.reach)) { i = k; } }
       i = Math.max(0, Math.min(levels.length - 1, i + dir));
       mapGo(sunId(), levels[i]);
       renderAll(dir > 0 ? 'Zooming in.' : 'Zooming out.');
     }
+    /* at the widest view of the Solar System, with far stops to zoom out to */
+    function atWidest() {
+      var m = state.map;
+      return m.focus === sunId() && m.reach >= mapLevels()[0] * 0.999 && Engine.deepStops().length > 0;
+    }
     function canZoom(dir) {
       var m = state.map, levels = mapLevels();
+      if (m.ladder) { return dir > 0; }
       if (m.focus !== sunId()) { return dir < 0; }
-      return dir > 0 ? m.reach > levels[levels.length - 1] * 1.001 : m.reach < levels[0] * 0.999;
+      return dir > 0 ? m.reach > levels[levels.length - 1] * 1.001 : (m.reach < levels[0] * 0.999 || atWidest());
     }
     /* the list of worlds under the map: the way to choose by keyboard, and for worlds too small to tap */
     function buildWorlds() {
@@ -433,13 +456,24 @@
       clear(elWorlds);
       elWorlds.appendChild(el('h2', 'sx-worlds-title', 'Choose a world'));
       var list = el('div', 'sx-worlds-list');
-      Engine.destinations(null).forEach(function (id) {
+      function addChip(id) {
         var b = Engine.get(id);
         var chip = el('button', 'sx-chip' + (isMoon(b) ? ' sx-chip-moon' : ''), cap(b.name));
         chip.type = 'button';
         chip.setAttribute('data-world', id);
         chip.addEventListener('click', function () { pickWorld(id); });
         list.appendChild(chip);
+      }
+      var far = [];
+      Engine.destinations(null).forEach(function (id) { if (isDeep(Engine.get(id))) { far.push(id); } else { addChip(id); } });
+      /* the stops beyond the Solar System, under a small heading for each kind */
+      DEEP_KIND_ORDER.forEach(function (group) {
+        var ids = far.filter(function (id) { return Engine.get(id).kind === group[0]; });
+        if (!ids.length) { return; }
+        var head = el('h3', 'sx-worlds-kind', group[1]);
+        head.style.cssText = 'flex-basis:100%;margin:8px 0 0;font:700 14px/1.2 \'Nunito Sans\',sans-serif;color:#C7D2EE';
+        list.appendChild(head);
+        ids.forEach(addChip);
       });
       elWorlds.appendChild(list);
     }
@@ -554,7 +588,7 @@
       } else if (state.mode === 'map') {
         var m = state.map, pk = m.pick ? Engine.get(m.pick) : null;
         if (!pk) {
-          elRoute.appendChild(el('p', 'sx-note', 'Tap a world on the map, or choose one from the list, to fly straight there.'));
+          elRoute.appendChild(el('p', 'sx-note', m.ladder ? 'Tap a stop on the ruler, or choose one from the list, to fly straight there.' : 'Tap a world on the map, or choose one from the list, to fly straight there.'));
         } else if (pk.id === b.id) {
           elRoute.appendChild(el('p', 'sx-note', 'You are already at ' + pk.name + '. Choose another world to fly to.'));
         } else {
@@ -565,9 +599,9 @@
           elRoute.appendChild(button('Zoom in on ' + Engine.get(sys).name,
             mappedMoons(sys).length === 1 ? 'See where ' + Engine.get(mappedMoons(sys)[0]).name + ' is now' : 'See its moons where they are now', function () { zoomTo(sys); }));
         }
-        elRoute.appendChild(canZoom(1) ? button('Zoom in', 'A closer look at the inner worlds', function () { zoomStep(1); }) : button('Zoom in', null, null));
-        elRoute.appendChild(canZoom(-1) ? button('Zoom out', m.focus !== sunId() ? 'Back to the planets' : 'Towards the whole solar system', function () { zoomStep(-1); }) : button('Zoom out', null, null));
-        elRoute.appendChild(button('Close map', isRegion(b) ? 'Back to ' + b.name : 'Back to orbit round ' + b.name, closeMap));
+        elRoute.appendChild(canZoom(1) ? button('Zoom in', m.ladder ? 'Back to the Solar System' : 'A closer look at the inner worlds', function () { zoomStep(1); }) : button('Zoom in', null, null));
+        elRoute.appendChild(canZoom(-1) ? button('Zoom out', m.focus !== sunId() ? 'Back to the planets' : (atWidest() ? 'Out to the stars and galaxies' : 'Towards the whole solar system'), function () { zoomStep(-1); }) : button('Zoom out', null, null));
+        elRoute.appendChild(button('Close map', (isRegion(b) || isDeep(b)) ? 'Back to ' + b.name : 'Back to orbit round ' + b.name, closeMap));
       } else if (state.mode === 'descent') {
         var atEnd = state.altitude <= b.descent.endKm;
         if (reduce && !atEnd) {
@@ -694,6 +728,7 @@
       if (state.mode === 'zip') { return cap(b.name) + ' to ' + Engine.get(state.zipTo).name; }
       if (state.mode === 'descent') { return 'Diving into ' + b.name; }
       if (state.mode === 'map') {
+        if (state.map.ladder) { return 'Map: the stars and beyond'; }
         return state.map.focus && state.map.focus !== sunId() ? 'Map: ' + systemName(state.map.focus) : 'Map of the solar system';
       }
       if (isDeep(b)) { return 'At ' + b.name; }
@@ -820,6 +855,11 @@
           if (t - lastDial > 0.1) { lastDial = t; renderDials(); }
         }
       } else if (state.mode === 'map') {
+        if (state.map.ladder) {
+          state.map.hits = Draw.ladder(ctx, size.w, size.h, { hereId: state.bodyId, pickId: state.map.pick });
+          win.requestAnimationFrame(frame);
+          return;
+        }
         var v = mapNow();
         state.map.cur = v;
         state.map.hits = Draw.map(ctx, size.w, size.h, {
@@ -849,6 +889,7 @@
     altitudeAt: altitudeAt,
     hasSunward: hasSunward,
     distanceLabel: distanceLabel,
+    LADDER_DECADES: Engine.LADDER_DECADES, ladderFraction: Engine.ladderFraction,
     mapLevels: mapLevels, mapFit: mapFit, mapLevelFor: mapLevelFor, mapTween: mapTween, mapHit: mapHit,
     journeyCaption: journeyCaption, journeyLight: journeyLight, journeySummary: journeySummary,
     regionSunText: regionSunText, regionWidthText: regionWidthText,

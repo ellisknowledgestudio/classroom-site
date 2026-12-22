@@ -250,3 +250,63 @@ test('the page words light-years, kinds and trips for deep-space stops', () => {
     .forEach(t => assert.ok(!/NaN|undefined|^0 |—/.test(t), t));
   assert.ok(E.validate(variant(s => { delete s.parent; })).length, 'parent must be written, as null or a star');
 });
+
+/* ---------- the distance ladder ---------- */
+
+function ladderView(hereId, pickId) { return { hereId, pickId, lyText: UI.lyText, yearsText: UI.yearsText }; }
+
+test('the ladder puts every stop at its light-travel time, ten times further at each step', () => {
+  assert.equal(UI.LADDER_DECADES, 11);
+  assert.equal(UI.ladderFraction(1), 0);
+  assert.ok(Math.abs(UI.ladderFraction(1000) - 3 / 11) < 1e-12);
+  assert.equal(UI.ladderFraction(1e12), 1);
+  assert.equal(UI.ladderFraction(0.5), 0);
+  assert.equal(UI.ladderFraction(null), null);
+  loadAll(true);
+  E.register(variant(s => { s.id = 'near'; s.name = 'Near Star'; s.distanceLy = 4.2; }));
+  E.register(variant(s => { s.id = 'twin-a'; s.name = 'Twin A With A Long Name'; s.distanceLy = 6500; }));
+  E.register(variant(s => { s.id = 'twin-b'; s.name = 'Twin B With A Long Name'; s.distanceLy = 6600; }));
+  E.register(variant(s => { s.id = 'old'; s.name = 'Old Galaxy'; s.kind = 'galaxy'; s.distanceLy = null; s.lightTravelYears = 13.5e9; }));
+  E.register(variant(s => { s.id = 'near-p'; s.kind = 'planet'; s.parent = 'near'; s.orbitKm = 7e6; }));
+  E.register(variant(s => { s.id = 'lost'; s.name = 'Lost Star'; s.distanceLy = null; }));
+  const ctx = fakeCtx();
+  const hits = Draw.ladder(ctx, 820, 460, ladderView('earth', 'twin-a'));
+  const at = id => hits.filter(h => h.id === id)[0];
+  const x0 = 820 * 0.08, x1 = 820 * 0.94;
+  ['near', 'twin-a', 'twin-b', 'old'].forEach(id =>
+    assert.ok(Math.abs(at(id).x - (x0 + (x1 - x0) * UI.ladderFraction(E.lightYears(E.get(id))))) < 0.5, id));
+  assert.ok(at('near').x < at('twin-a').x && at('twin-b').x < at('old').x);
+  assert.equal(at('near-p'), undefined, 'a planet is reached from its star');
+  assert.equal(UI.mapHit(hits, at('near').x, at('near').y), 'near');
+  assert.equal(UI.mapHit(hits, at('old').x, at('old').y), 'old');
+  assert.ok(['twin-a', 'twin-b'].includes(UI.mapHit(hits, at('twin-a').x, at('twin-a').y)));
+  assert.ok(at('earth') && Math.abs(at('earth').x - x0) < 0.5, 'the Solar System marker takes you back');
+  /* the two near-twins' names do not overlap: fakeCtx measures 7 px a character, boxes are 18 px high */
+  const names = ctx.calls.filter(c => c[0] === 'fillText' && /^Twin [AB]/.test(c[1]));
+  assert.equal(names.length, 2);
+  const [p, q] = names.map(c => ({ x: c[2], y: c[3], w: String(c[1]).length * 7 }));
+  assert.ok(Math.abs(p.y - q.y) >= 18 || p.x + p.w <= q.x || q.x + q.w <= p.x, 'labels are staggered');
+  names.forEach(c => assert.ok(c[2] >= 0 && c[2] + String(c[1]).length * 7 <= 820, 'a name stays inside the window'));
+  const said = ctx.calls.filter(c => c[0] === 'fillText').map(c => String(c[1]));
+  assert.ok(said.some(t => /not which way/.test(t)));
+  assert.ok(said.some(t => /How long light takes to reach us/.test(t)));
+  assert.ok(said.includes('1 million') && said.includes('1 billion') && said.includes('1,000'));
+  assert.ok(said.some(t => /^Lost Star: distance not known/.test(t)), 'a stop with no figure is named honestly at the far end');
+  assert.equal(UI.mapHit(hits, at('lost').x, at('lost').y), 'lost');
+  /* the ship's own stop is marked */
+  const here = fakeCtx(); Draw.ladder(here, 820, 460, ladderView('near', null));
+  assert.ok(here.calls.some(c => c[0] === 'fillText' && c[1] === 'Near Star (you are here)'));
+  /* a phone held upright still places every stop and keeps it tappable */
+  const narrow = Draw.ladder(fakeCtx(), 390, 300, ladderView('earth', null));
+  ['near', 'twin-a', 'twin-b', 'old', 'lost'].forEach(id => assert.ok(narrow.some(h => h.id === id), id));
+  narrow.forEach(h => assert.ok(h.x >= 0 && h.x <= 390 && h.y >= 0 && h.y <= 300));
+});
+
+test('with no deep-space stops the ladder still draws, and the map is exactly as before', () => {
+  loadAll(true);
+  const hits = Draw.ladder(fakeCtx(), 820, 460, ladderView('earth', null));
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].id, 'earth');
+  assert.equal(Draw.ladder(fakeCtx(), 820, 460, ladderView('oort-cloud', null))[0].id, 'oort-cloud');
+  assert.equal(UI.mapLevels().length, 5);
+});

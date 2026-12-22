@@ -718,6 +718,14 @@
     if (!isDeep(s)) { return null; }
     return isNum(s.lightTravelYears) ? s.lightTravelYears : (isNum(s.distanceLy) ? s.distanceLy : null);
   }
+  /* Where a number of years of light travel sits on the map's ladder, 0..1: the ladder runs from 1 year to
+     100 billion years in eleven tenfold steps (fixed, so no figure is needed to draw it). null for no figure. */
+  var LADDER_DECADES = 11;
+  function ladderFraction(years) {
+    if (typeof years !== 'number' || !isFinite(years)) { return null; }
+    if (years <= 1) { return 0; }
+    return Math.min(1, Math.log(years) / Math.LN10 / LADDER_DECADES);
+  }
   /* A planet round another star that is visited from its star, as a moon is from its planet. */
   function hasStar(s) { return isDeep(s) && isStr(s.parent); }
   /* The deep-space stops that take a place on the route: nearest first, an unknown distance after the known
@@ -1005,6 +1013,8 @@
     isDeep: isDeep,
     DEEP_KINDS: DEEP_KINDS,
     lightYears: lightYears,
+    LADDER_DECADES: LADDER_DECADES,
+    ladderFraction: ladderFraction,
     reset: reset,
     route: route,
     neighbours: neighbours,

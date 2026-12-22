@@ -1451,5 +1451,120 @@
     return '#' + two(a[0] + (b[0] - a[0]) * t) + two(a[1] + (b[1] - a[1]) * t) + two(a[2] + (b[2] - a[2]) * t);
   }
 
-  return { orbit: orbit, region: region, deep: deep, journey: journey, descent: descent, map: map, scaleBar: scaleBar, inShape: inShape };
+  /* ---------- the ladder: the map beyond the Solar System ---------- */
+  /* No picture can hold both the nearest star (4 light-years) and the far galaxies (billions), so beyond the
+     Oort Cloud the map becomes a ruler on which each step is ten times further than the last. Its scale is how
+     long the light takes to reach us, in years, from 1 to 100 billion: for everything in and near our galaxy
+     that is the same number as the distance in light-years, and it gives the furthest stops (which have no
+     simple distance) an honest place. It shows how far, not which way.
+       view = { hereId, pickId }   where the ship is, and the stop chosen (or null)
+     Returns [{id, x, y, r}] for the page's mapHit(): one for each stop drawn, and one for the Solar System. */
+  var LADDER_DECADES = Engine.LADDER_DECADES, ladderFraction = Engine.ladderFraction;
+  var LADDER_TICKS = ['1', '10', '100', '1,000', '10,000', '100,000', '1 million', '10 million', '100 million', '1 billion', '10 billion', '100 billion'];
+  var LADDER_NOTE = 'Each step is ten times further. For everything in and near our galaxy, years of light travel is the same as light-years of distance. This shows how far, not which way.';
+  function wrapText(ctx, text, room) {
+    var words = text.split(' '), lines = [], line = '';
+    words.forEach(function (wd) {
+      var next = line ? line + ' ' + wd : wd;
+      if (line && ctx.measureText(next).width > room) { lines.push(line); line = wd; } else { line = next; }
+    });
+    if (line) { lines.push(line); }
+    return lines;
+  }
+  function ladder(ctx, w, h, view) {
+    var hits = [], narrow = w < 560, x0 = w * 0.08, x1 = w * 0.94, y = h * (narrow ? 0.46 : 0.5), i;
+    var gold = '#F4B942', pale = '#C7D2EE';
+    space(ctx, w, h);
+    stars(ctx, w, h, 0, 0.7);
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+
+    /* the ruler and its tenfold steps */
+    ctx.strokeStyle = 'rgba(199,210,238,0.7)'; ctx.lineWidth = 2; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+    ctx.font = "600 " + (narrow ? 9 : 11) + "px 'Nunito Sans', sans-serif";
+    for (i = 0; i <= LADDER_DECADES; i++) {
+      var tx = x0 + (x1 - x0) * i / LADDER_DECADES;
+      ctx.strokeStyle = 'rgba(199,210,238,0.7)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(tx, y - 5); ctx.lineTo(tx, y + 5); ctx.stroke();
+      /* on a narrow screen there is room to name the thousandfold steps only */
+      if (!narrow || i % 3 === 0) {
+        var tl = LADDER_TICKS[i], tlw = ctx.measureText(tl).width;
+        ctx.fillStyle = 'rgba(199,210,238,0.85)';
+        ctx.fillText(tl, Math.max(2, Math.min(w - tlw - 2, tx - tlw / 2)), y + 14);
+      }
+    }
+
+    /* what is on it: the Solar System at the near end, then every stop with a place of its own */
+    var here = Engine.get(view.hereId), homeId = (here && !Engine.isDeep(here)) ? here.id : 'sun';
+    var marks = [{ id: homeId, name: 'The Sun and its planets', x: x0, home: true }];
+    var unplaced = [];
+    Engine.route().forEach(function (id) {
+      var s = Engine.get(id);
+      if (!Engine.isDeep(s)) { return; }
+      var f = ladderFraction(Engine.lightYears(s));
+      if (f === null) { unplaced.push(s); return; }
+      marks.push({ id: s.id, name: s.name.charAt(0).toUpperCase() + s.name.slice(1), x: x0 + (x1 - x0) * f });
+    });
+
+    /* names go in four lanes, above and below the ruler, so stops at nearly the same distance do not overlap.
+       A stop that still cannot be named keeps its dot (and is in the list under the map). */
+    var lanes = [-34, 36, -58, 60, -82, 84], boxes = [];
+    ctx.font = "700 " + (narrow ? 11 : 13) + "px 'Nunito Sans', sans-serif";
+    marks.forEach(function (mk) {
+      var chosen = mk.id === view.pickId, at = mk.id === view.hereId || (mk.home && homeId === view.hereId);
+      var text = mk.name + (at && !mk.home ? ' (you are here)' : (mk.home && at ? ' (you are here)' : ''));
+      var tw = ctx.measureText(text).width, bx = Math.max(4, Math.min(w - tw - 4, mk.x - tw / 2)), k, by = null;
+      for (k = 0; k < lanes.length; k++) {
+        var cy = y + lanes[k];
+        if (cy - 9 < 4 || cy + 9 > h - 4) { continue; }
+        if (boxes.some(function (o) { return bx < o.x + o.w + 6 && bx + tw + 6 > o.x && Math.abs(cy - o.y) < 18; })) { continue; }
+        by = cy; break;
+      }
+      var colour = (chosen || at) ? gold : pale;
+      if (by !== null) {
+        boxes.push({ x: bx, y: by, w: tw });
+        ctx.strokeStyle = rgba(colour, 0.5); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(mk.x, y); ctx.lineTo(mk.x, by + (by < y ? 9 : -9)); ctx.stroke();
+        ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(bx - 3, by - 9, tw + 6, 18);
+        ctx.fillStyle = colour;
+        ctx.fillText(text, bx, by);
+      }
+      if (mk.home) {
+        softBlob(ctx, mk.x, y, 16, '#FFD678', 0.55);
+        ctx.fillStyle = '#FFF7DC';
+        ctx.beginPath(); ctx.arc(mk.x, y, 4, 0, TAU); ctx.fill();
+      } else {
+        ctx.fillStyle = colour;
+        ctx.beginPath(); ctx.arc(mk.x, y, chosen ? 6 : 4.5, 0, TAU); ctx.fill();
+        if (chosen) { ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mk.x, y, 10, 0, TAU); ctx.stroke(); }
+      }
+      hits.push({ id: mk.id, x: mk.x, y: y, r: 6 });
+    });
+
+    /* a stop with no figure at all: named at the far end, never given a made-up place */
+    unplaced.forEach(function (s, n) {
+      var text = s.name.charAt(0).toUpperCase() + s.name.slice(1) + ': distance not known' + (s.id === view.hereId ? ' (you are here)' : '');
+      var tw = ctx.measureText(text).width, bx = w - tw - 11, by = (narrow ? 74 : 40) + n * 22;
+      ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(bx - 3, by - 9, tw + 6, 18);
+      ctx.fillStyle = (s.id === view.pickId || s.id === view.hereId) ? gold : pale;
+      ctx.fillText(text, bx, by);
+      hits.push({ id: s.id, x: bx + tw / 2, y: by, r: 0 });
+    });
+
+    /* the title (top right, clear of the place name), and the note along the foot */
+    ctx.font = "700 " + (narrow ? 11 : 13) + "px 'Nunito Sans', sans-serif";
+    var title = 'How long light takes to reach us, in years', ttw = ctx.measureText(title).width;
+    ctx.fillStyle = 'rgba(2,4,12,0.6)'; ctx.fillRect(w - ttw - 14, (narrow ? 46 : 8), ttw + 6, 18);
+    ctx.fillStyle = pale;
+    ctx.fillText(title, w - ttw - 11, (narrow ? 46 : 8) + 9);
+    ctx.font = "600 " + (narrow ? 10 : 12) + "px 'Nunito Sans', sans-serif";
+    var lines = wrapText(ctx, LADDER_NOTE, w - 24), lh = narrow ? 13 : 15;
+    lines.forEach(function (ln, n) {
+      ctx.fillStyle = 'rgba(199,210,238,0.9)';
+      ctx.fillText(ln, 12, h - 10 - (lines.length - 1 - n) * lh);
+    });
+    return hits;
+  }
+
+  return { orbit: orbit, region: region, deep: deep, ladder: ladder, journey: journey, descent: descent, map: map, scaleBar: scaleBar, inShape: inShape };
 }));
