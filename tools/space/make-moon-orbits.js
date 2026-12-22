@@ -18,8 +18,9 @@
  *    the fit is from the two dates it did not use (JD 2461405.5 and 2463285.5). Expect under 3 degrees.
  * 4. Add those two unused rows to HELD_OUT in tools/space/tests/orbits.test.js.
  *
- * Io, Europa, Ganymede, Callisto, Titan, Enceladus and Triton are already here.
- * A moon with no R.A. and Dec. in sats/elem (Triton): see the note on its entry below.
+ * Io, Europa, Ganymede, Callisto, Titan, Enceladus, the five big moons of Uranus and Triton are already here.
+ * A moon with no R.A. and Dec. in sats/elem (Triton, the moons of Uranus) or with a tipped, swinging orbit (Miranda):
+ * see the notes on their entries below.
  */
 'use strict';
 var path = require('path');
@@ -121,6 +122,60 @@ var MOONS = {
       [2462385.5, -1.779006675766792E+05, 1.475712993554863E+05, -6.009384479039515E+04],
       [2463285.5, 5.091146969396766E+04, 2.045113472692952E+05, -1.120997386427131E+05],
       [2464185.5, 2.284094821811298E+05, 4.946681691276131E+04, -4.803656352995879E+04]] },
+  /* Uranus's moons: Horizons centre 500@799.
+     JPL's sats/elem table leaves R.A. and Dec. blank for all five, so each pole is worked out from the Horizons rows
+     themselves, as for Triton below: the direction square to the plane through the six rows used in the fit (our own
+     arithmetic; the rows of Ariel, Umbriel, Titania and Oberon lie within 0.02 degrees of their planes), pointing
+     the way the moon really travels. Periods are from NASA's Uranian satellite fact sheet.
+     Miranda's orbit is tipped 4.4 degrees to the others and swings round every 17.787 years (both from sats/elem:
+     i and Pnode), so it has a swing: its pole is that of the steady plane it swings about, Uranus's equator, taken
+     as the plane worked out for Titania; the crossing point on the epoch date (nodeDeg) is the one that brings the
+     six fitted rows closest to the tipped plane, found by this file. */
+  miranda: { periodDays: 1.413479, poleRaDeg: 77.31, poleDecDeg: 15.14, swing: { tiltDeg: 4.4, nodeDeg: null, nodeDegPerDay: -360 / 17.787 / 365.25 }, rows: [
+      [2461385.5, -4.068848582155597E+04, -5.217475435504646E+03, -1.233488705847773E+05],
+      [2461395.5, -8.943637672106700E+04, 1.386817487394614E+04, -9.324020416284252E+04],
+      [2461405.5, -1.188478253834089E+05, 2.989282793550783E+04, -4.295239528414955E+04],
+      [2461415.5, -1.225143301899262E+05, 3.935874847275121E+04, 1.667782396694300E+04],
+      [2461485.5, 1.180897061288212E+05, -4.048861613120983E+04, -3.610039164004752E+04],
+      [2462385.5, 2.163431356296708E+04, 3.714731772014442E+03, 1.278281783613033E+05],
+      [2463285.5, -1.275272644291237E+05, 2.526895062640283E+04, -5.189712451860069E+02],
+      [2464185.5, 1.915528509334884E+04, -1.589943767232490E+04, -1.272967491167621E+05]] },
+  ariel: { periodDays: 2.520379, poleRaDeg: 77.33, poleDecDeg: 15.18, rows: [
+      [2461385.5, -1.676660441124683E+05, 2.446424114036101E+04, -8.791357183395201E+04],
+      [2461395.5, -1.476576387738308E+05, 1.564585997016911E+04, -1.199384696972503E+05],
+      [2461405.5, -1.216756392782906E+05, 6.218548658615524E+03, -1.469369364978699E+05],
+      [2461415.5, -9.057744562136450E+04, -3.498102968093466E+03, -1.679574833455716E+05],
+      [2461485.5, 1.480920428926593E+05, -4.771316671942305E+04, -1.104977883794226E+05],
+      [2462385.5, 6.545220974236464E+04, -3.863299985900474E+04, -1.750717700597987E+05],
+      [2463285.5, -3.761457413869032E+04, -1.764866575123360E+04, -1.862708149767967E+05],
+      [2464185.5, -1.291125714610132E+05, 8.797960960263808E+03, -1.402254290445526E+05]] },
+  umbriel: { periodDays: 4.144176, poleRaDeg: 77.39, poleDecDeg: 15.18, rows: [
+      [2461385.5, -3.964579587295031E+04, 4.442498683330497E+04, 2.582129299849849E+05],
+      [2461395.5, 1.683889820712364E+05, -6.394516493082276E+04, -1.969719699931311E+05],
+      [2461405.5, -2.464644037659744E+05, 6.395864202645334E+04, 7.454922632085533E+04],
+      [2461415.5, 2.539773952234563E+05, -4.629970945273028E+04, 6.460536706904312E+04],
+      [2461485.5, 1.610116735983252E+05, -5.750169813619097E+03, 2.111617035293835E+05],
+      [2462385.5, 2.560794659645930E+05, -6.123681748914484E+04, -3.984788859553344E+04],
+      [2463285.5, 8.097820255572358E+04, -5.223038863895644E+04, -2.490170918504150E+05],
+      [2464185.5, -1.798684323631296E+05, 1.175603271548259E+04, -1.966790255077562E+05]] },
+  titania: { periodDays: 8.705867, poleRaDeg: 77.31, poleDecDeg: 15.14, rows: [
+      [2461385.5, -3.418792039212199E+05, 1.096307068032517E+05, 2.489603528832621E+05],
+      [2461395.5, 1.309014572349327E+03, 6.007275098975489E+04, 4.325712522471742E+05],
+      [2461405.5, 3.436289801801028E+05, -3.812143116146170E+04, 2.662565880125092E+05],
+      [2461415.5, 4.070114867842386E+05, -1.053452916193362E+05, -1.160109308553457E+05],
+      [2461485.5, 3.620195779661241E+05, -1.094346240697306E+05, -2.159778861481348E+05],
+      [2462385.5, -4.179276117062788E+05, 7.774327366565311E+04, -9.869453290393828E+04],
+      [2463285.5, 2.409193524639502E+05, -1.997558291542955E+03, 3.638311860570099E+05],
+      [2464185.5, 6.856873073148799E+04, -7.413579529107755E+04, -4.241548869761975E+05]] },
+  oberon: { periodDays: 13.463234, poleRaDeg: 77.39, poleDecDeg: 15.0, rows: [
+      [2461385.5, -4.319538019043476E+05, 3.862857426187079E+04, -3.904380564194600E+05],
+      [2461395.5, 3.922180041720274E+05, -1.432397493920462E+05, -4.065432554771287E+05],
+      [2461405.5, 3.940117213341932E+05, -2.480662047918056E+04, 4.295293979777652E+05],
+      [2461415.5, -4.295552853944600E+05, 1.460000436069623E+05, 3.687091726282719E+05],
+      [2461485.5, 2.218007859335753E+05, 2.816265575543800E+04, 5.382122906128993E+05],
+      [2462385.5, -2.983743897979558E+05, 1.337683822844040E+05, 4.834763024640050E+05],
+      [2463285.5, -5.694902003760515E+05, 1.278544039625058E+05, 2.572101859677714E+04],
+      [2464185.5, -3.662340911268761E+05, 1.529029040001155E+04, -4.542513823520716E+05]] },
   /* Neptune's moons: Horizons centre 500@899.
      Triton goes round backwards (retrograde). JPL's sats/elem table leaves its R.A. and Dec. blank, so the pole here
      is worked out from the Horizons rows themselves: the direction square to the plane through the six rows used in
@@ -142,7 +197,7 @@ function near(d) { d = wrap(d); return d > 180 ? d - 360 : d; }   /* -180..180 *
 
 /* The steady ("mean") angle round the orbit that a Horizons row stands for, in degrees. */
 function meanAngle(m, row) {
-  var pl = E.moonPlane(m);
+  var pl = E.moonPlane(m, row[0] - EPOCH);
   var u = Math.atan2(row[1] * pl.e2[0] + row[2] * pl.e2[1] + row[3] * pl.e2[2],
                      row[1] * pl.e1[0] + row[2] * pl.e1[1] + row[3] * pl.e1[2]) / RAD;
   if (m.e === undefined) { return u; }
@@ -152,7 +207,26 @@ function meanAngle(m, row) {
   return peri + (Ecc - m.e * Math.sin(Ecc)) / RAD;
 }
 
+/* For a swinging orbit: the crossing point on the epoch date that brings the fitted rows closest to the tipped plane. */
+function findNode(m) {
+  var rows = m.rows.filter(function (r) { return HELD_OUT.indexOf(r[0]) < 0; }), best = null, bestSum = Infinity, n, i;
+  for (n = 0; n < 360; n += 0.1) {
+    m.swing.nodeDeg = n;
+    var sum = 0;
+    for (i = 0; i < rows.length; i++) {
+      var pl = E.moonPlane(m, rows[i][0] - EPOCH), a = pl.e1, b = pl.e2;
+      var pole = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      var off = rows[i][1] * pole[0] + rows[i][2] * pole[1] + rows[i][3] * pole[2];
+      sum += off * off;
+    }
+    if (sum < bestSum) { bestSum = sum; best = n; }
+  }
+  m.swing.nodeDeg = Math.round(best * 10) / 10;
+  m.swing.offDeg = Math.asin(Math.sqrt(bestSum / rows.length) / Math.sqrt(rows[0][1] * rows[0][1] + rows[0][2] * rows[0][2] + rows[0][3] * rows[0][3])) / RAD;
+}
+
 function fit(m) {
+  if (m.swing && m.swing.nodeDeg === null) { findNode(m); }
   var rows = m.rows.filter(function (r) { return HELD_OUT.indexOf(r[0]) < 0; })
     .sort(function (a, b) { return a[0] - b[0]; });
   var rate = 360 / m.periodDays, t = [], u = [], i;
@@ -178,6 +252,7 @@ function check(m, f, jd) {
   E.reset();
   E.register(planet());
   var o = { epochJd: EPOCH, angleDeg: f.angleDeg, degPerDay: f.degPerDay, poleRaDeg: m.poleRaDeg, poleDecDeg: m.poleDecDeg };
+  if (m.swing) { o.swing = { tiltDeg: m.swing.tiltDeg, nodeDeg: m.swing.nodeDeg, nodeDegPerDay: m.swing.nodeDegPerDay }; }
   if (m.e !== undefined) { o.e = m.e; o.periDeg = wrap(m.periJ2000Deg + m.periDegPerDay * (EPOCH - 2451545.0)); o.periDegPerDay = m.periDegPerDay; }
   var b = planet(); b.id = id; b.type = 'moon'; b.parent = 'p'; b.sunDistanceKm = null; b.orbitKm = 1000; b.orbit = o;
   if (!E.register(b)) { throw new Error('fit rejected'); }
@@ -201,7 +276,10 @@ Object.keys(MOONS).forEach(function (id) {
     line += ', e: ' + m.e + ', periDeg: ' + wrap(m.periJ2000Deg + m.periDegPerDay * (EPOCH - 2451545.0)).toFixed(2) +
       ', periDegPerDay: ' + m.periDegPerDay.toFixed(6);
   }
-  console.log(id + ':  ' + line + ' }');
+  if (m.swing) {
+    line += ', swing: { tiltDeg: ' + m.swing.tiltDeg + ', nodeDeg: ' + m.swing.nodeDeg + ', nodeDegPerDay: ' + m.swing.nodeDegPerDay.toFixed(6) + ' }';
+  }
+  console.log(id + ':  ' + line + ' }' + (m.swing ? '   (fitted rows ' + m.swing.offDeg.toFixed(2) + ' deg from the tipped plane)' : ''));
   console.log('    period ' + (360 / f.degPerDay).toFixed(6) + ' days (JPL: ' + m.periodDays + '); off by ' +
     HELD_OUT.map(function (jd) { return check(m, f, jd).toFixed(2) + ' deg at JD ' + jd; }).join(', '));
 });
