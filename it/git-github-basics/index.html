@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Git and GitHub Basics Tool | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive Git and GitHub tool for ages 16+ and adult learners. Stage and commit files, read git status, create and merge branches, push and pull with a teammate, and take an auto-marked quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/git-github-basics/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn.ghost.sel{background:var(--gold);color:var(--navy)}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0;white-space:pre-line}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+table.res{border-collapse:collapse;width:100%;margin:6px 0}
+table.res th,table.res td{border-bottom:1px solid #2C3B72;padding:7px 8px;text-align:left;vertical-align:middle}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--navy);border-radius:14px;padding:12px 14px}
+.card h3{font-size:19px}
+@media (max-width:620px){.cmp{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}table.res th,table.res td{padding:6px 4px;font-size:14px}pre.code{font-size:14px}}
+table.res th{color:var(--muted);font-weight:700}
+pre.term{background:#0B1530;border-radius:12px;padding:12px 14px;margin:10px 0;overflow-x:auto;font:700 14px/1.5 Consolas,"Courier New",monospace;color:#D7E3FF;white-space:pre-wrap;tab-size:4;min-height:64px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.b-untracked{background:#4a1d27;color:#FFB3B3}.b-modified{background:#4a3a12;color:#FFD98A}.b-staged{background:#123a5a;color:#A9D4FF}.b-both{background:#3a2a5a;color:#D8C4FF}.b-clean{background:#1d4a3a;color:#A8F0CC}
+.graph{background:#0B1530;border-radius:12px;padding:6px;overflow-x:auto;margin:10px 0}
+.cm{background:#0B1530;border-radius:8px;padding:6px 8px;margin:4px 0;font-size:14px}
+.cm.only{border-left:4px solid var(--gold)}
+.tipm{color:var(--gold)}
+select{font:700 15px "Nunito Sans",sans-serif;padding:8px;border-radius:10px;border:2px solid var(--muted);background:var(--navy);color:var(--ink)}
+.choice{font-size:17px}
+@media (max-width:620px){.cmp{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}table.res th,table.res td{padding:6px 4px;font-size:13px}pre.term{font-size:12px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/" aria-current="page">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<body>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a> › Git and GitHub Basics</nav>
+  <h1>Git and GitHub Basics 🌿</h1>
+  <p class="lead"><b>Git</b> is version control: it keeps a history of every saved change to a project, so you can see who changed what, go back in time and work on new ideas safely. <b>GitHub</b> is a website that hosts Git repositories online so a team can share them. Stage and commit files, grow and merge branches, then push and pull with a teammate. Nothing here touches a real computer. <span style="white-space:nowrap">Ages 16+.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Git modes">
+    <button class="tab" role="tab" id="t-cl" aria-controls="p-cl" aria-selected="true" data-p="p-cl">Commit Lab</button>
+    <button class="tab" role="tab" id="t-br" aria-controls="p-br" aria-selected="false" tabindex="-1" data-p="p-br">Branch and Merge</button>
+    <button class="tab" role="tab" id="t-pp" aria-controls="p-pp" aria-selected="false" tabindex="-1" data-p="p-pp">Push and Pull</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-cl" role="tabpanel" aria-labelledby="t-cl">
+    <h2>The three areas: working directory, staging area, repository</h2>
+    <p class="muted">You edit files in the <b>working directory</b>. <span class="mono">git add</span> copies a change into the <b>staging area</b> (also called the index), and <span class="mono">git commit</span> saves everything staged as one snapshot in the <b>repository</b>. This project already has one commit. Edit files, stage them and commit, then check <span class="mono">git status</span> and <span class="mono">git log</span>.</p>
+    <div class="tw"><table class="res" id="clFiles"></table></div>
+    <div class="row"><button class="btn ghost sm" id="clNew">Create a new file: script.js</button><button class="btn ghost sm" id="clAddAll">git add .</button><button class="btn ghost sm" id="clStatus">git status</button><button class="btn ghost sm" id="clLog">git log --oneline</button></div>
+    <div class="row"><label for="clMsg"><b>Commit message</b></label><select id="clMsg" aria-label="Commit message"><option>Add contact page</option><option>Fix typo in heading</option><option>Change button colour</option><option>Add notes for the team</option><option value="">(empty message)</option></select><button class="btn" id="clCommit">git commit -m</button><button class="btn ghost sm" id="clReset">Start again</button></div>
+    <pre class="term" id="clOut" aria-live="polite"></pre>
+    <p class="tip"><b>Why stage first?</b> The staging area lets you choose exactly what goes into each commit, so one commit can be "Fix typo in heading" even if you also changed other files. A good commit message says what the change does, in a few words.</p>
+  </section>
+
+  <section class="panel" id="p-br" role="tabpanel" aria-labelledby="t-br">
+    <h2>Branches and merging</h2>
+    <p class="muted">A <b>branch</b> is a movable label pointing at a commit. <b>HEAD</b> marks the branch you are on, and each new commit moves that branch forward. Make a <span class="mono">feature</span> branch, commit on it, switch back to <span class="mono">main</span> and merge. Try it twice: once without committing on main (a <b>fast-forward</b>) and once with a commit on main too (a <b>merge commit</b>).</p>
+    <div class="row"><button class="btn ghost sm" id="brCommit">git commit</button><button class="btn ghost sm" id="brNew">git switch -c feature</button><button class="btn ghost sm" id="brMain">git switch main</button><button class="btn ghost sm" id="brFeat">git switch feature</button><button class="btn ghost sm" id="brMerge">git merge feature</button><button class="btn ghost sm" id="brDel">git branch -d feature</button><button class="btn ghost sm" id="brReset">Start again</button></div>
+    <div class="graph" id="brGraph" role="img" aria-label="Commit graph"></div>
+    <pre class="term" id="brOut" aria-live="polite"></pre>
+    <p class="tip"><b>Fast-forward or merge commit?</b> If main has not moved since the branch was made, Git simply slides the main label forward. If both branches have new commits, Git makes a <b>merge commit</b> with two parents. If both changed the same lines of the same file, you get a <b>merge conflict</b> to fix by hand.</p>
+  </section>
+
+  <section class="panel" id="p-pp" role="tabpanel" aria-labelledby="t-pp">
+    <h2>Working with GitHub: push and pull</h2>
+    <p class="muted">You have <b>cloned</b> a repository from GitHub, so your laptop has its own full copy. <span class="mono">git push</span> sends your new commits up to GitHub. <span class="mono">git pull</span> downloads new commits from GitHub and merges them into your branch. Your teammate Sam pushes too, so watch what happens when you both change things.</p>
+    <div class="row"><button class="btn ghost sm" id="ppCommit">Commit on your laptop</button><button class="btn ghost sm" id="ppSam">Sam pushes a commit to GitHub</button><button class="btn" id="ppPush">git push</button><button class="btn" id="ppPull">git pull</button><button class="btn ghost sm" id="ppReset">Start again</button></div>
+    <div class="cmp"><div class="card"><h3>💻 Your laptop (main)</h3><div id="ppLocal"></div></div><div class="card"><h3>☁️ GitHub (origin/main)</h3><div id="ppRemote"></div></div></div>
+    <pre class="term" id="ppOut" aria-live="polite"></pre>
+    <p class="tip"><b>Pull before you push.</b> GitHub refuses a push that would throw away commits it has but you do not. Pull first, then push. On GitHub, a <b>pull request</b> asks the team to review a branch and merge it into main.</p>
+    <h3>Command cheat sheet</h3>
+    <div class="tw"><table class="res">
+      <tr><th scope="col">Command</th><th scope="col">What it does</th></tr>
+      <tr><td class="mono">git init</td><td>Make the current folder a new Git repository</td></tr>
+      <tr><td class="mono">git clone &lt;url&gt;</td><td>Copy a repository, with all its history, from GitHub to your computer</td></tr>
+      <tr><td class="mono">git status</td><td>Show which files are untracked, modified or staged</td></tr>
+      <tr><td class="mono">git add &lt;file&gt;</td><td>Stage a change ready for the next commit</td></tr>
+      <tr><td class="mono">git commit -m "msg"</td><td>Save the staged changes as a snapshot with a message</td></tr>
+      <tr><td class="mono">git log --oneline</td><td>List the commits, newest first, one per line</td></tr>
+      <tr><td class="mono">git switch -c &lt;name&gt;</td><td>Create a new branch and move onto it</td></tr>
+      <tr><td class="mono">git merge &lt;branch&gt;</td><td>Bring another branch's commits into the current branch</td></tr>
+      <tr><td class="mono">git push</td><td>Upload your new commits to the remote (GitHub)</td></tr>
+      <tr><td class="mono">git pull</td><td>Download new commits from the remote and merge them in</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Git and GitHub Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><div class="q" id="qText"></div><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Next question →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Play again</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Want to know more?</b> Git is driven from a terminal, so practise commands in <a href="https://classroom.ellisknowledgestudio.com/adult-it/linux-shell/">Linux 1: The Shell and Getting Help</a>, write code worth saving in <a href="https://classroom.ellisknowledgestudio.com/it/python-lists-functions/">Python Step 2: Lists and Functions</a>, see how push and pull travel across <a href="https://classroom.ellisknowledgestudio.com/it/networks/">Computer Networks</a> and learn the protocols underneath in <a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/">Network Protocols and Layers</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  var used={};
+  function hash(){var h;do{h="";for(var i=0;i<7;i++){h+="0123456789abcdef".charAt(Math.floor(Math.random()*16));}}while(used[h]);used[h]=1;return h;}
+  function plural(n,w){return n+" "+w+(n===1?"":"s");}
+
+  /* ---------- FILE STATE (shared by the Commit Lab and the quiz) ---------- */
+  /* h = committed version, i = staged version, w = working version. null = not in that area. */
+  var LABELS={untracked:"Untracked",staged:"Staged, ready to commit",both:"Staged, then modified again",modified:"Modified but not staged",clean:"Committed, nothing to commit"};
+  function fileState(f){
+    if(f.h===null&&f.i===null)return "untracked";
+    if(f.i!==f.h)return f.w===f.i?"staged":"both";
+    return f.w!==f.i?"modified":"clean";
+  }
+  function act(f,a){
+    if(a==="edit"){f.w++;}
+    else if(a==="add"){f.i=f.w;}
+    else if(a==="commit"){if(f.i!==null)f.h=f.i;}
+    return f;
+  }
+
+  /* ---------- COMMIT LAB ---------- */
+  var CL;
+  function clInit(){CL={files:[{n:"index.html",h:1,i:1,w:1},{n:"style.css",h:1,i:1,w:1},{n:"notes.txt",h:null,i:null,w:1}],log:[{id:hash(),msg:"Initial commit"}]};$("clNew").disabled=false;clDraw();out("clOut","$ git log --oneline\n"+logText());}
+  function out(id,t){$(id).textContent=t;}
+  function badge(s){return '<span class="badge b-'+s+'">'+LABELS[s]+'</span>';}
+  function clDraw(){
+    var h='<tr><th scope="col">File</th><th scope="col">Status</th><th scope="col">Working</th><th scope="col">Staged</th><th scope="col">Committed</th><th scope="col">Do</th></tr>';
+    CL.files.forEach(function(f,k){var s=fileState(f);
+      h+='<tr><td class="mono">'+f.n+'</td><td>'+badge(s)+'</td><td>v'+f.w+'</td><td>'+(f.i===null?"–":"v"+f.i)+'</td><td>'+(f.h===null?"–":"v"+f.h)+'</td><td><button class="btn ghost sm" data-e="'+k+'">Edit</button> <button class="btn ghost sm" data-a="'+k+'">git add</button></td></tr>';});
+    $("clFiles").innerHTML=h;
+  }
+  function statusText(files){
+    var st=[],un=[],ut=[];
+    files.forEach(function(f){var s=fileState(f);
+      if(s==="untracked")ut.push(f.n);
+      if(s==="staged"||s==="both")st.push((f.h===null?"new file:   ":"modified:   ")+f.n);
+      if(s==="modified"||s==="both")un.push("modified:   "+f.n);});
+    var t="On branch main\n";
+    if(st.length)t+="Changes to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\t"+st.join("\n\t")+"\n\n";
+    if(un.length)t+="Changes not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\t"+un.join("\n\t")+"\n\n";
+    if(ut.length)t+="Untracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t"+ut.join("\n\t")+"\n\n";
+    if(!st.length){t+=un.length?"no changes added to commit (use \"git add\" and/or \"git commit -a\")":ut.length?"nothing added to commit but untracked files present (use \"git add\" to track)":"nothing to commit, working tree clean";}
+    return t.replace(/\n+$/,"");
+  }
+  function logText(){var t=[];for(var i=CL.log.length-1;i>=0;i--){t.push(CL.log[i].id+(i===CL.log.length-1?" (HEAD -> main) ":" ")+CL.log[i].msg);}return t.join("\n");}
+  function clCommit(){
+    var msg=$("clMsg").value,cmd="$ git commit -m \""+msg+"\"\n";
+    var staged=CL.files.filter(function(f){return f.i!==f.h&&!(f.h===null&&f.i===null);});
+    if(!msg){out("clOut",cmd+"Aborting commit due to empty commit message.");return;}
+    if(!staged.length){out("clOut",cmd+statusText(CL.files));return;}
+    var id=hash();CL.files.forEach(function(f){act(f,"commit");});CL.log.push({id:id,msg:msg});clDraw();
+    out("clOut",cmd+"["+"main"+(CL.log.length===1?" (root-commit)":"")+" "+id+"] "+msg+"\n\n"+plural(staged.length,"staged file")+" saved in one snapshot. Run git log --oneline to see it.");
+  }
+  $("clFiles").addEventListener("click",function(e){var b=e.target;if(!b.getAttribute)return;var k=b.getAttribute("data-e"),a=b.getAttribute("data-a");
+    if(k!==null){var f=CL.files[+k];act(f,"edit");clDraw();out("clOut","You edited "+f.n+" in your editor (it is now version "+f.w+"). Git has noticed, but nothing is staged until you run git add.");}
+    else if(a!==null){var g=CL.files[+a];act(g,"add");clDraw();out("clOut","$ git add "+g.n+"\n\nNo output means it worked. "+g.n+" version "+g.w+" is now in the staging area.");}});
+  $("clNew").addEventListener("click",function(){CL.files.push({n:"script.js",h:null,i:null,w:1});this.disabled=true;clDraw();out("clOut","You saved a new file, script.js. Git has never seen it, so it is untracked.");});
+  $("clAddAll").addEventListener("click",function(){CL.files.forEach(function(f){act(f,"add");});clDraw();out("clOut","$ git add .\n\nEvery new and changed file in this folder is now staged.");});
+  $("clStatus").addEventListener("click",function(){out("clOut","$ git status\n"+statusText(CL.files));});
+  $("clLog").addEventListener("click",function(){out("clOut","$ git log --oneline\n"+logText());});
+  $("clCommit").addEventListener("click",clCommit);
+  $("clReset").addEventListener("click",clInit);
+
+  /* ---------- COMMIT GRAPH HELPERS ---------- */
+  function isAnc(C,a,b){/* is commit a an ancestor of (or equal to) b? */var st=[b],seen={};while(st.length){var x=st.pop();if(x===a)return true;if(seen[x])continue;seen[x]=1;var p=C[x].parents;for(var i=0;i<p.length;i++)st.push(p[i]);}return false;}
+
+  /* ---------- BRANCH AND MERGE ---------- */
+  var BR;
+  function brInit(){BR={C:{},order:[],br:{main:null},head:"main",n:0};brAdd(0);brAdd(0);brDraw();out("brOut","You are on main with two commits. Make a branch called feature to try out a new idea.");}
+  function brAdd(lane,parents){var id=hash(),p=parents||(BR.br[BR.head]?[BR.br[BR.head]]:[]);BR.n++;BR.C[id]={id:id,parents:p,lane:lane,x:BR.order.length,msg:p.length>1?"Merge branch 'feature'":"Commit "+BR.n};BR.order.push(id);BR.br[BR.head]=id;return id;}
+  function brDraw(){
+    var W=Math.max(320,60+BR.order.length*64),H=150,s='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+    function X(c){return 40+c.x*64;}function Y(c){return c.lane?112:52;}
+    s+='<text x="6" y="56" fill="#B8C2E0" font-size="11" font-family="Nunito Sans,sans-serif">main</text>';
+    BR.order.forEach(function(id){var c=BR.C[id];c.parents.forEach(function(pid){var p=BR.C[pid];s+='<line x1="'+X(p)+'" y1="'+Y(p)+'" x2="'+X(c)+'" y2="'+Y(c)+'" stroke="#5A6CA8" stroke-width="3"/>';});});
+    BR.order.forEach(function(id){var c=BR.C[id];s+='<circle cx="'+X(c)+'" cy="'+Y(c)+'" r="13" fill="'+(c.parents.length>1?"#B48CFF":c.lane?"#5AA9FF":"#4CC38A")+'" stroke="#0F1C3F" stroke-width="2"/><text x="'+X(c)+'" y="'+(Y(c)+30)+'" text-anchor="middle" fill="#B8C2E0" font-size="10" font-family="Consolas,monospace">'+id.substr(0,4)+'</text>';});
+    var labels={};["main","feature"].forEach(function(b){var t=BR.br[b];if(!t)return;labels[t]=(labels[t]?labels[t]+" ":"")+(BR.head===b?"HEAD → ":"")+b;});
+    for(var t in labels){var c=BR.C[t],up=c.lane===0;s+='<text x="'+X(c)+'" y="'+(up?24:146)+'" text-anchor="middle" fill="#F4B942" font-size="12" font-weight="700" font-family="Nunito Sans,sans-serif">'+esc(labels[t])+'</text>';}
+    $("brGraph").innerHTML=s+'</svg>';
+  }
+  function brLine(id){return "["+BR.head+" "+id+"] "+BR.C[id].msg;}
+  $("brCommit").addEventListener("click",function(){var id=brAdd(BR.head==="main"?0:1);brDraw();out("brOut","$ git commit -m \""+BR.C[id].msg+"\"\n"+brLine(id)+"\n\n"+BR.head+" has moved forward to the new commit.");});
+  $("brNew").addEventListener("click",function(){var t="$ git switch -c feature\n";if(BR.br.feature){out("brOut",t+"fatal: a branch named 'feature' already exists");return;}BR.br.feature=BR.br[BR.head];BR.head="feature";brDraw();out("brOut",t+"Switched to a new branch 'feature'\n\nfeature points at the same commit as main for now. Commit to move it on.");});
+  function sw(b){var t="$ git switch "+b+"\n";if(!BR.br[b]){out("brOut",t+"fatal: invalid reference: "+b);return;}if(BR.head===b){out("brOut",t+"Already on '"+b+"'");return;}BR.head=b;brDraw();out("brOut",t+"Switched to branch '"+b+"'");}
+  $("brMain").addEventListener("click",function(){sw("main");});
+  $("brFeat").addEventListener("click",function(){sw("feature");});
+  $("brMerge").addEventListener("click",function(){var t="$ git merge feature\n",f=BR.br.feature,m=BR.br[BR.head];
+    if(!f){out("brOut",t+"merge: feature - not something we can merge");return;}
+    if(BR.head==="feature"||isAnc(BR.C,f,m)){out("brOut",t+"Already up to date.");return;}
+    if(isAnc(BR.C,m,f)){BR.br[BR.head]=f;brDraw();out("brOut",t+"Updating "+m+".."+f+"\nFast-forward\n\nmain had not moved, so Git just slid the main label forward. No new commit was needed.");return;}
+    var id=brAdd(0,[m,f]);brDraw();out("brOut",t+"Merge made by the 'ort' strategy.\n\nBoth branches had new commits, so Git made merge commit "+id+" with two parents.");});
+  $("brDel").addEventListener("click",function(){var t="$ git branch -d feature\n",f=BR.br.feature;
+    if(!f){out("brOut",t+"error: branch 'feature' not found");return;}
+    if(BR.head==="feature"){out("brOut","[practice terminal] Switch to main first: Git will not delete the branch you are on.");return;}
+    if(!isAnc(BR.C,f,BR.br.main)){out("brOut",t+"error: the branch 'feature' is not fully merged.\n\nMerge it into main first, or its commits could be lost.");return;}
+    delete BR.br.feature;brDraw();out("brOut",t+"Deleted branch feature (was "+f+").\n\nOnly the label is deleted. Its commits are safely part of main.");});
+  $("brReset").addEventListener("click",brInit);
+
+  /* ---------- PUSH AND PULL ---------- */
+  var PP,URL="github.com:ellis-class/website.git";
+  function ppInit(){PP={C:{},order:[],L:null,R:null,has:{L:{},R:{}}};var p=null;for(var i=0;i<3;i++){p=ppAdd("Team",p?[p]:[],"LR");}PP.L=PP.R=PP.seen=p;ppDraw();out("ppOut","$ git clone git@"+URL+"\nCloning into 'website'...\n\nYour laptop and GitHub now have the same 3 commits.");}
+  function ppAdd(by,parents,where){var id=hash();PP.C[id]={id:id,parents:parents,by:by};PP.order.push(id);if(where.indexOf("L")>-1)PP.has.L[id]=1;if(where.indexOf("R")>-1)PP.has.R[id]=1;return id;}
+  function ppList(side){var tip=PP[side],h="",n=0;for(var i=PP.order.length-1;i>=0;i--){var id=PP.order[i];if(!PP.has[side][id])continue;n++;var c=PP.C[id];
+      h+='<div class="cm'+(PP.has[side==="L"?"R":"L"][id]?"":" only")+'"><span class="mono">'+id+'</span> '+(c.parents.length>1?"Merge (two parents)":c.by==="You"?"Your commit":c.by==="Sam"?"Sam's commit":"Team commit")+(id===tip?' <b class="tipm">← main</b>':"")+'</div>';}
+    return h+'<p class="muted" style="margin:6px 0 0">'+plural(n,"commit")+'</p>';}
+  function ppDraw(){$("ppLocal").innerHTML=ppList("L");$("ppRemote").innerHTML=ppList("R");}
+  function copy(a,b){for(var id in PP.has[a])PP.has[b][id]=1;}
+  $("ppCommit").addEventListener("click",function(){var id=ppAdd("You",[PP.L],"L");PP.L=id;ppDraw();out("ppOut","$ git commit -m \"Update homepage\"\n[main "+id+"] Update homepage\n\nThis commit is only on your laptop until you push.");});
+  $("ppSam").addEventListener("click",function(){var id=ppAdd("Sam",[PP.R],"R");PP.R=id;ppDraw();out("ppOut","Sam pushed commit "+id+" to GitHub from his own laptop. Your laptop does not know about it yet.");});
+  $("ppPush").addEventListener("click",function(){var t="$ git push\n";
+    if(PP.L===PP.R||isAnc(PP.C,PP.L,PP.R)&&PP.has.L[PP.R]){out("ppOut",t+"Everything up-to-date");return;}
+    if(PP.has.L[PP.R]&&isAnc(PP.C,PP.R,PP.L)){var old=PP.R;copy("L","R");PP.R=PP.seen=PP.L;ppDraw();out("ppOut",t+"To "+URL+"\n   "+old+".."+PP.L+"  main -> main\n\nGitHub now has your commits.");return;}
+    out("ppOut",t+"To "+URL+"\n ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs to '"+URL+"'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\n\nGitHub has Sam's work and you do not. Pull first.");});
+  $("ppPull").addEventListener("click",function(){var t="$ git pull\n",old=PP.L;
+    if(PP.has.L[PP.R]){out("ppOut",t+"Already up to date.");return;}
+    var fr="From "+URL.replace(".git","")+"\n   "+PP.seen+".."+PP.R+"  main       -> origin/main\n";PP.seen=PP.R;
+    copy("R","L");
+    if(isAnc(PP.C,PP.L,PP.R)){PP.L=PP.R;ppDraw();out("ppOut",t+fr+"Updating "+old+".."+PP.R+"\nFast-forward\n\nYou had no new commits, so your main just moved forward to match GitHub.");return;}
+    var id=ppAdd("You",[PP.L,PP.R],"L");PP.L=id;ppDraw();out("ppOut",t+fr+"Merge made by the 'ort' strategy.\n\nYou and Sam both had new commits, so Git made merge commit "+id+". [practice terminal] This repository is set to pull.rebase false, so git pull merges. Now git push will work.");});
+  $("ppReset").addEventListener("click",ppInit);
+
+  /* ---------- QUIZ ---------- */
+  var FILEQ=["notes.txt","index.html","style.css","app.py","README.md"];
+  var ACT_TEXT={edit:"edit and save it",add:"run git add on it",commit:"run git commit"};
+  var SCEN=[
+    ["You want to download a copy of a project, with all its history, from GitHub onto your laptop.","git clone"],
+    ["You want to see which files are untracked, modified or staged.","git status"],
+    ["You want to stage a changed file ready for the next commit.","git add"],
+    ["You want to save the staged changes as a snapshot with a message.","git commit"],
+    ["You want to upload your new commits to GitHub.","git push"],
+    ["You want to download your teammates' new commits from GitHub and merge them in.","git pull"],
+    ["You want to list the commits made so far.","git log"],
+    ["You want to start tracking a brand new folder as a Git repository.","git init"],
+    ["You want to bring the commits from another branch into the branch you are on.","git merge"],
+    ["You want to create a new branch and move onto it.","git switch -c"],
+    ["You want to see exactly which lines changed in your files since the last commit.","git diff"]
+  ];
+  var CMDS=SCEN.map(function(s){return s[1];});
+  var MERGE_OPTS=["Fast-forward: main simply moves to feature's latest commit","Git makes a new merge commit with two parents","Already up to date: nothing happens","main's own commits are deleted"];
+  var PUSH_OPTS=["The push works and GitHub gets the new commits","The push is rejected: pull first","Everything up-to-date: nothing to send","Sam's commits on GitHub are overwritten"];
+  var PULL_OPTS=["Fast-forward: your main moves to match GitHub","Git makes a merge commit joining both sets of work","Already up to date: nothing to download","Your own commits are thrown away"];
+  function others(a,all){return shuffle(all.filter(function(x){return x!==a;})).slice(0,3);}
+  function mergeAns(x,y){return x===0?MERGE_OPTS[2]:y===0?MERGE_OPTS[0]:MERGE_OPTS[1];}
+  function pushAns(a,b){return b>0?PUSH_OPTS[1]:a>0?PUSH_OPTS[0]:PUSH_OPTS[2];}
+  function pullAns(a,b){return b===0?PULL_OPTS[2]:a===0?PULL_OPTS[0]:PULL_OPTS[1];}
+  var GEN={
+    state:function(){var fresh=Math.random()<0.4,f=fresh?{h:null,i:null,w:1}:{h:1,i:1,w:1},n=rnd(1,4),acts=[];
+      for(var k=0;k<n;k++){acts.push(pick(fresh&&k===0?["edit","add"]:["edit","add","commit"]));}
+      acts.forEach(function(a){act(f,a);});var nm=pick(FILEQ),ans=LABELS[fileState(f)],all=[];for(var key in LABELS)all.push(LABELS[key]);
+      return {q:(fresh?"You create a new file called "+nm+".":nm+" is committed and unchanged.")+" Then you "+acts.map(function(a){return ACT_TEXT[a];}).join(", then ")+". What would git status say about "+nm+"?",a:ans,w:others(ans,all),why:"Editing changes the working copy, git add copies it to the staging area and git commit saves what is staged. Following those steps leaves "+nm+": "+ans.toLowerCase()+".",t:"state",fresh:fresh,acts:acts};},
+    cmd:function(){var s=pick(SCEN);return {q:s[0]+" Which command do you need?",a:s[1],w:others(s[1],CMDS),why:s[1]+": "+s[0].replace("You want to ","").replace(/\.$/,"")+".",t:"cmd",s:s[0]};},
+    merge:function(){var x=rnd(0,3),y=rnd(0,2);if(Math.random()<0.15)x=0;var ans=mergeAns(x,y);
+      return {q:"You make a branch called feature from main. You make "+plural(x,"commit")+" on feature and "+plural(y,"commit")+" on main. On main you run git merge feature. What happens?",a:ans,w:others(ans,MERGE_OPTS),why:x===0?"feature has nothing main does not already have.":y===0?"main has not moved since feature was made, so Git just slides main forward.":"Both branches moved on, so Git joins them with a merge commit.",t:"merge",x:x,y:y};},
+    push:function(){var a=rnd(0,3),b=rnd(0,2);var ans=pushAns(a,b);
+      return {q:"Your laptop has "+plural(a,"new commit")+" that GitHub does not have. GitHub has "+plural(b,"new commit")+" from Sam that your laptop does not have. You run git push. What happens?",a:ans,w:others(ans,PUSH_OPTS),why:b>0?"GitHub has work you do not have, so it rejects the push. Run git pull first, then push.":a>0?"GitHub has nothing you are missing, so your commits are added on top.":"There is nothing new to send.",t:"push",a2:a,b:b};},
+    pull:function(){var a=rnd(0,2),b=rnd(0,3);var ans=pullAns(a,b);
+      return {q:"Your laptop has "+plural(a,"new commit")+" that GitHub does not have. GitHub has "+plural(b,"new commit")+" from Sam. You run git pull (set to merge). What happens?",a:ans,w:others(ans,PULL_OPTS),why:b===0?"GitHub has nothing new for you.":a===0?"You had no new commits, so your main moves straight to GitHub's latest.":"Both sides have new commits, so Git merges them with a merge commit.",t:"pull",a2:a,b:b};},
+    count:function(){var k=rnd(3,9),a=rnd(1,3),b=rnd(0,3),ans=k+a+b+(b>0?1:0);var c=[ans-1,ans+1,k+a,k+a+b,ans+2,k];
+      return {q:"You clone a repository with "+k+" commits. You make "+plural(a,"commit")+" on main. Sam pushes "+plural(b,"commit")+" to GitHub. You run git pull (set to merge). How many commits does git log now list on your laptop?",a:String(ans),w:others(String(ans),c.map(String).filter(function(v,ix,arr){return arr.indexOf(v)===ix;})),why:k+" from the clone + "+a+" of yours + "+b+" of Sam's"+(b>0?" + 1 merge commit (both sides had new work)":" (nothing to merge)")+" = "+ans+".",t:"count",k:k,a2:a,b:b};}
+  };
+  var GKEYS=["state","cmd","merge","push","pull","count"];
+  function genQuestion(k){return GEN[k]();}
+  var BANK=[
+    {q:"What is the difference between Git and GitHub?",a:"Git is version control software; GitHub is a website that hosts Git repositories",w:["They are two names for the same program","GitHub runs on your laptop; Git runs only in the cloud","Git is for pictures; GitHub is for code"],why:"You can use Git with no internet at all. GitHub (like GitLab or Bitbucket) stores a copy online so a team can share it."},
+    {q:"What is a commit?",a:"A saved snapshot of the staged changes, with a message, author and unique ID",w:["A file that has been deleted","A copy of the project sent by email","A branch that has been merged"],why:"Each commit records what the project looked like, who made it, when, and why (the message)."},
+    {q:"What is the staging area for?",a:"Choosing exactly which changes go into the next commit",w:["Storing files you have deleted","Running the program to test it","Sending commits to GitHub"],why:"git add puts changes in the staging area; git commit saves only what is staged."},
+    {q:"What does HEAD mean in Git?",a:"The commit (usually the branch) you are currently on",w:["The first commit ever made","The newest commit on GitHub","The person who owns the repository"],why:"HEAD normally points at the current branch, which points at its latest commit."},
+    {q:"Why do developers make a branch for a new feature?",a:"To work on it separately without breaking the main code",w:["To make the repository download faster","Because Git only allows one commit per branch","To delete old commits"],why:"Work on the branch stays apart from main until it is ready to be reviewed and merged."},
+    {q:"When does a merge conflict happen?",a:"When two branches change the same lines of the same file differently",w:["Whenever two branches are merged","When a branch has more than five commits","When you push without a message"],why:"Git cannot decide which version to keep, so it marks the file and you choose."},
+    {q:"What is a pull request on GitHub?",a:"A request for others to review a branch and merge it into another branch",w:["A command that downloads commits","A way to delete a repository","An error when a push fails"],why:"Teammates can comment on the changes, and checks can run, before anyone presses Merge."},
+    {q:"Which of these is the best commit message?",a:"Fix crash when the basket is empty",w:["stuff","changes","asdfgh"],why:"A good message says what the change does, so the history makes sense months later."},
+    {q:"What does a .gitignore file do?",a:"Lists files and folders Git should not track, such as passwords or build output",w:["Deletes every file in the folder","Hides the repository from GitHub","Stops anyone else from pulling"],why:"Secrets, temporary files and big build folders should not be committed."},
+    {q:"What does 'origin' usually mean, as in origin/main?",a:"The name of the remote repository you cloned from",w:["The very first commit","The oldest branch","Your own laptop"],why:"git clone names the remote origin, so origin/main is GitHub's main as last seen by your laptop."},
+    {q:"What does git clone give you?",a:"A full copy of the repository, including all its history",w:["Only the newest version of each file","A link that stops working offline","An empty repository"],why:"Git is distributed: every clone has the whole history, so you can commit and look back offline."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,4)));qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" of "+QN;$("qBar").style.width=(qi/QN*100)+"%";
+    $("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Correct!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Not quite. The answer is: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Git champion!":qRight>=7?"Brilliant work!":qRight>=4?"Good effort!":"Keep practising!")+" You scored "+qRight+" out of "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    if(t.getAttribute("data-p")==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  clInit();brInit();ppInit();
+  window.__git={genQuestion:genQuestion,GKEYS:GKEYS,BANK:BANK,LABELS:LABELS,SCEN:SCEN,MERGE_OPTS:MERGE_OPTS,PUSH_OPTS:PUSH_OPTS,PULL_OPTS:PULL_OPTS,statusText:statusText,qState:function(){return {qi:qi,qRight:qRight,qList:qList};},BR:function(){return BR;},PP:function(){return PP;}};
+})();
+</script>
+</body>
+</html>
