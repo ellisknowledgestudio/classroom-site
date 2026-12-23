@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 4f3f81bdfa7d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramienta gratuita de Big O y eficiencia de algoritmos | Ellis Knowledge Studio</title>
+<meta name="description" content="Herramienta interactiva y gratuita de notación Big O para jóvenes de 16 a 18 años (Ciencias de la Computación de nivel preuniversitario). Haz competir tasas de crecimiento de O(1) a O(2^n), cuenta los pasos de los bucles, compara la búsqueda lineal y la binaria, el ordenamiento de burbuja y por mezcla, y haz un cuestionario con corrección automática.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/big-o/es/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/big-o/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/big-o/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/big-o/fr/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/big-o/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn.ghost.sel{background:var(--gold);color:var(--navy)}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0;white-space:pre-line}
+.q .code{display:block;white-space:pre;font:700 16px Consolas,"Courier New",monospace;background:#0B1530;border-radius:10px;padding:10px 12px;margin:8px 0;overflow-x:auto;line-height:1.45}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+input[type=range]{accent-color:var(--gold);width:260px;max-width:100%}
+table.res{border-collapse:collapse;width:100%;margin:6px 0}
+table.res th,table.res td{border-bottom:1px solid #2C3B72;padding:7px 8px;text-align:left;vertical-align:middle}
+table.res th{color:var(--muted);font-weight:700}
+.gbar{height:16px;border-radius:6px;min-width:3px}
+.c0{background:#4CC38A}.c1{background:#5AA9FF}.c2{background:#B48CFF}.c3{background:#F4B942}.c4{background:#FF8F5A}.c5{background:#FF6B6B}
+pre.code{background:#0B1530;border-radius:12px;padding:12px 14px;margin:10px 0;overflow-x:auto;font:700 16px/1.5 Consolas,"Courier New",monospace;color:var(--ink)}
+pre.code .mk{background:#3a2f12;color:var(--gold);border-radius:4px}
+.big{font:800 clamp(22px,5vw,30px) "Baloo 2",sans-serif;color:var(--gold)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--navy);border-radius:14px;padding:12px 14px}
+.card h3{font-size:19px}
+.track{background:#0B1530;border-radius:8px;height:22px;overflow:hidden;margin:6px 0}
+.track i{display:block;height:100%;width:0}
+sup{font-size:.7em}
+@media (max-width:620px){.cmp{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}table.res th,table.res td{padding:6px 4px;font-size:14px}pre.code{font-size:14px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sitio">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/es/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a><span class="eksn-label eksn-push">Más de Ellis</span><a href="https://ellisknowledgestudio.com/">Sitio principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Tienda</a><a href="https://chess.ellisknowledgestudio.com/">Ajedrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Español</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/big-o/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/big-o/es/" lang="es" hreflang="es" aria-current="true">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/big-o/fr/" lang="fr" hreflang="fr">Français</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materias</span><a href="https://classroom.ellisknowledgestudio.com/math/es/">Matemáticas</a><a href="https://classroom.ellisknowledgestudio.com/science/es/">Ciencias</a><a href="https://classroom.ellisknowledgestudio.com/geography/es/">Geografía</a><a href="https://classroom.ellisknowledgestudio.com/space/es/">El espacio</a><a href="https://classroom.ellisknowledgestudio.com/it/es/" aria-current="page">Computación</a><a href="https://classroom.ellisknowledgestudio.com/electricity/es/">Electricidad y electrónica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/es/">Telefonía y voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/es/">Historia</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Ruta de navegación"><a href="https://classroom.ellisknowledgestudio.com/es/">Inicio</a> › <a href="https://classroom.ellisknowledgestudio.com/it/es/">Computación</a> › La notación Big O y la eficiencia de los algoritmos</nav>
+  <h1>La notación Big O y la eficiencia de los algoritmos ⏱️</h1>
+  <p class="lead">Dos programas pueden resolver el mismo problema y, sin embargo, uno termina en un parpadeo y el otro tarda más que la edad del universo. La <b>notación Big O</b> describe cómo <b>crece</b> el trabajo que hace un algoritmo a medida que aumenta el tamaño de la entrada <b>n</b>. Haz competir las tasas de crecimiento, cuenta los pasos en bucles reales y compara algoritmos de búsqueda y ordenamiento. <span style="white-space:nowrap">De 16 a 18 años.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modos de Big O">
+    <button class="tab" role="tab" id="t-gr" aria-controls="p-gr" aria-selected="true" data-p="p-gr">Carrera de crecimiento</button>
+    <button class="tab" role="tab" id="t-st" aria-controls="p-st" aria-selected="false" tabindex="-1" data-p="p-st">Cuenta los pasos</button>
+    <button class="tab" role="tab" id="t-ss" aria-controls="p-ss" aria-selected="false" tabindex="-1" data-p="p-ss">Buscar y ordenar</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Cuestionario</button>
+  </div>
+
+  <section class="panel on" id="p-gr" role="tabpanel" aria-labelledby="t-gr">
+    <h2>La carrera de crecimiento</h2>
+    <p class="muted">Cada fila muestra cuántos pasos básicos necesita un algoritmo de ese orden para una entrada de tamaño <b>n</b>, y cuánto tardaría en una computadora que hace <b>mil millones de pasos por segundo</b>. Arrastra el control deslizante y mira cómo explotan los lentos.</p>
+    <div class="row"><label for="grN"><b>n = <span id="grNv">10</span></b></label><input id="grN" type="range" min="1" max="1000" value="10" aria-label="Tamaño de la entrada n"><button class="btn ghost sm" id="grDbl">Duplicar n</button><button class="btn ghost sm" data-gn="10">10</button><button class="btn ghost sm" data-gn="100">100</button><button class="btn ghost sm" data-gn="1000">1000</button></div>
+    <div class="tw"><table class="res" id="grRes"></table></div>
+    <div class="msg" id="grMsg" aria-live="polite"></div>
+    <p class="tip"><b>Las barras usan una escala logarítmica</b>, así que cada paso hacia la derecha es unas 10 veces más trabajo. Big O conserva solo el <b>término dominante</b> y descarta las constantes: 3n² + 5n + 2 es O(n²), porque para n grandes la parte n² aplasta todo lo demás.</p>
+  </section>
+
+  <section class="panel" id="p-st" role="tabpanel" aria-labelledby="t-st">
+    <h2>Cuenta los pasos</h2>
+    <p class="muted">Elige un fragmento de código. La herramienta lo ejecuta de verdad y cuenta cuántas veces se ejecuta la <span class="mono" style="color:var(--gold)">línea resaltada</span>. Luego duplica n para que veas el patrón.</p>
+    <div class="row" id="stPick"></div>
+    <pre class="code" id="stCode"></pre>
+    <div class="row"><label for="stN"><b>n = <span id="stNv">16</span></b></label><input id="stN" type="range" min="1" max="512" value="16" aria-label="Tamaño de la entrada n"></div>
+    <div class="tw"><table class="res" id="stRes"></table></div>
+    <div class="msg" id="stMsg" aria-live="polite"></div>
+    <p class="tip"><b>Reglas prácticas:</b> un bucle sobre n es O(n). Un bucle dentro de otro bucle es O(n²). Un bucle que divide a la mitad (o duplica) su contador cada vez es O(log n). Dos bucles uno detrás del otro se suman (n + n = 2n), así que siguen siendo O(n).</p>
+  </section>
+
+  <section class="panel" id="p-ss" role="tabpanel" aria-labelledby="t-ss">
+    <h2>Búsqueda y ordenamiento, cara a cara</h2>
+    <p class="muted">Elige un tamaño de lista y luego ejecuta algoritmos reales sobre datos aleatorios. Los conteos son las <b>comparaciones</b> que el algoritmo hizo de verdad.</p>
+    <div class="row"><label for="ssN"><b>Tamaño de la lista n = <span id="ssNv">64</span></b></label><input id="ssN" type="range" min="4" max="1024" value="64" aria-label="Tamaño de la lista n"><button class="btn" id="ssGo">Ejecutar con nuevos datos aleatorios</button></div>
+    <div class="cmp">
+      <div class="card"><h3>Buscar un elemento</h3><div id="ssSearch"></div></div>
+      <div class="card"><h3>Ordenar la lista</h3><div id="ssSort"></div></div>
+    </div>
+    <div class="msg" id="ssMsg" aria-live="polite"></div>
+    <h3>Resumen de complejidad temporal</h3>
+    <div class="tw"><table class="res">
+      <tr><th scope="col">Algoritmo</th><th scope="col">Mejor</th><th scope="col">Promedio</th><th scope="col">Peor</th><th scope="col">Espacio extra</th></tr>
+      <tr><td>Búsqueda lineal</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+      <tr><td>Búsqueda binaria (lista ordenada)</td><td>O(1)</td><td>O(log n)</td><td>O(log n)</td><td>O(1)</td></tr>
+      <tr><td>Ordenamiento de burbuja (con indicador de intercambio)</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+      <tr><td>Ordenamiento por inserción</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td></tr>
+      <tr><td>Ordenamiento por mezcla</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n)</td></tr>
+      <tr><td>Ordenamiento rápido (quicksort)</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n²)</td><td>O(log n)</td></tr>
+      <tr><td>Búsqueda en tabla hash</td><td>O(1)</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr>
+    </table></div>
+    <p class="tip"><b>Compromisos:</b> la búsqueda binaria es mucho más rápida, pero la lista tiene que estar ordenada primero. El ordenamiento por mezcla es mucho más rápido que el de burbuja en listas grandes, pero necesita memoria extra para las mitades que mezcla. Para una lista diminuta, un algoritmo "lento" puede estar perfectamente bien.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Cuestionario de Big O</h2>
+    <p class="muted">10 preguntas. Aquí Big O significa el peor caso, salvo que la pregunta diga otra cosa. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><div class="q" id="qText"></div><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Siguiente pregunta →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Jugar otra vez</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>¿Quieres saber más?</b> Mira cómo se mueven los algoritmos paso a paso en <a href="https://classroom.ellisknowledgestudio.com/it/searching-sorting/es/">Algoritmos de búsqueda y ordenamiento</a>, descubre por qué dividir a la mitad da log n en <a href="https://classroom.ellisknowledgestudio.com/it/binary/es/">Binario: unos y ceros</a>, escribe tus propios bucles en <a href="https://classroom.ellisknowledgestudio.com/it/python-lists-functions/es/">Python paso 2: listas y funciones</a> y mira quién hace el trabajo en <a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/es/">La CPU y el ciclo de búsqueda, decodificación y ejecución</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Explora los paquetes de hojas de trabajo imprimibles en la tienda (en inglés) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function log2(x){return Math.log(x)/Math.LN2;}
+  function comma(x){return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+  function fmtNum(v){
+    if(v<1e15){return v<100&&v!==Math.round(v)?(Math.round(v*10)/10).toString():comma(v);}
+    var e=Math.floor(Math.log(v)/Math.LN10),m=v/Math.pow(10,e);if(m>=9.995){m=1;e++;}
+    return m.toFixed(2)+" × 10<sup>"+e+"</sup>";
+  }
+  function fmtTime(steps){
+    var s=steps/1e9,YEAR=31557600;
+    if(s<1e-6)return (Math.round(s*1e9*10)/10)+" ns";
+    if(s<1e-3)return (Math.round(s*1e6*10)/10)+" µs";
+    if(s<1)return (Math.round(s*1e3*10)/10)+" ms";
+    if(s<60)return (Math.round(s*10)/10)+" s";
+    if(s<3600)return (Math.round(s/60*10)/10)+" minutos";
+    if(s<86400)return (Math.round(s/3600*10)/10)+" horas";
+    if(s<YEAR)return (Math.round(s/86400*10)/10)+" días";
+    var y=s/YEAR;
+    if(y<1e6)return comma(y)+" años";
+    return fmtNum(y)+" años";
+  }
+
+  /* ---------- GROWTH RACE ---------- */
+  var ORD=[
+    {o:"O(1)",name:"constante",f:function(n){return 1;},ex:"leer un elemento de un arreglo"},
+    {o:"O(log n)",name:"logarítmica",f:function(n){return n<2?1:log2(n);},ex:"búsqueda binaria"},
+    {o:"O(n)",name:"lineal",f:function(n){return n;},ex:"búsqueda lineal"},
+    {o:"O(n log n)",name:"linealítmica",f:function(n){return n<2?1:n*log2(n);},ex:"ordenamiento por mezcla"},
+    {o:"O(n²)",name:"polinómica (cuadrática)",f:function(n){return n*n;},ex:"ordenamiento de burbuja"},
+    {o:"O(2ⁿ)",name:"exponencial",f:function(n){return Math.pow(2,n);},ex:"probar todos los subconjuntos"}
+  ];
+  var grN=10;
+  function race(){
+    $("grNv").textContent=grN;$("grN").value=Math.min(grN,1000);
+    var max=Math.log(Math.max(ORD[5].f(grN),ORD[4].f(grN),10))/Math.LN10+1,t='<tr><th scope="col">Orden<\/th><th scope="col">Pasos para n = '+grN+'<\/th><th scope="col">Tiempo a 10<sup>9<\/sup>/s<\/th><th scope="col" style="width:30%">Crecimiento<\/th><\/tr>';
+    for(var i=0;i<ORD.length;i++){var v=ORD[i].f(grN),w=Math.max(1,(Math.log(v)/Math.LN10+1)/max*100);
+      t+='<tr><td><b>'+ORD[i].o+'</b><br><span class="muted" style="font-size:13px">'+ORD[i].name+', e.g. '+ORD[i].ex+'</span></td><td class="mono">'+fmtNum(v)+'</td><td>'+fmtTime(v)+'</td><td><div class="gbar c'+i+'" style="width:'+w.toFixed(1)+'%"></div></td></tr>';}
+    $("grRes").innerHTML=t;
+    var e=ORD[5].f(grN)/1e9/31557600;
+    $("grMsg").innerHTML=grN<=20?"Para n pequeños, todos los algoritmos son rápidos. Prueba con n = 100.":e>1.38e10?"Con n = "+grN+" el algoritmo exponencial tardaría más que la edad del universo (unos 13.800 millones de años), mientras que O(n log n) solo necesita "+fmtTime(ORD[3].f(grN))+".":"O(2ⁿ) ya es lento: "+fmtTime(ORD[5].f(grN))+". Sigue subiendo…";
+  }
+  $("grN").addEventListener("input",function(){grN=parseInt(this.value,10);race();});
+  $("grDbl").addEventListener("click",function(){
+    var old=grN;grN=Math.min(1000,grN*2);if(grN===old){$("grMsg").textContent="n ya está en el máximo (1000).";return;}
+    race();var r=[];for(var i=0;i<5;i++){var k=ORD[i].f(grN)/ORD[i].f(old);r.push(ORD[i].o+" ×"+(Math.round(k*100)/100));}
+    $("grMsg").innerHTML="n se duplicó de "+old+" a "+grN+": "+r.join(", ")+", y O(2ⁿ) se multiplica por 2<sup>"+old+"</sup>.";
+  });
+  var gbs=document.querySelectorAll("[data-gn]");for(var gi=0;gi<gbs.length;gi++){gbs[gi].addEventListener("click",function(){grN=parseInt(this.getAttribute("data-gn"),10);race();});}
+
+  /* ---------- COUNT THE STEPS ---------- */
+  /* each snippet: lines (the marked one starts with '>'), run(n) counts the marked line, big O, formula text */
+  var SNIP=[
+    {id:"one",label:"Un solo bucle",lines:["total = 0","for i in range(n):",">    total = total + i","print(total)"],run:function(n){var c=0;for(var i=0;i<n;i++)c++;return c;},o:"O(n)",rule:"se ejecuta una vez por cada uno de los n elementos: n veces"},
+    {id:"nest",label:"Bucles anidados",lines:["for i in range(n):","    for j in range(n):",">        count = count + 1"],run:function(n){var c=0;for(var i=0;i<n;i++)for(var j=0;j<n;j++)c++;return c;},o:"O(n²)",rule:"se ejecuta n veces en cada una de las n pasadas externas: n × n = n²"},
+    {id:"tri",label:"Bucle triangular",lines:["for i in range(n):","    for j in range(i):",">        if a[j] > a[i]: swaps = swaps + 1"],run:function(n){var c=0;for(var i=0;i<n;i++)for(var j=0;j<i;j++)c++;return c;},o:"O(n²)",rule:"se ejecuta 0 + 1 + 2 + … + (n − 1) = n(n − 1) ÷ 2 veces, lo que sigue creciendo como n²"},
+    {id:"half",label:"Bucle que divide a la mitad",lines:["i = n","while i > 1:",">    i = i // 2"],run:function(n){var c=0,i=n;while(i>1){i=Math.floor(i/2);c++;}return c;},o:"O(log n)",rule:"divide n a la mitad hasta llegar a 1, lo que lleva unos log₂ n pasos"},
+    {id:"seq",label:"Dos bucles seguidos",lines:["for i in range(n):",">    print(a[i])","for j in range(n):",">    print(a[j] * 2)"],run:function(n){var c=0;for(var i=0;i<n;i++)c++;for(var j=0;j<n;j++)c++;return c;},o:"O(n)",rule:"se ejecuta n + n = 2n veces. Quita la constante 2"},
+    {id:"nlog",label:"Bucle con un bucle que se duplica dentro",lines:["for i in range(n):","    j = 1","    while j < n:",">        j = j * 2"],run:function(n){var c=0;for(var i=0;i<n;i++){var j=1;while(j<n){j=j*2;c++;}}return c;},o:"O(n log n)",rule:"se ejecuta unos log₂ n pasos internos en cada una de las n pasadas externas"},
+    {id:"const",label:"Sin bucle",lines:["first = items[0]",">print(first)"],run:function(n){return 1;},o:"O(1)",rule:"es el mismo paso único, sea cual sea el tamaño de la lista"},
+    {id:"three",label:"Bucle externo fijo",lines:["for k in range(3):","    for i in range(n):",">        total = total + a[i]"],run:function(n){var c=0;for(var k=0;k<3;k++)for(var i=0;i<n;i++)c++;return c;},o:"O(n)",rule:"se ejecuta 3 × n = 3n veces. El 3 nunca cambia, así que quítalo"}
+  ];
+  var stCur=SNIP[0];
+  (function(){var h="";for(var i=0;i<SNIP.length;i++)h+='<button class="btn ghost sm" data-sn="'+i+'">'+SNIP[i].label+'</button>';$("stPick").innerHTML=h;
+    var bs=$("stPick").children;for(var k=0;k<bs.length;k++)bs[k].addEventListener("click",function(){stCur=SNIP[parseInt(this.getAttribute("data-sn"),10)];steps();});})();
+  function steps(){
+    var n=parseInt($("stN").value,10);$("stNv").textContent=n;
+    var bs=$("stPick").children;for(var k=0;k<bs.length;k++)bs[k].className="btn ghost sm"+(SNIP[k]===stCur?" sel":"");
+    var code=stCur.lines.map(function(l){return l.charAt(0)===">"?'<span class="mk">'+esc(l.substr(1))+'</span>':esc(l);}).join("\n");
+    $("stCode").innerHTML=code;
+    var ns=[n,n*2,n*4],t='<tr><th scope="col">n<\/th><th scope="col">Veces que se ejecuta la línea resaltada<\/th><th scope="col">Comparado con n = '+n+'</th></tr>',c0=stCur.run(n);
+    for(var i=0;i<3;i++){var c=stCur.run(ns[i]);t+='<tr><td class="mono">'+ns[i]+'</td><td class="mono">'+comma(c)+'</td><td>'+(i===0?"–":c0===0?"–":"×"+(Math.round(c/c0*100)/100))+'</td></tr>';}
+    $("stRes").innerHTML=t;
+    $("stMsg").innerHTML="Este código es <b>"+stCur.o+"<\/b>: la línea resaltada "+stCur.rule+".";
+  }
+  $("stN").addEventListener("input",steps);
+
+  /* ---------- SEARCH AND SORT ---------- */
+  function linearSearch(a,x){var c=0;for(var i=0;i<a.length;i++){c++;if(a[i]===x)return {i:i,c:c};}return {i:-1,c:c};}
+  function binarySearch(a,x){var lo=0,hi=a.length-1,c=0;while(lo<=hi){var mid=Math.floor((lo+hi)/2);c++;if(a[mid]===x)return {i:mid,c:c};if(a[mid]<x)lo=mid+1;else hi=mid-1;}return {i:-1,c:c};}
+  function bubble(a){a=a.slice();var c=0,n=a.length,sw=true;for(var p=0;p<n-1&&sw;p++){sw=false;for(var i=0;i<n-1-p;i++){c++;if(a[i]>a[i+1]){var t=a[i];a[i]=a[i+1];a[i+1]=t;sw=true;}}}return {a:a,c:c};}
+  function mergeSort(a){var c=0;function ms(x){if(x.length<2)return x;var m=Math.floor(x.length/2),L=ms(x.slice(0,m)),R=ms(x.slice(m)),o=[],i=0,j=0;while(i<L.length&&j<R.length){c++;if(L[i]<=R[j])o.push(L[i++]);else o.push(R[j++]);}while(i<L.length)o.push(L[i++]);while(j<R.length)o.push(R[j++]);return o;}var r=ms(a.slice());return {a:r,c:c};}
+  function binWorst(n){return Math.floor(log2(n))+1;}
+  function trackRow(label,c,max,cls){return '<div style="margin-top:8px"><b>'+label+':</b> <span class="mono">'+comma(c)+'<\/span> comparaciones<div class="track"><i class="'+cls+'" style="width:'+Math.max(1,c/max*100).toFixed(1)+'%"></i></div></div>';}
+  function runSS(){
+    var n=parseInt($("ssN").value,10);$("ssNv").textContent=n;
+    var sorted=[],v=0;for(var i=0;i<n;i++){v+=rnd(1,5);sorted.push(v);}
+    var target=sorted[rnd(0,n-1)],ls=linearSearch(sorted,target),bs=binarySearch(sorted,target);
+    $("ssSearch").innerHTML='<p class="muted" style="margin:0">Buscando <b class="mono">'+target+'<\/b> en una lista ordenada de '+n+' números.<\/p>'+trackRow("Búsqueda lineal",ls.c,n,"c2")+trackRow("Búsqueda binaria",bs.c,n,"c1")+'<p class="muted" style="font-size:14px;margin:8px 0 0">Worst case: linear '+comma(n)+', binaria '+binWorst(n)+'.</p>';
+    var data=[];for(var k=0;k<n;k++)data.push(rnd(1,999));
+    var b=bubble(data),m=mergeSort(data),mx=Math.max(b.c,m.c,1);
+    $("ssSort").innerHTML='<p class="muted" style="margin:0">Ordenando '+n+' números aleatorios del 1 al 999.<\/p>'+trackRow("Ordenamiento de burbuja",b.c,mx,"c5")+trackRow("Ordenamiento por mezcla",m.c,mx,"c3")+'<p class="muted" style="font-size:14px;margin:8px 0 0">n² ÷ 2 ≈ '+comma(n*n/2)+', n log₂ n ≈ '+comma(n*log2(n))+'.</p>';
+    $("ssMsg").innerHTML="La búsqueda binaria usó "+bs.c+" cotejo"+(bs.c===1?"":"s")+" ; la búsqueda lineal usó "+ls.c+". El ordenamiento de burbuja hizo "+(m.c?(Math.round(b.c/m.c*10)/10)+" veces":"muchas")+" más comparaciones que el ordenamiento por mezcla. Sube n hasta 1024 y la diferencia crece.";
+  }
+  $("ssN").addEventListener("input",runSS);$("ssGo").addEventListener("click",runSS);
+
+  /* ---------- QUIZ ---------- */
+  var OS=["O(1)","O(log n)","O(n)","O(n log n)","O(n²)","O(n³)","O(2ⁿ)"];
+  function uniq(ans,cands){var out=[],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<3;i++){var c=String(cands[i]);if(!seen[c]){seen[c]=1;out.push(c);}}return out;}
+  function others(o){return shuffle(OS.filter(function(x){return x!==o;}));}
+  function codeQ(s){return s.lines.map(function(l){return l.charAt(0)===">"?l.substr(1):l;}).join("\n");}
+  function secs(x){return (Math.round(x*100)/100)+" s";}
+  var GEN={
+    code:function(){var s=pick(SNIP);return {q:"¿Cuál es la complejidad temporal de este código?",code:codeQ(s),a:s.o,w:uniq(s.o,others(s.o)),why:"La línea más interna "+s.rule+", así que es "+s.o+".",t:"code",s:s.id};},
+    count:function(){var s=pick([SNIP[1],SNIP[2],SNIP[7]]),n=pick([5,6,8,10,12,20]),ans=s.run(n),c=[n,n*n,n*(n-1)/2,n*(n+1)/2,2*n,3*n,n*n-1,n+1];return {q:"Para n = "+n+", ¿cuántas veces se ejecuta la línea más interna?",code:codeQ(s),a:comma(ans),w:uniq(comma(ans),shuffle(c).map(comma)),why:"La línea "+s.rule+". Con n = "+n+" eso es "+comma(ans)+".",t:"count",s:s.id,n:n,ans:ans};},
+    scale:function(){var P=pick([[1,"O(n)"],[2,"O(n²)"],[3,"O(n³)"]]),k=pick([2,3,4,10]),T=pick([0.5,1,2,3,4,5]),N=pick([1000,2000,5000,10000]),ans=T*Math.pow(k,P[0]);var c=[T*k,T*k*k,T*k*k*k,T*k*k*k*k,T*2*k,T+k];return {q:"Un algoritmo "+P[1]+" tarda "+secs(T)+" en procesar "+comma(N)+" elementos. ¿Más o menos cuánto tardará con "+comma(N*k)+" elementos?",a:secs(ans),w:uniq(secs(ans),shuffle(c).map(secs)),why:"La entrada es "+k+" veces más grande, así que el tiempo se multiplica por "+k+(P[0]>1?"<sup>"+P[0]+"</sup>":"")+" = "+Math.pow(k,P[0])+": "+secs(T)+" × "+Math.pow(k,P[0])+" = "+secs(ans)+".",t:"scale",p:P[0],k:k,T:T,ans:ans};},
+    binary:function(){var n=pick([rnd(10,60),rnd(100,999),rnd(1000,9000),pick([16,32,64,128,256,512,1024,2048])]),ans=binWorst(n);var c=[ans-1,ans+1,Math.ceil(n/2),n,ans+2];return {q:"¿Cuál es el mayor número de comparaciones que necesita una búsqueda binaria para encontrar un elemento en una lista ordenada de "+comma(n)+" elementos?",a:String(ans),w:uniq(String(ans),c.map(String)),why:"Cada comparación divide a la mitad lo que queda. 2<sup>"+(ans-1)+"</sup> = "+comma(Math.pow(2,ans-1))+" ≤ "+comma(n)+" < 2<sup>"+ans+"<\/sup>, así que como máximo "+ans+" comparaciones.",t:"binary",n:n,ans:ans};},
+    dominant:function(){var a=rnd(2,9),b=rnd(2,50),c=rnd(1,99),f=pick([
+        [a+"n² + "+b+"n + "+c,"O(n²)"],[a+"n³ + "+b+"n² + "+c,"O(n³)"],[b+"n + "+c,"O(n)"],[a+"n log n + "+b+"n","O(n log n)"],["2ⁿ + "+a+"n³","O(2ⁿ)"],[c+" + "+a+" log n","O(log n)"],[String(b*10),"O(1)"],[b+"n + "+a+"n log n + "+c,"O(n log n)"]]);
+      return {q:"Un algoritmo tarda "+f[0]+" pasos para una entrada de tamaño n. ¿Cuál es su Big O?",a:f[1],w:uniq(f[1],others(f[1])),why:"Conserva solo el término que crece más rápido y quita su constante; queda "+f[1]+".",t:"dominant",e:f[0]};},
+    fastest:function(){var idx=shuffle([0,1,2,3,4,5,6]).slice(0,4),best=Math.max.apply(null,idx),opts=idx.map(function(i){return OS[i];});return {q:"¿Cuál de estas crece más rápido cuando n se hace muy grande?",a:OS[best],w:opts.filter(function(o){return o!==OS[best];}),why:"De la que crece más despacio a la que crece más rápido: "+OS.join(", ")+".",t:"fastest",best:best,idx:idx};},
+    doubling:function(){var P=pick([["O(1)","Se queda igual"],["O(n)","Unas 2 veces más"],["O(n²)","Unas 4 veces más"],["O(n³)","Unas 8 veces más"]]);var all=["Se queda igual","Unas 2 veces más","Unas 4 veces más","Unas 8 veces más","Unas 16 veces más"];return {q:"El tamaño de la entrada se duplica. ¿Qué pasa con el tiempo de ejecución de un algoritmo "+P[0]+" ?",a:P[1],w:uniq(P[1],shuffle(all)),why:P[0]==="O(1)"?"El tiempo constante no depende de n en absoluto.":"Duplica n en "+P[0].replace("O(","").replace(")","")+": "+(P[0]==="O(n)"?"2n es 2 veces n.":P[0]==="O(n²)"?"(2n)² = 4n².":"(2n)³ = 8n³."),t:"doubling",o:P[0]};}
+  };
+  var GKEYS=["code","count","scale","binary","dominant","fastest","doubling"];
+  function genQuestion(k){return GEN[k]();}
+  var BANK=[
+    {q:"¿Qué describe la notación Big O?",a:"Cómo crece el tiempo o el espacio de un algoritmo a medida que crece la entrada",w:["El tiempo exacto que tarda un programa, en segundos","Cuántas líneas de código tiene un programa","La velocidad del procesador de la computadora"],why:"Big O ignora el hardware y las constantes y se fija en la tasa de crecimiento cuando n se hace grande."},
+    {q:"¿Cuál es la complejidad temporal en el peor caso del ordenamiento por mezcla?",a:"O(n log n)",w:["O(n²)","O(n)","O(log n)"],why:"El ordenamiento por mezcla siempre divide en mitades (log n niveles) y mezcla n elementos en cada nivel."},
+    {q:"¿Cuál es la complejidad temporal en el peor caso del ordenamiento de burbuja?",a:"O(n²)",w:["O(n log n)","O(n)","O(2ⁿ)"],why:"En el peor caso (una lista invertida) hace unas n²/2 comparaciones."},
+    {q:"Al ordenamiento de burbuja con indicador de intercambio se le da una lista que ya está ordenada. ¿Cuál es su complejidad temporal?",a:"O(n)",w:["O(n²)","O(1)","O(log n)"],why:"Una pasada sin intercambios demuestra que la lista está ordenada, así que se detiene tras n − 1 comparaciones."},
+    {q:"¿Por qué el ordenamiento por mezcla tiene una complejidad espacial de O(n)?",a:"Necesita memoria extra para guardar las mitades mientras las mezcla",w:["Solo guarda un elemento a la vez","Ordena la lista en su lugar","Necesita un segundo procesador"],why:"Mezclar crea listas nuevas, así que la memoria crece en proporción a n. El ordenamiento de burbuja ordena en su lugar, con O(1) de espacio extra."},
+    {q:"¿Qué tiene que cumplirse antes de poder usar una búsqueda binaria?",a:"La lista tiene que estar ordenada",w:["La lista tiene que tener menos de 1.000 elementos","La lista solo puede contener números","La lista no puede tener duplicados"],why:"La búsqueda binaria descarta la mitad de la lista cada vez, lo que solo funciona si los elementos están en orden."},
+    {q:"¿Cuál es la complejidad temporal en el peor caso del ordenamiento rápido (quicksort)?",a:"O(n²)",w:["O(n log n)","O(n)","O(log n)"],why:"Si el pivote es siempre el elemento más pequeño o el más grande, cada división quita solo un elemento. En promedio es O(n log n)."},
+    {q:"¿Qué complejidad describe, en promedio, la búsqueda de una clave en una tabla hash bien diseñada?",a:"O(1)",w:["O(n)","O(log n)","O(n²)"],why:"La función hash salta directamente a la casilla correcta. Muchas colisiones pueden hacer que el peor caso sea O(n)."},
+    {q:"¿Qué tipo de problema se llama intratable?",a:"Uno para el que no se conoce ningún algoritmo más rápido que el tiempo exponencial",w:["Uno que ninguna computadora puede resolver jamás","Uno que se ejecuta en tiempo O(n log n)","Uno con un error de sintaxis"],why:"Los problemas intratables se pueden resolver en teoría, pero solo en tiempo exponencial (o peor), como el problema del viajante resuelto por fuerza bruta."},
+    {q:"El algoritmo A es O(n) y el algoritmo B es O(n²). ¿Qué afirmación es verdadera?",a:"Para un n lo bastante grande, A será más rápido",w:["A siempre es más rápido, incluso para n diminutos","B siempre es más rápido","Tardan exactamente lo mismo"],why:"Big O trata del crecimiento. Con entradas pequeñas, las constantes pueden hacer que B sea más rápido, pero A siempre gana cuando n es grande."},
+    {q:"Un algoritmo prueba todas las combinaciones posibles de n interruptores de encendido y apagado. ¿Cuál es su complejidad temporal?",a:"O(2ⁿ)",w:["O(n²)","O(n)","O(n log n)"],why:"Cada interruptor extra duplica el número de combinaciones: 2 × 2 × … × 2 = 2ⁿ."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).slice(0,6).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,4)));qi=0;qRight=0;$("qScore").textContent="Puntuación: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Pregunta "+(qi+1)+" de "+QN;$("qBar").style.width=(qi/QN*100)+"%";
+    $("qText").innerHTML=esc(it.q)+(it.code?'<span class="code">'+esc(it.code)+'</span>':"");$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ ¡Correcto!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Casi. La respuesta es: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").innerHTML=it.why;$("qScore").textContent="Puntuación: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"¡Campeón de Big O!":qRight>=7?"¡Trabajo brillante!":qRight>=4?"¡Buen esfuerzo!":"¡Sigue practicando!")+" Obtuviste "+qRight+" de "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  race();steps();runSS();
+  window.__bigo={genQuestion:genQuestion,GKEYS:GKEYS,BANK:BANK,SNIP:SNIP,binarySearch:binarySearch,bubble:bubble,mergeSort:mergeSort,binWorst:binWorst,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
