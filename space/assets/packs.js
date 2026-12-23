@@ -61,7 +61,7 @@
     },
     europa: {
       tes: 'https://www.tes.com/teaching-resource/europa-fact-file-and-worksheets-space-13743003',
-      tpt: null
+      tpt: 'https://www.teacherspayteachers.com/Product/Europa-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Printable-A4-18917048'
     },
     ganymede: {
       tes: 'https://www.tes.com/teaching-resource/ganymede-fact-file-and-worksheets-space-13746060',
@@ -70,6 +70,78 @@
     callisto: {
       tes: 'https://www.tes.com/teaching-resource/callisto-fact-file-and-worksheets-space-13747863',
       tpt: 'https://www.teacherspayteachers.com/Product/Callisto-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Printable-A4-18900865'
+    },
+    saturn: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Saturn-Worksheets-Fact-File-Quiz-Planets-Solar-System-Space-Science-A4-18916704'
+    },
+    mimas: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Mimas-Moon-of-Saturn-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916806'
+    },
+    enceladus: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Enceladus-Moon-of-Saturn-Fact-File-Worksheet-Quiz-Space-Printable-A4-18916830'
+    },
+    tethys: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Tethys-Moon-of-Saturn-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916841'
+    },
+    dione: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Dione-Moon-of-Saturn-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916860'
+    },
+    rhea: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Rhea-Moon-of-Saturn-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916872'
+    },
+    titan: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Titan-Moon-of-Saturn-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916746'
+    },
+    iapetus: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Iapetus-Moon-of-Saturn-Fact-File-Worksheet-Quiz-Space-Printable-A4-18916896'
+    },
+    uranus: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Uranus-Planet-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916722'
+    },
+    miranda: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Miranda-Moon-of-Uranus-Fact-File-Worksheet-Quiz-Space-Printable-A4-18916902'
+    },
+    ariel: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Ariel-Moon-of-Uranus-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916918'
+    },
+    umbriel: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Umbriel-Moon-of-Uranus-Fact-File-Worksheet-Quiz-Space-Printable-A4-18916941'
+    },
+    titania: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Titania-Moon-of-Uranus-Fact-File-Worksheet-Quiz-Space-Printable-A4-18916958'
+    },
+    oberon: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Oberon-Moon-of-Uranus-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916982'
+    },
+    neptune: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Neptune-Planet-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916734'
+    },
+    triton: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Triton-Moon-of-Neptune-Fact-File-Worksheet-Quiz-Space-Printable-A4-18916755'
+    },
+    pluto: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Pluto-Dwarf-Planet-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916770'
+    },
+    charon: {
+      tes: null,
+      tpt: 'https://www.teacherspayteachers.com/Product/Charon-Moon-of-Pluto-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18916788'
     }
   };
   if (typeof module === 'object' && module.exports) { module.exports = PACKS; }
