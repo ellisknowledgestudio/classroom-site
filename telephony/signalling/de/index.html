@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="de; source f13fb816c318">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telefonsignalisierung: Impulswahl, DTMF-Töne und SS7 erklärt | Ellis Knowledge Studio</title>
+<meta name="description" content="Kostenloses interaktives Werkzeug zur Telefonsignalisierung ab 16 Jahren: Dreh eine Wählscheibe und sieh die Impulse der Schleifenunterbrechung, drück Tasten, die echte DTMF-Tonpaare spielen und das Frequenzraster aufleuchten lassen, spiel das Rätselton-Spiel und geh einen SS7-Verbindungsaufbau von IAM bis RLC Schritt für Schritt durch.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/de/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/de/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/telephony/signalling/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/signalling/de/">
+<meta property="og:title" content="Signalisierung: Wie das Netz erfährt, welche Nummer du willst">
+<meta property="og:description" content="Wähle mit Impulsen, drück Tasten, die zwei Töne gleichzeitig spielen, und sieh zu, wie Vermittlungsstellen über SS7 miteinander sprechen.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  .sg-dialwrap{display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:16px;align-items:center}
+  .sg-dial{position:relative;width:260px;height:260px;margin:0 auto;border-radius:50%;background:#0A1330;border:3px solid #2C3B72}
+  .sg-plate{position:absolute;inset:0;border-radius:50%;transition:transform .25s ease-out}
+  .sg-hole{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #F4B942;background:#16234E;color:#F7F9FC;font:800 18px 'Baloo 2',sans-serif;cursor:pointer}
+  .sg-hole:hover{background:#26356b}
+  .sg-hole:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .sg-hole[disabled]{cursor:default}
+  .sg-stop{position:absolute;right:20px;bottom:46px;width:30px;height:8px;border-radius:4px;background:#C7D2EE;transform:rotate(-35deg)}
+  .sg-centre{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#16234E;border:2px solid #2C3B72;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .sg-centre b{font:800 22px 'Baloo 2',sans-serif;color:#F4B942;letter-spacing:.05em;min-height:1.2em}
+  .sg-centre span{font-size:11px;color:#8C9BD1}
+  @media (prefers-reduced-motion:reduce){.sg-plate{transition:none}}
+  .sg-dtmf{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  .sg-grid{border-collapse:separate;border-spacing:4px;font:700 14px 'Nunito Sans',sans-serif;margin:0 auto}
+  .sg-grid th{color:#8C9BD1;font-size:12px;padding:2px 6px;transition:color .15s}
+  .sg-grid td{width:44px;height:36px;text-align:center;background:#0A1330;border:1px solid #26356b;border-radius:8px;transition:background .15s}
+  .sg-grid th.lit{color:#F4B942}
+  .sg-grid td.lit{background:#F4B942;color:#0A1330}
+  .sg-grid td.row,.sg-grid td.col{background:#26356b}
+  @media (max-width:620px){.sg-dialwrap,.sg-dtmf{grid-template-columns:1fr}}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Signalisierung: Impulswahl, DTMF und SS7",
+  "description": "Kostenloses interaktives Werkzeug zur Telefonsignalisierung ab 16 Jahren: Dreh eine Wählscheibe und sieh die Impulse der Schleifenunterbrechung, drück Tasten, die echte DTMF-Tonpaare spielen und das Frequenzraster aufleuchten lassen, spiel das Rätselton-Spiel und geh einen SS7-Verbindungsaufbau von IAM bis RLC Schritt für Schritt durch.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/signalling/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "Telephone signalling: loop-disconnect pulse dialling, dual-tone multi-frequency (DTMF), in-band and common-channel signalling, and SS7 ISUP call set-up messages",
+  "keywords": "pulse dialling, rotary dial, loop disconnect, 10 pulses per second, DTMF, touch tone frequencies, 697 1209 Hz, DTMF keypad grid, in-band signalling, blue box 2600 Hz, common channel signalling, SS7, C7, ISUP, IAM ACM ANM REL RLC, A-level computing networks, BTEC telecommunications",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Telefonie und Sprache",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Website">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/de/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/de/">Startseite</a><span class="eksn-label eksn-push">Mehr von Ellis</span><a href="https://ellisknowledgestudio.com/">Hauptseite</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Schach</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Sprache">&#127760; Deutsch</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/telephony/signalling/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/telephony/signalling/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/telephony/signalling/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/telephony/signalling/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/telephony/signalling/de/" lang="de" hreflang="de" aria-current="true">Deutsch</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Fächer</span><a href="https://classroom.ellisknowledgestudio.com/math/de/">Mathematik</a><a href="https://classroom.ellisknowledgestudio.com/science/de/">Naturwissenschaften</a><a href="https://classroom.ellisknowledgestudio.com/geography/de/">Erdkunde</a><a href="https://classroom.ellisknowledgestudio.com/space/de/">Weltraum</a><a href="https://classroom.ellisknowledgestudio.com/it/de/">Informatik</a><a href="https://classroom.ellisknowledgestudio.com/electricity/de/">Elektrizität und Elektronik</a><a href="https://classroom.ellisknowledgestudio.com/telephony/de/" aria-current="page">Telefonie und Sprache</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Geschichte</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="https://classroom.ellisknowledgestudio.com/de/">Startseite</a> › <a href="https://classroom.ellisknowledgestudio.com/telephony/de/">Telefonie und Sprache</a> › Signalisierung</nav>
+  <h1>Signalisierung: Impulswahl, DTMF und SS7</h1>
+  <p class="lead">Bevor auch nur ein Wort gesprochen wird, muss das Netz herausfinden, wen du erreichen willst, und es jeder Vermittlungsstelle auf dem Weg mitteilen. Dieses Gespräch zwischen Maschinen heißt Signalisierung.</p>
+  <div class="tp-level"><span class="tp-age">Ab 16 Jahren</span><span class="tp-age">Oberstufe</span><span class="tp-age">Berufsausbildung</span><span class="tp-age">Berufliche Schule</span><span class="tp-age">Hochschule</span><span class="tp-age">Betriebliche Weiterbildung</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-pulse" type="button">1. Impulswahl</button>
+    <button class="tp-tab" data-panel="p-dtmf" type="button">2. DTMF</button>
+    <button class="tp-tab" data-panel="p-ss7" type="button">3. Zwischen Vermittlungsstellen</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Quiz</button>
+  </div>
+
+  <section class="tp-panel" id="p-pulse">
+    <h2>Die Wählscheibe: Zählen mit dem Schleifenstrom</h2>
+    <p>Eine Wählscheibe sendet eine Ziffer, indem sie den Schleifenstrom kurz unterbricht: einmal für die 1, zweimal für die 2, bis zu zehnmal für die 0. In Großbritannien sendet die Wählscheibe 10 Impulse pro Sekunde, jeweils zwei Drittel Unterbrechung und ein Drittel Schluss. Klick auf ein Loch, um zu wählen.</p>
+    <div class="sg-dialwrap">
+      <div class="sg-dial" id="dial">
+        <div class="sg-plate" id="plate"></div>
+        <div class="sg-stop" aria-hidden="true"></div>
+        <div class="sg-centre"><b id="dNum"></b><span>gewählte Nummer</span></div>
+      </div>
+      <div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="dPulses">0</b><span>Gesendete Impulse</span></div>
+          <div class="tp-stat"><b id="dTime">0 s</b><span>Zeit auf der Leitung</span></div>
+          <div class="tp-stat"><b id="dTone">0 s</b><span>Dieselbe Nummer per DTMF</span></div>
+        </div>
+        <div class="tp-row"><button class="tp-btn ghost" id="d999" type="button">999 wählen</button><button class="tp-btn ghost" id="dClear" type="button">Auflegen und löschen</button></div>
+        <p class="tp-status" id="dStatus" aria-live="polite"></p>
+      </div>
+    </div>
+    <h3>Der Schleifenstrom beim Wählen</h3>
+    <canvas class="tp-canvas" id="dCanvas" style="height:130px" aria-label="Rechteckwelle des Schleifenstroms: hoch, solange die Schleife geschlossen ist, niedrig während jeder Unterbrechung"></canvas>
+    <p class="tp-small">Hoch = Schleife geschlossen (Strom fließt). Niedrig = Unterbrechung. Die Vermittlungsstelle zählt die Unterbrechungen, und eine längere Pause bedeutet, dass die nächste Ziffer begonnen hat. Die Zeiten sind idealisiert; die Vermittlungsstelle akzeptiert einen gewissen Bereich.</p>
+  </section>
+
+  <section class="tp-panel" id="p-dtmf">
+    <h2>DTMF: zwei Töne pro Taste</h2>
+    <p>Beim <span class="tp-term">Mehrfrequenzwahlverfahren (Dual-tone multi-frequency)</span> bekommt jede Taste einen tiefen Ton (ihre Zeile) und einen hohen Ton (ihre Spalte), die zusammen gesendet werden. Die Frequenzen wurden so gewählt, dass kein Ton ein einfaches Vielfaches eines anderen ist. So lassen sich die Paare kaum durch Sprache vortäuschen.</p>
+    <div class="sg-dtmf">
+      <div id="pad"></div>
+      <div>
+        <table class="sg-grid" id="grid" aria-label="DTMF-Frequenzraster"></table>
+        <p class="tp-status" id="kStatus" aria-live="polite"></p>
+      </div>
+    </div>
+    <h3>Was die Leitung überträgt (erste 20 ms)</h3>
+    <p class="tp-small">Tiefer Ton in Blau, hoher Ton in Violett und in Gold die Summe, die die Vermittlungsstelle tatsächlich empfängt.</p>
+    <canvas class="tp-canvas" id="wLow" style="height:70px" aria-label="Wellenform des tiefen Tons"></canvas>
+    <canvas class="tp-canvas" id="wHigh" style="height:70px" aria-label="Wellenform des hohen Tons"></canvas>
+    <canvas class="tp-canvas" id="wSum" style="height:110px" aria-label="Summe beider Töne"></canvas>
+    <div class="tp-box">
+      <h3>Rätselton</h3>
+      <p class="tp-small">Spiel einen Ton ab und drück dann die Taste, die ihn deiner Meinung nach erzeugt hat. Die Seite prüft deine Antwort, indem sie den Ton dekodiert, genau wie es eine Vermittlungsstelle oder ein Sprachmenü (IVR) tun würde.</p>
+      <div class="tp-row"><button class="tp-btn" id="mPlay" type="button">▶ Rätselton abspielen</button><button class="tp-btn ghost" id="mAgain" type="button" disabled>Noch einmal abspielen</button></div>
+      <p class="tp-status" id="mFb" aria-live="polite"></p>
+      <p class="tp-score" id="mScore"></p>
+    </div>
+    <div class="tp-explain"><strong>Warum DTMF geblieben ist.</strong> Impulse enden an der Ortsvermittlungsstelle, aber Töne sind Schall und reisen deshalb durch das ganze Gespräch. Deshalb kannst du in einem Callcenter-Menü eine PIN eingeben oder „Drücken Sie die 1 für den Vertrieb“ befolgen. Handys und VoIP senden die Ziffern meist als Daten, wandeln Tastendrücke während eines Gesprächs aber trotzdem in DTMF-Ereignisse um.</div>
+  </section>
+
+  <section class="tp-panel" id="p-ss7">
+    <h2>Wie Vermittlungsstellen miteinander sprechen</h2>
+    <div class="tp-cols">
+      <div class="tp-box"><h3>Inband-Signalisierung (der alte Weg)</h3><p class="tp-small">Vermittlungsstellen schickten sich Steuertöne über denselben Kanal wie die Sprache. In Nordamerika trug eine freie Fernleitung einen Ton von 2600 Hz; britische Fernleitungen nutzten andere Töne, etwa 2280 Hz. Wer die richtigen Töne in eine Leitung spielen konnte, konnte die Fernleitung steuern. „Blue Box“-Phreaker taten genau das, um kostenlos zu telefonieren.</p></div>
+      <div class="tp-box"><h3>Zentralkanal-Signalisierung (SS7)</h3><p class="tp-small">Das Signalisierungssystem Nr. 7 verlegt alle Steuernachrichten in ein eigenes Datennetz, das sich viele Gespräche teilen. Anrufer können es nicht mehr erreichen, der Verbindungsaufbau geht schneller, und die Nachrichten können viel mehr transportieren: die Nummer des Anrufers und die Informationen hinter Diensten wie Rufnummernmitnahme und Roaming im Mobilfunk. In Großbritannien heißt es oft C7.</p></div>
+    </div>
+    <h3>Ein SS7-Gespräch, Schritt für Schritt</h3>
+    <p class="tp-small">Drück auf Weiter, um jede Nachricht zu sehen. Nachrichten zwischen Vermittlungsstellen (ISUP) laufen über das Signalisierungsnetz, nicht über den Sprachweg.</p>
+    <div id="ladder"></div>
+    <div class="tp-tablewrap"><table class="tp-table">
+      <tr><th>Nachricht</th><th>Vollständiger Name</th><th>Was sie bedeutet</th></tr>
+      <tr><td>IAM</td><td>Initial Address Message</td><td>„Bitte baue ein Gespräch zu dieser Nummer auf.“ Enthält die angerufene und die anrufende Nummer.</td></tr>
+      <tr><td>ACM</td><td>Address Complete Message</td><td>„Verstanden. Die Leitung ist frei und ich lasse es klingeln.“</td></tr>
+      <tr><td>ANM</td><td>Answer Message</td><td>„Es wurde abgenommen.“ Hier beginnt die Gebührenzählung.</td></tr>
+      <tr><td>REL</td><td>Release</td><td>„Diese Seite hat aufgelegt. Gib die Leitung frei.“</td></tr>
+      <tr><td>RLC</td><td>Release Complete</td><td>„Erledigt. Die Leitung ist frei für das nächste Gespräch.“</td></tr>
+    </table></div>
+  </section>
+  <section class="tp-panel" id="p-quiz"><h2>Quiz</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="https://classroom.ellisknowledgestudio.com/telephony/de/">← Alle Werkzeuge zu Telefonie und Sprache</a></p>
+</div>
+<script src="/telephony/assets/de/voice-engine.js"></script>
+<script src="/telephony/assets/de/voice-ui.js"></script>
+<script src="/telephony/assets/de/diagram.js"></script>
+<script>
+/* Signalling: a rotary dial with loop-current pulses, a DTMF keypad and grid with a mystery-tone game, and an SS7 ladder. */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'signalling';
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { if (id === 'p-pulse') { drawPulses(); } if (id === 'p-dtmf') { drawKey(lastKey); } } });
+  var demo = function () { return window.EKDemo && window.EKDemo.active; };
+
+  /* --------------------------------------------------------- 1. pulse dialling */
+  var number = '', dialling = false, queue = [], holes = [];
+  /* Finger holes from 1 (nearest the finger stop, at about 2 o'clock) round anticlockwise to 0 (furthest round), as on a real dial. */
+  var DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+  DIGITS.forEach(function (d, i) {
+    var ang = (-30 - i * 28) * Math.PI / 180, r = 98;
+    var b = TP.el('button', 'sg-hole', d); b.type = 'button'; b.setAttribute('aria-label', 'Dial ' + d);
+    b.style.left = (130 + r * Math.cos(ang)) + 'px'; b.style.top = (130 + r * Math.sin(ang)) + 'px';
+    b.addEventListener('click', function () { dialDigit(d); });
+    $('plate').appendChild(b); holes.push(b);
+  });
+  function dtmfSeconds(n) { return n.length ? n.length * 0.1 + (n.length - 1) * 0.1 : 0; }   /* 100 ms tone + 100 ms gap per key, a typical rate */
+  function renderDial() {
+    var t = VE.pulseTrain(number);
+    $('dNum').textContent = number; $('dPulses').textContent = t.pulses;
+    $('dTime').textContent = fmt(t.seconds, 1) + ' s'; $('dTone').textContent = fmt(dtmfSeconds(number), 1) + ' s';
+    drawPulses();
+  }
+  function pulseSamples(num) {
+    var t = VE.pulseTrain(num), rate = 500, lead = 0.3, n = Math.max(1, Math.round((t.seconds + lead * 2) * rate)), out = new Float32Array(n);
+    for (var i = 0; i < n; i++) { out[i] = 0.8; }
+    t.segments.forEach(function (s) { if (s[2] === 'break') { for (var k = Math.round((s[0] + lead) * rate); k < Math.round((s[1] + lead) * rate); k++) { out[k] = -0.8; } } });
+    return out;
+  }
+  function drawPulses() { if ($('p-pulse').hidden) { return; } TP.wave($('dCanvas'), pulseSamples(number), { color: '#4CC38A', width: 2 }); }
+  function dialDigit(d) {
+    if (dialling) { queue.push(d); return false; }
+    if (number.length >= 11) { $('dStatus').textContent = 'Das sind genug Ziffern für eine britische Nummer. Leg auf und lösche, um neu zu beginnen.'; return false; }
+    TP.ctx(); dialling = true;
+    var n = VE.pulseCount(d), i = DIGITS.indexOf(d), plate = $('plate');
+    holes.forEach(function (h) { h.disabled = true; });
+    /* wind the dial round to the finger stop, then let it run back while the pulses go out */
+    plate.style.transition = 'transform .35s ease-out'; plate.style.transform = 'rotate(' + (90 + i * 28) + 'deg)';
+    $('dStatus').className = 'tp-status'; $('dStatus').textContent = 'Wähle ' + d + ': ' + n + ' Stopp' + (n === 1 ? '' : 's') + ' im Schleifenstrom …';
+    setTimeout(function () {
+      plate.style.transition = 'transform ' + (n * 0.1) + 's linear'; plate.style.transform = 'rotate(0deg)';
+      for (var k = 0; k < n; k++) { setTimeout(function () { if (!demo()) { TP.playTone(700, 0.015, { mix: true, gain: 0.35 }); } }, k * 100); }
+      setTimeout(function () {
+        number += d; dialling = false; holes.forEach(function (h) { h.disabled = false; }); renderDial();
+        $('dStatus').className = 'tp-status tp-ok'; $('dStatus').textContent = '✓ Die Vermittlungsstelle zählte ' + n + ' und speicherte die Ziffer ' + d + '.';
+        if (queue.length) { setTimeout(function () { dialDigit(queue.shift()); }, 300); }
+        else if (number.length === 3 && number === '999') { $('dStatus').textContent = '✓ 999: 27 Impulse und ' + fmt(VE.pulseTrain('999').seconds, 1) + ' s auf der Leitung, gegenüber deutlich unter einer Sekunde mit Tönen.'; }
+        TP.track('pulse_dial', { tool: TOOL, digit: d });
+      }, n * 100 + 150);
+    }, 400);
+    return true;
+  }
+  $('d999').addEventListener('click', function () { clearDial(); dialDigit('9'); queue = ['9', '9']; });
+  function clearDial() { queue = []; number = ''; renderDial(); $('dStatus').textContent = ''; }
+  $('dClear').addEventListener('click', function () { if (!dialling) { clearDial(); } });
+
+  /* ------------------------------------------------------------------ 2. DTMF */
+  var cells = {}, rowTh = [], colTh = [], lastKey = '5';
+  (function buildGrid() {
+    var t = $('grid'), head = TP.el('tr'); head.appendChild(TP.el('th', '', ''));
+    VE.DTMF.cols.forEach(function (f) { var th = TP.el('th', '', f + ' Hz'); head.appendChild(th); colTh.push(th); });
+    t.appendChild(head);
+    VE.DTMF.keys.forEach(function (row, r) {
+      var tr = TP.el('tr'), th = TP.el('th', '', VE.DTMF.rows[r] + ' Hz'); tr.appendChild(th); rowTh.push(th);
+      row.split('').forEach(function (k) { var td = TP.el('td', '', k); tr.appendChild(td); cells[k] = td; });
+      t.appendChild(tr);
+    });
+  })();
+  function lightKey(k) {
+    var f = VE.dtmfFreqs(k); if (!f) { return null; }
+    var r = VE.DTMF.rows.indexOf(f[0]), c = VE.DTMF.cols.indexOf(f[1]);
+    Object.keys(cells).forEach(function (key) {
+      var kf = VE.dtmfFreqs(key);
+      cells[key].className = key === k ? 'lit' : kf[0] === f[0] ? 'row' : kf[1] === f[1] ? 'col' : '';
+    });
+    rowTh.forEach(function (th, i) { th.className = i === r ? 'lit' : ''; });
+    colTh.forEach(function (th, i) { th.className = i === c ? 'lit' : ''; });
+    return f;
+  }
+  function drawKey(k) {
+    if ($('p-dtmf').hidden) { return; }
+    var f = VE.dtmfFreqs(k), n = 160;
+    TP.wave($('wLow'), VE.tone([f[0]], 0.03, 8000, 0.9), { color: '#6FB7FF', start: 40, end: 40 + n });
+    TP.wave($('wHigh'), VE.tone([f[1]], 0.03, 8000, 0.9), { color: '#B79CFF', start: 40, end: 40 + n });
+    TP.wave($('wSum'), VE.dtmf(k, 0.03, 8000), { color: '#F4B942', start: 40, end: 40 + n, gain: 1.1 });
+  }
+  /* mystery tone game */
+  var mystery = null, mRight = 0, mDone = 0;
+  var MKEYS = '0123456789*#'.split('');
+  function playMystery(again) {
+    TP.ctx();
+    if (!again || !mystery) { var k = MKEYS[Math.floor(Math.random() * MKEYS.length)]; mystery = { key: k, samples: VE.dtmf(k, 0.4, 8000) }; }
+    TP.play(mystery.samples, 8000, { gain: 0.6 });
+    $('mAgain').disabled = false; $('mFb').className = 'tp-status'; $('mFb').textContent = 'Welche Taste war das? Drück sie auf dem Tastenfeld.';
+    return mystery.key;
+  }
+  function answerMystery(k) {
+    if (!mystery) { return null; }
+    var heard = VE.detectDtmf(mystery.samples, 8000), ok = k === heard, f = VE.dtmfFreqs(heard);
+    mDone++; if (ok) { mRight++; }
+    $('mFb').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+    $('mFb').textContent = (ok ? '✓ Ja: ' : '✗ Es war ') + heard + ' (' + f[0] + ' Hz + ' + f[1] + ' Hz). Der Decoder hat genau diese beiden Frequenzen im Ton gefunden.';
+    $('mScore').textContent = mRight + ' richtig von ' + mDone; $('mAgain').disabled = true;
+    TP.track('mystery_tone', { tool: TOOL, correct: ok });
+    mystery = null; return ok;
+  }
+  function onKey(k) {
+    lastKey = k; var f = lightKey(k); drawKey(k);
+    $('kStatus').textContent = 'Taste ' + k + ': ' + f[0] + ' Hz (Zeile) + ' + f[1] + ' Hz (Spalte)' + ('ABCD'.indexOf(k) >= 0 ? '. Die Spalte A bis D steht im Standard, fehlt aber auf den meisten Telefonen; Netzbetreiber und manche Militärtelefone nutzten sie.' : '.');
+    if (mystery) { answerMystery(k); }
+  }
+  var pad = TP.keypad($('pad'), { wide: true, onKey: onKey });
+  $('mPlay').addEventListener('click', function () { playMystery(false); });
+  $('mAgain').addEventListener('click', function () { playMystery(true); });
+
+  /* ------------------------------------------------------------------- 3. SS7 */
+  var ladder = TPDiagram.ladder($('ladder'), { parties: ['Anrufer', 'Vermittlung A', 'Vermittlung B', 'Angerufener'], messages: [
+    { from: 0, to: 1, label: 'Ziffern', kind: 'info', text: 'Der Anrufer wählt. Impulse oder DTMF-Töne erreichen die Ortsvermittlungsstelle über die Teilnehmeranschlussleitung. Dieser Teil heißt „Teilnehmersignalisierung“.' },
+    { from: 1, to: 2, label: 'IAM', kind: '', text: 'Vermittlung A reserviert eine Leitung auf dem Weg und sendet eine Initial Address Message über das SS7-Netz: „Baue ein Gespräch zu dieser Nummer auf, von dieser Nummer, auf dieser Leitung“.' },
+    { from: 2, to: 3, label: 'Klingeln', kind: 'info', text: 'Vermittlung B prüft, ob die angerufene Leitung frei ist, und schickt den Rufstrom dorthin.' },
+    { from: 2, to: 1, label: 'ACM', kind: 'ok', text: 'Address Complete Message: „Die Nummer ist vollständig und es klingelt“. Vermittlung A spielt dem Anrufer den Freiton vor.' },
+    { from: 3, to: 2, label: 'Nimmt ab', kind: 'info', text: 'Der Angerufene hebt den Hörer ab. Schleifenstrom fließt und Vermittlung B beendet das Klingeln.' },
+    { from: 2, to: 1, label: 'ANM', kind: 'ok', text: 'Answer Message. Beide Vermittlungsstellen schalten den Sprachweg durch, und die Gebührenzählung beginnt.' },
+    { from: 0, to: 3, label: 'Sprache', kind: 'media', text: 'Das Gespräch läuft über die reservierte Leitung. Solange die Menschen sprechen, sind keine Signalisierungsnachrichten nötig.' },
+    { from: 0, to: 1, label: 'Legt auf', kind: 'info', text: 'Der Anrufer legt auf. Die Schleife öffnet sich und Vermittlung A bemerkt es.' },
+    { from: 1, to: 2, label: 'REL', kind: 'bad', text: 'Release: „Meine Seite hat ausgelöst, gib die Leitung frei“. Die Gebührenzählung endet.' },
+    { from: 2, to: 1, label: 'RLC', kind: 'ok', text: 'Release Complete. Die Leitung zwischen den Vermittlungsstellen ist frei für das nächste Gespräch.' }
+  ], onStep: function (i) { if (i === 10) { TP.track('ss7_done', { tool: TOOL }); } } });
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['Wie sendet eine Wählscheibe die Ziffer 4?', ['Sie unterbricht den Schleifenstrom viermal', 'Sie sendet einen Ton von 400 Hz', 'Sie sendet zwei Töne gleichzeitig', 'Sie sendet eine Datennachricht'], 'Impulswahl durch Schleifenunterbrechung: eine Unterbrechung pro Einheit.'],
+    ['Wie viele Impulse sendet die Ziffer 0?', ['10', '0', '1', '11'], 'Null Unterbrechungen ließen sich nicht erkennen, deshalb sendet die 0 zehn.'],
+    ['Mit welcher Rate sendet eine britische Wählscheibe Impulse?', ['10 Impulse pro Sekunde', '1 Impuls pro Sekunde', '100 Impulse pro Sekunde', '8.000 Impulse pro Sekunde'], 'Jeder Impuls von 100 ms besteht zu etwa zwei Dritteln aus Unterbrechung und zu einem Drittel aus Schluss.'],
+    ['Woran erkennt die Vermittlungsstelle, wo eine Ziffer endet und die nächste beginnt?', ['An einer längeren Pause zwischen den Impulsfolgen', 'An einem besonderen Schlusston', 'Der Anrufer drückt #', 'Jede Ziffer nutzt eine andere Spannung'], 'Die Pause zwischen den Ziffern ist viel länger als die Lücke zwischen den Impulsen.'],
+    ['Wofür steht DTMF?', ['Dual-tone multi-frequency (Mehrfrequenzwahl)', 'Digital telephone message format (digitales Telefonnachrichtenformat)', 'Direct trunk multiplex frame (Direktleitungs-Multiplexrahmen)', 'Dial tone measurement factor (Wählton-Messfaktor)'], 'Jede Taste sendet zwei Frequenzen gleichzeitig.'],
+    ['Welche beiden Frequenzen ergeben die Taste 5?', ['770 Hz und 1336 Hz', '697 Hz und 1209 Hz', '350 Hz und 450 Hz', '941 Hz und 1477 Hz'], 'Zeile 2 hat 770 Hz und die mittlere Spalte 1336 Hz.'],
+    ['Warum kann man mit DTMF während eines Gesprächs „die 1 drücken“, mit Impulsen aber nicht?', ['Töne sind Schall und reisen deshalb durch das Gespräch bis zum anderen Ende', 'Impulse sind zu langsam', 'DTMF ist lauter', 'Impulse funktionieren nur bei Handys'], 'Schleifenimpulse enden an der Ortsvermittlungsstelle; Töne laufen über den Sprachweg weiter.'],
+    ['Warum sind die DTMF-Frequenzen so gewählt, dass keine ein einfaches Vielfaches einer anderen ist?', ['Damit Sprache und Oberschwingungen kaum ein gültiges Paar vortäuschen', 'Damit die Töne musikalisch klingen', 'Um Bandbreite zu sparen', 'Wegen Patentregeln'], 'Oberschwingungen eines Tons, die auf einem anderen landen, würden zu Fehlerkennungen führen.'],
+    ['Was ist Inband-Signalisierung?', ['Steuertöne, die über denselben Kanal wie die Sprache gesendet werden', 'Signalisierung über ein eigenes Datennetz', 'Signalisierung per Funk', 'Signalisierung zwischen zwei Handys'], 'Deshalb konnten eine Pfeife oder eine Blue Box alte Fernleitungen steuern.'],
+    ['Was machte eine „Blue Box“?', ['Sie spielte Signaltöne der Fernleitungen, um das Netz zu steuern und kostenlos zu telefonieren', 'Sie zeichnete Telefongespräche auf', 'Sie blockierte belästigende Anrufe', 'Sie verstärkte ein schwaches Signal'], 'Bei der Inband-Signalisierung konnte der Anrufer den Steuerkanal erreichen.'],
+    ['Was ist der wichtigste Vorteil der Zentralkanal-Signalisierung wie SS7?', ['Die Signalisierung läuft in einem eigenen Netz, das Anrufer nicht erreichen können, und sie ist schneller und reichhaltiger', 'Sie macht Vermittlungsstellen überflüssig', 'Gespräche klingen damit besser', 'Sie funktioniert ohne Strom'], 'Sie überträgt auch zusätzliche Informationen wie die anrufende Nummer.'],
+    ['Welche SS7-Nachricht beginnt den Verbindungsaufbau zwischen Vermittlungsstellen?', ['IAM (Initial Address Message)', 'ANM', 'RLC', 'ACM'], 'Die IAM enthält die angerufene und die anrufende Nummer.'],
+    ['Was bedeutet die ANM (Answer Message)?', ['Der Angerufene hat abgenommen, und die Gebührenzählung beginnt', 'Die Nummer ist falsch', 'Die Leitung ist frei', 'Der Anrufer hat aufgelegt'], 'ACM bedeutet, dass es klingelt; ANM bedeutet, dass abgenommen wurde.'],
+    ['Welches Nachrichtenpaar baut ein Gespräch zwischen Vermittlungsstellen ab?', ['REL, dann RLC', 'IAM, dann ACM', 'ACM, dann ANM', 'INVITE, dann BYE'], 'Release, dann Release Complete. (INVITE und BYE gehören zu SIP, das bei VoIP verwendet wird.)']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  renderDial(); lightKey('5');
+  window.__sg = { showTab: showTab, dialDigit: dialDigit, clearDial: clearDial, number: function () { return number; }, busy: function () { return dialling || queue.length > 0; }, pulseSamples: pulseSamples,
+    press: function (k) { pad.press(k); }, playMystery: playMystery, answerMystery: answerMystery, mystery: function () { return mystery; }, ladder: ladder, BANK: BANK, quiz: quiz };
+})();
+</script>
+<script src="/electricity/assets/de/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 2,   click: function () { return document.querySelectorAll('#plate .sg-hole')[3]; } },
+  { at: 5,   click: function () { return document.querySelectorAll('#plate .sg-hole')[6]; } },
+  { at: 8.5, click: function () { return document.querySelectorAll('#plate .sg-hole')[9]; } },
+  { at: 12,  scroll: '#dCanvas' },
+  { at: 15,  scrollTop: true },
+  { at: 16,  click: '[data-panel="p-dtmf"]' },
+  { at: 18,  click: function () { return document.querySelector('#pad .tp-key'); } },
+  { at: 20,  click: function () { return document.querySelectorAll('#pad .tp-key')[5]; } },
+  { at: 22,  click: function () { return document.querySelectorAll('#pad .tp-key')[14]; } },
+  { at: 24,  scroll: '#wSum' },
+  { at: 27,  click: '#mPlay' },
+  { at: 30,  click: function () { var m = window.__sg.mystery(), ks = document.querySelectorAll('#pad .tp-key'); for (var i = 0; i < ks.length; i++) { if (m && ks[i].firstChild.nodeValue === m.key) { return ks[i]; } } return null; } },
+  { at: 33,  scrollTop: true },
+  { at: 34,  click: '[data-panel="p-ss7"]' },
+  { at: 36,  scroll: '#ladder' },
+  { at: 37,  click: function () { return nextBtn(); } },
+  { at: 39,  click: function () { return nextBtn(); } },
+  { at: 41,  click: function () { return nextBtn(); } },
+  { at: 43,  click: function () { return nextBtn(); } },
+  { at: 45,  click: function () { return nextBtn(); } },
+  { at: 47,  click: function () { return nextBtn(); } },
+  { at: 49,  click: function () { return nextBtn(); } },
+  { at: 51,  click: function () { return nextBtn(); } },
+  { at: 55,  hide: true }
+]);
+function nextBtn() { var bs = document.querySelectorAll('#ladder button'); for (var i = 0; i < bs.length; i++) { if (/Next/.test(bs[i].textContent)) { return bs[i]; } } return null; }
+</script>
+</body>
+</html>
