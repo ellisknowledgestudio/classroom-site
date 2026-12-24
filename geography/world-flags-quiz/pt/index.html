@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="pt; source 36d66d8a217b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Explorador do Mundo — Ellis Knowledge Studio</title>
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/pt/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/de/">
+<link rel="alternate" hreflang="it" href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/it/">
+<link rel="alternate" hreflang="pt" href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/pt/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1C3F;
+    --navy-deep:#0A1330;
+    --coral:#E85D6C;
+    --gold:#F4B942;
+    --white:#F7F9FC;
+    --green:#4CAF83;
+    --panel:#16234E;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;min-height:100vh;
+    background:linear-gradient(180deg, var(--navy-deep), var(--navy) 60%, #17265a 100%);
+    font-family:'Nunito Sans', sans-serif;color:var(--white);
+    display:flex;align-items:center;justify-content:center;padding:24px;
+  }
+  .wrap{width:100%;max-width:640px;}
+  .eyebrow{
+    font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;
+    color:var(--coral);text-align:center;margin-bottom:6px;
+  }
+  h1{
+    font-family:'Baloo 2', sans-serif;font-weight:800;font-size:clamp(26px,5vw,40px);
+    text-align:center;margin:0 0 4px;
+  }
+  .sub{text-align:center;color:#C7D2EE;font-weight:600;margin-bottom:20px;font-size:15px;}
+
+  .progress-wrap{max-width:520px;margin:0 auto 20px;height:8px;background:#22305e;border-radius:8px;overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .4s ease;}
+
+  .card{
+    background:var(--panel);border:1px solid #26356b;border-radius:20px;
+    padding:28px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center;
+  }
+  .score-row{
+    display:flex;justify-content:space-between;font-size:13px;font-weight:700;
+    color:#9FB0DE;margin-bottom:10px;
+  }
+  .score-row span.hi{color:var(--gold);}
+
+  .flag{margin:6px auto 10px;line-height:1;width:140px;height:94px;border-radius:8px;overflow:hidden;border:2px solid #2C3B72;background:#0F1A3D;}
+  .flag img{width:100%;height:100%;object-fit:cover;display:block;}
+  .prompt{font-weight:700;color:#C7D2EE;margin-bottom:16px;font-size:15px;}
+
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;}
+  @media (max-width:420px){ .options{grid-template-columns:1fr;} }
+  .opt{
+    background:#1B2A56;border:2px solid #2C3B72;color:var(--white);
+    font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:15px;
+    padding:12px 10px;border-radius:12px;cursor:pointer;transition:.15s;
+  }
+  .opt:hover{border-color:var(--gold);}
+  .opt.correct{background:var(--green);border-color:var(--green);color:var(--navy-deep);}
+  .opt.wrong{background:var(--coral);border-color:var(--coral);color:var(--navy-deep);}
+  .opt[disabled]{cursor:default;}
+
+  .feedback{min-height:22px;font-weight:800;font-size:15px;margin:10px 0 2px;}
+  .feedback.correct{color:var(--green);}
+  .feedback.wrong{color:var(--coral);}
+
+  .finish h2{font-family:'Baloo 2', sans-serif;font-size:28px;margin:6px 0 4px;}
+  .finish p{color:#C7D2EE;font-weight:600;margin:0 0 18px;}
+  .cta{
+    display:inline-block;background:var(--gold);color:var(--navy-deep);font-weight:800;
+    text-decoration:none;padding:12px 22px;border-radius:12px;font-size:15px;margin-top:6px;
+  }
+  .again{
+    display:inline-block;margin-top:12px;background:none;border:2px solid #2C3B72;
+    color:var(--white);font-weight:700;padding:9px 18px;border-radius:12px;cursor:pointer;
+  }
+  .hidden{display:none !important;}
+  .footer-note{text-align:center;color:#7C8AC0;font-size:12px;margin-top:16px;font-weight:600;}
+
+  /* --- Setup screen --- */
+  .setup-group{margin-bottom:18px;text-align:left;}
+  .setup-label{font-weight:800;font-size:13px;color:#9FB0DE;margin-bottom:8px;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .pill{
+    background:#1B2A56;border:2px solid #2C3B72;color:var(--white);
+    font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:14px;
+    padding:9px 14px;border-radius:999px;cursor:pointer;transition:.15s;
+  }
+  .pill:hover{border-color:var(--gold);}
+  .pill.active{background:var(--gold);border-color:var(--gold);color:var(--navy-deep);}
+  .diff-easy.active{background:var(--green);border-color:var(--green);}
+  .diff-medium.active{background:var(--gold);border-color:var(--gold);}
+  .diff-hard.active{background:var(--coral);border-color:var(--coral);}
+  .start-btn{
+    display:block;width:100%;background:var(--gold);color:var(--navy-deep);font-weight:800;
+    border:none;padding:14px;border-radius:12px;font-size:16px;cursor:pointer;margin-top:8px;
+    font-family:'Nunito Sans',sans-serif;
+  }
+  .start-btn:hover{filter:brightness(1.05);}
+  .pool-note{font-size:12px;color:#7C8AC0;font-weight:600;margin-top:10px;text-align:center;}
+  .change-btn{
+    background:none;border:none;color:#9FB0DE;font-weight:700;font-size:12px;
+    cursor:pointer;text-decoration:underline;padding:0;margin-left:8px;
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/pt/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/pt/">Início</a><span class="eksn-label eksn-push">Mais da Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Loja</a><a href="https://chess.ellisknowledgestudio.com/">Xadrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Português</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/de/" lang="de" hreflang="de">Deutsch</a><a href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/it/" lang="it" hreflang="it">Italiano</a><a href="https://classroom.ellisknowledgestudio.com/geography/world-flags-quiz/pt/" lang="pt" hreflang="pt" aria-current="true">Português</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matérias</span><a href="https://classroom.ellisknowledgestudio.com/math/pt/">Matemática</a><a href="https://classroom.ellisknowledgestudio.com/science/pt/">Ciências</a><a href="https://classroom.ellisknowledgestudio.com/geography/pt/" aria-current="page">Geografia</a><a href="https://classroom.ellisknowledgestudio.com/space/">O espaço</a><a href="https://classroom.ellisknowledgestudio.com/it/pt/">Computação</a><a href="https://classroom.ellisknowledgestudio.com/electricity/pt/">Eletricidade e eletrônica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonia e voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">História</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <div class="eyebrow">Ellis Knowledge Studio</div>
+  <h1>Explorador do Mundo 🌍</h1>
+  <div class="sub" id="subHeading">De que país é esta bandeira?</div>
+
+  <div class="progress-wrap hidden" id="progressWrap"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="card">
+
+    <!-- SETUP SCREEN -->
+    <div id="setupScreen">
+      <div class="setup-group">
+        <div class="setup-label">Escolha uma região</div>
+        <div class="pill-row" id="continentRow"></div>
+      </div>
+      <div class="setup-group">
+        <div class="setup-label">Escolha a dificuldade</div>
+        <div class="pill-row" id="difficultyRow">
+          <button class="pill diff-easy" data-diff="easy">Fácil</button>
+          <button class="pill diff-medium" data-diff="medium">Médio</button>
+          <button class="pill diff-hard" data-diff="hard">Difícil</button>
+          <button class="pill diff-mixed" data-diff="mixed">Misturado</button>
+        </div>
+      </div>
+      <button class="start-btn" id="startBtn">Começar o quiz</button>
+      <div class="pool-note" id="poolNote"></div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen" class="hidden">
+      <div class="score-row">
+        <span>Pergunta <span id="qNum">1</span> / <span id="qTotal">10</span></span> <span class="hi">Pontos: <span id="scoreNum">0</span></span>
+      </div>
+      <div class="flag"><img id="flagImg" src="" alt="Bandeira"></div>
+      <div class="prompt">Que país é este?</div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <!-- FINISH SCREEN -->
+    <div id="finishScreen" class="finish hidden">
+      <h2 id="finishTitle">Medalha de explorador conquistada! 🏅</h2>
+      <p id="finishScore">Você fez 8 / 10</p>
+      <a class="cta" href="https://ellisknowledgestudio.com/world-in-maps" target="_top">Veja mapas-múndi para imprimir (em inglês) →</a>
+      <br>
+      <button class="again" id="againBtn">Jogar de novo</button>
+      <button class="again" id="changeSetupBtn">Mudar região / dificuldade</button>
+    </div>
+
+  </div>
+  <div class="footer-note">Quiz gratuito da Ellis Knowledge Studio · Pacotes de mapas para imprimir disponíveis na loja (em inglês)</div>
+</div>
+
+<script>
+(function(){
+
+  // ---------------------------------------------------------------
+  // DATA: every country tagged with continent + difficulty tier.
+  // Difficulty is a rough "how recognizable is this flag" rating.
+  // ---------------------------------------------------------------
+  var countries = [
+    // EUROPE
+    {code:"fr",name:"França",continent:"Europa",difficulty:"easy"},
+    {code:"de",name:"Alemanha",continent:"Europa",difficulty:"easy"},
+    {code:"it",name:"Itália",continent:"Europa",difficulty:"easy"},
+    {code:"es",name:"Espanha",continent:"Europa",difficulty:"easy"},
+    {code:"gb",name:"Reino Unido",continent:"Europa",difficulty:"easy"},
+    {code:"gr",name:"Grécia",continent:"Europa",difficulty:"easy"},
+    {code:"no",name:"Noruega",continent:"Europa",difficulty:"easy"},
+    {code:"se",name:"Suécia",continent:"Europa",difficulty:"easy"},
+    {code:"ch",name:"Suíça",continent:"Europa",difficulty:"easy"},
+    {code:"nl",name:"Países Baixos",continent:"Europa",difficulty:"easy"},
+    {code:"pl",name:"Polônia",continent:"Europa",difficulty:"medium"},
+    {code:"pt",name:"Portugal",continent:"Europa",difficulty:"medium"},
+    {code:"ie",name:"Irlanda",continent:"Europa",difficulty:"medium"},
+    {code:"fi",name:"Finlândia",continent:"Europa",difficulty:"medium"},
+    {code:"dk",name:"Dinamarca",continent:"Europa",difficulty:"medium"},
+    {code:"at",name:"Áustria",continent:"Europa",difficulty:"medium"},
+    {code:"be",name:"Bélgica",continent:"Europa",difficulty:"medium"},
+    {code:"is",name:"Islândia",continent:"Europa",difficulty:"medium"},
+    {code:"ua",name:"Ucrânia",continent:"Europa",difficulty:"medium"},
+    {code:"hr",name:"Croácia",continent:"Europa",difficulty:"medium"},
+    {code:"si",name:"Eslovênia",continent:"Europa",difficulty:"hard"},
+    {code:"sk",name:"Eslováquia",continent:"Europa",difficulty:"hard"},
+    {code:"ee",name:"Estônia",continent:"Europa",difficulty:"hard"},
+    {code:"lv",name:"Letônia",continent:"Europa",difficulty:"hard"},
+    {code:"lt",name:"Lituânia",continent:"Europa",difficulty:"hard"},
+    {code:"ro",name:"Romênia",continent:"Europa",difficulty:"hard"},
+    {code:"bg",name:"Bulgária",continent:"Europa",difficulty:"hard"},
+    {code:"hu",name:"Hungria",continent:"Europa",difficulty:"hard"},
+    {code:"rs",name:"Sérvia",continent:"Europa",difficulty:"hard"},
+    {code:"md",name:"Moldávia",continent:"Europa",difficulty:"hard"},
+    {code:"al",name:"Albânia",continent:"Europa",difficulty:"hard"},
+    {code:"mk",name:"Macedônia do Norte",continent:"Europa",difficulty:"hard"},
+    {code:"me",name:"Montenegro",continent:"Europa",difficulty:"hard"},
+    {code:"ba",name:"Bósnia e Herzegovina",continent:"Europa",difficulty:"hard"},
+    {code:"lu",name:"Luxemburgo",continent:"Europa",difficulty:"hard"},
+    {code:"mt",name:"Malta",continent:"Europa",difficulty:"hard"},
+    {code:"cy",name:"Chipre",continent:"Europa",difficulty:"hard"},
+    {code:"mc",name:"Mônaco",continent:"Europa",difficulty:"hard"},
+    {code:"sm",name:"San Marino",continent:"Europa",difficulty:"hard"},
+    {code:"li",name:"Liechtenstein",continent:"Europa",difficulty:"hard"},
+
+    // ASIA
+    {code:"jp",name:"Japão",continent:"Ásia",difficulty:"easy"},
+    {code:"cn",name:"China",continent:"Ásia",difficulty:"easy"},
+    {code:"in",name:"Índia",continent:"Ásia",difficulty:"easy"},
+    {code:"kr",name:"Coreia do Sul",continent:"Ásia",difficulty:"easy"},
+    {code:"tr",name:"Turquia",continent:"Ásia",difficulty:"easy"},
+    {code:"th",name:"Tailândia",continent:"Ásia",difficulty:"easy"},
+    {code:"il",name:"Israel",continent:"Ásia",difficulty:"easy"},
+    {code:"sa",name:"Arábia Saudita",continent:"Ásia",difficulty:"easy"},
+    {code:"id",name:"Indonésia",continent:"Ásia",difficulty:"easy"},
+    {code:"vn",name:"Vietnã",continent:"Ásia",difficulty:"easy"},
+    {code:"ph",name:"Filipinas",continent:"Ásia",difficulty:"medium"},
+    {code:"pk",name:"Paquistão",continent:"Ásia",difficulty:"medium"},
+    {code:"my",name:"Malásia",continent:"Ásia",difficulty:"medium"},
+    {code:"sg",name:"Singapura",continent:"Ásia",difficulty:"medium"},
+    {code:"ir",name:"Irã",continent:"Ásia",difficulty:"medium"},
+    {code:"iq",name:"Iraque",continent:"Ásia",difficulty:"medium"},
+    {code:"ae",name:"Emirados Árabes Unidos",continent:"Ásia",difficulty:"medium"},
+    {code:"np",name:"Nepal",continent:"Ásia",difficulty:"medium"},
+    {code:"lk",name:"Sri Lanka",continent:"Ásia",difficulty:"medium"},
+    {code:"bd",name:"Bangladesh",continent:"Ásia",difficulty:"medium"},
+    {code:"mn",name:"Mongólia",continent:"Ásia",difficulty:"hard"},
+    {code:"kz",name:"Cazaquistão",continent:"Ásia",difficulty:"hard"},
+    {code:"uz",name:"Uzbequistão",continent:"Ásia",difficulty:"hard"},
+    {code:"kg",name:"Quirguistão",continent:"Ásia",difficulty:"hard"},
+    {code:"tj",name:"Tajiquistão",continent:"Ásia",difficulty:"hard"},
+    {code:"tm",name:"Turcomenistão",continent:"Ásia",difficulty:"hard"},
+    {code:"mm",name:"Mianmar",continent:"Ásia",difficulty:"hard"},
+    {code:"kh",name:"Camboja",continent:"Ásia",difficulty:"hard"},
+    {code:"la",name:"Laos",continent:"Ásia",difficulty:"hard"},
+    {code:"bt",name:"Butão",continent:"Ásia",difficulty:"hard"},
+    {code:"bn",name:"Brunei",continent:"Ásia",difficulty:"hard"},
+    {code:"ye",name:"Iêmen",continent:"Ásia",difficulty:"hard"},
+    {code:"om",name:"Omã",continent:"Ásia",difficulty:"hard"},
+    {code:"qa",name:"Catar",continent:"Ásia",difficulty:"hard"},
+    {code:"kw",name:"Kuwait",continent:"Ásia",difficulty:"hard"},
+    {code:"bh",name:"Bahrein",continent:"Ásia",difficulty:"hard"},
+    {code:"jo",name:"Jordânia",continent:"Ásia",difficulty:"hard"},
+    {code:"lb",name:"Líbano",continent:"Ásia",difficulty:"hard"},
+    {code:"am",name:"Armênia",continent:"Ásia",difficulty:"hard"},
+    {code:"az",name:"Azerbaijão",continent:"Ásia",difficulty:"hard"},
+    {code:"ge",name:"Geórgia",continent:"Ásia",difficulty:"hard"},
+
+    // AFRICA
+    {code:"eg",name:"Egito",continent:"África",difficulty:"easy"},
+    {code:"za",name:"África do Sul",continent:"África",difficulty:"easy"},
+    {code:"ke",name:"Quênia",continent:"África",difficulty:"easy"},
+    {code:"ng",name:"Nigéria",continent:"África",difficulty:"easy"},
+    {code:"ma",name:"Marrocos",continent:"África",difficulty:"easy"},
+    {code:"et",name:"Etiópia",continent:"África",difficulty:"easy"},
+    {code:"gh",name:"Gana",continent:"África",difficulty:"easy"},
+    {code:"dz",name:"Argélia",continent:"África",difficulty:"easy"},
+    {code:"tn",name:"Tunísia",continent:"África",difficulty:"easy"},
+    {code:"tz",name:"Tanzânia",continent:"África",difficulty:"easy"},
+    {code:"sn",name:"Senegal",continent:"África",difficulty:"medium"},
+    {code:"cm",name:"Camarões",continent:"África",difficulty:"medium"},
+    {code:"ug",name:"Uganda",continent:"África",difficulty:"medium"},
+    {code:"zw",name:"Zimbábue",continent:"África",difficulty:"medium"},
+    {code:"zm",name:"Zâmbia",continent:"África",difficulty:"medium"},
+    {code:"ci",name:"Costa do Marfim",continent:"África",difficulty:"medium"},
+    {code:"ml",name:"Mali",continent:"África",difficulty:"medium"},
+    {code:"na",name:"Namíbia",continent:"África",difficulty:"medium"},
+    {code:"bw",name:"Botsuana",continent:"África",difficulty:"medium"},
+    {code:"rw",name:"Ruanda",continent:"África",difficulty:"medium"},
+    {code:"ao",name:"Angola",continent:"África",difficulty:"hard"},
+    {code:"mz",name:"Moçambique",continent:"África",difficulty:"hard"},
+    {code:"mg",name:"Madagascar",continent:"África",difficulty:"hard"},
+    {code:"mw",name:"Malawi",continent:"África",difficulty:"hard"},
+    {code:"so",name:"Somália",continent:"África",difficulty:"hard"},
+    {code:"sd",name:"Sudão",continent:"África",difficulty:"hard"},
+    {code:"ss",name:"Sudão do Sul",continent:"África",difficulty:"hard"},
+    {code:"ly",name:"Líbia",continent:"África",difficulty:"hard"},
+    {code:"td",name:"Chade",continent:"África",difficulty:"hard"},
+    {code:"ne",name:"Níger",continent:"África",difficulty:"hard"},
+    {code:"bf",name:"Burkina Faso",continent:"África",difficulty:"hard"},
+    {code:"bj",name:"Benin",continent:"África",difficulty:"hard"},
+    {code:"tg",name:"Togo",continent:"África",difficulty:"hard"},
+    {code:"gn",name:"Guiné",continent:"África",difficulty:"hard"},
+    {code:"sl",name:"Serra Leoa",continent:"África",difficulty:"hard"},
+    {code:"lr",name:"Libéria",continent:"África",difficulty:"hard"},
+    {code:"ga",name:"Gabão",continent:"África",difficulty:"hard"},
+    {code:"cg",name:"Congo",continent:"África",difficulty:"hard"},
+    {code:"cd",name:"RD Congo",continent:"África",difficulty:"hard"},
+    {code:"er",name:"Eritreia",continent:"África",difficulty:"hard"},
+    {code:"dj",name:"Djibuti",continent:"África",difficulty:"hard"},
+    {code:"bi",name:"Burundi",continent:"África",difficulty:"hard"},
+    {code:"ls",name:"Lesoto",continent:"África",difficulty:"hard"},
+    {code:"sz",name:"Essuatíni",continent:"África",difficulty:"hard"},
+    {code:"gm",name:"Gâmbia",continent:"África",difficulty:"hard"},
+    {code:"gw",name:"Guiné-Bissau",continent:"África",difficulty:"hard"},
+    {code:"gq",name:"Guiné Equatorial",continent:"África",difficulty:"hard"},
+    {code:"mr",name:"Mauritânia",continent:"África",difficulty:"hard"},
+    {code:"km",name:"Comores",continent:"África",difficulty:"hard"},
+    {code:"cv",name:"Cabo Verde",continent:"África",difficulty:"hard"},
+    {code:"st",name:"São Tomé e Príncipe",continent:"África",difficulty:"hard"},
+    {code:"sc",name:"Seicheles",continent:"África",difficulty:"hard"},
+    {code:"mu",name:"Maurício",continent:"África",difficulty:"hard"},
+
+    // NORTH AMERICA (incl. Central America & Caribbean)
+    {code:"us",name:"Estados Unidos",continent:"América do Norte",difficulty:"easy"},
+    {code:"ca",name:"Canadá",continent:"América do Norte",difficulty:"easy"},
+    {code:"mx",name:"México",continent:"América do Norte",difficulty:"easy"},
+    {code:"cu",name:"Cuba",continent:"América do Norte",difficulty:"medium"},
+    {code:"jm",name:"Jamaica",continent:"América do Norte",difficulty:"medium"},
+    {code:"cr",name:"Costa Rica",continent:"América do Norte",difficulty:"medium"},
+    {code:"pa",name:"Panamá",continent:"América do Norte",difficulty:"medium"},
+    {code:"gt",name:"Guatemala",continent:"América do Norte",difficulty:"medium"},
+    {code:"bs",name:"Bahamas",continent:"América do Norte",difficulty:"medium"},
+    {code:"do",name:"República Dominicana",continent:"América do Norte",difficulty:"medium"},
+    {code:"hn",name:"Honduras",continent:"América do Norte",difficulty:"hard"},
+    {code:"ni",name:"Nicarágua",continent:"América do Norte",difficulty:"hard"},
+    {code:"sv",name:"El Salvador",continent:"América do Norte",difficulty:"hard"},
+    {code:"bz",name:"Belize",continent:"América do Norte",difficulty:"hard"},
+    {code:"ht",name:"Haiti",continent:"América do Norte",difficulty:"hard"},
+    {code:"tt",name:"Trinidad e Tobago",continent:"América do Norte",difficulty:"hard"},
+    {code:"bb",name:"Barbados",continent:"América do Norte",difficulty:"hard"},
+    {code:"gd",name:"Granada",continent:"América do Norte",difficulty:"hard"},
+    {code:"lc",name:"Santa Lúcia",continent:"América do Norte",difficulty:"hard"},
+    {code:"ag",name:"Antígua e Barbuda",continent:"América do Norte",difficulty:"hard"},
+    {code:"dm",name:"Dominica",continent:"América do Norte",difficulty:"hard"},
+    {code:"kn",name:"São Cristóvão e Névis",continent:"América do Norte",difficulty:"hard"},
+    {code:"vc",name:"São Vicente e Granadinas",continent:"América do Norte",difficulty:"hard"},
+
+    // SOUTH AMERICA
+    {code:"br",name:"Brasil",continent:"América do Sul",difficulty:"easy"},
+    {code:"ar",name:"Argentina",continent:"América do Sul",difficulty:"easy"},
+    {code:"co",name:"Colômbia",continent:"América do Sul",difficulty:"easy"},
+    {code:"cl",name:"Chile",continent:"América do Sul",difficulty:"medium"},
+    {code:"pe",name:"Peru",continent:"América do Sul",difficulty:"medium"},
+    {code:"ve",name:"Venezuela",continent:"América do Sul",difficulty:"medium"},
+    {code:"ec",name:"Equador",continent:"América do Sul",difficulty:"medium"},
+    {code:"bo",name:"Bolívia",continent:"América do Sul",difficulty:"medium"},
+    {code:"py",name:"Paraguai",continent:"América do Sul",difficulty:"hard"},
+    {code:"uy",name:"Uruguai",continent:"América do Sul",difficulty:"hard"},
+    {code:"gy",name:"Guiana",continent:"América do Sul",difficulty:"hard"},
+    {code:"sr",name:"Suriname",continent:"América do Sul",difficulty:"hard"},
+
+    // OCEANIA
+    {code:"au",name:"Austrália",continent:"Oceania",difficulty:"easy"},
+    {code:"nz",name:"Nova Zelândia",continent:"Oceania",difficulty:"easy"},
+    {code:"fj",name:"Fiji",continent:"Oceania",difficulty:"medium"},
+    {code:"pg",name:"Papua-Nova Guiné",continent:"Oceania",difficulty:"medium"},
+    {code:"ws",name:"Samoa",continent:"Oceania",difficulty:"medium"},
+    {code:"to",name:"Tonga",continent:"Oceania",difficulty:"hard"},
+    {code:"vu",name:"Vanuatu",continent:"Oceania",difficulty:"hard"},
+    {code:"sb",name:"Ilhas Salomão",continent:"Oceania",difficulty:"hard"},
+    {code:"ki",name:"Kiribati",continent:"Oceania",difficulty:"hard"},
+    {code:"pw",name:"Palau",continent:"Oceania",difficulty:"hard"},
+    {code:"mh",name:"Ilhas Marshall",continent:"Oceania",difficulty:"hard"},
+    {code:"fm",name:"Micronésia",continent:"Oceania",difficulty:"hard"},
+    {code:"nr",name:"Nauru",continent:"Oceania",difficulty:"hard"},
+    {code:"tv",name:"Tuvalu",continent:"Oceania",difficulty:"hard"}
+  ];
+
+  var DIFF = {easy:"fácil", medium:"médio", hard:"difícil", mixed:"misturado"};
+  var continents = ["Todas", "África", "Ásia", "Europa", "América do Norte", "América do Sul", "Oceania"];
+
+  var quizLength = 10;
+  var questions = [];
+  var current = 0;
+  var score = 0;
+  var locked = false;
+
+  var selectedContinent = "Todas";
+  var selectedDifficulty = "easy";
+
+  // ---------------------------------------------------------------
+  // SETUP SCREEN
+  // ---------------------------------------------------------------
+  var continentRow = document.getElementById('continentRow');
+  continents.forEach(function(c){
+    var btn = document.createElement('button');
+    btn.className = 'pill' + (c === selectedContinent ? ' active' : '');
+    btn.textContent = c;
+    btn.dataset.continent = c;
+    btn.addEventListener('click', function(){
+      selectedContinent = c;
+      Array.prototype.forEach.call(continentRow.children, function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      updatePoolNote();
+    });
+    continentRow.appendChild(btn);
+  });
+
+  var difficultyRow = document.getElementById('difficultyRow');
+  Array.prototype.forEach.call(difficultyRow.children, function(btn){
+    if (btn.dataset.diff === selectedDifficulty) btn.classList.add('active');
+    btn.addEventListener('click', function(){
+      selectedDifficulty = btn.dataset.diff;
+      Array.prototype.forEach.call(difficultyRow.children, function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      updatePoolNote();
+    });
+  });
+
+  function poolFor(continent, difficulty){
+    return countries.filter(function(c){
+      var continentMatch = (continent === "Todas") || (c.continent === continent);
+      var diffMatch = (difficulty === "mixed") || (c.difficulty === difficulty);
+      return continentMatch && diffMatch;
+    });
+  }
+
+  function updatePoolNote(){
+    var pool = poolFor(selectedContinent, selectedDifficulty);
+    var note = document.getElementById('poolNote');
+    if (pool.length < 4){
+      note.textContent = pool.length + ' bandeiras disponíveis nesta combinação — vamos incluir países próximos para completar o quiz.';
+    } else {
+      note.textContent = pool.length + ' bandeiras disponíveis para ' + (selectedContinent === "Todas" ? 'o mundo todo' : selectedContinent) + ' · ' + DIFF[selectedDifficulty];
+    }
+  }
+  updatePoolNote();
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    document.getElementById('setupScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.remove('hidden');
+    document.getElementById('progressWrap').classList.remove('hidden');
+    document.getElementById('subHeading').textContent =
+      (selectedContinent === "Todas" ? "Mundo" : selectedContinent) + ' · ' +
+      DIFF[selectedDifficulty].charAt(0).toUpperCase() + DIFF[selectedDifficulty].slice(1);
+    current = 0; score = 0;
+    questions = buildQuestions();
+    showQuestion();
+  });
+
+  document.getElementById('changeSetupBtn').addEventListener('click', function(){
+    document.getElementById('finishScreen').classList.add('hidden');
+    document.getElementById('setupScreen').classList.remove('hidden');
+    document.getElementById('progressWrap').classList.add('hidden');
+    document.getElementById('subHeading').textContent = "De que país é esta bandeira?";
+  });
+
+  // ---------------------------------------------------------------
+  // QUIZ LOGIC
+  // ---------------------------------------------------------------
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  // Pick distractors for a given correct answer, widening the pool
+  // (continent+difficulty -> continent -> global) until there are enough.
+  function pickDistractors(correct, primaryPool){
+    var candidates = shuffle(primaryPool.filter(function(c){ return c.name !== correct.name; }));
+    if (candidates.length >= 3) return candidates.slice(0, 3);
+
+    var continentPool = countries.filter(function(c){
+      return c.continent === correct.continent && c.name !== correct.name;
+    });
+    candidates = shuffle(continentPool);
+    if (candidates.length >= 3) return candidates.slice(0, 3);
+
+    var globalPool = countries.filter(function(c){ return c.name !== correct.name; });
+    return shuffle(globalPool).slice(0, 3);
+  }
+
+  function buildQuestions(){
+    var primaryPool = poolFor(selectedContinent, selectedDifficulty);
+    if (primaryPool.length < 1) primaryPool = countries.slice(); // safety net
+
+    var basePool = primaryPool.length >= quizLength ? primaryPool : (function(){
+      // not enough unique countries in the exact combo — widen to continent (any difficulty)
+      var widened = countries.filter(function(c){
+        return (selectedContinent === "Todas") || (c.continent === selectedContinent);
+      });
+      return widened.length >= quizLength ? widened : countries.slice();
+    })();
+
+    var pool = shuffle(basePool).slice(0, quizLength);
+
+    return pool.map(function(c){
+      var distractors = pickDistractors(c, primaryPool);
+      var opts = shuffle([c].concat(distractors));
+      return {code:c.code, answer:c.name, options: opts.map(function(o){return o.name;})};
+    });
+  }
+
+  function updateProgress(){
+    var pct = questions.length ? Math.round((current / questions.length) * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  function showQuestion(){
+    locked = false;
+    var q = questions[current];
+    document.getElementById('qNum').textContent = current + 1;
+    document.getElementById('qTotal').textContent = questions.length;
+    document.getElementById('scoreNum').textContent = score;
+    document.getElementById('flagImg').src = 'https://flagcdn.com/w320/' + q.code + '.png';
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('feedback').className = 'feedback';
+
+    var optsWrap = document.getElementById('options');
+    optsWrap.innerHTML = '';
+    q.options.forEach(function(name){
+      var btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.textContent = name;
+      btn.addEventListener('click', function(){ selectAnswer(name, q.answer, btn); });
+      optsWrap.appendChild(btn);
+    });
+    updateProgress();
+  }
+
+  function selectAnswer(chosen, correctAnswer, btn){
+    if (locked) return;
+    locked = true;
+    var fb = document.getElementById('feedback');
+    var allBtns = document.querySelectorAll('#options .opt');
+    allBtns.forEach(function(b){
+      b.disabled = true;
+      if (b.textContent === correctAnswer) b.classList.add('correct');
+    });
+    if (chosen === correctAnswer){
+      score++;
+      fb.textContent = 'Correto! 🌟';
+      fb.className = 'feedback correct';
+    } else {
+      btn.classList.add('wrong');
+      fb.textContent = 'Era ' + correctAnswer;
+      fb.className = 'feedback wrong';
+    }
+    document.getElementById('scoreNum').textContent = score;
+    current++;
+    setTimeout(function(){
+      if (current >= questions.length){ finish(); } else { showQuestion(); }
+    }, 900);
+  }
+
+  function finish(){
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('finishScreen').classList.remove('hidden');
+    document.getElementById('progressFill').style.width = '100%';
+    var pct = Math.round((score / questions.length) * 100);
+    var title = document.getElementById('finishTitle');
+    if (pct === 100){ title.textContent = 'Campeão do mundo! 🏆'; }
+    else if (pct >= 70){ title.textContent = 'Medalha de explorador conquistada! 🏅'; }
+    else { title.textContent = 'Quiz concluído! 🌍'; }
+    document.getElementById('finishScore').textContent = 'Você fez ' + score + ' / ' + questions.length;
+  }
+
+  document.getElementById('againBtn').addEventListener('click', function(){
+    document.getElementById('finishScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.remove('hidden');
+    current = 0; score = 0;
+    questions = buildQuestions();
+    showQuestion();
+  });
+
+})();
+</script>
+</body>
+</html>
