@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="it; source 212fe0de5c96">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulatore gratuito della CPU e del ciclo fetch-decode-execute | Ellis Knowledge Studio</title>
+<meta name="description" content="Strumento interattivo gratuito sulla CPU, dai 14 ai 16 anni (informatica). Esplora ALU, unità di controllo, cache, registri e bus, segui passo passo il ciclo fetch-decode-execute con PC, MAR, MDR, CIR e ACC, metti alla prova velocità di clock, core e cache e fai un quiz con correzione automatica.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/it/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/de/">
+<link rel="alternate" hreflang="it" href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/it/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--deep:#0B1530;--line:#2C3B72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.part:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.okk{border-left:5px solid var(--good)}
+/* CPU diagram */
+.board{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:stretch}
+.cpu{border:3px solid var(--gold);border-radius:16px;padding:10px;background:var(--deep)}
+.cpu h3,.ram h3{font-size:16px;color:var(--gold);margin:0 0 6px}
+.cpugrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.part{background:var(--navy2);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px;font:800 15px "Baloo 2",sans-serif;cursor:pointer;text-align:center;min-height:48px}
+.part small{display:block;font:400 12px "Nunito Sans",sans-serif;color:var(--muted)}
+.part.sel{border-color:var(--gold);color:var(--gold)}
+.regs{grid-column:1 / -1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border:2px dashed var(--line);border-radius:12px;padding:6px}
+.regs .part{padding:6px 2px;font-size:14px}
+.ram{border:3px solid var(--hi);border-radius:16px;padding:10px;background:var(--deep);display:flex;flex-direction:column;gap:8px}
+.buses{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.card{background:var(--navy);border-radius:14px;padding:14px;margin-top:12px;border-left:5px solid var(--gold)}
+.card h3{margin:0 0 4px;color:var(--gold)}
+/* simulator */
+.sim{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
+.box{background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:10px}
+.box h3{font-size:16px;color:var(--gold);margin:0 0 6px}
+.reg{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--line);border-radius:10px;padding:5px 10px;margin:5px 0;transition:border-color .2s,background .2s}
+.reg b{font-family:"Baloo 2",sans-serif}
+.reg .v{font-family:Consolas,"Courier New",monospace;font-weight:700;font-size:18px}
+.reg.flash,.mem.flash{border-color:var(--gold);background:#3a3216}
+table.memt{width:100%;border-collapse:separate;border-spacing:0 3px;font-family:Consolas,"Courier New",monospace}
+table.memt td{padding:3px 8px;border:2px solid var(--line);background:var(--navy2)}
+table.memt td:first-child{border-radius:8px 0 0 8px;color:var(--muted);width:44px;text-align:center}
+table.memt td:last-child{border-radius:0 8px 8px 0;font-weight:700}
+table.memt tr.flash td{border-color:var(--gold);background:#3a3216}
+table.memt tr.pcrow td:first-child{color:var(--gold)}
+.stages{display:flex;gap:6px;margin:8px 0}
+.stage{flex:1;text-align:center;border-radius:999px;padding:4px 6px;font:800 14px "Baloo 2",sans-serif;background:var(--deep);color:var(--muted);border:2px solid var(--line)}
+.stage.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+select{background:var(--deep);color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 15px "Nunito Sans",sans-serif}
+.outv{font:800 22px "Baloo 2",sans-serif;color:var(--good)}
+.log{max-height:150px;overflow-y:auto;font-size:14px;color:var(--muted);margin:6px 0 0;padding-left:20px}
+/* performance */
+.sl{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:10px 0}
+.sl input{width:100%}
+.big{font:800 clamp(26px,6vw,36px) "Baloo 2",sans-serif;color:var(--gold)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.board,.sim,.vs{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}.regs{grid-template-columns:repeat(3,1fr)}.buses{grid-template-columns:1fr}.sl{grid-template-columns:1fr 70px}.sl label{grid-column:1 / -1}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sito">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/italiano/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/italiano/">Home</a><span class="eksn-label eksn-push">Altro da Ellis</span><a href="https://ellisknowledgestudio.com/">Sito principale</a><a href="https://ellisknowledgestudio.com/educational-resources">Negozio</a><a href="https://chess.ellisknowledgestudio.com/">Scacchi</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Lingua">&#127760; Italiano</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/de/" lang="de" hreflang="de">Deutsch</a><a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/it/" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materie</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matematica</a><a href="https://classroom.ellisknowledgestudio.com/science/">Scienze</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografia</a><a href="https://classroom.ellisknowledgestudio.com/space/">Lo spazio</a><a href="https://classroom.ellisknowledgestudio.com/it/it/" aria-current="page">Informatica</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Elettricità ed elettronica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonia e voce</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Storia</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Percorso di navigazione"><a href="https://classroom.ellisknowledgestudio.com/italiano/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/it/">Informatica</a> › La CPU e il ciclo fetch-decode-execute</nav>
+  <h1>La CPU e il ciclo fetch-decode-execute ⚙️</h1>
+  <p class="lead">La <b>CPU</b> esegue ogni programma ripetendo un unico ciclo miliardi di volte al secondo: <b>preleva</b> (fetch) un'istruzione dalla memoria, la <b>decodifica</b> (decode) e la <b>esegue</b> (execute). Esplora le parti della CPU, segui un vero programma registro per registro, scopri come <b>velocità di clock</b>, <b>core</b> e <b>cache</b> cambiano le prestazioni, poi mettiti alla prova. <span style="white-space:nowrap">Dai 14 ai 16 anni.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modalità della CPU">
+    <button class="tab" role="tab" id="t-parts" aria-controls="p-parts" aria-selected="true" data-p="p-parts">Parti della CPU</button>
+    <button class="tab" role="tab" id="t-fde" aria-controls="p-fde" aria-selected="false" tabindex="-1" data-p="p-fde">Fetch-decode-execute</button>
+    <button class="tab" role="tab" id="t-perf" aria-controls="p-perf" aria-selected="false" tabindex="-1" data-p="p-perf">Prestazioni</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-parts" role="tabpanel" aria-labelledby="t-parts">
+    <h2>Dentro un computer di Von Neumann</h2>
+    <p class="muted">Nell'<b>architettura di Von Neumann</b> le istruzioni dei programmi e i dati sono memorizzati insieme nella stessa memoria principale (RAM). Tocca una parte qualsiasi per scoprire che cosa fa.</p>
+    <div class="board" id="board"></div>
+    <div class="buses" id="buses"></div>
+    <div class="card" id="partCard" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="p-fde" role="tabpanel" aria-labelledby="t-fde">
+    <h2>Segui il ciclo passo passo</h2>
+    <p class="muted">Un piccolo programma si trova nella RAM. Premi <b>Passo successivo</b> per vedere i registri cambiare mentre ogni istruzione viene prelevata, decodificata ed eseguita. Istruzioni: <span class="mono">LDA</span> carica nell'ACC, <span class="mono">ADD</span> somma, <span class="mono">SUB</span> sottrae, <span class="mono">STA</span> memorizza l'ACC, <span class="mono">OUT</span> manda in output l'ACC, <span class="mono">HLT</span> ferma.</p>
+    <div class="row"><label for="prog"><b>Programma:</b></label><select id="prog"><option value="add">Somma due numeri</option><option value="sub">Sottrai due numeri</option><option value="add3">Somma tre numeri</option></select><button class="btn ghost sm" id="newNums">Nuovi numeri</button></div>
+    <div class="stages" aria-hidden="true"><span class="stage" id="stF">Fetch</span><span class="stage" id="stD">Decode</span><span class="stage" id="stE">Execute</span></div>
+    <div class="msg" id="fdeMsg" aria-live="polite"></div>
+    <div class="row"><button class="btn" id="fStep">Passo successivo →</button><button class="btn ghost sm" id="fCycle">Ciclo intero</button><button class="btn ghost sm" id="fRun">Esegui fino alla fine</button><button class="btn ghost sm" id="fReset">Azzera</button></div>
+    <div class="sim">
+      <div class="box"><h3>Registri della CPU</h3><div id="regBox"></div><p class="muted" style="margin:6px 0 0">Output: <span class="outv" id="outV">–</span></p></div>
+      <div class="box"><h3>Memoria principale (RAM)</h3><table class="memt" id="memT"></table></div>
+    </div>
+    <p class="muted" style="margin:10px 0 0"><b>Che cosa è successo finora</b></p>
+    <ol class="log" id="log"></ol>
+  </section>
+
+  <section class="panel" id="p-perf" role="tabpanel" aria-labelledby="t-perf">
+    <h2>Che cosa rende più veloce una CPU?</h2>
+    <p class="muted">Cambia i tre fattori e guarda quanto tempo richiede un lavoro. È un <b>modello semplificato</b> (presuppone un'istruzione per ciclo di clock per core), ma gli andamenti sono quelli che ti servono per l'esame.</p>
+    <div class="row"><label for="task"><b>Lavoro:</b></label><select id="task"><option value="0.1">Logica di un videogioco (solo il 10% si può dividere tra i core)</option><option value="0.9">Esportazione di un video (il 90% si può dividere tra i core)</option></select></div>
+    <div class="sl"><label for="ghz"><b>Velocità di clock</b></label><input type="range" id="ghz" min="10" max="50" step="1" value="30"><span class="mono" id="ghzV"></span></div>
+    <div class="sl"><label for="cores"><b>Core</b></label><input type="range" id="cores" min="0" max="3" step="1" value="1"><span class="mono" id="coresV"></span></div>
+    <div class="sl"><label for="cache"><b>Dimensione della cache</b></label><input type="range" id="cache" min="0" max="2" step="1" value="1"><span class="mono" id="cacheV"></span></div>
+    <div class="vs">
+      <div class="box"><h3>La tua CPU</h3><div class="big" id="tYou"></div><p class="muted" id="cyc" style="margin:0"></p></div>
+      <div class="box"><h3>Rispetto a una CPU di base</h3><p class="muted" style="margin:0">1.0 GHz, 1 core, cache piccola</p><div class="big" id="tBase" style="color:var(--muted)"></div></div>
+    </div>
+    <div class="msg okk" id="perfMsg" aria-live="polite"></div>
+    <p class="tip"><b>Ricorda:</b> un <b>clock</b> più veloce significa più cicli (e quindi più istruzioni) al secondo, ma anche più calore. Più <b>core</b> aiutano solo se il software riesce a dividere il lavoro. Una <b>cache</b> più grande tiene vicini più dati che la CPU usa spesso, così deve aspettare la lenta RAM meno spesso.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz sulla CPU</h2>
+    <p class="muted">10 domande. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Domanda successiva →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Gioca ancora</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Vuoi saperne di più?</b> Conosci le parti di un computer in <a href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/">Come funzionano i computer</a>, scopri come l'ALU fa le somme in <a href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/it/">Aritmetica binaria</a>, costruisci circuiti con le <a href="https://classroom.ellisknowledgestudio.com/it/logic-gates/">Porte logiche</a> e scopri come si misura la memoria in <a href="https://classroom.ellisknowledgestudio.com/it/data-storage/">Memorizzazione dei dati</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Sfoglia i pacchetti di schede stampabili nel negozio (in inglese) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+
+  /* ---------- PARTS ---------- */
+  var PARTS={
+    cu:{n:"Unità di controllo (CU)",s:"il capo",t:"Decodifica ogni istruzione e invia segnali di controllo alle altre parti della CPU, alla memoria e ai dispositivi, così che tutto avvenga nell'ordine giusto. Gestisce il ciclo fetch-decode-execute."},
+    alu:{n:"Unità aritmetico-logica (ALU)",s:"la calcolatrice",t:"Esegue le operazioni aritmetiche (come somma e sottrazione) e le operazioni logiche (come AND, OR, NOT e confronti del tipo 'A è più grande di B?')."},
+    cache:{n:"Cache",s:"memoria velocissima",t:"Una piccola quantità di memoria molto veloce dentro la CPU. Contiene dati e istruzioni usati spesso, così la CPU non deve aspettare la RAM, più lenta. La cache è più veloce, ma molto più piccola e più costosa della RAM."},
+    clock:{n:"Clock",s:"il battito del cuore",t:"Emette un impulso elettrico regolare. Ogni impulso è un ciclo di clock. La velocità di clock si misura in hertz: 3 GHz significa 3 miliardi di cicli al secondo."},
+    pc:{n:"Program Counter (PC)",s:"registro",t:"Contiene l'indirizzo di memoria della prossima istruzione da prelevare. Aumenta di 1 durante ogni fetch, a meno che un'istruzione non faccia saltare il programma."},
+    mar:{n:"Memory Address Register (MAR)",s:"registro",t:"Contiene l'indirizzo della cella di memoria che sta per essere letta o scritta. L'indirizzo viaggia lungo il bus degli indirizzi."},
+    mdr:{n:"Memory Data Register (MDR)",s:"registro",t:"Contiene il dato o l'istruzione appena letti dalla memoria, oppure che stanno per essere scritti in memoria. A volte si chiama memory buffer register (MBR)."},
+    cir:{n:"Current Instruction Register (CIR)",s:"registro",t:"Contiene l'istruzione che viene decodificata ed eseguita in questo momento."},
+    acc:{n:"Accumulatore (ACC)",s:"registro",t:"Contiene il risultato dei calcoli fatti dall'ALU, come il totale parziale in un'addizione."},
+    ram:{n:"Memoria principale (RAM)",s:"fuori dalla CPU",t:"Memorizza i programmi e i dati in uso. Nell'architettura di Von Neumann istruzioni e dati condividono la stessa memoria. Ogni cella ha il proprio indirizzo. La RAM è volatile: perde il suo contenuto quando manca la corrente."},
+    abus:{n:"Bus degli indirizzi",s:"a senso unico",t:"Trasporta gli indirizzi di memoria dalla CPU alla memoria. Va in un solo senso: dalla CPU (MAR) alla RAM."},
+    dbus:{n:"Bus dei dati",s:"nei due sensi",t:"Trasporta dati e istruzioni tra la CPU e la memoria. Va nei due sensi, perché i dati vengono sia letti dalla memoria sia scritti in memoria."},
+    cbus:{n:"Bus di controllo",s:"nei due sensi",t:"Trasporta i segnali di controllo, come 'leggi', 'scrivi' e i segnali di clock, tra l'unità di controllo e le altre parti del computer."}
+  };
+  function pb(k,extra){return '<button class="part" data-k="'+k+'"'+(extra||"")+'>'+PARTS[k].n.replace(/ \(.*\)/,"").replace("Main memory ","")+'<small>'+PARTS[k].s+'</small></button>';}
+  function rb(k){var ab=PARTS[k].n.match(/\((\w+)\)/)[1];return '<button class="part" data-k="'+k+'" aria-label="'+PARTS[k].n+'">'+ab+'</button>';}
+  $("board").innerHTML='<div class="cpu"><h3>CPU (processore)<\/h3><div class="cpugrid">'+pb("cu")+pb("alu")+pb("cache")+pb("clock")+'<div class="regs">'+rb("pc")+rb("mar")+rb("mdr")+rb("cir")+rb("acc")+'<\/div><\/div><\/div><div class="ram"><h3>Memoria<\/h3>'+pb("ram")+'<p class="muted" style="font-size:13px;margin:0">Memorizza istruzioni e dati, ognuno al proprio indirizzo.<\/p><\/div>';
+  $("buses").innerHTML=pb("abus")+pb("dbus")+pb("cbus");
+  function showPart(k){var ps=document.querySelectorAll(".part[data-k]");for(var i=0;i<ps.length;i++)ps[i].className="part"+(ps[i].getAttribute("data-k")===k?" sel":"");
+    $("partCard").innerHTML="<h3></h3><p style=\"margin:0\"></p>";$("partCard").firstChild.textContent=PARTS[k].n;$("partCard").lastChild.textContent=PARTS[k].t;}
+  (function(){var ps=document.querySelectorAll(".part[data-k]");for(var i=0;i<ps.length;i++)ps[i].addEventListener("click",function(){showPart(this.getAttribute("data-k"));});})();
+  showPart("cu");
+
+  /* ---------- FDE ENGINE ---------- */
+  var NAMES={LDA:"load",ADD:"add",SUB:"subtract",STA:"store",OUT:"output",HLT:"halt"};
+  function makeProg(kind,nums){
+    var m=[];for(var i=0;i<12;i++)m.push(0);
+    if(kind==="add"){m[0]="LDA 6";m[1]="ADD 7";m[2]="STA 8";m[3]="OUT";m[4]="HLT";m[6]=nums[0];m[7]=nums[1];}
+    else if(kind==="sub"){m[0]="LDA 6";m[1]="SUB 7";m[2]="STA 8";m[3]="OUT";m[4]="HLT";m[6]=nums[0];m[7]=nums[1];}
+    else{m[0]="LDA 7";m[1]="ADD 8";m[2]="ADD 9";m[3]="STA 10";m[4]="OUT";m[5]="HLT";m[7]=nums[0];m[8]=nums[1];m[9]=nums[2];}
+    return m;
+  }
+  function newState(mem){return {mem:mem.slice(),pc:0,mar:0,mdr:0,cir:"",acc:0,phase:"F1",halted:false,out:[],flash:[],stage:"",cycles:0};}
+  function parse(ins){var p=String(ins).split(" ");return {op:p[0],arg:p.length>1?parseInt(p[1],10):null};}
+  function step(s){
+    if(s.halted)return null;var t,d;
+    if(s.phase==="F1"){s.mar=s.pc;s.flash=["pc","mar","m"+s.mar];s.stage="F";s.phase="F2";
+      t="Fetch: l'indirizzo nel PC ("+s.pc+") viene copiato nel MAR e inviato lungo il bus degli indirizzi.";}
+    else if(s.phase==="F2"){s.mdr=s.mem[s.mar];s.pc=s.pc+1;s.flash=["mdr","pc","m"+s.mar];s.stage="F";s.phase="F3";
+      t="Fetch: l'istruzione all'indirizzo "+s.mar+" ("+s.mdr+") torna lungo il bus dei dati nell'MDR. Il PC aumenta di 1 e diventa "+s.pc+".";}
+    else if(s.phase==="F3"){s.cir=s.mdr;s.flash=["cir","mdr"];s.stage="F";s.phase="D";
+      t="Fetch: l'istruzione viene copiata dall'MDR al CIR.";}
+    else if(s.phase==="D"){d=parse(s.cir);s.flash=["cir"];s.stage="D";s.phase="E";
+      t="Decode: l'unità di controllo decodifica "+s.cir+". L'opcode "+d.op+" significa "+NAMES[d.op]+(d.arg!==null?"; l'operando "+d.arg+" è un indirizzo di memoria.":"; non ha operando.");}
+    else{d=parse(s.cir);s.stage="E";s.phase="F1";s.cycles++;
+      if(d.op==="LDA"){s.mar=d.arg;s.mdr=s.mem[d.arg];s.acc=s.mdr;s.flash=["mar","mdr","acc","m"+d.arg];t="Execute: l'indirizzo "+d.arg+" va nel MAR, il valore "+s.mdr+" viene letto nell'MDR e poi caricato nell'ACC.";}
+      else if(d.op==="ADD"){s.mar=d.arg;s.mdr=s.mem[d.arg];var a0=s.acc;s.acc=a0+s.mdr;s.flash=["mar","mdr","acc","m"+d.arg];t="Execute: il valore "+s.mdr+" viene letto dall'indirizzo "+d.arg+" nell'MDR. L'ALU lo somma all'ACC: "+a0+" + "+s.mdr+" = "+s.acc+".";}
+      else if(d.op==="SUB"){s.mar=d.arg;s.mdr=s.mem[d.arg];var a1=s.acc;s.acc=a1-s.mdr;s.flash=["mar","mdr","acc","m"+d.arg];t="Execute: il valore "+s.mdr+" viene letto dall'indirizzo "+d.arg+" nell'MDR. L'ALU lo sottrae dall'ACC: "+a1+" − "+s.mdr+" = "+s.acc+".";}
+      else if(d.op==="STA"){s.mar=d.arg;s.mdr=s.acc;s.mem[d.arg]=s.mdr;s.flash=["mar","mdr","m"+d.arg];t="Execute: l'indirizzo "+d.arg+" va nel MAR, il valore dell'ACC "+s.acc+" viene copiato nell'MDR e scritto in memoria lungo il bus dei dati.";}
+      else if(d.op==="OUT"){s.out.push(s.acc);s.flash=["acc"];t="Execute: il valore nell'ACC ("+s.acc+") viene mandato in output.";}
+      else{s.halted=true;s.flash=[];t="Execute: HLT ferma il programma. "+s.cycles+" cicli fetch-decode-execute completati.";}
+    }
+    return t;
+  }
+  function runAll(mem){var s=newState(mem),n=0;while(!s.halted&&n<500){step(s);n++;}return s;}
+
+  var F={kind:"add",nums:[25,17],s:null,log:[]};
+  function pickNums(kind){if(kind==="sub"){var a=rnd(20,99);return [a,rnd(1,a-1)];}if(kind==="add3")return [rnd(2,40),rnd(2,40),rnd(2,40)];return [rnd(5,60),rnd(5,60)];}
+  function resetF(){F.s=newState(makeProg(F.kind,F.nums));F.log=[];drawF("Premi Passo successivo per iniziare il primo fetch. Il PC contiene 0, l'indirizzo della prima istruzione.");}
+  function drawF(text){
+    var s=F.s,fl={},i;for(i=0;i<s.flash.length;i++)fl[s.flash[i]]=1;
+    var R=[["pc","PC",s.pc],["mar","MAR",s.mar],["mdr","MDR",s.mdr],["cir","CIR",s.cir||"–"],["acc","ACC",s.acc]],h="";
+    for(i=0;i<R.length;i++)h+='<div class="reg'+(fl[R[i][0]]?" flash":"")+'"><b>'+R[i][1]+'</b><span class="v">'+R[i][2]+'</span></div>';
+    $("regBox").innerHTML=h;
+    h="";for(i=0;i<s.mem.length;i++){var v=s.mem[i];h+='<tr class="'+(fl["m"+i]?"flash ":"")+(i===s.pc&&!s.halted?"pcrow":"")+'"><td>'+i+'</td><td>'+v+'</td></tr>';}
+    $("memT").innerHTML=h;
+    $("stF").className="stage"+(s.stage==="F"?" on":"");$("stD").className="stage"+(s.stage==="D"?" on":"");$("stE").className="stage"+(s.stage==="E"?" on":"");
+    $("fdeMsg").textContent=text;$("fdeMsg").className="msg"+(s.halted?" okk":"");
+    $("outV").textContent=s.out.length?s.out.join(", "):"–";
+    var lh="";for(i=0;i<F.log.length;i++)lh+="<li></li>";$("log").innerHTML=lh;var lis=$("log").children;for(i=0;i<lis.length;i++)lis[i].textContent=F.log[i];$("log").scrollTop=$("log").scrollHeight;
+    $("fStep").disabled=s.halted;$("fCycle").disabled=s.halted;$("fRun").disabled=s.halted;
+  }
+  function doStep(){var t=step(F.s);if(t){F.log.push(t);drawF(t);}}
+  $("fStep").addEventListener("click",doStep);
+  $("fCycle").addEventListener("click",function(){var t;do{t=step(F.s);if(t)F.log.push(t);}while(t&&F.s.phase!=="F1");if(t)drawF(t);});
+  $("fRun").addEventListener("click",function(){var t,last;while((t=step(F.s))){F.log.push(t);last=t;}if(last)drawF(last);});
+  $("fReset").addEventListener("click",resetF);
+  $("prog").addEventListener("change",function(){F.kind=this.value;F.nums=pickNums(F.kind);resetF();});
+  $("newNums").addEventListener("click",function(){F.nums=pickNums(F.kind);resetF();});
+
+  /* ---------- PERFORMANCE ---------- */
+  var CORES=[1,2,4,8],CACHE=[{n:"Piccola",f:1.3},{n:"Media",f:1.12},{n:"Grande",f:1}],INSTR=30;
+  function jobTime(ghz,cores,cacheF,p){return INSTR/ghz*((1-p)+p/cores)*cacheF;}
+  function fmtT(x){return x.toFixed(1)+" s";}
+  function drawPerf(){
+    var g=+$("ghz").value/10,c=CORES[+$("cores").value],ca=CACHE[+$("cache").value],p=+$("task").value;
+    $("ghzV").textContent=g.toFixed(1)+" GHz";$("coresV").textContent=c+(c>1?" cores":" core");$("cacheV").textContent=ca.n;
+    var t=jobTime(g,c,ca.f,p),b=jobTime(1,1,1.3,p);
+    $("tYou").textContent=fmtT(t);$("tBase").textContent=fmtT(b);
+    $("cyc").textContent=(g.toFixed(1))+" GHz = "+(g*1000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,",")+" milioni di cicli di clock al secondo, per core.";
+    var tip=p<0.5?(c>1?"Qui i core in più aiutano poco: gran parte della logica del gioco deve essere eseguita un passo dopo l'altro su un solo core. Conta soprattutto la velocità di clock.":"Prova ad aggiungere core: per questo lavoro aiutano appena, perché la maggior parte non si può dividere."):(c>1?"L'esportazione di un video si divide bene, quindi ogni core in più si prende una parte del lavoro.":"Prova ad aggiungere core: l'esportazione di un video si può dividere, quindi più core fanno una grande differenza.");
+    $("perfMsg").textContent="Circa "+(b/t).toFixed(1)+" volte più veloce della CPU di base. "+tip;
+  }
+  ["ghz","cores","cache","task"].forEach(function(id){$(id).addEventListener("input",drawPerf);$(id).addEventListener("change",drawPerf);});
+
+  /* ---------- QUIZ ---------- */
+  function opts(ans,cands){var out=[ans],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<4;i++){var c=cands[i];if(c!==undefined&&c!==null&&!seen[c]){seen[c]=1;out.push(c);}}return out.length===4?out:null;}
+  var REGJOB=[["PC","l'indirizzo della prossima istruzione da prelevare"],["MAR","l'indirizzo della cella di memoria che sta per essere letta o scritta"],["MDR","il dato o l'istruzione appena letti dalla memoria, o che stanno per esservi scritti"],["CIR","l'istruzione che viene decodificata ed eseguita in questo momento"],["ACC","il risultato dei calcoli fatti dall'ALU"]];
+  var GEN={
+    pcAfter:function(){var n=rnd(10,240);var o=opts(String(n+1),[String(n),String(n+2),String(n-1),String(n*2)]);
+      return {q:"Il PC contiene "+n+" all'inizio di un fetch. Che cosa contiene il PC alla fine della fase di fetch?",a:String(n+1),w:o.slice(1),why:"Durante il fetch il PC aumenta di 1, quindi punta all'istruzione successiva: "+(n+1)+"."};},
+    marFetch:function(){var n=rnd(10,240);var o=opts("Il MAR",["L'MDR","Il CIR","L'ACC"]);
+      return {q:"Il PC contiene "+n+". All'inizio del fetch, il valore "+n+" viene copiato in quale registro?",a:o[0],w:o.slice(1),why:"L'indirizzo nel PC viene copiato nel MAR, che lo invia alla memoria lungo il bus degli indirizzi."};},
+    trace:function(){var kinds=["add","sub","add3"],k=kinds[rnd(0,2)],nums=pickNums(k),s=runAll(makeProg(k,nums)),a=s.acc,addr=k==="add3"?10:8;
+      var prog=makeProg(k,nums),code=[],i;for(i=0;i<prog.length;i++)if(typeof prog[i]==="string")code.push(prog[i]);
+      var dat=k==="add3"?"indirizzo 7 = "+nums[0]+", 8 = "+nums[1]+", 9 = "+nums[2]:"indirizzo 6 = "+nums[0]+", 7 = "+nums[1];
+      var c=k==="sub"?[nums[0]+nums[1],nums[1]-nums[0],nums[0],nums[1]]:k==="add3"?[nums[0]+nums[1],nums[1]+nums[2],nums[0]+nums[2],a+1]:[nums[0],nums[1],a+1,Math.abs(nums[0]-nums[1])];
+      var o=opts(String(a),c.map(String).concat([String(a-1),String(a+2)]));
+      return {q:"Il programma "+code.join(", ")+" viene eseguito con "+dat+". Quale numero è memorizzato all'indirizzo "+addr+" alla fine?",a:String(a),w:o.slice(1),why:"Alla fine l'ACC contiene "+a+", e STA "+addr+" lo copia all'indirizzo "+addr+"."};},
+    ghz:function(){var g=rnd(15,50)/10,c=g*1000;function m(x){return (Math.round(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",")+" milioni";}
+      var o=opts(m(c),shuffle([m(c/10),m(c*10),m(c/2),m(c*2)]));
+      return {q:"Quanti cicli di clock al secondo esegue un core di un processore a "+g.toFixed(1)+" GHz?",a:m(c),w:o.slice(1),why:"1 GHz = 1000 milioni (1 miliardo) di cicli al secondo, quindi "+g.toFixed(1)+" GHz = "+m(c)+" di cicli al secondo."};},
+    regJob:function(){var i=rnd(0,4),r=REGJOB[i],others=shuffle(REGJOB.filter(function(x,j){return j!==i;})).map(function(x){return x[0];});
+      return {q:"Quale registro contiene "+r[1]+"?",a:r[0],w:others.slice(0,3),why:"Il registro "+r[0]+" contiene "+r[1]+"."};}
+  };
+  var GKEYS=["pcAfter","marFetch","trace","ghz","regJob"];
+  function genQuestion(type){var q=null,n=0;while(!q&&n<50){n++;try{q=GEN[type]();if(!q.w||q.w.length!==3)q=null;}catch(e){q=null;}}q.type=type;return q;}
+  var BANK=[
+    {q:"Quale parte della CPU esegue le operazioni aritmetiche e logiche?",a:"L'ALU",w:["L'unità di controllo","La cache","Il clock"],why:"L'unità aritmetico-logica fa i calcoli e i confronti."},
+    {q:"Quale parte della CPU decodifica le istruzioni e invia i segnali di controllo?",a:"L'unità di controllo",w:["L'ALU","L'MDR","Il bus dei dati"],why:"L'unità di controllo gestisce il ciclo fetch-decode-execute."},
+    {q:"Che cos'è la memoria cache?",a:"Una memoria piccola e molto veloce nella CPU per i dati usati spesso",w:["Spazio di archiviazione extra sul disco rigido","Una memoria che conserva i dati quando manca la corrente","Un registro che contiene il prossimo indirizzo"],why:"La cache evita alla CPU di aspettare la RAM, più lenta."},
+    {q:"Quale bus trasporta segnali in una sola direzione?",a:"Il bus degli indirizzi",w:["Il bus dei dati","Il bus di controllo","Tutti e tre i bus"],why:"Gli indirizzi vanno solo dalla CPU alla memoria. Dati e segnali di controllo viaggiano nei due sensi."},
+    {q:"Nell'architettura di Von Neumann, dove sono memorizzate le istruzioni dei programmi?",a:"Nella stessa memoria dei dati",w:["Nell'ALU","In una memoria separata da quella dei dati","Solo nella cache"],why:"L'idea chiave dell'architettura di Von Neumann è il programma memorizzato: istruzioni e dati condividono la memoria principale."},
+    {q:"Perché una CPU quad-core potrebbe non eseguire un programma quattro volte più velocemente di una CPU single-core?",a:"Il programma potrebbe non riuscire a dividere il lavoro tra i core",w:["Ogni core funziona a un quarto della velocità di clock","I core possono condividere un solo registro","Più core rendono sempre una CPU più lenta"],why:"Alcune attività devono svolgersi un passo dopo l'altro, quindi i core in più restano inattivi."},
+    {q:"Che cosa succede durante la fase di decode?",a:"L'unità di controllo capisce che cosa significa l'istruzione",w:["L'istruzione viene copiata dalla RAM all'MDR","L'ALU somma due numeri","Il PC viene riportato a 0"],why:"La decodifica divide l'istruzione in un opcode (che cosa fare) e un operando (su che cosa farlo)."},
+    {q:"Qual è l'ordine corretto della fase di fetch?",a:"PC → MAR, memoria → MDR, MDR → CIR",w:["MDR → CIR, PC → MAR, memoria → MDR","CIR → PC, MAR → MDR, ACC → RAM","MAR → PC, CIR → MDR, MDR → RAM"],why:"L'indirizzo va dal PC al MAR, l'istruzione torna nell'MDR e poi viene copiata nel CIR."},
+    {q:"Qual è un possibile svantaggio di una velocità di clock molto alta?",a:"La CPU si scalda di più e ha bisogno di più raffreddamento",w:["La cache diventa più piccola","La CPU può eseguire meno programmi","La RAM perde i suoi dati"],why:"Più cicli al secondo consumano più energia e producono più calore."},
+    {q:"Perché di solito una cache più grande è meglio?",a:"Si possono tenere vicino alla CPU più dati usati spesso",w:["Aumenta la velocità di clock","Aggiunge più core","Rende la RAM non volatile"],why:"La CPU trova più spesso nella cache quello che le serve, quindi aspetta meno la RAM."}];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,5)));qi=0;qRight=0;$("qScore").textContent="Punteggio: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Domanda "+(qi+1)+" di "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Corretto!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Non proprio. La risposta è: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Punteggio: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Campione della CPU!":qRight>=7?"Ottimo lavoro!":qRight>=4?"Bel tentativo!":"Continua a esercitarti!")+" Hai totalizzato "+qRight+" su "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    if(t.getAttribute("data-p")==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  resetF();drawPerf();
+  window.__cpu={GEN:GEN,GKEYS:GKEYS,genQuestion:genQuestion,BANK:BANK,makeProg:makeProg,runAll:runAll,newState:newState,step:step,jobTime:jobTime,setTab:setTab,F:F,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
