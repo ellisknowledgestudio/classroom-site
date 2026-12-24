@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="it; source 963c05ebf5a7">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strumento gratuito su pixel e immagini per ragazzi: risoluzione, profondità di colore e dimensione dei file | Ellis Knowledge Studio</title>
+<meta name="description" content="Strumento interattivo gratuito su pixel e immagini per ragazzi dai 9 ai 13 anni. Scopri come risoluzione e profondità di colore cambiano un'immagine, disegna pixel art in binario, decifra immagini segrete, calcola la dimensione dei file delle immagini e fai un quiz con correzione automatica.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/pixels-images/it/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/pixels-images/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/pixels-images/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/pixels-images/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/pixels-images/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/it/pixels-images/de/">
+<link rel="alternate" hreflang="it" href="https://classroom.ellisknowledgestudio.com/it/pixels-images/it/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/pixels-images/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,input:focus-visible,select:focus-visible,.seg button:focus-visible,.pal button:focus-visible,.cell:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.mono{font-family:"DejaVu Sans Mono",Consolas,monospace}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--navy);border-radius:999px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);border:0;border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.ctl{font-weight:700;margin:14px 0 4px;display:block}
+/* explorer */
+.exp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.cv{width:100%;max-width:440px;aspect-ratio:1;display:block;margin:0 auto;border-radius:12px;border:3px solid #2C3B72;image-rendering:pixelated;cursor:crosshair;touch-action:manipulation}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.stat{background:var(--navy);border-radius:12px;padding:8px 10px;text-align:center}
+.stat .lab{color:var(--muted);font-size:13px;font-weight:700}
+.stat .val{font:800 22px/1.2 "Baloo 2",sans-serif;color:var(--gold)}
+.work{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700}
+.pix{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;display:flex;gap:12px;align-items:center;min-height:62px}
+.pix .chip{width:40px;height:40px;border-radius:8px;border:2px solid #fff;flex:none}
+.swrow{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}
+.swrow i{width:18px;height:18px;border-radius:4px;border:1px solid #2C3B72;display:block}
+/* painter */
+.paint{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:stretch}
+.grid8{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;background:#2C3B72;padding:2px;border-radius:10px;width:min(100%,336px);touch-action:none;user-select:none}
+.cell{aspect-ratio:1;border:0;border-radius:3px;padding:0;cursor:pointer;min-width:0}
+.codes{font:700 17px/1.3 "DejaVu Sans Mono",Consolas,monospace;display:grid;grid-template-rows:repeat(8,1fr);padding:2px 0;height:100%}
+.codes div{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.codes span.n{color:var(--muted);font-size:12px;width:44px}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pal button{display:flex;align-items:center;gap:6px;background:var(--navy);color:var(--ink);border:2px solid #2C3B72;border-radius:10px;padding:4px 10px 4px 4px;font:700 14px "DejaVu Sans Mono",Consolas,monospace;cursor:pointer}
+.pal button i{width:26px;height:26px;border-radius:6px;border:1px solid #888;display:block}
+.pal button[aria-pressed="true"]{border-color:var(--gold)}
+.dcode{background:var(--navy);border-radius:12px;padding:6px 14px;font:700 18px/1.3 "DejaVu Sans Mono",Consolas,monospace;letter-spacing:.12em;display:grid;grid-template-rows:repeat(8,1fr);align-items:center;align-self:start;height:min(100%,336px)}
+.dcode div.done{color:var(--good)}
+.dcode div.bad{color:var(--bad)}
+/* file size + quiz */
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+input[type=number],select{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:12px;padding:8px 12px;font:700 18px "Nunito Sans",sans-serif}
+input[type=number]{width:120px}
+input.ans{width:100%;max-width:220px;font-size:22px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.calc{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.calc label{display:flex;flex-direction:column;font-weight:700;gap:4px}
+.steps{display:grid;gap:8px;margin:14px 0}
+.steps div{background:var(--navy);border-radius:12px;padding:10px 14px}
+.steps b{color:var(--gold)}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:720px){.exp{grid-template-columns:1fr}.paint{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.codes{font-size:15px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lang{flex:0 0 auto;font-size:14px;font-weight:700;color:#F4B942;text-decoration:none;border:2px solid #2C3B72;border-radius:999px;padding:3px 12px}.lang:hover{border-color:#F4B942}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sito">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/italiano/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/italiano/">Home</a><span class="eksn-label eksn-push">Altro da Ellis</span><a href="https://ellisknowledgestudio.com/">Sito principale</a><a href="https://ellisknowledgestudio.com/educational-resources">Negozio</a><a href="https://chess.ellisknowledgestudio.com/">Scacchi</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Lingua">&#127760; Italiano</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/pixels-images/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/pixels-images/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/pixels-images/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/pixels-images/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/it/pixels-images/de/" lang="de" hreflang="de">Deutsch</a><a href="https://classroom.ellisknowledgestudio.com/it/pixels-images/it/" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materie</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matematica</a><a href="https://classroom.ellisknowledgestudio.com/science/">Scienze</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografia</a><a href="https://classroom.ellisknowledgestudio.com/space/">Lo spazio</a><a href="https://classroom.ellisknowledgestudio.com/it/it/" aria-current="page">Informatica</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Elettricità ed elettronica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonia e voce</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Storia</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <div class="top"><nav class="crumbs" aria-label="Percorso di navigazione"><a href="https://classroom.ellisknowledgestudio.com/italiano/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/it/">Informatica</a> › Pixel e immagini</nav></div>
+  <h1>Pixel e immagini 🖼️</h1>
+  <p class="lead">Ogni immagine su uno schermo è fatta di minuscoli quadratini di colore chiamati pixel, e ogni pixel è memorizzato in binario. Scopri come risoluzione e profondità di colore cambiano un'immagine, disegna pixel art in binario, decifra immagini segrete e calcola quanto è grande il file di un'immagine. <span style="white-space:nowrap">Dai 9 ai 13 anni.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modalità di pixel e immagini">
+    <button class="tab" role="tab" id="t-exp" aria-controls="exp" aria-selected="true" data-p="exp">Esplora i pixel</button>
+    <button class="tab" role="tab" id="t-paint" aria-controls="paint" aria-selected="false" tabindex="-1" data-p="paint">Disegna con i pixel</button>
+    <button class="tab" role="tab" id="t-size" aria-controls="size" aria-selected="false" tabindex="-1" data-p="size">Dimensione del file</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <!-- ============ EXPLORER ============ -->
+  <section class="panel on" id="exp" role="tabpanel" aria-labelledby="t-exp">
+    <h2>Risoluzione e profondità di colore</h2>
+    <p>La <b>risoluzione</b> è il numero di pixel che formano l'immagine. La <b>profondità di colore</b> è il numero di bit usati per memorizzare il colore di ogni pixel. Cambiale e guarda l'immagine e la dimensione del file.</p>
+    <div class="exp">
+      <div>
+        <canvas class="cv" id="eCv" width="512" height="512" aria-label="L'immagine con la risoluzione e la profondità di colore scelte. Tocca un pixel per vedere come è memorizzato."></canvas>
+        <p class="muted center" style="font-size:14px;margin:6px 0 0">Tocca un pixel qualsiasi per vedere come è memorizzato.</p>
+      </div>
+      <div>
+        <span class="ctl" id="eResL">Risoluzione</span>
+        <div class="seg" role="group" aria-labelledby="eResL" id="eRes"></div>
+        <span class="ctl" id="eDepL">Profondità di colore</span>
+        <div class="seg" role="group" aria-labelledby="eDepL" id="eDep"></div>
+        <div class="swrow" id="ePal" aria-hidden="true"></div>
+        <label class="row" style="margin:8px 0;font-weight:700"><input type="checkbox" id="eGrid" checked> Mostra la griglia dei pixel</label>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><div class="lab">Pixel</div><div class="val" id="sPix"></div></div>
+          <div class="stat"><div class="lab">Colori possibili</div><div class="val" id="sCol"></div></div>
+          <div class="stat"><div class="lab">Dimensione del file (bit)</div><div class="val" id="sBits"></div></div>
+          <div class="stat"><div class="lab">Dimensione del file (byte)</div><div class="val" id="sBytes"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="work" id="eWork"></div>
+    <div class="pix" id="ePix" aria-live="polite"><span class="muted">Tocca un pixel dell'immagine.</span></div>
+    <p class="tip"><b>Il compromesso:</b> più pixel e più bit per pixel danno un'immagine più nitida e realistica, ma un file più grande che occupa più spazio e richiede più tempo per essere inviato.</p>
+  </section>
+
+  <!-- ============ PAINTER ============ -->
+  <section class="panel" id="paint" role="tabpanel" aria-labelledby="t-paint">
+    <h2>Disegna in binario</h2>
+    <p>Scegli un colore, poi tocca o trascina sulla griglia. Il computer memorizza ogni riga come una linea di binario. Con il colore a <b>1 bit</b> ogni pixel è un bit (0 o 1). Con il colore a <b>2 bit</b> ogni pixel ha bisogno di due bit, quindi hai 4 colori.</p>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Profondità di colore" id="pDep">
+        <button data-d="1" aria-pressed="true">1 bit: 2 colori</button>
+        <button data-d="2" aria-pressed="false">2 bit: 4 colori</button>
+      </div>
+    </div>
+    <div class="pal" id="pPal" role="group" aria-label="Colore del pennello"></div>
+    <div class="paint">
+      <div class="grid8" id="pGrid" aria-label="Griglia di 8 per 8 pixel"></div>
+      <div class="codes" id="pCodes" aria-live="polite"></div>
+    </div>
+    <div class="row">
+      <button class="btn ghost sm" id="pClear">Cancella</button>
+      <button class="btn ghost sm" id="pInvert">Scambia i colori</button>
+    </div>
+    <p class="work" id="pSize"></p>
+
+    <h3 style="margin-top:22px">Decifra l'immagine 🔍</h3>
+    <p>Ogni linea di binario è una riga di pixel: <b class="mono">1</b> = nero, <b class="mono">0</b> = bianco. Colora la griglia in modo che corrisponda al codice, poi premi Controlla.</p>
+    <p class="muted"><span class="score" id="dScore">Risolte: 0</span> · <span id="dCount"></span></p>
+    <div class="paint">
+      <div class="grid8" id="dGrid" aria-label="Griglia 8 per 8 da decifrare"></div>
+      <div class="dcode" id="dCode" aria-label="Codice binario dell'immagine"></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="dCheck">Controlla</button>
+      <button class="btn ghost sm" id="dClear">Cancella</button>
+      <button class="btn ghost sm" id="dShow">Mostra la risposta</button>
+      <button class="btn sm" id="dNext" style="display:none">Immagine successiva →</button>
+    </div>
+    <div class="fb" id="dFb" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ FILE SIZE ============ -->
+  <section class="panel" id="size" role="tabpanel" aria-labelledby="t-size">
+    <h2>Calcola la dimensione del file</h2>
+    <p>Per trovare quanto spazio serve a un'immagine: <b>larghezza × altezza × profondità di colore = dimensione in bit</b>. Poi dividi per 8 per ottenere i byte.</p>
+    <div class="calc">
+      <label for="fW">Larghezza (pixel)<input type="number" id="fW" min="1" max="10000" value="20"></label>
+      <label for="fH">Altezza (pixel)<input type="number" id="fH" min="1" max="10000" value="10"></label>
+      <label for="fD">Profondità di colore
+        <select id="fD">
+          <option value="1">1 bit (2 colori)</option>
+          <option value="2">2 bit (4 colori)</option>
+          <option value="4">4 bit (16 colori)</option>
+          <option value="8" selected>8 bit (256 colori)</option>
+          <option value="16">16 bit (65.536 colori)</option>
+          <option value="24">24 bit (16,7 milioni di colori)</option>
+        </select>
+      </label>
+    </div>
+    <div class="steps" id="fSteps" aria-live="polite"></div>
+    <p class="tip"><b>Unità:</b> 8 bit = 1 byte. 1.000 byte = 1 kilobyte (KB). 1.000 KB = 1 megabyte (MB). Alcuni computer contano 1.024 invece di 1.000, quindi potresti vedere entrambi.</p>
+
+    <h3 style="margin-top:22px">Domande di allenamento</h3>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Livello delle domande">
+        <button data-l="1" aria-pressed="true">Base</button>
+        <button data-l="2" aria-pressed="false">Più difficili</button>
+      </div>
+    </div>
+    <p class="muted"><span class="score" id="pqScore">Punteggio: 0</span> · <span id="pqCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="pqBar"></i></div>
+    <div id="pqBox">
+      <p class="q" id="pqText"></p>
+      <div class="row">
+        <input type="number" class="ans" id="pqIn" inputmode="numeric" aria-label="La tua risposta" placeholder="La tua risposta">
+        <button class="btn" id="pqCheck">Controlla</button>
+      </div>
+      <div class="fb" id="pqFb" aria-live="polite"></div>
+      <p class="why" id="pqWhy"></p>
+      <button class="btn" id="pqNext" style="display:none">Avanti →</button>
+    </div>
+    <div id="pqEnd" style="display:none">
+      <p class="q" id="pqEndText"></p>
+      <button class="btn" id="pqAgain">Gioca ancora</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz su pixel e immagini</h2>
+    <p class="muted">10 domande. <span class="score" id="qScore">Punteggio: 0</span> · <span id="qCount">Domanda 1 di 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <p class="why" id="qWhy"></p>
+      <button class="btn" id="qNext" style="display:none">Domanda successiva →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Gioca ancora</button>
+    </div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Vuoi saperne di più?</b> I pixel sono memorizzati in binario, quindi prova <a href="https://classroom.ellisknowledgestudio.com/it/binary/it/">Il sistema binario: 1 e 0</a>. Per vedere come i colori a 24 bit si scrivono con codici come #F4B942, prova <a href="https://classroom.ellisknowledgestudio.com/it/hexadecimal/it/">Il sistema esadecimale: contare in base 16</a>.</p>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Sfoglia i pacchetti di schede stampabili nel negozio (in inglese) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function pick(a){return a[rnd(0,a.length-1)];}
+  function pad(s,n){s=String(s);while(s.length<n)s="0"+s;return s;}
+  function hx(n){return pad(n.toString(16).toUpperCase(),2);}
+  function fmt(n){return n.toLocaleString("en-GB");}
+  function segInit(box,items,cur,cb){
+    box.innerHTML="";
+    items.forEach(function(it){
+      var b=document.createElement("button");b.textContent=it[1];b.setAttribute("data-v",it[0]);
+      b.setAttribute("aria-pressed",String(it[0]===cur));
+      b.addEventListener("click",function(){
+        var bs=box.children;for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i]===b?"true":"false");
+        cb(it[0]);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- explorer ---------- */
+  var SRC=256,src=document.createElement("canvas");src.width=SRC;src.height=SRC;
+  (function draw(){
+    var c=src.getContext("2d");
+    var g=c.createLinearGradient(0,0,0,170);g.addColorStop(0,"#2E7FE0");g.addColorStop(1,"#6EC3FF");
+    c.fillStyle=g;c.fillRect(0,0,SRC,SRC);
+    c.fillStyle="#FFD23F";c.beginPath();c.arc(200,52,28,0,Math.PI*2);c.fill();
+    c.fillStyle="#FFFFFF";[[40,46,18],[62,40,22],[86,48,16]].forEach(function(p){c.beginPath();c.arc(p[0],p[1],p[2],0,Math.PI*2);c.fill();});
+    c.fillStyle="#5DBB4F";c.beginPath();c.moveTo(0,190);c.quadraticCurveTo(80,140,170,180);c.quadraticCurveTo(220,200,256,170);c.lineTo(256,256);c.lineTo(0,256);c.fill();
+    c.fillStyle="#1E9A2E";c.fillRect(0,215,256,41);
+    c.fillStyle="#D9483B";c.fillRect(70,150,80,64);
+    c.fillStyle="#7A3E1D";c.beginPath();c.moveTo(60,152);c.lineTo(110,112);c.lineTo(160,152);c.fill();
+    c.fillStyle="#5A2E12";c.fillRect(100,180,20,34);
+    c.fillStyle="#FFF4B0";c.fillRect(78,162,16,14);c.fillRect(128,162,16,14);
+    c.fillStyle="#6B4423";c.fillRect(196,150,12,64);
+    c.fillStyle="#129A28";c.beginPath();c.arc(202,138,26,0,Math.PI*2);c.fill();
+    c.fillStyle="#E85D9A";[[30,232],[48,240],[226,236],[240,228]].forEach(function(p){c.beginPath();c.arc(p[0],p[1],4,0,Math.PI*2);c.fill();});
+  })();
+  var srcData=src.getContext("2d").getImageData(0,0,SRC,SRC).data;
+  var EGA=["000000","0000AA","00AA00","00AAAA","AA0000","AA00AA","AA5500","AAAAAA","555555","5555FF","55FF55","55FFFF","FF5555","FF55FF","FFFF55","FFFFFF"];
+  var PALS={1:["000000","FFFFFF"],2:["000000","555555","AAAAAA","FFFFFF"],4:EGA};
+  function toRGB(h){return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
+  var PALRGB={};for(var pk in PALS)PALRGB[pk]=PALS[pk].map(toRGB);
+  function quant(r,g,b,d){
+    if(d===24)return {rgb:[r,g,b],code:pad((r*65536+g*256+b).toString(2),24),idx:-1};
+    if(d===8){var r3=Math.round(r/255*7),g3=Math.round(g/255*7),b2=Math.round(b/255*3);
+      return {rgb:[Math.round(r3*255/7),Math.round(g3*255/7),Math.round(b2*255/3)],code:pad(r3.toString(2),3)+pad(g3.toString(2),3)+pad(b2.toString(2),2),idx:r3*32+g3*4+b2};}
+    var pal=PALRGB[d],best=0,bd=1e9;
+    for(var i=0;i<pal.length;i++){var dr=r-pal[i][0],dg=g-pal[i][1],db=b-pal[i][2],dd=dr*dr+dg*dg+db*db;if(dd<bd){bd=dd;best=i;}}
+    return {rgb:pal[best],code:pad(best.toString(2),d),idx:best};
+  }
+  var eN=16,eD=24,eCells=[];
+  function renderE(){
+    var blk=SRC/eN;eCells=[];
+    for(var y=0;y<eN;y++)for(var x=0;x<eN;x++){
+      var r=0,g=0,b=0,n=0;
+      for(var yy=y*blk;yy<(y+1)*blk;yy++)for(var xx=x*blk;xx<(x+1)*blk;xx++){var o=(yy*SRC+xx)*4;r+=srcData[o];g+=srcData[o+1];b+=srcData[o+2];n++;}
+      eCells.push(quant(Math.round(r/n),Math.round(g/n),Math.round(b/n),eD));
+    }
+    var cv=$("eCv"),c=cv.getContext("2d"),s=512/eN;
+    for(var i=0;i<eCells.length;i++){var q=eCells[i].rgb;c.fillStyle="rgb("+q[0]+","+q[1]+","+q[2]+")";c.fillRect((i%eN)*s,Math.floor(i/eN)*s,Math.ceil(s),Math.ceil(s));}
+    if($("eGrid").checked&&eN<=64){
+      c.strokeStyle="rgba(15,28,63,.45)";c.lineWidth=eN<=16?2:1;c.beginPath();
+      for(var k=1;k<eN;k++){c.moveTo(k*s,0);c.lineTo(k*s,512);c.moveTo(0,k*s);c.lineTo(512,k*s);}
+      c.stroke();
+    }
+    var pix=eN*eN,bits=pix*eD,cols=Math.pow(2,eD);
+    $("sPix").textContent=fmt(pix);
+    $("sCol").textContent=eD===24?"16,7 milioni":fmt(cols);
+    $("sBits").textContent=fmt(bits);
+    $("sBytes").textContent=fmt(bits/8);
+    $("eWork").textContent=eN+" × "+eN+" pixel × "+eD+" bit"+(eD>1?"s":"")+" = "+fmt(bits)+" bit ÷ 8 = "+fmt(bits/8)+" bytes";
+    var pr=$("ePal");pr.innerHTML="";
+    if(PALS[eD])PALS[eD].forEach(function(h){var i=document.createElement("i");i.style.background="#"+h;pr.appendChild(i);});
+    else{var t=document.createElement("span");t.className="muted";t.style.fontSize="14px";t.textContent=eD===8?"256 colori: 3 bit per il rosso, 3 bit per il verde, 2 bit per il blu":"Ogni sfumatura di rosso, verde e blu: 8 bit ciascuno";pr.appendChild(t);}
+    $("ePix").innerHTML='<span class="muted">Tocca un pixel dell\'immagine.<\/span>';
+  }
+  segInit($("eRes"),[[4,"4×4"],[8,"8×8"],[16,"16×16"],[32,"32×32"],[64,"64×64"],[128,"128×128"]],eN,function(v){eN=v;renderE();});
+  segInit($("eDep"),[[1,"1-bit"],[2,"2-bit"],[4,"4-bit"],[8,"8-bit"],[24,"24-bit"]],eD,function(v){eD=v;renderE();});
+  $("eGrid").addEventListener("change",renderE);
+  function tapE(cx,cy){
+    var cv=$("eCv"),r=cv.getBoundingClientRect();
+    var x=Math.floor((cx-r.left)/r.width*eN),y=Math.floor((cy-r.top)/r.height*eN);
+    if(x<0||y<0||x>=eN||y>=eN)return;
+    var q=eCells[y*eN+x],h="#"+hx(q.rgb[0])+hx(q.rgb[1])+hx(q.rgb[2]);
+    var code=q.code.replace(/(\d{8})(?=\d)/g,"$1 ");
+    var extra=eD===24?" (codice colore "+h+")":eD===8?" (colore numero "+q.idx+" su 256)":" (colore numero "+q.idx+" della tavolozza)";
+    $("ePix").innerHTML='<span class="chip" style="background:'+h+'"><\/span><span>Il pixel alla colonna '+(x+1)+', riga '+(y+1)+' è memorizzato come <b class="mono">'+code+'</b>'+extra+'. Cioè '+eD+' bit'+(eD>1?"s":"")+'.</span>';
+  }
+  $("eCv").addEventListener("click",function(e){tapE(e.clientX,e.clientY);});
+  renderE();
+
+  /* ---------- painter ---------- */
+  var PCOL={1:[["0","FFFFFF","bianco"],["1","000000","nero"]],2:[["00","FFFFFF","bianco"],["01","F4B942","oro"],["10","3B8DE0","blu"],["11","000000","nero"]]};
+  var pD=1,pCur=1,pCells=[],painting=false,paintVal=0;
+  function buildGrid(box,onPaint){
+    box.innerHTML="";var cells=[];
+    for(var i=0;i<64;i++){
+      var b=document.createElement("button");b.className="cell";b.setAttribute("data-i",i);
+      b.setAttribute("aria-label","Row "+(Math.floor(i/8)+1)+", colonna "+(i%8+1));
+      box.appendChild(b);cells.push(b);
+    }
+    function idxAt(e){var t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.parentNode===box&&t.hasAttribute("data-i")?+t.getAttribute("data-i"):-1;}
+    box.addEventListener("pointerdown",function(e){var i=idxAt(e);if(i<0)return;e.preventDefault();painting=box;onPaint(i,true);});
+    box.addEventListener("pointermove",function(e){if(painting!==box)return;var i=idxAt(e);if(i>=0)onPaint(i,false);});
+    box.addEventListener("keydown",function(e){
+      if(!e.target.hasAttribute("data-i"))return;var i=+e.target.getAttribute("data-i"),n=-1;
+      if(e.key===" "||e.key==="Enter"){e.preventDefault();onPaint(i,true);return;}
+      if(e.key==="ArrowRight"&&i%8<7)n=i+1;if(e.key==="ArrowLeft"&&i%8>0)n=i-1;if(e.key==="ArrowDown"&&i<56)n=i+8;if(e.key==="ArrowUp"&&i>7)n=i-8;
+      if(n>=0){e.preventDefault();cells[n].focus();}
+    });
+    return cells;
+  }
+  window.addEventListener("pointerup",function(){painting=false;});
+  window.addEventListener("pointercancel",function(){painting=false;});
+  var pBtns=buildGrid($("pGrid"),function(i,first){
+    if(first)paintVal=(pCells[i]===pCur&&pCur!==0)?0:pCur;
+    pCells[i]=paintVal;drawP();
+  });
+  function drawP(){
+    var pal=PCOL[pD],codes=$("pCodes");codes.innerHTML="";
+    for(var i=0;i<64;i++){pBtns[i].style.background="#"+pal[pCells[i]][1];pBtns[i].setAttribute("aria-label","Row "+(Math.floor(i/8)+1)+", colonna "+(i%8+1)+": "+pal[pCells[i]][2]);}
+    for(var y=0;y<8;y++){
+      var s="";for(var x=0;x<8;x++)s+=pal[pCells[y*8+x]][0]+(pD===2&&x<7?" ":"");
+      var d=document.createElement("div");d.innerHTML='<span class="n">Riga '+(y+1)+'</span>'+s;codes.appendChild(d);
+    }
+    $("pSize").textContent="8 × 8 pixel × "+pD+" bit"+(pD>1?"s":"")+" = "+(64*pD)+" bit = "+(8*pD)+" bytes";
+  }
+  function drawPal(){
+    var box=$("pPal");box.innerHTML="";
+    PCOL[pD].forEach(function(c,idx){
+      var b=document.createElement("button");b.setAttribute("aria-pressed",String(idx===pCur));
+      b.setAttribute("aria-label","Paint "+c[2]+", memorizzato come "+c[0]);
+      b.innerHTML='<i style="background:#'+c[1]+'"></i>'+c[0];
+      b.addEventListener("click",function(){pCur=idx;drawPal();});
+      box.appendChild(b);
+    });
+  }
+  var SMILE=["00111100","01000010","10100101","10000001","10100101","10011001","01000010","00111100"];
+  function setDepth(d){
+    pD=d;pCur=1;
+    pCells=[];for(var y=0;y<8;y++)for(var x=0;x<8;x++)pCells.push(SMILE[y][x]==="1"?(d===1?1:3):(d===2&&y>0&&y<7&&x>0&&x<7?1:0));
+    drawPal();drawP();
+  }
+  (function(){var bs=document.querySelectorAll("#pDep button");for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){
+    for(var j=0;j<bs.length;j++)bs[j].setAttribute("aria-pressed",bs[j]===this?"true":"false");setDepth(+this.getAttribute("data-d"));});})();
+  $("pClear").addEventListener("click",function(){for(var i=0;i<64;i++)pCells[i]=0;drawP();});
+  $("pInvert").addEventListener("click",function(){var m=PCOL[pD].length-1;for(var i=0;i<64;i++)pCells[i]=m-pCells[i];drawP();});
+  setDepth(1);
+
+  /* ---------- decode ---------- */
+  var PICS=[
+    ["un cuore",["00000000","01100110","11111111","11111111","01111110","00111100","00011000","00000000"]],
+    ["una casa",["00011000","00111100","01111110","11111111","01000010","01011010","01011010","01111110"]],
+    ["una freccia",["00011000","00111100","01111110","11011011","00011000","00011000","00011000","00011000"]],
+    ["la lettera A",["00011000","00100100","01000010","01000010","01111110","01000010","01000010","01000010"]],
+    ["il muso di un gatto",["10000001","11000011","11111111","10011001","11111111","11100111","01111110","00111100"]],
+    ["una faccina sorridente",SMILE],
+    ["un albero",["00011000","00111100","01111110","11111111","01111110","00011000","00011000","00111100"]],
+    ["un razzo",["00011000","00111100","00111100","00111100","01111110","11111111","00100100","01000010"]]
+  ];
+  var dOrder=[],di=0,dCells=[],dSolved=0,dDone=false;
+  var dBtns=buildGrid($("dGrid"),function(i,first){
+    if(dDone)return;
+    if(first)paintVal=dCells[i]?0:1;
+    dCells[i]=paintVal;drawD();
+  });
+  function drawD(){
+    var pic=PICS[dOrder[di]][1],rows=$("dCode").children;
+    for(var i=0;i<64;i++){dBtns[i].style.background=dCells[i]?"#000000":"#FFFFFF";dBtns[i].setAttribute("aria-label","Row "+(Math.floor(i/8)+1)+", colonna "+(i%8+1)+": "+(dCells[i]?"nero":"bianco"));}
+    for(var y=0;y<8;y++){var ok=true;for(var x=0;x<8;x++)if(String(dCells[y*8+x])!==pic[y][x])ok=false;rows[y].className=ok?"done":"";}
+  }
+  function showD(){
+    var pic=PICS[dOrder[di]][1];dDone=false;
+    $("dCount").textContent="Immagine "+(di+1)+" di "+PICS.length;
+    var box=$("dCode");box.innerHTML="";
+    pic.forEach(function(r){var d=document.createElement("div");d.textContent=r;box.appendChild(d);});
+    dCells=[];for(var i=0;i<64;i++)dCells.push(0);
+    $("dFb").textContent="";$("dFb").className="fb";
+    $("dNext").style.display="none";$("dCheck").disabled=false;$("dShow").disabled=false;$("dClear").disabled=false;
+    drawD();
+  }
+  function finishD(msg,cls){dDone=true;$("dFb").textContent=msg;$("dFb").className="fb "+cls;$("dCheck").disabled=true;$("dShow").disabled=true;$("dClear").disabled=true;$("dNext").style.display="";$("dNext").textContent=di<PICS.length-1?"Immagine successiva →":"Ricomincia →";}
+  $("dCheck").addEventListener("click",function(){
+    var pic=PICS[dOrder[di]][1],wrong=0,badRows=0;
+    for(var y=0;y<8;y++){var rb=false;for(var x=0;x<8;x++)if(String(dCells[y*8+x])!==pic[y][x]){wrong++;rb=true;}if(rb)badRows++;}
+    if(!wrong){dSolved++;$("dScore").textContent="Risolte: "+dSolved;finishD("✓ Corretto! È "+PICS[dOrder[di]][0]+".","ok");$("dNext").focus({preventScroll:true});}
+    else{var rows=$("dCode").children;for(var y2=0;y2<8;y2++)if(rows[y2].className!=="done")rows[y2].className="bad";
+      $("dFb").textContent="✗ "+wrong+" pixel"+(wrong>1?" sono sbagliati":" è sbagliato")+" – righe con errori: "+badRows+" (row"+(badRows>1?"s":"")+"). Le righe rosse vanno corrette.";$("dFb").className="fb no";}
+  });
+  $("dClear").addEventListener("click",function(){if(dDone)return;for(var i=0;i<64;i++)dCells[i]=0;drawD();});
+  $("dShow").addEventListener("click",function(){
+    var pic=PICS[dOrder[di]][1];for(var i=0;i<64;i++)dCells[i]=+pic[Math.floor(i/8)][i%8];drawD();
+    finishD("Eccola: "+PICS[dOrder[di]][0]+". Prova la prossima!","");
+  });
+  $("dNext").addEventListener("click",function(){
+    di++;if(di>=PICS.length){dOrder=shuffle(dOrder);di=0;dSolved=0;$("dScore").textContent="Risolte: 0";}
+    showD();
+  });
+  function startD(){dOrder=shuffle(PICS.map(function(p,i){return i;}));di=0;dSolved=0;$("dScore").textContent="Risolte: 0";showD();}
+
+  /* ---------- file size ---------- */
+  function calcF(){
+    var w=Math.max(1,Math.min(10000,parseInt($("fW").value,10)||1)),h=Math.max(1,Math.min(10000,parseInt($("fH").value,10)||1)),d=+$("fD").value;
+    var pix=w*h,bits=pix*d,bytes=bits/8,kb=bytes/1000;
+    var by=bytes%1===0?fmt(bytes):bytes.toLocaleString("en-GB",{maximumFractionDigits:3});
+    var html='<div><b>Passo 1: pixel<\/b> '+fmt(w)+' × '+fmt(h)+' = '+fmt(pix)+' pixel<\/div>'+
+      '<div><b>Passo 2: bit<\/b> '+fmt(pix)+' pixel × '+d+' bit'+(d>1?"s":"")+' = '+fmt(bits)+' bit<\/div>'+
+      '<div><b>Passo 3: byte<\/b> '+fmt(bits)+' ÷ 8 = '+by+' byte<\/div>';
+    if(bytes>=1000)html+='<div><b>Passo 4: kilobyte<\/b> '+by+' ÷ 1,000 = '+kb.toLocaleString("en-GB",{maximumFractionDigits:2})+' KB'+(kb>=1000?' = '+(kb/1000).toLocaleString("en-GB",{maximumFractionDigits:2})+' MB':'')+'</div>';
+    $("fSteps").innerHTML=html;
+  }
+  ["fW","fH","fD"].forEach(function(id){$(id).addEventListener("input",calcF);$(id).addEventListener("change",calcF);});
+  calcF();
+
+  var PQN=8,pqLevel=1,pqList=[],pqi=0,pqRight=0,pqDone=false;
+  function makePQ(type,lv){
+    var w,h,d,bits;
+    if(type==="pix"){w=lv===1?pick([4,5,6,8,10]):pick([12,16,20,25,30]);h=lv===1?pick([3,4,5,6,8]):pick([10,12,15,20]);
+      return {q:"Un'immagine misura "+w+" pixel di larghezza e "+h+" pixel di altezza. Quanti pixel ha?",a:w*h,why:w+" × "+h+" = "+(w*h)+" pixel."};}
+    if(type==="col"){d=lv===1?pick([1,2,3,4]):pick([5,6,7,8]);
+      return {q:"Un'immagine usa una profondità di colore di "+d+" bit"+(d>1?"s":"")+". Quanti colori diversi può avere ogni pixel?",a:Math.pow(2,d),why:"2 elevato alla "+d+" = "+Array(d+1).join("2 × ").replace(/ × $/,"")+" = "+Math.pow(2,d)+" colori."};}
+    if(type==="need"){var opts=lv===1?[[2,1],[3,2],[4,2],[5,3],[8,3],[10,4],[16,4]]:[[20,5],[32,5],[50,6],[64,6],[100,7],[128,7],[200,8],[256,8]],o=pick(opts);
+      return {q:"Un'artista ha bisogno di "+o[0]+" colori diversi. Qual è la profondità di colore più piccola (in bit) che può usare?",a:o[1],why:o[1]+" bit"+(o[1]>1?"s":"")+" danno "+Math.pow(2,o[1])+" colori"+(o[1]>1?", ma "+(o[1]-1)+" bit"+(o[1]>2?"s":"")+" ne danno solo "+Math.pow(2,o[1]-1):"")+"."};}
+    if(type==="bits"){w=lv===1?pick([4,5,6,8,10]):pick([10,12,16,20]);h=lv===1?pick([3,4,5,8]):pick([8,10,12,15]);d=lv===1?pick([1,2]):pick([2,4,8]);bits=w*h*d;
+      return {q:"Un'immagine misura "+w+" × "+h+" pixel con una profondità di colore di "+d+" bit"+(d>1?"s":"")+". Qual è la sua dimensione in bit?",a:bits,why:w+" × "+h+" = "+(w*h)+" pixel, × "+d+" = "+bits+" bit."};}
+    do{w=lv===1?pick([4,8,10,16]):pick([16,20,24,32,40,50]);h=lv===1?pick([2,4,8]):pick([10,16,20,25]);d=lv===1?pick([1,2,4]):pick([1,2,4,8,24]);bits=w*h*d;}while(bits%8);
+    return {q:"Un'immagine misura "+w+" × "+h+" pixel con una profondità di colore di "+d+" bit"+(d>1?"s":"")+". Qual è la sua dimensione in byte?",a:bits/8,why:w+" × "+h+" × "+d+" = "+bits+" bit, ÷ 8 = "+(bits/8)+" byte."};
+  }
+  function showPQ(){
+    var it=pqList[pqi];pqDone=false;
+    $("pqCount").textContent="Domanda "+(pqi+1)+" di "+PQN;$("pqBar").style.width=(pqi/PQN*100)+"%";
+    $("pqText").textContent=it.q;$("pqIn").value="";$("pqIn").disabled=false;$("pqCheck").disabled=false;
+    $("pqFb").textContent="";$("pqFb").className="fb";$("pqWhy").textContent="";$("pqNext").style.display="none";
+  }
+  function checkPQ(){
+    if(pqDone)return;var it=pqList[pqi],g=$("pqIn").value.replace(/[\s,]/g,"");
+    if(g===""){$("pqFb").textContent="Prima scrivi una risposta.";$("pqFb").className="fb";return;}
+    pqDone=true;$("pqIn").disabled=true;$("pqCheck").disabled=true;
+    if(Number(g)===it.a){pqRight++;$("pqFb").textContent="✓ Corretto!";$("pqFb").className="fb ok";}
+    else{$("pqFb").textContent="✗ Non proprio. La risposta è "+fmt(it.a)+".";$("pqFb").className="fb no";}
+    $("pqWhy").textContent=it.why;$("pqScore").textContent="Punteggio: "+pqRight;
+    $("pqNext").style.display="";$("pqNext").focus({preventScroll:true});
+  }
+  $("pqCheck").addEventListener("click",checkPQ);
+  $("pqIn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();checkPQ();}});
+  $("pqNext").addEventListener("click",function(){
+    pqi++;
+    if(pqi>=PQN){$("pqBar").style.width="100%";$("pqBox").style.display="none";$("pqEnd").style.display="";
+      $("pqEndText").textContent=(pqRight===PQN?"Campione delle dimensioni dei file! ":pqRight>=6?"Calcoli eccellenti! ":pqRight>=3?"Bel lavoro! ":"Continua a esercitarti! ")+"Hai ottenuto "+pqRight+" su "+PQN+" risposte giuste.";
+      $("pqAgain").focus({preventScroll:true});}
+    else showPQ();
+  });
+  function startPQ(){
+    var types=pqLevel===1?["pix","col","bits","bytes","pix","col","bits","need"]:["pix","col","need","bits","bytes","bytes","need","bits"];
+    pqList=shuffle(types).map(function(t){return makePQ(t,pqLevel);});
+    pqi=0;pqRight=0;$("pqScore").textContent="Punteggio: 0";$("pqEnd").style.display="none";$("pqBox").style.display="";showPQ();
+  }
+  $("pqAgain").addEventListener("click",startPQ);
+  (function(){var bs=document.querySelectorAll("#size .seg button");for(var i=0;i<bs.length;i++)bs[i].addEventListener("click",function(){
+    for(var j=0;j<bs.length;j++)bs[j].setAttribute("aria-pressed",bs[j]===this?"true":"false");pqLevel=+this.getAttribute("data-l");startPQ();});})();
+
+  /* ---------- quiz ---------- */
+  var BANK=[
+    {q:"Che cos'è un pixel?",a:"Un minuscolo quadratino di colore in un'immagine",w:["Un tipo di fotocamera","Un tipo di virus informatico","La cornice di una foto"],why:"Pixel è l'abbreviazione di picture element (elemento dell'immagine): il più piccolo punto di colore in un'immagine digitale."},
+    {q:"Che cosa significa risoluzione?",a:"Il numero di pixel di un'immagine",w:["Quanto è luminoso lo schermo","Il numero di colori usati","Quanto velocemente si carica l'immagine"],why:"La risoluzione è larghezza × altezza in pixel."},
+    {q:"Che cosa significa profondità di colore?",a:"Il numero di bit usati per ogni pixel",w:["Quanto sono scuri i colori","Il numero di pixel in una riga","Quanto è spessa la vernice"],why:"La profondità di colore è il numero di bit usati per memorizzare il colore di ogni pixel."},
+    {q:"Con una profondità di colore di 1 bit, quanti colori può avere ogni pixel?",a:"2",w:["1","8","16"],why:"Un bit vale 0 o 1, quindi 2 colori, per esempio bianco e nero."},
+    {q:"Con una profondità di colore di 2 bit, quanti colori può avere ogni pixel?",a:"4",w:["2","3","8"],why:"00, 01, 10 e 11 fanno 4 colori."},
+    {q:"Con una profondità di colore di 4 bit, quanti colori può avere ogni pixel?",a:"16",w:["4","8","32"],why:"2 × 2 × 2 × 2 = 16 colori."},
+    {q:"Con una profondità di colore di 8 bit, quanti colori può avere ogni pixel?",a:"256",w:["8","64","1,000"],why:"2 elevato alla 8 fa 256."},
+    {q:"Quanti pixel ci sono in un'immagine larga 10 pixel e alta 6 pixel?",a:"60",w:["16","106","600"],why:"10 × 6 = 60 pixel."},
+    {q:"Un'immagine misura 8 × 8 pixel con colore a 1 bit. Quanti bit occupa?",a:"64",w:["16","8","128"],why:"8 × 8 = 64 pixel, × 1 bit = 64 bit."},
+    {q:"Un'immagine misura 4 × 4 pixel con colore a 2 bit. Quanti bit occupa?",a:"32",w:["16","8","64"],why:"4 × 4 = 16 pixel, × 2 bit = 32 bit."},
+    {q:"Quanti bit ci sono in un byte?",a:"8",w:["2","10","16"],why:"Un byte è un gruppo di 8 bit."},
+    {q:"Che cosa succede alla dimensione del file se raddoppi la profondità di colore?",a:"Raddoppia",w:["Si dimezza","Resta uguale","Aumenta di 1 bit"],why:"Ogni pixel ora ha bisogno del doppio dei bit, quindi l'intero file raddoppia."},
+    {q:"Perché una risoluzione più alta rende un'immagine più nitida?",a:"Usa più pixel, più piccoli",w:["Usa meno pixel, più grandi","Rende i colori più luminosi","Toglie i pixel"],why:"Più pixel possono mostrare dettagli più fini, quindi i bordi sembrano più lisci."},
+    {q:"Qual è lo svantaggio principale di una risoluzione e di una profondità di colore alte?",a:"Il file è più grande",w:["L'immagine sembra peggiore","I colori sbiadiscono","L'immagine non si può stampare"],why:"Più pixel e più bit per pixel significano più dati da memorizzare e inviare."},
+    {q:"In un'immagine a 1 bit dove 1 = nero e 0 = bianco, come appare la riga 11110000?",a:"4 pixel neri, poi 4 pixel bianchi",w:["4 pixel bianchi, poi 4 pixel neri","8 pixel neri","Strisce bianche e nere"],why:"Ogni 1 è un pixel nero e ogni 0 è un pixel bianco, letti da sinistra a destra."},
+    {q:"Una profondità di colore di 24 bit usa quanti bit per ciascuno tra rosso, verde e blu?",a:"8",w:["3","24","12"],why:"24 ÷ 3 = 8 bit ciascuno, quindi 256 livelli di rosso, verde e blu."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){
+    var it=qList[qi];
+    $("qCount").textContent="Domanda "+(qi+1)+" di "+QN;$("qBar").style.width=(qi/QN*100)+"%";
+    $("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";
+    shuffle([it.a].concat(it.w)).forEach(function(o){
+      var b=document.createElement("button");b.className="choice";b.textContent=o;
+      b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);
+    });
+  }
+  function answerQ(o,btn){
+    var it=qList[qi],bs=$("qChoices").children;
+    for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Corretto!";$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="✗ Non proprio. La risposta è: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Punteggio: "+qRight;
+    $("qNext").style.display="";$("qNext").focus({preventScroll:true});
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      $("qEndText").textContent=(qRight===QN?"Perfetto, pixel per pixel! ":qRight>=7?"Ottimo lavoro! ":qRight>=4?"Bel tentativo! ":"Continua a esplorare! ")+"Hai totalizzato "+qRight+" su "+QN+". "+stars;
+      $("qAgain").focus({preventScroll:true});}
+    else showQ();
+  });
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN);qi=0;qRight=0;$("qScore").textContent="Punteggio: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+    var p=t.getAttribute("data-p");
+    if(p==="paint"&&!started.d){started.d=1;startD();}
+    if(p==="size"&&!started.s){started.s=1;startPQ();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}
+    });
+  }
+  window.__pix={BANK:BANK,PICS:PICS,dcur:function(){return PICS[dOrder[di]];},pqcur:function(){return pqList[pqi];},cells:function(){return eCells;},pcells:function(){return pCells;}};
+})();
+</script>
+</body>
+</html>

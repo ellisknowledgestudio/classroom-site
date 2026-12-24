@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="it; source eeed653e125c">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strumento gratuito sulla virgola mobile in binario | Ellis Knowledge Studio</title>
+<meta name="description" content="Strumento interattivo gratuito sulla virgola mobile in binario per ragazzi dai 16 ai 18 anni (Informatica alle superiori). Esplora la virgola fissa, la mantissa e l'esponente, normalizza i numeri, misura l'errore assoluto e relativo, confronta intervallo e precisione e fai un quiz con correzione automatica.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/floating-point/it/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/floating-point/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/floating-point/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/floating-point/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/floating-point/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/it/floating-point/de/">
+<link rel="alternate" hreflang="it" href="https://classroom.ellisknowledgestudio.com/it/floating-point/it/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/floating-point/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF;--lo:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.bit:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.q .mono,.choice.mono{font-family:Consolas,"Courier New",monospace}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+/* bit grids */
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+table.bits{border-collapse:separate;border-spacing:4px;margin:0 auto;font-family:Consolas,"Courier New",monospace}
+table.bits th{font:700 13px "Nunito Sans",sans-serif;color:var(--muted);padding:2px 4px;text-align:center;white-space:nowrap}
+table.bits th.lab{text-align:right;color:var(--ink);font-size:14px;padding-right:8px}
+table.bits td{text-align:center;padding:0}
+.bit{width:38px;height:42px;border-radius:10px;border:2px solid #2C3B72;background:#0B1530;color:#6E7DB0;font:800 22px Consolas,"Courier New",monospace;cursor:pointer;padding:0}
+.bit[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.cell{display:inline-block;width:38px;height:42px;line-height:38px;border-radius:10px;border:2px solid #2C3B72;background:#0B1530;font:800 22px Consolas,"Courier New",monospace;color:var(--ink)}
+.cell.carry{height:28px;line-height:24px;font-size:15px;border-style:dashed;color:var(--hi)}
+.cell.res{border-color:var(--good)}
+.cell.lost{border-color:var(--bad);color:var(--bad);background:#3a1620}
+.cell.cur{outline:3px solid var(--gold);outline-offset:1px}
+.cell.blank{color:transparent}
+tr.sumline td{border-top:3px solid var(--muted);padding-top:4px}
+.den{font:800 20px "Baloo 2",sans-serif;color:var(--gold);white-space:nowrap;padding-left:8px}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.msg.warn{border-left:5px solid var(--bad)}
+.msg.okk{border-left:5px solid var(--good)}
+.steps{margin:8px 0 0;padding-left:22px}
+.steps li{margin:4px 0}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+input.num{background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 16px "Nunito Sans",sans-serif;width:110px}
+@media (max-width:480px){.panel{padding:14px 10px}.bit,.cell{width:25px;height:34px;font-size:16px;line-height:30px;border-radius:7px}.cell.carry{height:24px;line-height:20px;font-size:12px}table.bits{border-spacing:2px}table.bits th{font-size:10px;padding:1px}table.bits th.lab{font-size:12px;padding-right:3px}.den{font-size:15px;padding-left:4px}}
+.pt{font:800 30px Consolas,monospace;color:var(--gold);width:10px}
+th.pt{width:10px}
+select.num{cursor:pointer;background:#0B1530;color:var(--ink);border:2px solid #3B4F8F;border-radius:10px;padding:7px 10px;font:700 16px "Nunito Sans",sans-serif}
+select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+sup{font-size:.7em}
+.mono{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sito">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/italiano/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/italiano/">Home</a><span class="eksn-label eksn-push">Altro da Ellis</span><a href="https://ellisknowledgestudio.com/">Sito principale</a><a href="https://ellisknowledgestudio.com/educational-resources">Negozio</a><a href="https://chess.ellisknowledgestudio.com/">Scacchi</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Lingua">&#127760; Italiano</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/de/" lang="de" hreflang="de">Deutsch</a><a href="https://classroom.ellisknowledgestudio.com/it/floating-point/it/" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materie</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matematica</a><a href="https://classroom.ellisknowledgestudio.com/science/">Scienze</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografia</a><a href="https://classroom.ellisknowledgestudio.com/space/">Lo spazio</a><a href="https://classroom.ellisknowledgestudio.com/it/it/" aria-current="page">Informatica</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Elettricità ed elettronica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonia e voce</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Storia</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Percorso di navigazione"><a href="https://classroom.ellisknowledgestudio.com/italiano/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/it/">Informatica</a> › Virgola mobile e rappresentazione dei dati</nav>
+  <h1>Virgola mobile e rappresentazione dei dati 🔢</h1>
+  <p class="lead">Come fa un computer a memorizzare 5.75, −0.3 o un numero troppo grande per 8 bit? Posiziona una virgola binaria <b>fissa</b>, lascia che l'<b>esponente</b> la faccia scorrere, <b>normalizza</b> una mantissa, poi memorizza i tuoi numeri e misura l'<b>errore di arrotondamento</b>. <span style="white-space:nowrap">Dai 16 ai 18 anni.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Modalità della virgola mobile">
+    <button class="tab" role="tab" id="t-fix" aria-controls="p-fix" aria-selected="true" data-p="p-fix">Virgola fissa</button>
+    <button class="tab" role="tab" id="t-fl" aria-controls="p-fl" aria-selected="false" tabindex="-1" data-p="p-fl">Virgola mobile</button>
+    <button class="tab" role="tab" id="t-no" aria-controls="p-no" aria-selected="false" tabindex="-1" data-p="p-no">Normalizza</button>
+    <button class="tab" role="tab" id="t-st" aria-controls="p-st" aria-selected="false" tabindex="-1" data-p="p-st">Intervallo e precisione</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-fix" role="tabpanel" aria-labelledby="t-fix">
+    <h2>Virgola fissa: la virgola binaria non si sposta mai</h2>
+    <p class="muted">Le colonne a destra della virgola binaria valgono ½, ¼, ⅛ e così via. Questi 8 bit usano il complemento a due, quindi il bit più a sinistra è negativo. Tocca i bit, poi cambia la posizione della virgola.</p>
+    <div class="tw"><table class="bits" id="fxT"></table></div>
+    <div class="row"><button class="btn sm" id="fxL">⬅ Sposta la virgola a sinistra</button><button class="btn sm" id="fxR">Sposta la virgola a destra ➡</button><button class="btn ghost sm" id="fxRand">Bit casuali</button></div>
+    <div class="msg" id="fxMsg" aria-live="polite"></div>
+    <div class="msg" id="fxRange"></div>
+    <p class="tip"><b>Il compromesso:</b> più bit dopo la virgola significano passi più piccoli (maggiore precisione) ma un intervallo più ristretto. La virgola fissa deve scegliere una volta per tutte. La virgola mobile lascia che ogni numero scelga da sé.</p>
+  </section>
+
+  <section class="panel" id="p-fl" role="tabpanel" aria-labelledby="t-fl">
+    <h2>Virgola mobile: mantissa × 2<sup>esponente</sup></h2>
+    <p class="muted">La <b>mantissa</b> a 8 bit contiene le cifre. L'<b>esponente</b> a 4 bit dice di quanto spostare la virgola binaria. Entrambi sono in complemento a due. Tocca un bit qualsiasi.</p>
+    <h3>Mantissa</h3>
+    <div class="tw"><table class="bits" id="mT"></table></div>
+    <h3>Esponente</h3>
+    <div class="tw"><table class="bits" id="eT"></table></div>
+    <div class="msg okk" id="flMsg" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost sm" data-ex="5.75">5.75</button><button class="btn ghost sm" data-ex="-5.75">−5.75</button><button class="btn ghost sm" data-ex="0.15625">0.15625</button><button class="btn ghost sm" data-ex="127">Il più grande</button><button class="btn ghost sm" data-ex="-128">Il più negativo</button><button class="btn ghost sm" id="flRand">Casuale</button></div>
+    <p class="tip"><b>Metodo:</b> calcola l'esponente, poi sposta la virgola verso <b>destra</b> se è positivo o verso <b>sinistra</b> se è negativo, riempiendo gli spazi a sinistra con copie del bit di segno. Poi somma le colonne. I computer reali usano soprattutto lo standard IEEE 754, che segue la stessa idea con un bit di segno separato e un esponente con bias.</p>
+  </section>
+
+  <section class="panel" id="p-no" role="tabpanel" aria-labelledby="t-no">
+    <h2>Normalizzalo</h2>
+    <p class="muted">Una mantissa normalizzata inizia con <span class="mono">0.1</span> (positiva) o <span class="mono">1.0</span> (negativa): i primi due bit sono <b>diversi</b>. Sposta la mantissa a sinistra e togli 1 all'esponente ogni volta. Il valore non deve cambiare.</p>
+    <div class="tw"><table class="bits" id="nT"></table></div>
+    <div class="row"><button class="btn" id="nShift">⬅ Sposta a sinistra, esponente − 1</button><button class="btn ghost sm" id="nDone">È normalizzata</button><button class="btn ghost sm" id="nNew">Nuovo numero</button></div>
+    <div class="msg" id="nMsg" aria-live="polite"></div>
+    <ol class="steps mono" id="nLog"></ol>
+    <p class="tip"><b>Perché farlo?</b> I bit iniziali che ripetono soltanto il segno sono sprecati. Normalizzare li libera per contenere più cifre significative, così la precisione è la più alta possibile, e dà a ogni numero un'unica rappresentazione.</p>
+  </section>
+
+  <section class="panel" id="p-st" role="tabpanel" aria-labelledby="t-st">
+    <h2>Memorizza un numero: intervallo, precisione ed errore</h2>
+    <p class="muted">Scrivi un numero decimale e scegli come dividere 12 bit. Lo strumento memorizza il valore normalizzato più vicino.</p>
+    <div class="row"><label for="sIn"><b>Numero:</b></label><input class="num" id="sIn" type="number" step="any" value="0.3"><label for="sSp"><b>Mantissa / esponente:</b></label><select class="num" id="sSp" style="width:auto"><option value="9">9 / 3 bit</option><option value="8" selected>8 / 4 bit</option><option value="7">7 / 5 bit</option><option value="6">6 / 6 bit</option></select><button class="btn" id="sGo">Memorizzalo</button></div>
+    <div class="row"><button class="btn ghost sm" data-st="0.1">0.1</button><button class="btn ghost sm" data-st="-6.5">−6.5</button><button class="btn ghost sm" data-st="100.3">100.3</button><button class="btn ghost sm" data-st="500">500</button><button class="btn ghost sm" data-st="0.0005">0.0005</button></div>
+    <ol class="steps" id="sSteps"></ol>
+    <div class="msg" id="sMsg" aria-live="polite"></div>
+    <div class="msg" id="sRange"></div>
+    <h3>Dove sono gli spazi vuoti</h3>
+    <svg viewBox="0 0 640 70" style="width:100%;height:auto;display:block" role="img" aria-label="Retta numerica da 0 a 8. I numeri che un minuscolo formato in virgola mobile può memorizzare sono fitti vicino allo zero e più distanziati man mano che ci si allontana." id="nl"></svg>
+    <p class="tip">Ogni tacca è un numero positivo che un minuscolo formato (mantissa a 4 bit, esponente a 3 bit) può memorizzare. Sono vicine tra loro vicino allo 0 e più distanti man mano che i numeri crescono, quindi <b>l'errore assoluto cresce con la dimensione</b> mentre <b>l'errore relativo resta più o meno uguale</b>.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz sulla virgola mobile</h2>
+    <p class="muted">10 domande. Tutte le mantisse e gli esponenti sono in complemento a due. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><p class="q" id="qText"></p><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Domanda successiva →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Gioca ancora</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Vuoi saperne di più?</b> Ripassa il complemento a due e gli shift in <a href="https://classroom.ellisknowledgestudio.com/it/binary-arithmetic/it/">Aritmetica binaria</a>, riparti dall'inizio con <a href="https://classroom.ellisknowledgestudio.com/it/binary/it/">Il sistema binario</a>, accorcia le lunghe sequenze di bit con <a href="https://classroom.ellisknowledgestudio.com/it/hexadecimal/it/">Il sistema esadecimale</a> e scopri come il processore gestisce i dati in <a href="https://classroom.ellisknowledgestudio.com/it/cpu-fetch-decode-execute/it/">La CPU</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Sfoglia i pacchetti di schede stampabili nel negozio (in inglese) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function pw(n){return Math.pow(2,n);}
+  /* v is a signed whole number held in n bits of two's complement */
+  function bits(v,n){var u=v<0?v+pw(n):v,s=u.toString(2);while(s.length<n)s="0"+s;return s;}
+  function signed(s){var v=parseInt(s,2);return s.charAt(0)==="1"?v-pw(s.length):v;}
+  function man(M,n){var s=bits(M,n||8);return s.charAt(0)+"."+s.slice(1);}
+  function val(M,e,n){return M*pw(e-((n||8)-1));}
+  function isNorm(M,n){var s=bits(M,n||8);return s.charAt(0)!==s.charAt(1);}
+  function tidy(v){if(v===0)return "0";var a=Math.abs(v),s;if(a<1e-6||a>=1e9){var p=v.toExponential(3).split("e");s=parseFloat(p[0])+" × 10^"+parseInt(p[1],10);}else s=String(v);return s.replace(/-/g,"−");}
+  function sup(s){return s.replace(/\^([−\d]+)/g,"<sup>$1</sup>");}
+  function approx(v){return tidy(parseFloat(v.toPrecision(4)));}
+  function neg(n){return String(n).replace("-","−");}
+  /* the mantissa written out after the point has moved e places */
+  function moved(M,e,n){var s=bits(M,n||8),i;if(e<0){var f="";for(i=0;i<-e;i++)f+=s.charAt(0);return s.charAt(0)+"."+f+s.slice(1);}
+    while(s.length<e+1)s+="0";var b=s.slice(e+1);return s.slice(0,e+1)+(b?"."+b:"");}
+  function trim0(s){return s.indexOf(".")<0?s:s.replace(/0+$/,"").replace(/\.$/,"");}
+  /* nearest normalised value with mb mantissa bits and eb exponent bits */
+  function encode(x,mb,eb){
+    if(x===0)return {zero:1};
+    var a=Math.abs(x),e=0,top=pw(mb-1),lo=-pw(eb-1),hi=pw(eb-1)-1,M;
+    while(a>=1){a/=2;e++;}while(a<0.5){a*=2;e--;}
+    M=Math.round(a*top);
+    if(M===top){M=top/2;e++;}
+    if(x<0){M=-M;if(M===-top/2){M=-top;e--;}}
+    var r={M:M,e:e,v:M*pw(e)/top};
+    if(e>hi)r.over=1;if(e<lo)r.under=1;
+    r.abs=Math.abs(x-r.v);r.rel=r.abs/Math.abs(x);return r;
+  }
+  function limits(mb,eb){var top=pw(mb-1),hi=pw(eb-1)-1,lo=-pw(eb-1);return {max:(top-1)/top*pw(hi),min:-pw(hi),small:pw(lo-1)};}
+  function binOf(a,places){var w=Math.floor(a),f=a-w,s="",i;for(i=0;i<places&&f>0;i++){f*=2;if(f>=1){s+="1";f-=1;}else s+="0";}return (w?"0"+w.toString(2):"0")+(s?"."+s:"")+(f>0?"…":"");}
+  function terms(M,e,n){var s=bits(M,n||8),o=[],i;for(i=0;i<s.length;i++)if(s.charAt(i)==="1")o.push((i===0?"−":"")+tidy(pw(e-i)));return o.length?o.join(" + "):"0";}
+  var FR=["1","½","¼","⅛","1/16","1/32","1/64","1/128"];
+  function weight(p){return p>=0?String(pw(p)):FR[-p];}
+  function head(labels){var h="<tr>";for(var i=0;i<labels.length;i++)h+="<th"+(labels[i]==="."?' class="pt"':"")+">"+(labels[i]==="."?"":labels[i])+"</th>";return h+"</tr>";}
+  function btns(s,pt,name,labels){var h="<tr>",k=0;for(var i=0;i<s.length;i++){h+='<td><button class="bit" data-i="'+i+'" aria-pressed="'+(s.charAt(i)==="1")+'" aria-label="'+name+" – bit che vale "+labels[i]+'">'+s.charAt(i)+'</button></td>';if(i===pt)h+='<td class="pt">.</td>';}return h+"</tr>";}
+  function cells(s,pt,hi){var h="";for(var i=0;i<s.length;i++){h+='<td><span class="cell'+(hi&&i<2?" res":"")+'">'+s.charAt(i)+'</span></td>';if(i===pt)h+='<td class="pt">.</td>';}return h;}
+  function withPt(a,pt){var b=a.slice();if(pt<a.length)b.splice(pt+1,0,".");return b;}
+  function wire(t,fn){var b=t.querySelectorAll(".bit");for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){var k=+this.getAttribute("data-i");fn(k);var n=t.querySelectorAll(".bit")[k];if(n)n.focus({preventScroll:true});});}
+  function flip(v,k,n){var s=bits(v,n);return signed(s.slice(0,k)+(s.charAt(k)==="1"?"0":"1")+s.slice(k+1));}
+
+  /* ---------- FIXED POINT ---------- */
+  var F={v:92,f:4};
+  function drawFix(){
+    var L=[],i,n=7-F.f;for(i=0;i<8;i++)L.push((i===0?"−":"")+weight(n-i));
+    var x=F.v/pw(F.f),pt=F.f?n:99;
+    $("fxT").innerHTML=head(withPt(L,pt))+btns(bits(F.v,8),pt,"Virgola fissa",L);
+    wire($("fxT"),function(k){F.v=flip(F.v,k,8);drawFix();});
+    $("fxMsg").className="msg okk";$("fxMsg").textContent=terms(F.v,n)+" = "+tidy(x);
+    $("fxRange").innerHTML="Con "+F.f+" bit"+(F.f===1?"":"s")+" dopo la virgola: intervallo da <b>"+tidy(-pw(n))+" a "+tidy(127/pw(F.f))+"<\/b>, a passi di <b>"+tidy(1/pw(F.f))+"</b>.";
+    $("fxL").disabled=F.f>=7;$("fxR").disabled=F.f<=0;
+  }
+  $("fxL").addEventListener("click",function(){if(F.f<7){F.f++;drawFix();}});
+  $("fxR").addEventListener("click",function(){if(F.f>0){F.f--;drawFix();}});
+  $("fxRand").addEventListener("click",function(){F.v=rnd(-128,127);drawFix();});
+
+  /* ---------- FLOATING POINT ---------- */
+  var P={M:92,e:3},ML=["−1"].concat(FR.slice(1)),EL=["−8","4","2","1"];
+  function drawFl(){
+    $("mT").innerHTML=head(withPt(ML,0))+btns(bits(P.M,8),0,"Mantissa",ML);
+    $("eT").innerHTML=head(EL)+btns(bits(P.e,4),99,"Esponente",EL);
+    wire($("mT"),function(k){P.M=flip(P.M,k,8);drawFl();});wire($("eT"),function(k){P.e=flip(P.e,k,4);drawFl();});
+    var h="1. Esponente <span class=\"mono\">"+bits(P.e,4)+"</span> = "+neg(P.e)+", quindi "+(P.e===0?"la virgola resta dov'è":"sposta la virgola di "+Math.abs(P.e)+" bit"+(Math.abs(P.e)>1?"s":"")+(P.e>0?" verso destra":" verso sinistra"))+".<br>2. <span class=\"mono\">"+man(P.M)+"<\/span> diventa <span class=\"mono\">"+trim0(moved(P.M,P.e))+"</span><br>3. "+terms(P.M,P.e)+" = <b>"+tidy(val(P.M,P.e))+"</b><br>";
+    h+=P.M===0?"Una mantissa fatta solo di 0 vale zero, e lo zero non si può normalizzare.":isNorm(P.M)?"✓ Normalizzata: i primi due bit sono diversi.":"Non normalizzata: i primi due bit sono uguali.";
+    $("flMsg").innerHTML=h;$("flMsg").className="msg"+(isNorm(P.M)?" okk":"");
+  }
+  function each(sel,fn){var b=document.querySelectorAll(sel);for(var i=0;i<b.length;i++)b[i].addEventListener("click",function(){fn(this);});}
+  each("[data-ex]",function(b){var r=encode(parseFloat(b.getAttribute("data-ex")),8,4);P.M=r.M;P.e=r.e;drawFl();});
+  $("flRand").addEventListener("click",function(){P.M=rnd(-128,127);P.e=rnd(-8,7);drawFl();});
+
+  /* ---------- NORMALISE ---------- */
+  var N={M:0,e:0,v:0,done:0,log:[]};
+  function unnorm(){var k=rnd(1,4),s=rnd(0,1)?1:-1,M;do{M=s*rnd(1,Math.floor(127/pw(k)));}while(isNorm(M));var e=rnd(-1,5);return {M:M,e:e};}
+  function newNorm(){var u=unnorm();N.M=u.M;N.e=u.e;N.v=val(u.M,u.e);N.done=0;N.log=[man(N.M)+"  esponente "+bits(N.e,4)+" ("+neg(N.e)+")"];drawN("Valore: "+tidy(N.v)+". I primi due bit sono già diversi?","");}
+  function drawN(msg,c){
+    $("nT").innerHTML="<tr><th colspan=\"9\">Mantissa<\/th><\/tr><tr>"+cells(bits(N.M,8),0,1)+"<\/tr><tr><th colspan=\"9\">Esponente<\/th><\/tr><tr><td><\/td><td><\/td><td><\/td>"+cells(bits(N.e,4),99)+'<td colspan="2" class="den">= '+neg(N.e)+"</td></tr>";
+    $("nMsg").className="msg"+(c?" "+c:"");$("nMsg").innerHTML=sup(msg);
+    $("nLog").innerHTML="<li>"+N.log.join("</li><li>")+"</li>";$("nShift").disabled=$("nDone").disabled=!!N.done;
+  }
+  $("nShift").addEventListener("click",function(){
+    if(isNorm(N.M)){drawN("Fermati! I primi due bit sono già diversi. Spostando ancora perderesti il segno e cambieresti il valore.","warn");return;}
+    N.M*=2;N.e-=1;N.log.push(man(N.M)+"  esponente "+bits(N.e,4)+" ("+neg(N.e)+")");
+    drawN("Raddoppiare la mantissa e togliere 1 all'esponente si compensano. Il valore è ancora "+tidy(val(N.M,N.e))+".","");});
+  $("nDone").addEventListener("click",function(){
+    if(isNorm(N.M)){N.done=1;drawN("✓ Corretto! "+man(N.M)+" × 2^"+neg(N.e)+" è normalizzata e vale ancora "+tidy(N.v)+".","okk");}
+    else drawN("Non ancora. Inizia con "+man(N.M).slice(0,3)+", quindi i primi due bit sono uguali. Continua a spostare.","warn");});
+  $("nNew").addEventListener("click",newNorm);
+
+  /* ---------- STORE ---------- */
+  function store(){
+    var x=parseFloat($("sIn").value),mb=+$("sSp").value,eb=12-mb,L=limits(mb,eb),m=$("sMsg"),st=$("sSteps");
+    $("sRange").innerHTML=sup("<b>"+mb+" bit di mantissa, "+eb+" bit di esponente<\/b><br>Il più grande: "+tidy(L.max)+"<br>Il più negativo: "+tidy(L.min)+"<br>Il più piccolo positivo (normalizzato): "+tidy(L.small));
+    st.innerHTML="";
+    if(isNaN(x)||Math.abs(x)>1e12||(x!==0&&Math.abs(x)<1e-12)){m.className="msg warn";m.textContent="Scrivi un numero come 0.3, -6.5 o 100.3.";return;}
+    var r=encode(x,mb,eb);
+    if(r.zero){m.className="msg";m.textContent="Lo zero è un caso speciale: tutti i bit sono 0. Non si può normalizzare.";return;}
+    if(r.over){m.className="msg warn";m.textContent="⚠ Overflow! "+tidy(x)+" richiede un esponente di "+r.e+", ma con "+eb+" bit si arriva solo a "+(pw(eb-1)-1)+". Il numero è troppo grande per essere memorizzato.";return;}
+    if(r.under){m.className="msg warn";m.textContent="⚠ Underflow! "+tidy(x)+" richiede un esponente di "+neg(r.e)+", ma con "+eb+" bit si scende solo a "+neg(-pw(eb-1))+". Il numero è troppo vicino allo zero per essere memorizzato.";return;}
+    var h="<li>"+tidy(Math.abs(x))+" in binario è <span class=\"mono\">"+binOf(Math.abs(x),16)+"</span></li>";
+    if(x<0)h+="<li>Rendilo negativo (complemento a due), arrotondato per farlo stare: <span class=\"mono\">"+trim0(moved(r.M,r.e,mb))+"</span></li>";
+    h+="<li>Sposta la virgola in modo che la mantissa inizi con <span class=\"mono\">"+(x<0?"1.0":"0.1")+"<\/span> e tieni "+mb+" bit: <span class=\"mono\">"+man(r.M,mb)+"<\/span><\/li><li>L'esponente è "+neg(r.e)+": <span class=\"mono\">"+bits(r.e,eb)+"</span></li>";
+    st.innerHTML=h;
+    m.className="msg"+(r.abs===0?" okk":" warn");
+    m.innerHTML=sup("Valore memorizzato: <b>"+tidy(r.v)+"</b><br>"+(r.abs===0?"✓ Memorizzato esattamente. Nessun errore di arrotondamento.":"Errore assoluto: |"+tidy(x)+" − "+tidy(r.v)+"| = "+approx(r.abs)+"<br>Errore relativo: "+approx(r.abs)+" ÷ "+tidy(Math.abs(x))+" = "+approx(r.rel*100)+"%"));
+  }
+  $("sGo").addEventListener("click",store);$("sSp").addEventListener("change",store);
+  $("sIn").addEventListener("keydown",function(e){if(e.key==="Enter")store();});
+  each("[data-st]",function(b){$("sIn").value=b.getAttribute("data-st");store();});
+  (function(){var h='<line x1="20" y1="40" x2="620" y2="40" stroke="#B8C2E0" stroke-width="2"/>',i,e,M;for(i=0;i<=8;i++)h+='<text x="'+(20+i*75)+'" y="66" fill="#B8C2E0" font-size="15" text-anchor="middle">'+i+'</text>';
+    for(e=-4;e<=3;e++)for(M=4;M<8;M++){var X=20+75*M/8*pw(e);h+='<line x1="'+X+'" y1="18" x2="'+X+'" y2="48" stroke="#F4B942" stroke-width="2"/>';}$("nl").innerHTML=h;})();
+
+  /* ---------- QUIZ ---------- */
+  function opts(ans,cands){var out=[],seen={};seen[ans]=1;for(var i=0;i<cands.length&&out.length<3;i++){var c=cands[i];if(!seen[c]){seen[c]=1;out.push(c);}}if(out.length<3)throw 1;return out;}
+  function rndNorm(sign){var s=sign||(rnd(0,1)?1:-1);return s>0?rnd(4,7)*16+rnd(0,1)*8:-(rnd(5,8)*16-rnd(0,1)*8);}
+  function fp(M,e){return man(M)+" esponente "+bits(e,4);}
+  var GEN={
+    expo:function(){var e=rnd(-8,-1),s=bits(e,4);return {d:{e:e},q:"Un esponente è memorizzato come "+s+". Qual è il suo valore decimale?",a:neg(e),w:opts(neg(e),[neg(e+16),neg(-(e+8)),neg(e+1),neg(e-1),neg(-e)]),why:"Il primo bit vale −8, quindi "+s+" = −8 + "+(e+8)+" = "+neg(e)+"."};},
+    decPos:function(){var M=rndNorm(1),e=rnd(1,5),v=val(M,e);return {d:{M:M,e:e},q:"Qual è il valore decimale della mantissa "+man(M)+" con esponente "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy(v*2),tidy(v/2),tidy(val(M,-e)),tidy(v+1)]),why:"Esponente = "+e+", quindi sposta la virgola di "+e+" verso destra: "+trim0(moved(M,e))+" = "+tidy(v)+"."};},
+    decNeg:function(){var M=rndNorm(-1),e=rnd(1,5),v=val(M,e);return {d:{M:M,e:e},q:"Qual è il valore decimale della mantissa "+man(M)+" con esponente "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy((M+256)/128*pw(e)),tidy(v*2),tidy(-v),tidy(v/2),tidy(v-1)]),why:"Esponente = "+e+": "+trim0(moved(M,e))+" = "+terms(M,e)+" = "+tidy(v)+"."};},
+    decSmall:function(){var M=[64,80,96,112][rnd(0,3)],e=-rnd(1,3),v=val(M,e);return {d:{M:M,e:e},q:"Qual è il valore decimale della mantissa "+man(M)+" con esponente "+bits(e,4)+"?",a:tidy(v),w:opts(tidy(v),[tidy(val(M,-e)),tidy(v*2),tidy(v/2),tidy(-v)]),why:"Esponente = "+neg(e)+", quindi sposta la virgola di "+(-e)+" verso sinistra: "+trim0(moved(M,e))+" = "+tidy(v)+"."};},
+    which:function(){var a=man(rndNorm()),w=[],M;while(w.length<3){M=rnd(0,1)?rnd(1,63):rnd(-64,-1);if(w.indexOf(man(M))<0)w.push(man(M));}return {d:{},q:"Quale di queste mantisse è normalizzata?",a:a,w:w,mono:1,why:a+" inizia con due bit diversi. Le altre iniziano con 0.0 o 1.1."};},
+    norm:function(){var M=rndNorm(1),e=rnd(0,4),k=rnd(1,2),U;M=Math.floor(M/8)*8;U=M/pw(k);var a=fp(M,e);return {d:{M:M,e:e,U:U,k:k},q:"Normalizza la mantissa "+man(U)+" con esponente "+bits(e+k,4)+".",a:a,w:opts(a,[fp(M,e+k),fp(M,e+2*k),fp(U,e),fp(M,e+1),fp(M,e+3)]),mono:1,why:"Sposta a sinistra di "+k+" bit"+(k>1?"s":"")+" in modo che inizi con 0.1, e togli "+k+" all'esponente: "+(e+k)+" − "+k+" = "+e+"."};},
+    enc:function(){var x=(rnd(0,1)?1:-1)*rnd(5,60)/4,r=encode(x,8,4),a=fp(r.M,r.e);return {d:{x:x},q:"Qual è "+tidy(x)+" come numero in virgola mobile normalizzato (mantissa a 8 bit, esponente a 4 bit)?",a:a,w:opts(a,[fp(r.M,r.e+1),fp(r.M,r.e-1),fp(r.M===-128?-72:-r.M===64?-72:-r.M,r.e),fp(r.M,-r.e)]),mono:1,why:(x<0?tidy(x)+" in complemento a due è ":tidy(x)+" = ")+trim0(moved(r.M,r.e))+". Sposta la virgola di "+r.e+" verso sinistra per ottenere "+man(r.M)+", quindi l'esponente è "+r.e+"."};},
+    fixed:function(){var v=rnd(17,120),s=bits(v,8),x=v/16;return {d:{v:v},q:"Un numero in virgola fissa è memorizzato come "+s.slice(0,4)+"."+s.slice(4)+". Qual è il suo valore decimale?",a:tidy(x),w:opts(tidy(x),[tidy(x*2),tidy(x+0.5),tidy(x/2),tidy(x-0.25),String(v)]),why:terms(v,3)+" = "+tidy(x)+"."};},
+    absErr:function(){var x=[2.1,3.3,5.7,9.2,12.6,6.9][rnd(0,5)],s=Math.round(x*4)/4;if(rnd(0,1))s=Math.floor(x*4)/4;var d=Math.round(Math.abs(x-s)*1000)/1000;return {d:{x:x,s:s},q:"Il numero "+x+" è memorizzato come "+s+". Qual è l'errore assoluto?",a:tidy(d),w:opts(tidy(d),[tidy(Math.round(d*2000)/1000),tidy(Math.round((x+s)*1000)/1000),tidy(Math.round(d*10000)/1000),tidy(Math.round(d*500)/1000)]),why:"Errore assoluto = |"+x+" − "+s+"| = "+d+"."};},
+    relErr:function(){var x=[10,20,40,50,80][rnd(0,4)],p=[1,2,5][rnd(0,2)],d=Math.round(x*p)/100,s=Math.round((x-d)*100)/100;return {d:{x:x,s:s},q:"Il numero "+x+" è memorizzato come "+s+". Qual è l'errore relativo in percentuale?",a:p+"%",w:opts(p+"%",[p*2+"%",p*10+"%",p/2+"%",d+"%"]),why:"Errore assoluto "+d+" ÷ "+x+" = "+p/100+" = "+p+"%."};}
+  };
+  var GKEYS=["expo","decPos","decNeg","decSmall","which","norm","enc","fixed","absErr","relErr"];
+  function genQuestion(type){var q=null;while(!q){try{q=GEN[type]();}catch(e){q=null;}}q.type=type;return q;}
+  var BANK=[
+    {q:"Quale parte di un numero in virgola mobile ne determina la precisione?",a:"La mantissa",w:["L'esponente","Il segno dell'esponente","La virgola binaria"],why:"Più bit di mantissa significano che si possono conservare più cifre significative."},
+    {q:"Quale parte di un numero in virgola mobile ne determina l'intervallo?",a:"L'esponente",w:["La mantissa","Il bit di segno della mantissa","L'errore di arrotondamento"],why:"Più bit di esponente significano che la virgola può spostarsi più lontano, quindi si possono memorizzare numeri più grandi e più piccoli."},
+    {q:"Come inizia una mantissa negativa normalizzata in complemento a due?",a:"1.0",w:["1.1","0.1","0.0"],why:"I primi due bit devono essere diversi, e un numero negativo inizia con 1."},
+    {q:"Qual è il motivo principale per normalizzare i numeri in virgola mobile?",a:"Mantenere la massima precisione possibile",w:["Rendere positivo ogni numero","Eliminare la necessità di un esponente","Trasformare la virgola mobile in virgola fissa"],why:"Normalizzare elimina i bit iniziali sprecati, così nella mantissa entrano più cifre significative."},
+    {q:"Che cos'è l'underflow?",a:"Un risultato troppo vicino allo zero per essere rappresentato",w:["Un risultato troppo grande per essere rappresentato","Un risultato negativo","Un risultato arrotondato per eccesso"],why:"L'esponente necessario è più negativo di quanto i bit dell'esponente possano contenere."},
+    {q:"Che cos'è l'overflow nella virgola mobile?",a:"Un risultato troppo grande per essere rappresentato",w:["Un risultato troppo vicino allo zero per essere rappresentato","Un numero con una sequenza che si ripete","Una mantissa non normalizzata"],why:"L'esponente necessario è più grande di quanto i bit dell'esponente possano contenere."},
+    {q:"Perché 0.1 non si può memorizzare esattamente in binario?",a:"La sua sequenza binaria si ripete all'infinito",w:["È più piccolo di 1","Richiede un esponente negativo","Non è un numero reale"],why:"0.1 = 0.000110011001100… in binario, quindi va troncato o arrotondato."},
+    {q:"Con lo stesso numero di bit, qual è un vantaggio della virgola fissa rispetto alla virgola mobile?",a:"I calcoli sono più semplici e veloci",w:["Ha un intervallo molto più ampio","Non ha mai errori di arrotondamento","Può memorizzare 0.1 esattamente"],why:"La virgola fissa può usare normali circuiti per gli interi. La virgola mobile vince sull'intervallo."},
+    {q:"Un formato a 12 bit sposta 2 bit dall'esponente alla mantissa. Che cosa succede?",a:"La precisione aumenta e l'intervallo diminuisce",w:["La precisione diminuisce e l'intervallo aumenta","Aumentano entrambi","Diminuiscono entrambi"],why:"La mantissa controlla la precisione e l'esponente controlla l'intervallo, quindi è sempre un compromesso."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).slice(0,6).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,4)));qi=0;qRight=0;$("qScore").textContent="Punteggio: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Domanda "+(qi+1)+" di "+QN;$("qBar").style.width=(qi/QN*100)+"%";$("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice"+(it.mono?" mono":"");b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok"+(it.mono?" mono":"");}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Corretto!";$("qFb").className="fb ok";}else{btn.className="choice no"+(it.mono?" mono":"");$("qFb").textContent="✗ Non proprio. La risposta è: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Punteggio: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Campione della virgola mobile!":qRight>=7?"Ottimo lavoro!":qRight>=4?"Bel tentativo!":"Continua a esercitarti!")+" Hai totalizzato "+qRight+" su "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    var p=t.getAttribute("data-p");
+    if(p==="p-st"&&!started.s){started.s=1;store();}
+    if(p==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  drawFix();drawFl();newNorm();
+  window.__fp={genQuestion:genQuestion,GKEYS:GKEYS,BANK:BANK,encode:encode,moved:moved,qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
