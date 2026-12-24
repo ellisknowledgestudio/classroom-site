@@ -774,7 +774,13 @@ def globe_lang():
     return g
 
 
-def refresh_page(rel, en_rel, lang):
+def payhip():
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import payhip_packs
+    return payhip_packs
+
+
+def refresh_page(rel, en_rel, lang, payhip_links):
     h = read(rel)
     old = h
     eol = "\r\n" if "\r\n" in h else "\n"
@@ -807,6 +813,7 @@ def refresh_page(rel, en_rel, lang):
         h, k = re.subn(r'(<link rel="canonical" href="[^"]*">)', lambda m: m.group(1) + eol + block, h, count=1)
         if not k:
             h = h.replace("</title>", "</title>" + eol + block, 1)
+    h = payhip().place(h, en_rel, lang, payhip_links)
     if h != old:
         write(rel, h)
         return True
@@ -825,8 +832,9 @@ def all_pages():
 def cmd_refresh():
     globe_lang().sync()
     n = 0
+    payhip_links = payhip().links()
     for rel, en, lang in all_pages():
-        if refresh_page(rel, en, lang):
+        if refresh_page(rel, en, lang, payhip_links):
             n += 1
             print("i18n ->", rel)
     sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -894,9 +902,16 @@ def cmd_plan(budget):
 
 def cmd_check():
     errs = []
+    payhip_links = payhip().links()
+    pages = set()
     for rel, en, lang in all_pages():
         h = read(rel)
         vs = versions(en)
+        pages.add((en[:-len("/index.html")] if en.endswith("/index.html") else en, lang))
+        if payhip().place(h, en, lang, payhip_links) != h:
+            errs.append("%s: Payhip pack link does not match tools/payhip_packs.json" % rel)
+        if not lang and "payhip.com" in h:
+            errs.append("%s: English pages do not link to Payhip" % rel)
         if lang:
             if not re.search(r'<html\b[^>]*\blang="%s"' % lang, h):
                 errs.append("%s: html lang is not %s" % (rel, lang))
@@ -910,6 +925,8 @@ def cmd_check():
             errs.append("%s: old one-language toggle still there" % rel)
         if lang and any(m.group(0) != globe_data(m, lang) for m in GLOBE_DATA_RE.finditer(h)):
             errs.append("%s: the globe is not reading its own language's cards" % rel)
+    for page, lang in sorted(set(payhip_links) - pages):
+        errs.append("tools/payhip_packs.json: no page %s in %s" % (page, lang))
     globe_errs, globe_work = globe_lang().check()
     errs += globe_errs
     sys.path.insert(0, os.path.join(ROOT, "tools"))
