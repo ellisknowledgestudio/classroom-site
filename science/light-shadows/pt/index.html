@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="pt; source 392e6b566961">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorador e quiz de luz e sombras gratuitos para crianças | Ellis Knowledge Studio</title>
+<meta name="description" content="Ferramenta interativa e gratuita de luz e sombras, de 7 a 11 anos. Mova uma lanterna para deixar as sombras maiores e menores, teste materiais transparentes, translúcidos e opacos e depois faça um quiz da luz com correção automática.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/science/light-shadows/pt/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/science/light-shadows/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/science/light-shadows/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/science/light-shadows/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/science/light-shadows/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/science/light-shadows/de/">
+<link rel="alternate" hreflang="it" href="https://classroom.ellisknowledgestudio.com/science/light-shadows/it/">
+<link rel="alternate" hreflang="pt" href="https://classroom.ellisknowledgestudio.com/science/light-shadows/pt/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/science/light-shadows/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--red:#E5484D;--blue:#3E7BFA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:focus-visible,.tab:focus-visible,.item:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.stage{background:var(--navy);border-radius:16px;padding:14px;overflow:hidden}
+.stage svg{width:100%;height:auto;display:block}
+.result{font:800 clamp(22px,5vw,30px) "Baloo 2",sans-serif;text-align:center;margin:8px 0 0}
+.result{color:var(--gold)}
+input[type=range]{accent-color:#F4B942;height:32px}
+.items{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.item{background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:10px 6px;cursor:pointer;font:700 14px "Nunito Sans",sans-serif;text-align:center;line-height:1.25}
+.item .em{display:block;font-size:30px;margin-bottom:4px}
+.item .res{display:block;margin-top:4px;font-size:13px}
+.item.transparent{border-color:#7cc4ff}.item.translucent{border-color:var(--gold)}.item.opaque{border-color:#9a8fb8}
+.item .res b{color:var(--gold)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qpic{max-width:420px;margin:6px 0}
+.qpic svg{width:100%;height:auto;display:block}
+.qem{font-size:56px;line-height:1;margin:6px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/pt/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/pt/">Início</a><span class="eksn-label eksn-push">Mais da Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Loja</a><a href="https://chess.ellisknowledgestudio.com/">Xadrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Português</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/science/light-shadows/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/science/light-shadows/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/science/light-shadows/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/science/light-shadows/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/science/light-shadows/de/" lang="de" hreflang="de">Deutsch</a><a href="https://classroom.ellisknowledgestudio.com/science/light-shadows/it/" lang="it" hreflang="it">Italiano</a><a href="https://classroom.ellisknowledgestudio.com/science/light-shadows/pt/" lang="pt" hreflang="pt" aria-current="true">Português</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matérias</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matemática</a><a href="https://classroom.ellisknowledgestudio.com/science/pt/" aria-current="page">Ciências</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografia</a><a href="https://classroom.ellisknowledgestudio.com/space/">O espaço</a><a href="https://classroom.ellisknowledgestudio.com/it/pt/">Computação</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Eletricidade e eletrônica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonia e voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">História</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Trilha de navegação"><a href="https://classroom.ellisknowledgestudio.com/pt/">Início</a> › <a href="https://classroom.ellisknowledgestudio.com/science/pt/">Ciências</a> › Luz e sombras</nav>
+  <h1>Luz e sombras 🔦</h1>
+  <p class="lead">Por que as sombras crescem e diminuem? Mova uma lanterna para mudar uma sombra, teste quais materiais deixam a luz passar e depois faça o quiz. De 7 a 11 anos.</p>
+
+  <div class="tabs" role="tablist" aria-label="Modos de Luz e sombras">
+    <button class="tab" role="tab" id="t-lab" aria-controls="lab" aria-selected="true" data-p="lab">Laboratório de sombras</button>
+    <button class="tab" role="tab" id="t-test" aria-controls="test" aria-selected="false" tabindex="-1" data-p="test">A luz passa?</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz da luz</button>
+  </div>
+
+  <section class="panel on" id="lab" role="tabpanel" aria-labelledby="t-lab">
+    <h2>Faça a sombra crescer e diminuir</h2>
+    <p>A luz viaja em <b>linha reta</b>. Quando um fantoche de estrela <b>opaco</b> bloqueia a luz, aparece uma <b>sombra</b> escura na tela atrás dele. Deslize a lanterna e observe os raios de luz.</p>
+    <div class="stage"><div id="labSvg"></div></div>
+    <div class="row"><label for="torch" style="font-weight:700">Posição da lanterna</label></div>
+    <input type="range" id="torch" min="0" max="10" step="1" value="5" aria-label="Posição da lanterna, de longe do fantoche até perto do fantoche" style="width:100%">
+    <div class="row" style="justify-content:space-between;margin-top:0"><span class="muted">← longe do fantoche</span><span class="muted">perto do fantoche →</span></div>
+    <p class="result" id="labResult" aria-live="polite"></p>
+    <p class="tip"><b>A regra das sombras:</b> coloque a fonte de luz <b>mais perto</b> do objeto e a sombra fica <b>maior</b>. Afaste-a <b>para mais longe</b> e a sombra fica <b>menor</b>. Uma sombra sempre tem a mesma forma do objeto, porque a luz viaja em linha reta e não consegue fazer a curva em volta dele.</p>
+  </section>
+
+  <section class="panel" id="test" role="tabpanel" aria-labelledby="t-test">
+    <h2>Transparente, translúcido ou opaco?</h2>
+    <p>Dê um palpite primeiro e depois toque em cada material para iluminá-lo com a lanterna. <span class="score" id="testCount">Testados: 0 de 0</span></p>
+    <div class="items" id="items"></div>
+    <div class="row"><button class="btn ghost" id="testReset" type="button">Recomeçar</button></div>
+    <p class="tip">Os materiais <b>transparentes</b> deixam passar quase toda a luz, então dá para ver com nitidez através deles. Os materiais <b>translúcidos</b> deixam passar parte da luz, mas as coisas parecem borradas. Os materiais <b>opacos</b> não deixam passar luz nenhuma, então fazem as sombras mais escuras.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz da luz</h2>
+    <p class="muted">10 perguntas. <span class="score" id="qScore">Pontos: 0</span> · <span id="qCount">Pergunta 1 de 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="qpic" id="qPic"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Próxima pergunta →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Jogar de novo</button>
+    </div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Segurança:</b> nunca olhe diretamente para o Sol, nem com óculos escuros. Isso pode machucar muito os seus olhos.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Veja os pacotes de Ciências para imprimir na loja (em inglês) →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+  /* ---------- shadow lab ---------- */
+  /* side view: torch at x=tx, puppet at x=OBJ, screen at x=SCR, centre line y=CY */
+  var OBJ=300, SCR=470, CY=120, OH=40; /* puppet half-height */
+  function torchX(v){return 40+v*16;} /* slider 0..10 -> x 40..200 */
+  function scaleFor(tx,ox){return (SCR-tx)/(ox-tx);} /* similar triangles */
+  function starPts(cx,cy,r){
+    var p=[];for(var i=0;i<10;i++){var ang=-Math.PI/2+i*Math.PI/5, rr=i%2===0?r:r*0.45;p.push((cx+rr*Math.cos(ang)).toFixed(1)+","+(cy+rr*Math.sin(ang)).toFixed(1));}
+    return p.join(" ");
+  }
+  function labSVG(tx,ox,label){
+    var k=scaleFor(tx,ox), sh=OH*k;
+    var top=CY-sh, bot=CY+sh;
+    return '<svg viewBox="0 0 640 240" role="img" aria-label="'+label+'">'+
+      /* light cone */
+      '<polygon points="'+(tx+14)+','+CY+' '+SCR+',8 '+SCR+',232" fill="#F4B942" opacity=".12"/>'+
+      /* shadow zone behind the puppet */
+      '<polygon points="'+ox+','+(CY-OH)+' '+SCR+','+top.toFixed(1)+' '+SCR+','+bot.toFixed(1)+' '+ox+','+(CY+OH)+'" fill="#05080f" opacity=".55"/>'+
+      /* rays to puppet edges and on to screen */
+      '<line x1="'+(tx+14)+'" y1="'+CY+'" x2="'+SCR+'" y2="'+top.toFixed(1)+'" stroke="#F4B942" stroke-width="2" stroke-dasharray="6 5"/>'+
+      '<line x1="'+(tx+14)+'" y1="'+CY+'" x2="'+SCR+'" y2="'+bot.toFixed(1)+'" stroke="#F4B942" stroke-width="2" stroke-dasharray="6 5"/>'+
+      /* torch */
+      '<rect x="'+(tx-26)+'" y="'+(CY-10)+'" width="32" height="20" rx="5" fill="#8fa0cc"/>'+
+      '<polygon points="'+(tx+6)+','+(CY-10)+' '+(tx+16)+','+(CY-16)+' '+(tx+16)+','+(CY+16)+' '+(tx+6)+','+(CY+10)+'" fill="#c9d3ee"/>'+
+      '<circle cx="'+(tx+16)+'" cy="'+CY+'" r="5" fill="#FFE58A"/>'+
+      /* puppet on a stick, side view */
+      '<rect x="'+(ox-3)+'" y="'+(CY-OH)+'" width="6" height="'+(OH*2)+'" rx="3" fill="#E5484D"/>'+
+      '<line x1="'+ox+'" y1="'+(CY+OH)+'" x2="'+ox+'" y2="236" stroke="#9a6b3f" stroke-width="4"/>'+
+      /* screen side view + shadow strip */
+      '<rect x="'+SCR+'" y="4" width="10" height="232" fill="#F5F7FF"/>'+
+      '<rect x="'+SCR+'" y="'+top.toFixed(1)+'" width="10" height="'+(sh*2).toFixed(1)+'" fill="#0b1020"/>'+
+      /* front view of the screen */
+      '<rect x="500" y="20" width="132" height="200" rx="10" fill="#FFF6D8"/>'+
+      '<polygon points="'+starPts(566,120,Math.min(95,sh*0.9))+'" fill="#1b1f2e"/>'+
+      '<text x="566" y="236" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-size="13" fill="#B8C2E0">tela vista de frente<\/text>'+
+      '<text x="'+ox+'" y="'+(CY-OH-8)+'" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-size="13" fill="#B8C2E0">fantoche<\/text>'+
+      '</svg>';
+  }
+  function drawLab(){
+    var v=parseInt($("torch").value,10), tx=torchX(v), k=scaleFor(tx,OBJ);
+    var r=Math.round(k*10)/10;
+    var label="Lanterna "+(v>=7?"perto do":v<=3?"longe do":"a meio caminho do")+" fantoche. A sombra tem cerca de "+r+" vezes a altura do fantoche.";
+    $("labSvg").innerHTML=labSVG(tx,OBJ,label);
+    $("labResult").textContent="A sombra tem cerca de "+r+" vezes a altura do fantoche.";
+  }
+  $("torch").addEventListener("input",drawLab);
+  drawLab();
+
+  /* ---------- materials ---------- */
+  var MATS=[
+    {n:"Vidro incolor",t:"transparente",why:"O vidro incolor deixa passar quase toda a luz. É por isso que as janelas são feitas dele."},
+    {n:"Água limpa",t:"transparente",why:"A água limpa deixa a luz passar, então dá para ver o fundo de uma lagoa limpa."},
+    {n:"Filme plástico",t:"transparente",why:"O filme plástico é um plástico fino e transparente que deixa a luz passar."},
+    {n:"Garrafa de plástico transparente",t:"transparente",why:"O plástico transparente deixa passar quase toda a luz."},
+    {n:"Papel de seda",t:"translúcido",why:"O papel de seda fino deixa passar parte da luz, mas não dá para ver com nitidez através dele."},
+    {n:"Vidro jateado",t:"translúcido",why:"O vidro jateado deixa a luz entrar, mas embaça a vista. Ele é usado em janelas de banheiro."},
+    {n:"Papel-manteiga",t:"translúcido",why:"O papel-manteiga deixa passar parte da luz, então as coisas atrás dele parecem borradas."},
+    {n:"Cortina fina de voal branco",t:"translúcido",why:"Uma cortina fina de voal deixa entrar um pouco de luz no quarto, mas embaça a vista."},
+    {n:"Papelão",t:"opaco",why:"O papelão bloqueia toda a luz, então faz uma sombra escura."},
+    {n:"Bloco de madeira",t:"opaco",why:"A madeira bloqueia a luz. Nenhuma luz passa."},
+    {n:"Papel-alumínio",t:"opaco",why:"O papel-alumínio é brilhante e reflete a luz, mas nenhuma luz passa através dele."},
+    {n:"Tijolo",t:"opaco",why:"Os tijolos bloqueiam toda a luz."},
+    {n:"Colher de metal",t:"opaco",why:"O metal bloqueia a luz, mesmo quando é brilhante."},
+    {n:"Livro grosso",t:"opaco",why:"Um livro grosso bloqueia toda a luz."}
+  ];
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+  function beamSVG(t){
+    /* torch -> material -> wall: beam after material bright, dim or none */
+    var after=t==="transparent"?0.9:t==="translucent"?0.35:0;
+    var mat=t==="transparent"?'fill="#bfe3ff" opacity=".35"':t==="translucent"?'fill="#e8ecf5" opacity=".75"':'fill="#8a6a4a"';
+    var wall=t==="opaque"?"#3a3f52":t==="translucent"?"#c9b46a":"#FFE58A";
+    return '<svg viewBox="0 0 120 40" aria-hidden="true" style="width:100%;height:auto;display:block;margin-top:6px">'+
+      '<rect x="2" y="15" width="14" height="10" rx="2" fill="#8fa0cc"/>'+
+      '<polygon points="16,16 56,8 56,32 16,24" fill="#FFE58A" opacity=".9"/>'+
+      (after>0?'<polygon points="64,8 108,4 108,36 64,32" fill="#FFE58A" opacity="'+after+'"/>':'')+
+      '<rect x="56" y="4" width="8" height="32" rx="2" '+mat+' stroke="#B8C2E0" stroke-width="1"/>'+
+      '<rect x="108" y="2" width="8" height="36" fill="'+wall+'"/></svg>';
+  }
+  var tested=0;
+  function buildItems(){
+    var box=$("items");box.innerHTML="";tested=0;
+    $("testCount").textContent="Testados: 0 de "+MATS.length;
+    for(var i=0;i<MATS.length;i++){
+      (function(it){
+        var b=document.createElement("button");b.type="button";b.className="item";
+        b.innerHTML='<span class="em" aria-hidden="true">🔦</span>'+it.n+'<span class="res"></span>';
+        b.setAttribute("aria-label","Shine the torch at the "+it.n.toLowerCase());
+        b.addEventListener("click",function(){
+          if(b.getAttribute("data-done")){return;}
+          b.setAttribute("data-done","1");tested++;
+          b.className="item "+it.t;
+          var res=b.getElementsByTagName("span")[1];
+          res.innerHTML=beamSVG(it.t)+"<b>"+cap(it.t)+".</b> ";
+          res.appendChild(document.createTextNode(it.why));
+          b.setAttribute("aria-label",it.n+": "+it.t+". "+it.why);
+          $("testCount").textContent="Testados: "+tested+" de "+MATS.length;
+        });
+        box.appendChild(b);
+      })(MATS[i]);
+    }
+  }
+  $("testReset").addEventListener("click",buildItems);
+  buildItems();
+
+  /* ---------- quiz ---------- */
+  var SOURCES=["O Sol","A chama de uma vela","Uma lanterna acesa","Uma fogueira","Um raio","Uma estrela no céu noturno","Uma lâmpada acesa","Um fogo de artifício"];
+  var NOT_SOURCES=["A Lua","Um espelho","Um refletor de bicicleta","Papel-alumínio","Uma colher brilhante","Os olhos de gato da estrada (tachas refletivas)"];
+  /* shadow moves: which object moves, which way, and the result */
+  var MOVES=[
+    {text:"A lanterna é aproximada do fantoche. O que acontece com a sombra?",ans:"Ela fica maior",tx0:3,tx1:8,ox0:OBJ,ox1:OBJ,why:"Uma fonte de luz mais perto do objeto bloqueia uma faixa de luz mais larga, então a sombra cresce."},
+    {text:"A lanterna é afastada do fantoche. O que acontece com a sombra?",ans:"Ela fica menor",tx0:8,tx1:3,ox0:OBJ,ox1:OBJ,why:"Com a luz mais longe, os raios se abrem menos antes de chegar ao fantoche, então a sombra diminui."},
+    {text:"O fantoche é aproximado da tela. O que acontece com a sombra?",ans:"Ela fica menor",tx0:4,tx1:4,ox0:300,ox1:400,why:"Agora o fantoche está mais longe da lanterna, então a sombra dele diminui."},
+    {text:"O fantoche é aproximado da lanterna. O que acontece com a sombra?",ans:"Ela fica maior",tx0:4,tx1:4,ox0:400,ox1:300,why:"Agora o fantoche está mais perto da luz, então bloqueia mais luz e a sombra cresce."}
+  ];
+  var SHADOW_OPTS=["Ela fica maior","Ela fica menor","Ela continua do mesmo tamanho","Ela desaparece"];
+  var FACTS=[
+    {q:"Como a luz viaja?",a:"Em linha reta",o:["Em zigue-zague","Em círculos","Fazendo curvas"]},
+    {q:"Por que conseguimos ver um livro em um quarto iluminado?",a:"A luz reflete no livro e chega aos nossos olhos",o:["A luz sai dos nossos olhos","O livro produz a própria luz","Os nossos olhos brilham no escuro"]},
+    {q:"O que é a escuridão?",a:"A ausência de luz",o:["Um tipo de luz","Um tipo de gás de sombra","Luz muito fria"]},
+    {q:"Qual é a forma de uma sombra?",a:"O mesmo contorno do objeto",o:["Sempre um círculo","Sempre um quadrado","Uma forma qualquer"]},
+    {q:"Que tipo de material faz a sombra mais escura?",a:"Opaco",o:["Transparente","Translúcido","Incolor"]},
+    {q:"Quando as sombras ao ar livre são mais curtas em um dia de sol?",a:"Por volta do meio-dia",o:["De manhã bem cedo","À tarde, no fim do dia","Elas nunca mudam"]},
+    {q:"No fim da tarde, o Sol está baixo no céu. Como ficam as sombras?",a:"Compridas",o:["Curtas","Desaparecem","Exatamente da altura do objeto"]},
+    {q:"Por que a Lua parece brilhante à noite?",a:"Ela reflete a luz do Sol",o:["Ela produz a própria luz","Ela está pegando fogo","Ela reflete a luz das cidades da Terra"]},
+    {q:"O que um espelho faz com a luz?",a:"Ele a reflete",o:["Ele cria luz nova","Ele absorve toda a luz","Ele a transforma em som"]},
+    {q:"Por que você nunca deve olhar diretamente para o Sol?",a:"Isso pode machucar os seus olhos",o:["Isso deixa o Sol mais fraco","Isso faz as sombras sumirem","Com óculos escuros é sempre seguro"]},
+    {q:"O que é mais rápido?",a:"A luz",o:["O som","Um carro de corrida","Um avião a jato"]},
+    {q:"De que lado de um objeto fica a sua sombra?",a:"Do lado oposto à luz",o:["Do lado virado para a luz","Sempre embaixo dele","Sempre à esquerda dele"]},
+    {q:"Por que os ciclistas usam faixas refletivas à noite?",a:"Elas refletem os faróis dos carros para que os motoristas os vejam",o:["Elas produzem a própria luz","Elas deixam a bicicleta mais rápida","Elas mantêm o ciclista aquecido"]}
+  ];
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*5), q, i;
+    if(type===0){
+      var m=pick(MOVES);
+      var k0=scaleFor(torchX(m.tx0),m.ox0), k1=scaleFor(torchX(m.tx1),m.ox1);
+      q={pic:labSVG(torchX(m.tx0),m.ox0,"Lanterna, fantoche e tela antes da mudança"),text:m.text,
+         ans:m.ans,opts:[],why:m.why,move:m,k0:k0,k1:k1};
+      for(i=0;i<SHADOW_OPTS.length;i++){if(SHADOW_OPTS[i]!==m.ans){q.opts.push(SHADOW_OPTS[i]);}}
+    } else if(type===1){
+      var it=pick(MATS);
+      q={text:"O material "+it.n.toLowerCase()+" é transparente, translúcido ou opaco?",ans:cap(it.t),
+         opts:[],why:it.why,mat:it};
+      var all=["Transparente","Translúcido","Opaco"];
+      for(i=0;i<3;i++){if(all[i]!==q.ans){q.opts.push(all[i]);}}
+    } else if(type===2){
+      var s=pick(SOURCES), ns=shuffle(NOT_SOURCES.slice(0)).slice(0,3);
+      q={text:"Qual destes é uma fonte de luz?",ans:s,opts:ns,why:s+" emite a sua própria luz. Os outros só refletem luz.",src:true};
+    } else if(type===3){
+      var n=pick(NOT_SOURCES), ss=shuffle(SOURCES.slice(0)).slice(0,3);
+      q={text:"Qual destes NÃO é uma fonte de luz?",ans:n,opts:ss,why:n+" não produz a sua própria luz. Só reflete luz.",src:false};
+    } else {
+      var F=pick(FACTS);
+      q={text:F.q,ans:F.a,opts:F.o.slice(0),why:"A resposta é: "+F.a+".",fact:F};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    var pic=$("qPic");pic.className="qpic";pic.innerHTML=cur.pic||"";
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Pergunta "+(qi+1)+" de "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Certo! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Não exatamente. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Pontos: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Nota brilhante! ":qRight>=7?"Cientista brilhante! ":qRight>=4?"Bom trabalho! ":"Continue explorando! ";
+      $("qEndText").textContent=msg+"Você acertou "+qRight+" de "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Pontos: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__light={MATS:MATS,SOURCES:SOURCES,NOT_SOURCES:NOT_SOURCES,MOVES:MOVES,FACTS:FACTS,scaleFor:scaleFor,torchX:torchX,makeQuestion:makeQuestion};
+})();
+</script>
+</body>
+</html>
