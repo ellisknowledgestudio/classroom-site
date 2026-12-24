@@ -708,7 +708,7 @@
       if (!elPack) { return; }
       var b = body(), p = (state.mode === 'zip' || state.mode === 'map') ? null : packs[b.id];
       var shops = [];
-      if (p && p.tes) { shops.push({ url: p.tes, label: 'Buy on Tes', price: '£2' }); }
+      if (p && p.tes) { shops.push({ url: p.tes, label: 'Buy on Tes', price: p.tesSet ? p.tesSet.name + ', ' + p.tesSet.price : '£2' }); }
       if (p && p.tpt) { shops.push({ url: p.tpt, label: 'Buy on TPT', price: '$2' }); }
       clear(elPack);
       elPack.hidden = !shops.length;

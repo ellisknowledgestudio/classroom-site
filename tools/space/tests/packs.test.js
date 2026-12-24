@@ -11,7 +11,12 @@ test('every pack belongs to a live body and links only to Tes or TPT', () => {
   Object.keys(packs).forEach(id => {
     assert.ok(bodyIds.includes(id), 'no body file for pack ' + id);
     const p = packs[id];
-    assert.deepEqual(Object.keys(p).sort(), ['tes', 'tpt'], id);
+    assert.deepEqual(Object.keys(p).filter(k => k !== 'tesSet').sort(), ['tes', 'tpt'], id);
+    if (p.tesSet) {
+      assert.equal(p.tes, p.tesSet.url, id + ' links to a different page from its set');
+      assert.ok(p.tesSet.name, id);
+      assert.match(p.tesSet.price, /^£\d+$/, id);
+    }
     if (p.tes !== null) { assert.match(p.tes, /^https:\/\/www\.tes\.com\/teaching-resource\/[a-z0-9-]+-\d+$/, id); }
     if (p.tpt !== null) { assert.match(p.tpt, /^https:\/\/www\.teacherspayteachers\.com\/Product\/[A-Za-z0-9-]+-\d+$/, id); }
     assert.ok(p.tes || p.tpt, id + ' has no shop link');

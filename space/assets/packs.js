@@ -9,18 +9,33 @@
  *
  * Keep this up to date: when a pack is listed, add its TPT URL; add its Tes URL only
  * once the Tes page is live (Tes can take up to 3 working days to publish).
+ * On Tes the moons are sold in sets, not singly (since 24 Dec 2026). A world sold that way
+ * uses its set's URL, plus tesSet, so the button shows the set's name and price, not £2.
  * Keys are body ids from space/assets/bodies/<id>.js. Only https://www.tes.com/ and
  * https://www.teacherspayteachers.com/ URLs are allowed (checked by tools/space/tests/packs.test.js).
  */
 (function (root) {
   'use strict';
+  var TES_SETS = {
+    ourMoon: {
+      url: 'https://www.tes.com/teaching-resource/our-moon-and-more-5-space-packs-ks2-ks3-13753535',
+      name: 'Our Moon & More set (5 packs)',
+      price: '£7'
+    },
+    jupiter: {
+      url: 'https://www.tes.com/teaching-resource/moons-of-jupiter-4-space-packs-ks2-ks3-13753511',
+      name: 'Moons of Jupiter set (4 packs)',
+      price: '£6'
+    }
+  };
   var PACKS = {
     earth: {
       tes: 'https://www.tes.com/teaching-resource/earth-fact-file-and-worksheets-space-13709296',
       tpt: 'https://www.teacherspayteachers.com/Product/Planet-Earth-Fact-File-Atmosphere-Layers-Worksheet-Quiz-Space-Science-A4-18611943'
     },
     moon: {
-      tes: 'https://www.tes.com/teaching-resource/the-moon-fact-file-and-worksheets-space-13709303',
+      tes: TES_SETS.ourMoon.url,
+      tesSet: TES_SETS.ourMoon,
       tpt: 'https://www.teacherspayteachers.com/Product/The-Moon-Fact-File-Map-of-Lunar-Seas-Craters-Worksheet-Quiz-Space-A4-18611960'
     },
     venus: {
@@ -40,11 +55,13 @@
       tpt: 'https://www.teacherspayteachers.com/Product/Mars-Fact-File-Map-Worksheets-Quiz-Planets-Space-Science-Ages-7-14-A4-18612006'
     },
     phobos: {
-      tes: 'https://www.tes.com/teaching-resource/phobos-fact-file-and-worksheets-space-13720968',
+      tes: TES_SETS.ourMoon.url,
+      tesSet: TES_SETS.ourMoon,
       tpt: 'https://www.teacherspayteachers.com/Product/Phobos-Moon-of-Mars-Worksheets-Fact-File-Map-and-Quiz-Space-Science-A4-18698650'
     },
     deimos: {
-      tes: 'https://www.tes.com/teaching-resource/deimos-fact-file-and-worksheets-space-13725121',
+      tes: TES_SETS.ourMoon.url,
+      tesSet: TES_SETS.ourMoon,
       tpt: 'https://www.teacherspayteachers.com/Product/Deimos-Moon-of-Mars-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18773845'
     },
     ceres: {
@@ -56,19 +73,23 @@
       tpt: 'https://www.teacherspayteachers.com/Product/Jupiter-Planet-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18769591'
     },
     io: {
-      tes: 'https://www.tes.com/teaching-resource/io-fact-file-and-worksheets-space-moons-13733664',
+      tes: TES_SETS.jupiter.url,
+      tesSet: TES_SETS.jupiter,
       tpt: 'https://www.teacherspayteachers.com/Product/Io-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Science-Printable-A4-18786137'
     },
     europa: {
-      tes: 'https://www.tes.com/teaching-resource/europa-fact-file-and-worksheets-space-13743003',
+      tes: TES_SETS.jupiter.url,
+      tesSet: TES_SETS.jupiter,
       tpt: 'https://www.teacherspayteachers.com/Product/Europa-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Printable-A4-18917048'
     },
     ganymede: {
-      tes: 'https://www.tes.com/teaching-resource/ganymede-fact-file-and-worksheets-space-13746060',
+      tes: TES_SETS.jupiter.url,
+      tesSet: TES_SETS.jupiter,
       tpt: 'https://www.teacherspayteachers.com/Product/Ganymede-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Printable-A4-18866158'
     },
     callisto: {
-      tes: 'https://www.tes.com/teaching-resource/callisto-fact-file-and-worksheets-space-13747863',
+      tes: TES_SETS.jupiter.url,
+      tesSet: TES_SETS.jupiter,
       tpt: 'https://www.teacherspayteachers.com/Product/Callisto-Moon-of-Jupiter-Fact-File-Worksheet-Quiz-Space-Printable-A4-18900865'
     },
     saturn: {

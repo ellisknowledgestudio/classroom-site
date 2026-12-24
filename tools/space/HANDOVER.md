@@ -203,7 +203,7 @@ No engine, drawing or UI code changes are needed to add a body. If one seems nee
 
 ## Printable pack links
 
-Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box under the route buttons. The links live in `space/assets/packs.js`, keyed by body id; a world with no entry shows no box. The URLs come from the "## Listed" section of the world's row in the Notion Classroom Companion Packs database. Add the TPT URL as soon as the pack is listed; add the Tes URL only once the Tes page is live (`https://www.tes.com/teaching-resource/<slug>-<resource id>` loads with a Buy now button). `tools/space/tests/packs.test.js` checks every entry.
+Each world's Tes (£2) and TPT ($2) pack is linked from a "Printable pack" box under the route buttons. The links live in `space/assets/packs.js`, keyed by body id; a world with no entry shows no box. The URLs come from the "## Listed" section of the world's row in the Notion Classroom Companion Packs database. Add the TPT URL as soon as the pack is listed; add the Tes URL only once the Tes page is live (`https://www.tes.com/teaching-resource/<slug>-<resource id>` loads with a Buy now button). On Tes the 21 moons are sold in four sets, not singly (since 24 December 2026), so a moon's Tes link goes to its set and needs `tesSet` as well, which gives the button the set's name and price. `tools/space/tests/packs.test.js` checks every entry.
 
 ## Rules
 
