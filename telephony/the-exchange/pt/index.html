@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="pt; source bb4a88982281">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A central telefônica: jogo da mesa telefônica, simulador de Strowger e comutação digital | Ellis Knowledge Studio</title>
+<meta name="description" content="Ferramenta interativa gratuita sobre a central telefônica a partir de 16 anos: opere uma mesa telefônica manual com cordões enquanto as chamadas chegam sem parar, disque um número em uma central passo a passo de Strowger e veja os seletores se moverem, e depois veja como as centrais digitais comutam intervalos de tempo de 64 kbit/s e como a fórmula de Erlang B dimensiona as linhas entre elas.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/pt/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/de/">
+<link rel="alternate" hreflang="it" href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/it/">
+<link rel="alternate" hreflang="pt" href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/pt/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/pt/">
+<meta property="og:title" content="A central telefônica: das telefonistas à comutação digital">
+<meta property="og:description" content="Conecte chamadas à mão, veja um seletor de Strowger subir e procurar e depois conheça a comutação por divisão de tempo e a fórmula de Erlang B.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  .ex-board{background:#3a2414;border:3px solid #6b4423;border-radius:16px;padding:12px;margin:12px 0}
+  .ex-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#f3e3c7}
+  .ex-jacks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .ex-jack{position:relative;background:#24160b;border:2px solid #6b4423;border-radius:10px;color:#f3e3c7;font:700 13px 'Nunito Sans',sans-serif;padding:8px 6px 8px 26px;text-align:left;cursor:pointer;min-height:52px;line-height:1.2}
+  .ex-jack small{display:block;color:#c9a97f;font-size:11px}
+  .ex-jack::before{content:"";position:absolute;left:8px;top:12px;width:11px;height:11px;border-radius:50%;background:#4a3422}
+  .ex-jack.calling::before{background:#FFD166;box-shadow:0 0 10px #FFD166;animation:ex-flash .6s steps(2) infinite}
+  .ex-jack.calling{border-color:#FFD166}
+  .ex-jack.talking::before{background:#4CC38A}
+  .ex-jack.talking{border-color:#4CC38A}
+  .ex-jack.sel{outline:3px solid #fff;outline-offset:1px}
+  @keyframes ex-flash{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.ex-jack.calling::before{animation:none}}
+  .ex-cords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .ex-cord{font:700 12px 'Nunito Sans',sans-serif;color:#c9a97f;border:1px dashed #6b4423;border-radius:999px;padding:3px 10px}
+  .ex-cord.used{color:#0A1330;background:#4CC38A;border:1px solid #4CC38A}
+  .ex-say{background:#0F1C3F;border:2px solid #F4B942;border-radius:12px;padding:10px 14px;margin:10px 0;min-height:3em}
+  .ex-banks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ex-bank{background:#0A1330;border:1px solid #26356b;border-radius:12px;padding:8px}
+  .ex-bank h3{font-size:15px;margin:0 0 4px}
+  .ex-bank svg{width:100%;height:auto;display:block}
+  .ex-bank .c{fill:#26356b}.ex-bank .c.busy{fill:#FF6B6B}.ex-bank .c.lvl{fill:#4a5a96}.ex-bank .c.hit{fill:#4CC38A}
+  .ex-bank .w{fill:#F4B942;transition:cx .09s linear,cy .09s linear}
+  .ex-bank text{fill:#8C9BD1;font:700 9px 'Nunito Sans',sans-serif}
+  .ex-slots{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:10px 0}
+  .ex-slot{height:30px;border-radius:4px;background:#26356b;color:#C7D2EE;font:700 10px 'Nunito Sans',sans-serif;display:flex;align-items:center;justify-content:center}
+  .ex-slot.sync{background:#B79CFF;color:#0A1330}.ex-slot.sig{background:#6FB7FF;color:#0A1330}.ex-slot.on{background:#F4B942;color:#0A1330}
+  @media (max-width:560px){.ex-jacks{grid-template-columns:repeat(2,1fr)}.ex-banks{grid-template-columns:1fr}.ex-slots{grid-template-columns:repeat(8,1fr)}}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "A central telefônica",
+  "description": "Ferramenta interativa gratuita sobre a central telefônica a partir de 16 anos: opere uma mesa telefônica manual com cordões enquanto as chamadas chegam sem parar, disque um número em uma central passo a passo de Strowger e veja os seletores se moverem, e depois veja como as centrais digitais comutam intervalos de tempo de 64 kbit/s e como a fórmula de Erlang B dimensiona as linhas entre elas.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/the-exchange/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "Telephone exchanges: manual switchboards, Strowger step-by-step automatic switching, circuit switching, time-division multiplexing and E1, and trunk sizing with Erlang B",
+  "keywords": "telephone exchange, manual switchboard, telephone operator game, Strowger switch, step-by-step exchange, two-motion selector, group selector, final selector, circuit switching, time division multiplexing, TDM, E1 2.048 Mbit/s, 64 kbit/s channel, System X, Erlang B calculator, trunk dimensioning",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Telefonia e voz",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/pt/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/pt/">Início</a><span class="eksn-label eksn-push">Mais da Ellis</span><a href="https://ellisknowledgestudio.com/">Site principal</a><a href="https://ellisknowledgestudio.com/educational-resources">Loja</a><a href="https://chess.ellisknowledgestudio.com/">Xadrez</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Idioma">&#127760; Português</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/de/" lang="de" hreflang="de">Deutsch</a><a href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/it/" lang="it" hreflang="it">Italiano</a><a href="https://classroom.ellisknowledgestudio.com/telephony/the-exchange/pt/" lang="pt" hreflang="pt" aria-current="true">Português</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Matérias</span><a href="https://classroom.ellisknowledgestudio.com/math/pt/">Matemática</a><a href="https://classroom.ellisknowledgestudio.com/science/pt/">Ciências</a><a href="https://classroom.ellisknowledgestudio.com/geography/pt/">Geografia</a><a href="https://classroom.ellisknowledgestudio.com/space/">O espaço</a><a href="https://classroom.ellisknowledgestudio.com/it/pt/">Computação</a><a href="https://classroom.ellisknowledgestudio.com/electricity/pt/">Eletricidade e eletrônica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/pt/" aria-current="page">Telefonia e voz</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">História</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Trilha de navegação"><a href="https://classroom.ellisknowledgestudio.com/pt/">Início</a> › <a href="https://classroom.ellisknowledgestudio.com/telephony/pt/">Telefonia e voz</a> › A central telefônica</nav>
+  <h1>A central telefônica</h1>
+  <p class="lead">Toda chamada precisa ser comutada: ligada à linha que você quer e a mais nenhuma. Primeiro, pessoas faziam isso à mão, depois máquinas barulhentas e hoje um software. Experimente cada uma.</p>
+  <div class="tp-level"><span class="tp-age">A partir de 16 anos</span><span class="tp-age">Ensino médio</span><span class="tp-age">Ensino técnico</span><span class="tp-age">Educação profissional</span><span class="tp-age">Ensino superior</span><span class="tp-age">Formação no trabalho</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-op" type="button">1. A telefonista</button>
+    <button class="tp-tab" data-panel="p-str" type="button">2. Strowger</button>
+    <button class="tp-tab" data-panel="p-dig" type="button">3. Comutação digital</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Quiz</button>
+  </div>
+
+  <section class="tp-panel" id="p-op">
+    <h2>Seja a telefonista</h2>
+    <p>Você cuida de uma pequena central manual com doze assinantes e cinco pares de cordões. Quando uma lâmpada piscar, clique nesse assinante para atender, ouça com quem ele quer falar e depois clique na linha pedida. As chamadas chegam cada vez mais rápido. Até quando você aguenta?</p>
+    <div class="ex-board" id="board">
+      <div class="ex-top"><strong>Mesa telefônica manual</strong><span id="opClock">60 s</span></div>
+      <div class="ex-jacks" id="jacks"></div>
+      <div class="ex-cords" id="cords" aria-label="Pares de cordões"></div>
+    </div>
+    <div class="ex-say" id="say" aria-live="polite">Aperte Começar e depois atenda as lâmpadas que piscam.</div>
+    <div class="tp-row"><button class="tp-btn" id="opStart" type="button">Começar um turno de 60 segundos</button></div>
+    <div class="tp-stats">
+      <div class="tp-stat good"><b id="sDone">0</b><span>Chamadas conectadas</span></div>
+      <div class="tp-stat bad"><b id="sLost">0</b><span>Desistências</span></div>
+      <div class="tp-stat"><b id="sBusy">0</b><span>Linha pedida ocupada</span></div>
+      <div class="tp-stat"><b id="sRate">–</b><span>Chamadas por minuto</span></div>
+    </div>
+    <div class="tp-explain"><strong>Por que automatizar?</strong> Cada novo assinante significava mais chamadas para conectar à mão, então o número de telefonistas necessárias crescia junto com a rede. As telefonistas também sabiam quem ligava para quem. As centrais automáticas deixaram as chamadas mais rápidas, mais baratas em grande escala e privadas.</div>
+  </section>
+
+  <section class="tp-panel" id="p-str">
+    <h2>Strowger: a central que escuta o seu disco</h2>
+    <p>Em uma central de Strowger (passo a passo), os pulsos de cada dígito acionam um <span class="tp-term">seletor de dois movimentos</span>: a escova <em>sobe</em> um passo por pulso e depois <em>gira</em> para fazer contato. Este modelo é uma central de 1,000 linhas: um seletor de grupo escolhe a centena, e um seletor final escolhe a dezena e a unidade.</p>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="num">Número para discar (3 dígitos)</label><input type="text" id="num" inputmode="numeric" maxlength="3" value="472" autocomplete="off"></div>
+      <div class="tp-ctrl"><span class="tp-lbl">&nbsp;</span><div class="tp-row" style="margin:0"><button class="tp-btn" id="dial" type="button">Discar</button><button class="tp-btn ghost" id="rand" type="button">Número aleatório</button></div></div>
+    </div>
+    <div class="ex-banks">
+      <div class="ex-bank"><h3>Seletor de grupo <span id="gInfo" class="tp-small"></span></h3><svg id="bankG" viewBox="0 0 230 250" role="img" aria-label="Banco do seletor de grupo"></svg></div>
+      <div class="ex-bank"><h3>Seletor final <span id="fInfo" class="tp-small"></span></h3><svg id="bankF" viewBox="0 0 230 250" role="img" aria-label="Banco do seletor final"></svg></div>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="pNow">–</b><span>Dígito sendo discado</span></div>
+      <div class="tp-stat"><b id="pCount">0</b><span>Pulsos até agora</span></div>
+      <div class="tp-stat"><b id="pTime">–</b><span>Tempo para discar</span></div>
+    </div>
+    <p class="tp-status" id="sStatus" aria-live="polite"></p>
+    <div class="tp-cols">
+      <div class="tp-box"><h3>Subir e depois girar</h3><p class="tp-small">Cada pulso levanta a escova um nível. Depois da pausa entre dígitos, o seletor ou gira até um contato (em um seletor final) ou <strong>procura</strong>: gira passando por saídas ocupadas até encontrar uma livre para a etapa seguinte (em um seletor de grupo). Os contatos vermelhos estão ocupados.</p></div>
+      <div class="tp-box"><h3>Por que o 0 tem dez pulsos</h3><p class="tp-small">Um dígito é contado em interrupções do laço. Zero interrupções seriam silêncio, então o 0 envia dez, e é por isso que discar 999 em um disco rotativo demora tanto: 27 pulsos.</p></div>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-dig">
+    <h2>Comutação digital</h2>
+    <p>A partir dos anos 1980, a Grã-Bretanha substituiu as suas centrais de Strowger e de barras cruzadas por centrais digitais, como o System X. Uma central digital ainda cria um <span class="tp-term">circuito</span> para cada chamada, mas o circuito é um intervalo de tempo em um fluxo digital rápido, comutado por computador.</p>
+    <div id="netMap"></div>
+    <div class="tp-row"><button class="tp-btn" id="callBtn" type="button">Estabeleça uma chamada da Alice para o Bob</button></div>
+    <p class="tp-status" id="nStatus" aria-live="polite"></p>
+
+    <h3>Multiplexação por divisão de tempo: 30 chamadas em um só enlace</h3>
+    <p>Cada chamada é digitalizada com 8,000 amostras por segundo, de 8 bits cada: 64 kbit/s. Um enlace europeu <span class="tp-term">E1</span> envia um quadro de 32 intervalos de tempo 8,000 vezes por segundo. O intervalo 0 mantém os quadros alinhados, o intervalo 16 normalmente é de sinalização e cada um dos outros 30 leva uma chamada.</p>
+    <div class="tp-ctrls"><div class="tp-ctrl"><label for="calls">Chamadas neste enlace <output id="callsOut"></output></label><input type="range" id="calls" min="0" max="30" step="1" value="12"></div></div>
+    <div class="ex-slots" id="slots" aria-label="Os 32 intervalos de tempo de um quadro E1"></div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b>125 µs</b><span>Um quadro</span></div>
+      <div class="tp-stat"><b>2.048 Mbit/s</b><span>Taxa da linha</span></div>
+      <div class="tp-stat"><b id="usedBw"></b><span>Levando voz</span></div>
+    </div>
+    <div class="tp-formula">32 intervalos × 8 bits × 8,000 quadros por segundo = <em>2,048,000 bit/s</em></div>
+
+    <div class="tp-box">
+      <h3>Quantas linhas entre duas centrais? (Erlang B)</h3>
+      <p class="tp-small">As chamadas entre centrais compartilham um grupo de linhas (troncos). Se todas estiverem ocupadas, a próxima chamada é bloqueada. A fórmula de Erlang B dá a probabilidade disso para um certo tráfego. Um erlang é uma linha ocupada o tempo todo.</p>
+      <div class="tp-ctrls">
+        <div class="tp-ctrl"><label for="bCalls">Chamadas na hora de maior movimento <output id="bCallsOut"></output></label><input type="range" id="bCalls" min="10" max="2000" step="10" value="300"></div>
+        <div class="tp-ctrl"><label for="bMins">Duração média da chamada <output id="bMinsOut"></output></label><input type="range" id="bMins" min="0.5" max="10" step="0.5" value="3"></div>
+        <div class="tp-ctrl"><label for="bTarget">Bloqueio permitido</label><select id="bTarget"><option value="0.005">0.5% (1 chamada em 200)</option><option value="0.01" selected>1% (1 chamada em 100)</option><option value="0.02">2% (1 chamada em 50)</option><option value="0.05">5% (1 chamada em 20)</option></select></div>
+      </div>
+      <div class="tp-stats">
+        <div class="tp-stat"><b id="bE"></b><span>Tráfego (erlangs)</span></div>
+        <div class="tp-stat good"><b id="bN"></b><span>Linhas necessárias</span></div>
+        <div class="tp-stat"><b id="bP"></b><span>Bloqueio real</span></div>
+        <div class="tp-stat"><b id="bU"></b><span>Uso médio de cada linha</span></div>
+      </div>
+      <div class="tp-formula">tráfego = <em>chamadas por hora</em> × <em>minutos em média</em> ÷ 60</div>
+    </div>
+  </section>
+  <section class="tp-panel" id="p-quiz"><h2>Quiz</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="https://classroom.ellisknowledgestudio.com/telephony/pt/">← Todas as ferramentas de Telefonia e voz</a></p>
+</div>
+<script src="/telephony/assets/pt/voice-engine.js"></script>
+<script src="/telephony/assets/pt/voice-ui.js"></script>
+<script src="/telephony/assets/pt/diagram.js"></script>
+<script>
+/* The Exchange. A cord switchboard game, a Strowger two-motion selector simulator and digital (TDM) switching with Erlang B. */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'the-exchange';
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { if (id !== 'p-op') { endShift(true); } } });
+  var demo = function () { return window.EKDemo && window.EKDemo.active; };
+  function click(f) { if (!demo()) { TP.playTone(f || 900, 0.02, { mix: true, gain: 0.25 }); } }
+
+  /* ---------------------------------------------------------- 1. the operator */
+  var SUBS = [['Padaria', '21'], ['Médico', '22'], ['Polícia', '23'], ['Hotel', '24'], ['Estação', '25'], ['Moinho', '26'], ['Casa paroquial', '27'], ['Correios', '28'], ['Oficina', '29'], ['Fazenda', '30'], ['Escola', '31'], ['Mercearia', '32']];
+  var CORDS = 5, SHIFT = 60, PATIENCE = 10;
+  var g = null, timer = null, jackEls = [], cordEls = [];
+  function fresh() { return { t: 0, next: 2, gap: 5, sel: -1, state: SUBS.map(function () { return 'idle'; }), wait: {}, calls: [], done: 0, lost: 0, busy: 0, running: false }; }
+  function say(t) { $('say').textContent = t; }
+  function freeCords() { return CORDS - g.calls.length; }
+  function renderBoard() {
+    SUBS.forEach(function (s, i) {
+      var st = g.state[i], e = jackEls[i];
+      e.className = 'ex-jack ' + (st === 'calling' ? 'calling' : st === 'talking' ? 'talking' : '') + (g.sel === i ? ' sel' : '');
+      e.setAttribute('aria-label', s[0] + ', linha ' + s[1] + ', ' + (st === 'calling' ? 'chamando, lâmpada piscando' : st === 'talking' ? 'em uma chamada' : st === 'answered' ? 'esperando você conectar' : 'idle'));
+    });
+    cordEls.forEach(function (c, k) { var call = g.calls[k]; c.className = 'ex-cord' + (call ? ' used' : ''); c.textContent = call ? SUBS[call.a][0] + ' ↔ ' + SUBS[call.b][0] : 'Cordão ' + (k + 1) + ' livre'; });
+    $('sDone').textContent = g.done; $('sLost').textContent = g.lost; $('sBusy').textContent = g.busy;
+    $('sRate').textContent = g.t >= 5 ? fmt(g.done / g.t * 60, 1) : '–';
+    $('opClock').textContent = Math.max(0, Math.ceil(SHIFT - g.t)) + ' s';
+  }
+  function arrive() {
+    var idle = []; g.state.forEach(function (s, i) { if (s === 'idle') { idle.push(i); } });
+    if (idle.length < 2) { return; }
+    var a = idle[Math.floor(Math.random() * idle.length)], b;
+    do { b = Math.floor(Math.random() * SUBS.length); } while (b === a);
+    g.state[a] = 'calling'; g.wait[a] = { since: g.t, want: b };
+  }
+  function tick(dt) {
+    g.t += dt;
+    if (g.t >= g.next) { arrive(); g.gap = Math.max(1, g.gap * 0.9); g.next = g.t + g.gap * (0.6 + Math.random() * 0.8); }
+    Object.keys(g.wait).forEach(function (k) {
+      var i = Number(k);
+      if (g.t - g.wait[i].since > PATIENCE) { g.lost++; delete g.wait[i]; g.state[i] = 'idle'; if (g.sel === i) { g.sel = -1; } say('Assinante ' + SUBS[i][0] + ' esperou demais e desligou.'); }
+    });
+    g.calls = g.calls.filter(function (c) { if (g.t >= c.end) { g.state[c.a] = 'idle'; g.state[c.b] = 'idle'; return false; } return true; });
+    if (g.t >= SHIFT) { endShift(false); }
+    renderBoard();
+  }
+  function pressJack(i) {
+    if (!g.running) { say('Aperte Começar para iniciar o seu turno.'); return 'idle'; }
+    var st = g.state[i];
+    click(600);
+    if (g.sel < 0) {
+      if (st !== 'calling') { say(st === 'talking' ? SUBS[i][0] + ' está em uma chamada.' : 'Essa lâmpada não está acesa. Atenda uma que esteja piscando.'); return 'no'; }
+      if (!freeCords()) { say('Os cinco pares de cordões estão em uso. Quem ligou vai ter de esperar.'); return 'nocord'; }
+      g.sel = i; g.state[i] = 'answered';
+      say('"Número, por favor?" … "' + SUBS[g.wait[i].want][0] + ', linha ' + SUBS[g.wait[i].want][1] + ', por favor." Agora clique em ' + SUBS[g.wait[i].want][0] + '.');
+      renderBoard(); return 'answered';
+    }
+    var a = g.sel, want = g.wait[a].want;
+    if (i === a) { say('Esta é a pessoa que está ligando. Clique na linha que ela pediu: ' + SUBS[want][0] + '.'); return 'same'; }
+    if (i !== want) { say('Linha errada! Pediram a linha ' + SUBS[want][0] + '.'); return 'wrong'; }
+    delete g.wait[a]; g.sel = -1;
+    if (st !== 'idle') { g.busy++; g.state[a] = 'idle'; say('"Sinto muito, a linha ' + SUBS[i][0] + ' está ocupada." Quem ligou vai tentar mais tarde.'); renderBoard(); return 'engaged'; }
+    g.state[a] = 'talking'; g.state[i] = 'talking'; g.calls.push({ a: a, b: i, end: g.t + 6 + Math.random() * 8 }); g.done++;
+    say('Conectado: ' + SUBS[a][0] + ' com ' + SUBS[i][0] + '. Você chamou a linha ' + SUBS[i][0] + ' e deixou o cordão ligado até terminarem.');
+    renderBoard(); return 'connected';
+  }
+  function startShift() {
+    endShift(true); g = fresh(); g.running = true; TP.ctx();
+    say('O seu turno começou. Fique de olho nas lâmpadas que piscam.');
+    var last = Date.now();
+    timer = setInterval(function () { var now = Date.now(); tick((now - last) / 1000); last = now; }, 200);
+    $('opStart').textContent = 'Recomeçar o turno';
+    TP.track('switchboard_start', { tool: TOOL }); renderBoard();
+  }
+  function endShift(quiet) {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (!g || !g.running) { return; }
+    g.running = false;
+    if (!quiet) {
+      say('Fim do turno. Você conectou ' + g.done + ' chamadas, e ' + g.lost + ' pessoas desistiram. No final, uma nova chamada chegava a cada um ou dois segundos: uma telefonista sozinha não dá conta, e é exatamente por isso que as centrais foram automatizadas.');
+      TP.track('switchboard_done', { tool: TOOL, connected: g.done, lost: g.lost });
+    }
+  }
+  SUBS.forEach(function (s, i) {
+    var b = TP.el('button', 'ex-jack'); b.type = 'button'; b.appendChild(document.createTextNode(s[0])); b.appendChild(TP.el('small', '', 'Linha ' + s[1]));
+    b.addEventListener('click', function () { pressJack(i); }); $('jacks').appendChild(b); jackEls.push(b);
+  });
+  for (var k = 0; k < CORDS; k++) { var c = TP.el('span', 'ex-cord'); $('cords').appendChild(c); cordEls.push(c); }
+  $('opStart').addEventListener('click', startShift);
+  g = fresh();
+
+  /* ------------------------------------------------------------- 2. Strowger */
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, a, text) { var e = document.createElementNS(NS, tag); for (var k in a) { if (Object.prototype.hasOwnProperty.call(a, k)) { e.setAttribute(k, a[k]); } } if (text !== undefined) { e.textContent = text; } return e; }
+  /* level 1..10 bottom to top, contact positions 1..10 (stored 0..9) left to right; home is below level 1, left of the first contact */
+  function xy(level, contact) { return { x: 40 + (contact < 0 ? -1 : contact) * 18, y: 230 - level * 21 }; }
+  function makeBank(svg) {
+    svg.innerHTML = ''; var cells = {};
+    for (var lv = 1; lv <= 10; lv++) {
+      svg.appendChild(svgEl('text', { x: 4, y: xy(lv, 0).y + 3 }, lv === 10 ? '10' : String(lv)));
+      for (var ct = 0; ct < 10; ct++) { var p = xy(lv, ct), r = svgEl('circle', { 'class': 'c', cx: p.x, cy: p.y, r: 6 }); svg.appendChild(r); cells[lv + ':' + ct] = r; }
+    }
+    for (var c2 = 0; c2 < 10; c2++) { svg.appendChild(svgEl('text', { x: xy(1, c2).x - 3, y: 245 }, String(c2 + 1))); }
+    var home = xy(0, -1), w = svgEl('circle', { 'class': 'w', cx: home.x, cy: home.y, r: 7 }); svg.appendChild(w);
+    return { cells: cells, wiper: w, move: function (lv, ct) { var p = xy(lv, ct); w.setAttribute('cx', p.x); w.setAttribute('cy', p.y); },
+      reset: function () { this.move(0, -1); Object.keys(cells).forEach(function (k) { cells[k].setAttribute('class', 'c'); }); } };
+  }
+  var bankG = makeBank($('bankG')), bankF = makeBank($('bankF')), sRun = null, sBusyDial = false;
+  function sStatus(t, cls) { $('sStatus').textContent = t; $('sStatus').className = 'tp-status' + (cls ? ' ' + cls : ''); }
+  function cleanNumber(v) { return String(v).replace(/[^0-9]/g, '').slice(0, 3); }
+  /*
+   * Plan a call through the model exchange: a list of timed steps.
+   * Pulse timing follows VE.pulseTrain (10 pulses a second, pause between digits).
+   */
+  function planStrowger(num, busy) {
+    var d = num.split('').map(VE.pulseCount), steps = [], t = 0.3, STEP = 0.1, IDP = 0.8, ROT = 0.08;
+    var hunt = 0; while (busy.indexOf(hunt) >= 0 && hunt < 9) { hunt++; }
+    for (var p = 1; p <= d[0]; p++) { steps.push({ t: t, bank: 'G', lv: p, ct: -1, pulse: 1, digit: 0 }); t += STEP; }
+    t += IDP * 0.4;
+    for (var h = 0; h <= hunt; h++) { steps.push({ t: t, bank: 'G', lv: d[0], ct: h, hunt: true }); t += ROT; }
+    t += IDP * 0.6;
+    for (p = 1; p <= d[1]; p++) { steps.push({ t: t, bank: 'F', lv: p, ct: -1, pulse: 1, digit: 1 }); t += STEP; }
+    t += IDP;
+    for (p = 1; p <= d[2]; p++) { steps.push({ t: t, bank: 'F', lv: d[1], ct: p - 1, pulse: 1, digit: 2 }); t += STEP; }
+    return { steps: steps, levels: d, outlet: hunt, seconds: t, pulses: d[0] + d[1] + d[2], train: VE.pulseTrain(num) };
+  }
+  function dialStrowger(raw) {
+    var num = cleanNumber(raw);
+    if (num.length !== 3) { sStatus('Digite um número de três dígitos, como 472.', 'tp-no'); return null; }
+    if (sRun) { sRun.forEach(clearTimeout); }
+    TP.ctx(); bankG.reset(); bankF.reset();
+    var busy = []; for (var b = 0; b < 9; b++) { if (Math.random() < 0.35) { busy.push(b); } }
+    var plan = planStrowger(num, busy), lvG = plan.levels[0], count = 0;
+    busy.forEach(function (ct) { bankG.cells[lvG + ':' + ct].setAttribute('class', 'c busy'); });
+    $('gInfo').textContent = ''; $('fInfo').textContent = ''; $('pCount').textContent = '0'; $('pNow').textContent = '–';
+    $('pTime').textContent = fmt(plan.train.seconds, 1) + ' s';
+    sStatus('Discando ' + num + '…'); sBusyDial = true;
+    sRun = plan.steps.map(function (s) {
+      return setTimeout(function () {
+        (s.bank === 'G' ? bankG : bankF).move(s.lv, s.ct);
+        if (s.pulse) { count++; click(1100); $('pCount').textContent = count; $('pNow').textContent = num.charAt(s.digit); }
+        else { click(500); }
+        if (s.bank === 'G' && s.hunt) { $('gInfo').textContent = '· nível ' + (lvG === 10 ? '10 (dígito 0)' : lvG) + ', procurando'; }
+        if (s.bank === 'F' && s.ct >= 0) { $('fInfo').textContent = '· nível ' + s.lv + ', contato ' + (s.ct + 1); }
+      }, s.t * 1000);
+    });
+    sRun.push(setTimeout(function () {
+      bankG.cells[lvG + ':' + plan.outlet].setAttribute('class', 'c hit');
+      bankF.cells[plan.levels[1] + ':' + (plan.levels[2] - 1)].setAttribute('class', 'c hit');
+      $('gInfo').textContent = '· nível ' + lvG + ', saída ' + (plan.outlet + 1) + ' (livre)';
+      $('fInfo').textContent = '· nível ' + plan.levels[1] + ', contato ' + plan.levels[2];
+      sBusyDial = false;
+      sStatus('✓ Conectado à linha ' + num + '. ' + plan.pulses + ' pulsos. O seletor de grupo subiu até o nível ' + plan.levels[0] + ' e passou por ' + plan.outlet + (plan.outlet === 1 ? ' saída ocupada' : ' saídas ocupadas') + '; o seletor final subiu até o nível ' + plan.levels[1] + ' e girou até o contato ' + plan.levels[2] + '.', 'tp-ok');
+      TP.track('strowger_dial', { tool: TOOL, pulses: plan.pulses });
+    }, plan.seconds * 1000 + 200));
+    return plan;
+  }
+  $('dial').addEventListener('click', function () { dialStrowger($('num').value); });
+  $('rand').addEventListener('click', function () { var n = String(Math.floor(Math.random() * 1000)); while (n.length < 3) { n = '0' + n; } $('num').value = n; dialStrowger(n); });
+  $('num').addEventListener('keydown', function (e) { if (e.key === 'Enter') { dialStrowger($('num').value); } });
+
+  /* ------------------------------------------------------ 3. digital switching */
+  var map = TPDiagram.network($('netMap'), { width: 720, height: 210, label: 'Dois telefones ligados por centrais locais e de trânsito', nodes: [
+    { id: 'A', x: 40, y: 105, icon: '📞', label: 'Alice' }, { id: 'LA', x: 160, y: 105, shape: 'rect', label: 'Local' },
+    { id: 'T1', x: 300, y: 45, shape: 'rect', label: 'Trânsito', labelDy: -28 }, { id: 'T2', x: 420, y: 165, shape: 'rect', label: 'Trânsito' }, { id: 'T3', x: 420, y: 45, shape: 'rect', label: 'Trânsito', labelDy: -28 },
+    { id: 'LB', x: 560, y: 105, shape: 'rect', label: 'Local' }, { id: 'B', x: 680, y: 105, icon: '📞', label: 'Bob' }
+  ], links: [['A', 'LA'], ['LA', 'T1'], ['LA', 'T2'], ['T1', 'T3'], ['T1', 'T2'], ['T2', 'LB'], ['T3', 'LB'], ['LB', 'B']] });
+  var callBusy = false;
+  function setupCall() {
+    if (callBusy) { return false; }
+    callBusy = true; map.clear(); ['A', 'LA', 'T1', 'T2', 'T3', 'LB', 'B'].forEach(function (id) { map.light(id, false); });
+    var path = Math.random() < 0.5 ? ['A', 'LA', 'T1', 'T3', 'LB', 'B'] : ['A', 'LA', 'T2', 'LB', 'B'];
+    $('nStatus').className = 'tp-status'; $('nStatus').textContent = 'A sinalização vai na frente, pedindo a cada central que reserve um intervalo de tempo livre no próximo enlace…';
+    path.forEach(function (id, i) { setTimeout(function () { map.light(id, true); }, 300 + i * 350); });
+    var left = 10;
+    for (var i = 0; i < 10; i++) {
+      map.send(path, { delay: 300 + path.length * 350 + i * 180, ms: 1400, color: '#6FB7FF', onDone: function () {
+        left--; if (left === 0) { callBusy = false; $('nStatus').className = 'tp-status tp-ok'; $('nStatus').textContent = '✓ Um circuito está reservado de ponta a ponta: um intervalo de tempo de 64 kbit/s em cada enlace. Todas as amostras fazem o mesmo caminho com o mesmo pequeno atraso, e os intervalos ficam reservados até alguém desligar, mesmo em silêncio.'; }
+      } });
+    }
+    TP.track('digital_call', { tool: TOOL });
+    return path;
+  }
+  $('callBtn').addEventListener('click', setupCall);
+
+  var slotEls = [];
+  for (var s = 0; s < 32; s++) { var el = TP.el('div', 'ex-slot', String(s)); $('slots').appendChild(el); slotEls.push(el); }
+  function drawSlots(n) {
+    var voice = 0;
+    slotEls.forEach(function (el, i) {
+      var cls = 'ex-slot';
+      if (i === 0) { cls += ' sync'; el.title = 'Intervalo 0: alinhamento de quadro'; }
+      else if (i === 16) { cls += ' sig'; el.title = 'Intervalo 16: sinalização'; }
+      else { voice++; if (voice <= n) { cls += ' on'; el.title = 'Intervalo ' + i + ': uma chamada'; } else { el.title = 'Intervalo ' + i + ': livre'; } }
+      el.className = cls;
+    });
+    $('usedBw').textContent = fmt(n * 64) + ' kbit/s';
+  }
+  TP.bind('calls', drawSlots, function (v) { return v + (v === 1 ? ' chamada' : ' chamadas'); });
+
+  function calcB() {
+    var calls = Number($('bCalls').value), mins = Number($('bMins').value), target = Number($('bTarget').value);
+    var A = VE.erlangs(calls, mins * 60), n = VE.linesFor(A, target), p = VE.erlangB(A, n);
+    $('bE').textContent = fmt(A, 1); $('bN').textContent = fmt(n); $('bP').textContent = fmt(p * 100, 2) + '%';
+    $('bU').textContent = n ? fmt(A * (1 - p) / n * 100, 0) + '%' : '–';
+    return { erlangs: A, lines: n, blocking: p };
+  }
+  TP.bind('bCalls', calcB, function (v) { return fmt(v); });
+  TP.bind('bMins', calcB, function (v) { return fmt(v, 1) + ' min'; });
+  $('bTarget').addEventListener('change', calcB);
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['O que fazia uma telefonista em uma central manual?', ['Atendia cada pessoa que ligava e a conectava à linha pedida com um cordão', 'Consertava telefones', 'Contava os pulsos de cada disco', 'Gravava todas as chamadas'], 'Uma lâmpada piscando mostrava uma chamada. A telefonista conectava o cordão, perguntava "Número, por favor?" e ligava a outra ponta do cordão à linha pedida.'],
+    ['Por que as centrais manuais foram substituídas pelas automáticas?', ['As telefonistas não davam conta do tráfego crescente, e a automação era mais rápida e mais privada', 'As telefonistas não podiam ouvir as chamadas', 'As centrais manuais não conseguiam fazer os telefones tocarem', 'Os cordões se desgastavam todo dia'], 'O tráfego crescia mais rápido do que era possível contratar telefonistas, e as máquinas não escutavam as conversas.'],
+    ['O que aciona um seletor de Strowger?', ['Os pulsos do disco de quem liga', 'Uma telefonista', 'Um programa de computador', 'Tons de um teclado'], 'Cada pulso avança a escova uma posição. O disco de quem liga controla diretamente a comutação.'],
+    ['Como se move um seletor de dois movimentos?', ['Sobe um nível por pulso e depois gira até um contato', 'Gira primeiro e depois sobe', 'Só gira', 'Pula direto para o contato'], 'O movimento vertical escolhe o nível, e depois o movimento giratório escolhe o contato nesse nível.'],
+    ['O que um seletor de grupo faz quando "procura"?', ['Gira passando por saídas ocupadas para encontrar uma livre para a etapa seguinte', 'Procura quem está ligando', 'Espera a telefonista', 'Tenta o número de novo'], 'Qualquer saída livre leva à etapa seguinte certa, então ele pega a primeira livre.'],
+    ['Quantos pulsos o dígito 0 envia na discagem por pulsos?', ['10', '0', '1', '9'], 'Zero interrupções não seriam nada, então o 0 envia dez.'],
+    ['Quantos pulsos ao todo são enviados ao discar 999?', ['27', '9', '30', '3'], 'Nove pulsos para cada um dos três dígitos.'],
+    ['Em uma central digital, o que é um "circuito" para uma chamada?', ['Um intervalo de tempo reservado em cada enlace ao longo da rota', 'Um fio de cobre exclusivo de ponta a ponta', 'Uma sequência de pacotes que pode seguir qualquer rota', 'Um canal de rádio'], 'Continua sendo comutação de circuitos: o intervalo fica reservado durante a chamada inteira.'],
+    ['Que taxa de bits um canal telefônico digital usa?', ['64 kbit/s', '8 kbit/s', '2.048 Mbit/s', '1 Mbit/s'], '8,000 amostras por segundo × 8 bits = 64,000 bits por segundo.'],
+    ['Quantos canais de voz um enlace europeu E1 transporta?', ['30', '32', '24', '64'], 'Ele tem 32 intervalos; o intervalo 0 é para o alinhamento de quadro e o intervalo 16 normalmente leva a sinalização.'],
+    ['Qual é a taxa da linha de um enlace E1?', ['2.048 Mbit/s', '64 kbit/s', '1.544 Mbit/s', '10 Mbit/s'], '32 × 8 × 8,000 = 2,048,000 bit/s. (1.544 Mbit/s é o T1 da América do Norte.)'],
+    ['O que a fórmula de Erlang B informa?', ['A probabilidade de uma chamada ser bloqueada para um certo tráfego e número de linhas', 'Quanto tempo quem liga espera em uma fila', 'O volume de uma chamada', 'Até onde um sinal chega'], 'Ela supõe que as chamadas bloqueadas se perdem, sem entrar em fila, o que serve para as linhas entre centrais.'],
+    ['Um tráfego de 10 erlangs significa…', ['Em média, dez linhas estão ocupadas ao mesmo tempo', 'Dez chamadas por hora', 'Dez segundos por chamada', 'Dez centrais estão envolvidas'], 'Um erlang é uma linha mantida ocupada o tempo todo.'],
+    ['Por que uma rede pode aceitar um pouco de bloqueio, como 1%?', ['Linhas suficientes para não haver bloqueio no momento de maior movimento ficariam paradas quase o tempo todo', 'O bloqueio melhora a qualidade do som', 'A lei exige', 'As centrais não conseguem contar além de 99%'], 'Linhas custam dinheiro. Os engenheiros trocam um pouco de bloqueio por uma grande economia.']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  renderBoard(); drawSlots(Number($('calls').value)); calcB();
+  window.__ex = { showTab: showTab, startShift: startShift, endShift: endShift, tick: function (dt) { tick(dt); }, arrive: arrive, pressJack: pressJack, game: function () { return g; }, SUBS: SUBS,
+    planStrowger: planStrowger, dialStrowger: dialStrowger, setupCall: setupCall, drawSlots: drawSlots, calcB: calcB, BANK: BANK, quiz: quiz };
+})();
+</script>
+<script src="/electricity/assets/pt/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 2,   click: '#opStart' },
+  { at: 4,   click: function () { return answerTarget(); } },
+  { at: 6,   click: function () { return connectTarget(); } },
+  { at: 9,   click: function () { return answerTarget(); } },
+  { at: 11,  click: function () { return connectTarget(); } },
+  { at: 14,  click: function () { return answerTarget(); } },
+  { at: 16,  click: function () { return connectTarget(); } },
+  { at: 20,  click: '[data-panel="p-str"]' },
+  { at: 22,  click: '#dial' },
+  { at: 34,  click: '[data-panel="p-dig"]' },
+  { at: 36,  click: '#callBtn' },
+  { at: 42,  scroll: '#slots' },
+  { at: 44,  run: function () { var r = document.getElementById('calls'); r.value = 30; r.dispatchEvent(new Event('input')); } },
+  { at: 47,  scroll: '#bCalls' },
+  { at: 49,  run: function () { var r = document.getElementById('bCalls'); r.value = 900; r.dispatchEvent(new Event('input')); } },
+  { at: 54,  hide: true }
+]);
+function answerTarget() {
+  var g = window.__ex.game(), i = g.state.indexOf('calling');
+  if (i < 0) { window.__ex.arrive(); i = g.state.indexOf('calling'); }
+  return document.querySelectorAll('#jacks .ex-jack')[i];
+}
+function connectTarget() {
+  var g = window.__ex.game(); if (g.sel < 0 || !g.wait[g.sel]) { return null; }
+  return document.querySelectorAll('#jacks .ex-jack')[g.wait[g.sel].want];
+}
+</script>
+</body>
+</html>
