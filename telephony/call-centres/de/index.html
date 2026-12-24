@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="de; source 4bb905daea2e">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Callcenter: interaktiver IVR-Baukasten, Warteschlangen-Simulator und Erlang-C-Rechner | Ellis Knowledge Studio</title>
+<meta name="description" content="Kostenlose interaktive Werkzeuge zum Callcenter ab 16 Jahren: Bau ein Sprachmenü (IVR) und ruf es mit echten DTMF-Tönen an, steuere eine Warteschlange live und beobachte, wie sich der Servicelevel ändert, und berechne dann mit einem Erlang-C-Rechner, wie viele Agenten nötig sind.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/de/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/de/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/call-centres/de/">
+<meta property="og:title" content="Callcenter: IVR-Baukasten, Warteschlangen-Simulator und Erlang C">
+<meta property="og:description" content="Bau ein Telefonmenü und ruf es an, steuere eine Warteschlange live und plane dann die Besetzung mit Erlang C.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  .cc-opt{display:grid;grid-template-columns:44px 1fr 150px 40px;gap:8px;align-items:center;margin:6px 0}
+  .cc-opt .k{font:800 20px 'Baloo 2',sans-serif;color:#0F1C3F;background:#F4B942;border-radius:10px;height:44px;display:flex;align-items:center;justify-content:center}
+  .cc-opt input,.cc-opt select{min-width:0;width:100%}
+  .cc-sub{margin:0 0 6px 26px;padding-left:12px;border-left:3px solid #2C3B72}
+  .cc-x{background:transparent;border:2px solid #2C3B72;color:#C7D2EE;border-radius:10px;height:44px;cursor:pointer;font-weight:800}
+  .cc-x:hover{border-color:#FF6B6B;color:#FF6B6B}
+  .cc-checks{list-style:none;padding:0;margin:8px 0}
+  .cc-checks li{padding:3px 0 3px 26px;position:relative;font-size:15px}
+  .cc-checks li::before{position:absolute;left:0;font-weight:800}
+  .cc-checks li.ok::before{content:"✓";color:#4CC38A}.cc-checks li.no::before{content:"✗";color:#FF6B6B}
+  .cc-phone{max-width:300px}
+  @media (max-width:520px){.cc-opt{grid-template-columns:40px 1fr 40px}.cc-opt select{grid-column:2 / 3}.cc-opt .cc-x{grid-row:1;grid-column:3}}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Callcenter",
+  "description": "Kostenlose interaktive Werkzeuge zum Callcenter ab 16 Jahren: Bau ein Sprachmenü (IVR) und ruf es mit echten DTMF-Tönen an, steuere eine Warteschlange live und beobachte, wie sich der Servicelevel ändert, und berechne dann mit einem Erlang-C-Rechner, wie viele Agenten nötig sind.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/call-centres/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "How a contact centre works: IVR menus, automatic call distribution, queues, service level, average handling time, occupancy, shrinkage and Erlang C staffing",
+  "keywords": "call centre simulator, Erlang C calculator, IVR menu design, ACD, automatic call distributor, service level 80/20, average handling time, occupancy, shrinkage, queueing theory, contact centre training, BTEC Business, T Level Digital",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Telefonie und Sprache",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Website">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/de/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/de/">Startseite</a><span class="eksn-label eksn-push">Mehr von Ellis</span><a href="https://ellisknowledgestudio.com/">Hauptseite</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Schach</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Sprache">&#127760; Deutsch</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/telephony/call-centres/de/" lang="de" hreflang="de" aria-current="true">Deutsch</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Fächer</span><a href="https://classroom.ellisknowledgestudio.com/math/de/">Mathematik</a><a href="https://classroom.ellisknowledgestudio.com/science/de/">Naturwissenschaften</a><a href="https://classroom.ellisknowledgestudio.com/geography/de/">Erdkunde</a><a href="https://classroom.ellisknowledgestudio.com/space/de/">Weltraum</a><a href="https://classroom.ellisknowledgestudio.com/it/de/">Informatik</a><a href="https://classroom.ellisknowledgestudio.com/electricity/de/">Elektrizität und Elektronik</a><a href="https://classroom.ellisknowledgestudio.com/telephony/de/" aria-current="page">Telefonie und Sprache</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Geschichte</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="https://classroom.ellisknowledgestudio.com/de/">Startseite</a> › <a href="https://classroom.ellisknowledgestudio.com/telephony/de/">Telefonie und Sprache</a> › Callcenter</nav>
+  <h1>Callcenter</h1>
+  <p class="lead">„Ihr Anruf ist uns wichtig.“ Hinter dieser Ansage stecken ein Menü, eine Warteschlange und erstaunlich scharfsinnige Mathematik. Bau das Menü, steuere die Warteschlange und finde heraus, wie viele Menschen es braucht, um die Anrufe anzunehmen.</p>
+  <div class="tp-level"><span class="tp-age">Ab 16 Jahren</span><span class="tp-age">Oberstufe</span><span class="tp-age">Berufsausbildung</span><span class="tp-age">Berufliche Schule</span><span class="tp-age">Hochschule</span><span class="tp-age">Betriebliche Weiterbildung</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-in" type="button">1. Ein Blick ins Callcenter</button>
+    <button class="tp-tab" data-panel="p-ivr" type="button">2. Ein Menü bauen</button>
+    <button class="tp-tab" data-panel="p-q" type="button">3. Die Warteschlange steuern</button>
+    <button class="tp-tab" data-panel="p-erl" type="button">4. Erlang C</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Quiz</button>
+  </div>
+
+  <section class="tp-panel" id="p-in">
+    <h2>Der Weg eines Anrufs</h2>
+    <p>Ein Callcenter (oder <span class="tp-term">Contact-Center</span>, sobald E-Mail und Chat dazukommen) ist eine Telefonanlage, die eine Flut eingehender Anrufe auf ein Team von <span class="tp-term">Agenten</span> verteilt. Verfolge einen Anruf auf seinem Weg hindurch.</p>
+    <div id="chain"></div>
+    <h3>Die Kennzahlen, auf die Führungskräfte achten</h3>
+    <div class="tp-cards">
+      <div class="tp-card"><h3>Servicelevel</h3><p>Der Anteil der Anrufe, die innerhalb einer Zielzeit angenommen werden. Das klassische Ziel ist 80 % innerhalb von 20 Sekunden, geschrieben 80/20.</p></div>
+      <div class="tp-card"><h3>AHT</h3><p>Durchschnittliche Bearbeitungszeit (Average Handling Time): Gesprächszeit plus Haltezeit plus Nacharbeit, nachdem der Anrufer aufgelegt hat.</p></div>
+      <div class="tp-card"><h3>Abbruchquote</h3><p>Der Anteil der Anrufer, die aufgeben und auflegen, bevor ein Agent annimmt.</p></div>
+      <div class="tp-card"><h3>Auslastung</h3><p>Der Anteil ihrer angemeldeten Zeit, den Agenten mit Anrufen verbringen. Liegt er lange über etwa 85 %, brennen Menschen aus.</p></div>
+      <div class="tp-card"><h3>Ausfallzeit (Shrinkage)</h3><p>Bezahlte Zeit, in der Agenten nicht für Anrufe verfügbar sind: Pausen, Schulungen, Besprechungen, Urlaub und Krankheit. Oft rund 30 %.</p></div>
+      <div class="tp-card"><h3>ASA</h3><p>Durchschnittliche Annahmezeit (Average Speed of Answer): die mittlere Zeit, die Anrufer in der Warteschlange warten.</p></div>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-ivr">
+    <h2>Bau ein Menü nach dem Muster „Drücken Sie die 1 für …“</h2>
+    <p>Ein <span class="tp-term">Sprachdialogsystem (IVR, Interactive Voice Response)</span> spielt aufgezeichnete Ansagen ab und hört auf die Töne, die dein Tastenfeld sendet. Entwirf ein Menü für einen Breitbandanbieter und ruf es dann an.</p>
+    <div class="tp-cols">
+      <div class="tp-box">
+        <h3>Dein Menü</h3>
+        <div class="tp-ctrl"><label for="iGreet">Begrüßung</label><input type="text" id="iGreet" maxlength="120"></div>
+        <div id="iEditor"></div>
+        <div class="tp-row">
+          <button class="tp-btn small" id="iAdd" type="button">+ Option hinzufügen</button>
+          <button class="tp-btn small ghost" id="iGood" type="button">Gutes Beispiel laden</button>
+          <button class="tp-btn small ghost" id="iBad" type="button">Schlechtes Beispiel laden</button>
+        </div>
+        <h3>Design-Check</h3>
+        <ul class="cc-checks" id="iChecks"></ul>
+      </div>
+      <div class="tp-box">
+        <h3>Anrufen</h3>
+        <div class="cc-phone">
+          <div class="tp-display" id="iScreen" aria-live="polite">Drück auf „Anrufen“, um dein Menü anzurufen.</div>
+          <div class="tp-row">
+            <button class="tp-btn" id="iCall" type="button">📞 Anrufen</button>
+            <button class="tp-btn danger" id="iHang" type="button" disabled>Auflegen</button>
+          </div>
+          <div id="iPad"></div>
+          <label class="tp-check" style="margin-top:10px"><input type="checkbox" id="iSpeak" checked> Ansagen vorlesen</label>
+        </div>
+        <p class="tp-status" id="iResult" aria-live="polite"></p>
+        <p class="tp-small">Drück <strong>*</strong>, um ein Menü noch einmal zu hören. Jede Taste sendet zwei Töne gleichzeitig (DTMF); das IVR erkennt am Frequenzpaar, welche Taste du gedrückt hast.</p>
+      </div>
+    </div>
+    <div class="tp-explain"><strong>Gute Menüs sind kurz.</strong> Anrufer merken sich etwa vier Optionen, und das Letzte, was sie hören, behalten sie am leichtesten. Nenn also zuerst den Grund und dann die Taste: „Für Störungen drücken Sie die 2“, nicht „Drücken Sie die 2 für Störungen“. Setz den häufigsten Grund an den Anfang und biete immer einen Weg zu einem Menschen an.</div>
+  </section>
+
+  <section class="tp-panel" id="p-q">
+    <h2>Die Warteschlange steuern</h2>
+    <p>Anrufe kommen zufällig herein. Die <span class="tp-term">automatische Anrufverteilung (ACD)</span> gibt jeden Anruf an einen freien Agenten weiter oder hält ihn in einer Warteschlange. Du bist die Führungskraft: Eine Sekunde hier ist eine Minute der Schicht.</p>
+    <canvas class="tp-canvas" id="qCanvas" style="height:250px" aria-label="Anrufer, die in einer Warteschlange warten, und Agenten, die Anrufe bearbeiten"></canvas>
+    <div class="tp-legend"><span style="--c:#4CC38A">Wartet, innerhalb der Zielzeit</span><span style="--c:#F4B942">Wartet, über der Zielzeit</span><span style="--c:#6FB7FF">Agent im Gespräch</span><span style="--c:#26356b">Agent frei</span></div>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="qCalls">Anrufe pro Stunde <output id="qCallsOut"></output></label><input type="range" id="qCalls" min="20" max="600" step="10" value="120"></div>
+      <div class="tp-ctrl"><label for="qAht">Durchschnittliche Bearbeitungszeit <output id="qAhtOut"></output></label><input type="range" id="qAht" min="60" max="600" step="15" value="240"></div>
+      <div class="tp-ctrl"><label for="qAgents">Agenten am Telefon <output id="qAgentsOut"></output></label><input type="range" id="qAgents" min="1" max="40" step="1" value="12"></div>
+      <div class="tp-ctrl"><label for="qPat">Geduld der Anrufer (Durchschnitt) <output id="qPatOut"></output></label><input type="range" id="qPat" min="0" max="600" step="15" value="120"></div>
+    </div>
+    <div class="tp-row">
+      <button class="tp-btn" id="qGo" type="button">▶ Schicht starten</button>
+      <button class="tp-btn ghost" id="qRush" type="button">Mittagsansturm (×2 für 15 min)</button>
+      <button class="tp-btn ghost" id="qReset" type="button">Zurücksetzen</button>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="qClock">0:00</b><span>Schichtzeit</span></div>
+      <div class="tp-stat" id="qSlBox"><b id="qSl">–</b><span>Servicelevel (20 s)</span></div>
+      <div class="tp-stat"><b id="qAsa">–</b><span>Durchschnittliche Wartezeit</span></div>
+      <div class="tp-stat"><b id="qAband">–</b><span>Abgebrochen</span></div>
+      <div class="tp-stat"><b id="qOcc">–</b><span>Auslastung</span></div>
+      <div class="tp-stat"><b id="qLong">–</b><span>Längste Wartezeit</span></div>
+    </div>
+    <div class="tp-explain" id="qTip"><strong>Finde die Klippe.</strong> Die Arbeitslast beträgt hier 8 Erlang. Starte die Schicht mit 12 Agenten und nimm dann einen nach dem anderen weg. Von 12 auf 11 sinkt der Servicelevel ein wenig. Bei 10 sackt er ab, bei 9 bricht er ein, und bei 8 bleibt die Warteschlange nur deshalb endlich, weil Anrufer aufgeben. Die Besetzung einer Warteschlange verläuft nicht linear: Ein Agent zu wenig kostet weit mehr als ein Agent zu viel.</div>
+  </section>
+
+  <section class="tp-panel" id="p-erl">
+    <h2>Wie viele Agenten?</h2>
+    <p>1917 veröffentlichte der dänische Ingenieur A. K. Erlang die Formel, mit der Callcenter bis heute ihre Besetzung planen. Miss zuerst die Arbeitslast in <span class="tp-term">Erlang</span>: die durchschnittliche Zahl gleichzeitig laufender Anrufe.</p>
+    <div class="tp-formula">Erlang = <em>Anrufe pro Stunde</em> × <em>AHT in Sekunden</em> ÷ 3600</div>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="eCalls">Anrufe pro Stunde</label><input type="number" id="eCalls" min="1" max="20000" value="120"></div>
+      <div class="tp-ctrl"><label for="eAht">Durchschnittliche Bearbeitungszeit (Sekunden)</label><input type="number" id="eAht" min="10" max="3600" value="240"></div>
+      <div class="tp-ctrl"><label for="eSl">Ziel-Servicelevel (%)</label><input type="number" id="eSl" min="1" max="99" value="80"></div>
+      <div class="tp-ctrl"><label for="eSec">… angenommen innerhalb von (Sekunden)</label><input type="number" id="eSec" min="0" max="600" value="20"></div>
+      <div class="tp-ctrl"><label for="eShr">Ausfallzeit (%)</label><input type="number" id="eShr" min="0" max="60" value="30"></div>
+      <div class="tp-ctrl"><label for="eOcc">Maximale Auslastung (%)</label><input type="number" id="eOcc" min="50" max="100" value="85"></div>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="eErl"></b><span>Arbeitslast</span></div>
+      <div class="tp-stat good"><b id="eN"></b><span>Agenten am Telefon</span></div>
+      <div class="tp-stat good"><b id="eRost"></b><span>Einzuplanende Agenten</span></div>
+      <div class="tp-stat"><b id="eGot"></b><span>Erreichter Servicelevel</span></div>
+      <div class="tp-stat"><b id="eAsa"></b><span>Durchschnittliche Wartezeit</span></div>
+      <div class="tp-stat"><b id="eOccOut"></b><span>Auslastung</span></div>
+    </div>
+    <canvas class="tp-canvas" id="eChart" style="height:220px" aria-label="Diagramm des Servicelevels in Abhängigkeit von der Zahl der Agenten"></canvas>
+    <div class="tp-tablewrap"><table class="tp-table" id="eTable"></table></div>
+    <div class="tp-explain"><strong>So liest du die Tabelle.</strong> Gibt es weniger Agenten als Erlang, wächst die Warteschlange grenzenlos. Knapp darüber macht jeder zusätzliche Agent einen dramatischen Unterschied, später fast keinen mehr. Erlang C nimmt an, dass Anrufe zufällig eintreffen und niemand auflegt; echte Warteschlangen mit ungeduldigen Anrufern schneiden daher etwas besser ab als vorhergesagt. Große Teams sind außerdem effizienter als kleine: Für doppelt so viele Anrufe braucht man weniger als doppelt so viele Agenten.</div>
+    <div class="tp-box">
+      <h3>Üben</h3>
+      <p class="tp-q" id="pQ"></p>
+      <div class="tp-ans"><input class="tp-in" id="pIn" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort"><span class="unit" id="pUnit"></span>
+        <button class="tp-btn" id="pCheck" type="button">Prüfen</button><button class="tp-btn ghost" id="pNext" type="button">Neue Frage</button></div>
+      <p class="tp-status" id="pFb" aria-live="polite"></p>
+      <p class="tp-score" id="pScore"></p>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-quiz"><h2>Quiz</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="https://classroom.ellisknowledgestudio.com/telephony/de/">← Alle Werkzeuge zu Telefonie und Sprache</a></p>
+</div>
+<script src="/telephony/assets/de/voice-engine.js"></script>
+<script src="/telephony/assets/de/voice-ui.js"></script>
+<script src="/telephony/assets/de/diagram.js"></script>
+<script>
+/* Call Centres. Erlang B/C, service level and staffing sums are in /telephony/assets/voice-engine.js (VoiceEngine). */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'call-centres';
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { hangUp(true); if (id === 'p-q') { drawQueue(); } else { pauseShift(); } if (id === 'p-erl') { calcErlang(); } } });
+
+  /* --------------------------------------------------- 1. inside a call centre */
+  TPDiagram.signalPath($('chain'), { stages: [
+    { icon: '📱', label: 'Anrufer', sub: 'wählt die Nummer', text: 'Ein Kunde wählt eine kostenlose Servicenummer oder eine Ortsnummer. Seine Telefongesellschaft leitet den Anruf in Richtung des Unternehmens.' },
+    { icon: '🔌', label: 'Bündel', sub: 'Leitungen hinein', text: 'Der Anruf kommt über ein Leitungsbündel (Trunk) an: eine Gruppe von Leitungen vom Telefonnetz in das Unternehmen. Heute ist das meist ein SIP-Trunk über das Internet. Gibt es zu wenige Leitungen, hören Anrufer das Besetztzeichen.' },
+    { icon: '🔢', label: 'IVR', sub: 'Drücken Sie die 1 …', text: 'Das Sprachdialogsystem nimmt sofort ab, spielt ein Menü ab und erfasst Tastendrücke. Es findet heraus, warum der Kunde anruft, und kann einfache Anliegen wie eine Kontostandsabfrage ohne Agenten erledigen.' },
+    { icon: '⏳', label: 'ACD-Warteschlange', sub: 'wartet in der Schlange', text: 'Die automatische Anrufverteilung stellt den Anruf in die richtige Warteschlange und wählt einen Agenten aus, normalerweise den, der am längsten frei ist. Mit skillbasiertem Routing wählt sie einen Agenten, der für diese Art von Anruf geschult ist.' },
+    { icon: '🎧', label: 'Agent', sub: 'nimmt an', text: 'Das Telefon des Agenten klingelt, und dank Computer-Telefonie-Integration (CTI) erscheint im selben Moment der Kundendatensatz auf dem Bildschirm: ein „Screen-Pop“.' },
+    { icon: '📝', label: 'Nacharbeit', sub: 'Notizen', text: 'Nachdem der Anrufer aufgelegt hat, schließt der Agent Notizen und Folgeaufgaben ab. Diese Nachbearbeitung zählt zur Bearbeitungszeit, und der Agent kann erst danach den nächsten Anruf annehmen.' },
+    { icon: '⏺️', label: 'Aufzeichnung', sub: 'speichert den Anruf', text: 'Die meisten Callcenter zeichnen Anrufe auf: für Schulungen, zur Klärung von Streitfällen und in manchen Branchen, weil das Gesetz es verlangt. Die Aufzeichnung muss pausieren, während ein Kunde seine Kartendaten vorliest.' }
+  ] });
+
+  /* ------------------------------------------------------------ 2. IVR builder */
+  var DESTS = [['q:Vertrieb', 'Warteschlange Vertrieb'], ['q:Störungen', 'Warteschlange Störungen'], ['q:Rechnungen', 'Warteschlange Rechnungen'], ['q:Umzug', 'Warteschlange Umzug'], ['q:Vermittlung', 'Ein Mitarbeiter der Vermittlung'], ['msg', 'Aufgezeichnete Ansage, dann auflegen'], ['menu', 'Ein weiteres Menü …']];
+  var GOOD = { greet: 'Vielen Dank für Ihren Anruf bei Seaview Broadband.', options: [
+    { label: 'für Störungsmeldungen', dest: 'q:Störungen' }, { label: 'für Rechnungen und Zahlungen', dest: 'q:Rechnungen' }, { label: 'für Neuverträge oder Tarifwechsel', dest: 'q:Vertrieb' }, { label: 'für alle anderen Anliegen', dest: 'q:Vermittlung' }] };
+  var BAD = { greet: 'Willkommen bei Seaview Broadband. Ihr Anruf ist uns wichtig. Bitte hören Sie genau zu, denn unsere Optionen haben sich vor Kurzem geändert.', options: [
+    { label: 'für Verkaufsanfragen von Neukunden', dest: 'q:Vertrieb' }, { label: 'für unsere Öffnungszeiten', dest: 'msg' }, { label: 'für unsere Postanschrift', dest: 'msg' },
+    { label: 'für Rechnungen', dest: 'menu', sub: [{ label: 'für Lastschriften', dest: 'menu', sub: [] }, { label: 'für Papierrechnungen', dest: 'msg' }, { label: 'für Erstattungen', dest: 'msg' }] },
+    { label: 'für einen Umzug', dest: 'q:Umzug' }, { label: 'für Geschäftskonten', dest: 'msg' }, { label: '', dest: 'q:Störungen' }] };
+  var ivr = JSON.parse(JSON.stringify(GOOD));
+  function promptFor(opts) { return opts.map(function (o, i) { return (o.label ? o.label.charAt(0).toUpperCase() + o.label.slice(1) : 'Für Option ' + (i + 1)) + ', drücken Sie die ' + (i + 1) + '.'; }).join(' '); }
+  function renderEditor() {
+    $('iGreet').value = ivr.greet;
+    var ed = $('iEditor'); ed.innerHTML = '';
+    function row(list, i, depth) {
+      var o = list[i], r = TP.el('div', 'cc-opt'), inp = TP.el('input', 'tp-in'), sel = TP.el('select', 'tp-in'), x = TP.el('button', 'cc-x', '×');
+      r.appendChild(TP.el('span', 'k', String(i + 1)));
+      inp.type = 'text'; inp.value = o.label; inp.maxLength = 60; inp.placeholder = 'wofür?'; inp.setAttribute('aria-label', 'What option ' + (i + 1) + ' – wofür');
+      inp.addEventListener('input', function () { o.label = inp.value; checks(); });
+      DESTS.forEach(function (d) { if (d[0] === 'menu' && depth >= 2) { return; } var op = TP.el('option', '', d[1]); op.value = d[0]; sel.appendChild(op); });
+      sel.value = o.dest; sel.setAttribute('aria-label', 'Where option ' + (i + 1) + ' – wohin');
+      sel.addEventListener('change', function () { o.dest = sel.value; if (o.dest === 'menu' && !o.sub) { o.sub = [{ label: '', dest: 'q:Vermittlung' }]; } renderEditor(); });
+      x.type = 'button'; x.setAttribute('aria-label', 'Remove option ' + (i + 1));
+      x.addEventListener('click', function () { list.splice(i, 1); renderEditor(); });
+      r.appendChild(inp); r.appendChild(sel); r.appendChild(x);
+      return r;
+    }
+    function block(list, depth, parent) {
+      list.forEach(function (o, i) {
+        parent.appendChild(row(list, i, depth));
+        if (o.dest === 'menu') {
+          var sub = TP.el('div', 'cc-sub'); o.sub = o.sub || [];
+          block(o.sub, depth + 1, sub);
+          if (o.sub.length < 9) { var add = TP.el('button', 'tp-btn small ghost', '+ Zu diesem Menü hinzufügen'); add.type = 'button'; add.addEventListener('click', function () { o.sub.push({ label: '', dest: 'q:Vermittlung' }); renderEditor(); }); sub.appendChild(add); }
+          parent.appendChild(sub);
+        }
+      });
+    }
+    block(ivr.options, 1, ed);
+    $('iAdd').disabled = ivr.options.length >= 9;
+    checks();
+  }
+  /* Design check: the rules of thumb IVR designers use. */
+  function audit() {
+    var maxOpts = 0, depth = 0, blanks = 0, people = 0, dead = 0, words = ivr.greet.split(/\s+/).filter(Boolean).length + promptFor(ivr.options).split(/\s+/).length;
+    (function walk(list, d) {
+      depth = Math.max(depth, d); maxOpts = Math.max(maxOpts, list.length);
+      list.forEach(function (o) { if (!o.label.trim()) { blanks++; } if (o.dest.charAt(0) === 'q') { people++; } if (o.dest === 'menu') { if (!o.sub || !o.sub.length) { dead++; } else { walk(o.sub, d + 1); } } });
+    })(ivr.options, 1);
+    var secs = Math.round(words / 2.5);
+    return { maxOpts: maxOpts, depth: depth, blanks: blanks, people: people, dead: dead, seconds: secs, options: ivr.options.length,
+      list: [
+        [ivr.options.length > 0, 'Das Menü hat mindestens eine Option'],
+        [maxOpts <= 5, 'Kein Menü hat mehr als 5 Optionen (das längste: ' + maxOpts + ')'],
+        [depth <= 2, 'Nicht mehr als 2 Ebenen tief (die tiefste: ' + depth + ')'],
+        [people > 0, 'Es gibt einen Weg zu einem Menschen'],
+        [blanks === 0, 'Jede Option sagt, wofür sie da ist' + (blanks ? ' (' + blanks + ' leer)' : '')],
+        [dead === 0, 'Kein Menü führt in eine Sackgasse'],
+        [secs <= 25, 'Das erste Menü ist in unter 25 Sekunden angehört (etwa ' + secs + ' s)']
+      ] };
+  }
+  function checks() {
+    var a = audit(), ul = $('iChecks'); ul.innerHTML = '';
+    a.list.forEach(function (c) { ul.appendChild(TP.el('li', c[0] ? 'ok' : 'no', c[1])); });
+    return a;
+  }
+  $('iGreet').addEventListener('input', function () { ivr.greet = $('iGreet').value; checks(); });
+  $('iAdd').addEventListener('click', function () { ivr.options.push({ label: '', dest: 'q:Vermittlung' }); renderEditor(); });
+  function loadIvr(which) { hangUp(true); ivr = JSON.parse(JSON.stringify(which === 'bad' ? BAD : GOOD)); renderEditor(); TP.track('ivr_load', { tool: TOOL, which: which }); }
+  $('iGood').addEventListener('click', function () { loadIvr('good'); });
+  $('iBad').addEventListener('click', function () { loadIvr('bad'); });
+
+  /* ringing the menu */
+  var callState = null, pad = TP.keypad($('iPad'), { onKey: onKey });
+  pad.enable(false);
+  function say(text) {
+    $('iScreen').textContent = text;
+    if ($('iSpeak').checked && window.speechSynthesis && !(window.EKDemo && window.EKDemo.active)) {
+      try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 1.05; window.speechSynthesis.speak(u); } catch (e) {}
+    }
+  }
+  function startCall() {
+    if (!ivr.options.length) { $('iResult').className = 'tp-status tp-no'; $('iResult').textContent = 'Füge zuerst mindestens eine Option hinzu.'; return; }
+    callState = { menu: ivr.options, keys: [], levels: 1, errors: 0, t0: Date.now() };
+    $('iCall').disabled = true; $('iHang').disabled = false; pad.enable(true); $('iResult').textContent = ''; $('iResult').className = 'tp-status';
+    say(ivr.greet + ' ' + promptFor(ivr.options));
+    TP.track('ivr_call', { tool: TOOL });
+  }
+  function endCall(text, ok) {
+    var s = callState; callState = null;
+    $('iCall').disabled = false; $('iHang').disabled = true; pad.enable(false);
+    if (text) { say(text); }
+    if (s && ok !== undefined) {
+      $('iResult').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+      $('iResult').textContent = (ok ? '✓ Verbunden. ' : '✗ Anruf beendet. ') + 'Gedrückte Tasten: ' + (s.keys.join(' ') || 'none') + ' · gehörte Menüs: ' + s.levels + ' · falsche Tasten: ' + s.errors + '.';
+    }
+    return s;
+  }
+  function hangUp(quiet) { if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} } if (callState) { endCall(quiet ? '' : 'Anruf beendet.'); if (quiet) { $('iScreen').textContent = 'Drück auf „Anrufen“, um dein Menü anzurufen.'; } } }
+  function onKey(k) {
+    var s = callState; if (!s) { return; }
+    s.keys.push(k);
+    if (k === '*') { say(promptFor(s.menu)); return; }
+    var o = s.menu[Number(k) - 1];
+    if (!/^[1-9]$/.test(k) || !o) {
+      s.errors++;
+      if (s.errors >= 3) { endCall('Entschuldigung, wir haben gerade technische Probleme. Auf Wiederhören.', false); return; }
+      say('Entschuldigung, die Taste ' + (k === '#' ? 'Raute' : k) + ' ist keine gültige Option. ' + promptFor(s.menu)); return;
+    }
+    if (o.dest === 'menu') {
+      if (!o.sub || !o.sub.length) { endCall('… Stille. Dieses Menü hat keine Optionen: eine Sackgasse.', false); return; }
+      s.menu = o.sub; s.levels++; say(promptFor(o.sub)); return;
+    }
+    if (o.dest === 'msg') { endCall('Eine aufgezeichnete Ansage läuft. Vielen Dank für Ihren Anruf. Auf Wiederhören.', false); return; }
+    var name = o.dest.slice(2);
+    endCall(name === 'Vermittlung' ? 'Bitte bleiben Sie dran. Wir verbinden Sie mit der Vermittlung.' : 'Bitte bleiben Sie dran. Sie sind in der Warteschlange ' + name + ' – wir sind gleich für Sie da.', true);
+  }
+  $('iCall').addEventListener('click', function () { TP.ctx(); startCall(); });
+  $('iHang').addEventListener('click', function () { hangUp(false); });
+
+  /* -------------------------------------------------------------- 3. the queue */
+  var TARGET = 20;
+  function newShift(seed) { return { t: 0, rand: VE.rng(seed === undefined ? 5 : seed), waiting: [], agents: [], answered: 0, inTarget: 0, abandoned: 0, waitSum: 0, longest: 0, busyTime: 0, staffTime: 0, rushUntil: -1, offered: 0 }; }
+  var shift = newShift(), running = null;
+  function expo(s, mean) { return -Math.log(1 - s.rand()) * mean; }
+  /* Advance the simulation by one second of shift time. p = { calls, aht, agents, patience } */
+  function step(s, p) {
+    var i;
+    while (s.agents.length < p.agents) { s.agents.push({ until: -1 }); }
+    if (s.agents.length > p.agents) {                                 /* agents sent home finish their current call first */
+      for (i = s.agents.length - 1; i >= 0 && s.agents.length > p.agents; i--) { if (s.agents[i].until <= s.t) { s.agents.splice(i, 1); } }
+    }
+    var rate = p.calls / 3600 * (s.t < s.rushUntil ? 2 : 1);
+    if (s.rand() < rate) { s.waiting.push({ at: s.t, gives: p.patience > 0 ? s.t + expo(s, p.patience) : Infinity }); s.offered++; }
+    if (rate > 1 && s.rand() < rate - 1) { s.waiting.push({ at: s.t, gives: p.patience > 0 ? s.t + expo(s, p.patience) : Infinity }); s.offered++; }
+    for (i = s.waiting.length - 1; i >= 0; i--) { if (s.waiting[i].gives <= s.t) { s.longest = Math.max(s.longest, s.t - s.waiting[i].at); s.waiting.splice(i, 1); s.abandoned++; } }
+    var usable = Math.min(s.agents.length, Math.max(p.agents, 0));
+    for (i = 0; i < s.agents.length; i++) {
+      var a = s.agents[i];
+      if (a.until <= s.t && s.waiting.length && i < Math.max(usable, 0) ) {
+        var c = s.waiting.shift(), w = s.t - c.at;
+        s.answered++; s.waitSum += w; s.longest = Math.max(s.longest, w); if (w <= TARGET) { s.inTarget++; }
+        a.start = s.t; a.until = s.t + Math.max(5, expo(s, p.aht));
+      }
+      if (a.until > s.t) { s.busyTime++; }
+    }
+    s.staffTime += s.agents.length; s.t++;
+  }
+  function results(s) {
+    var done = s.answered + s.abandoned;
+    return { answered: s.answered, abandoned: s.abandoned, offered: s.offered, sl: done ? s.inTarget / done : null, asa: s.answered ? s.waitSum / s.answered : null,
+      abandonPct: done ? s.abandoned / done * 100 : null, occupancy: s.staffTime ? s.busyTime / s.staffTime : null, longest: s.longest, waiting: s.waiting.length };
+  }
+  function qParams() { return { calls: Number($('qCalls').value), aht: Number($('qAht').value), agents: Number($('qAgents').value), patience: Number($('qPat').value) }; }
+  function clock(t) { var h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return h + ':' + (m < 10 ? '0' : '') + m; }
+  function mmss(sec) { sec = Math.round(sec); return sec < 60 ? sec + ' s' : Math.floor(sec / 60) + ' min ' + (sec % 60) + ' s'; }
+  function drawQueue() {
+    var c = TP.fitCanvas($('qCanvas')), g = c.g, s = shift, i;
+    g.clearRect(0, 0, c.w, c.h);
+    g.fillStyle = '#C7D2EE'; g.font = '700 13px Nunito Sans, sans-serif';
+    g.fillText('Warteschlange: ' + s.waiting.length + ' warten' + (s.t < s.rushUntil ? '   ·   MITTAGSANSTURM' : ''), 12, 20);
+    var per = Math.max(1, Math.floor((c.w - 24) / 18));
+    for (i = 0; i < Math.min(s.waiting.length, per * 4); i++) {
+      var w = s.t - s.waiting[i].at;
+      g.fillStyle = w <= TARGET ? '#4CC38A' : '#F4B942';
+      g.beginPath(); g.arc(c.w - 21 - (i % per) * 18, 40 + Math.floor(i / per) * 18, 7, 0, Math.PI * 2); g.fill();
+    }
+    if (s.waiting.length > per * 4) { g.fillStyle = '#FF6B6B'; g.fillText('+' + (s.waiting.length - per * 4) + ' weitere', 12, 40 + 4 * 18); }
+    var n = s.agents.length || Number($('qAgents').value), cols = Math.min(n, Math.max(1, Math.floor((c.w - 24) / 44))), rows = Math.ceil(n / cols), bw = Math.min(56, (c.w - 24) / cols - 6), top = c.h - rows * 34 - 8;
+    g.fillStyle = '#C7D2EE'; g.fillText('Agenten', 12, top - 8);
+    for (i = 0; i < n; i++) {
+      var a = s.agents[i], x = 12 + (i % cols) * (bw + 6), y = top + Math.floor(i / cols) * 34, busy = a && a.until > s.t;
+      g.fillStyle = '#26356b'; g.fillRect(x, y, bw, 26);
+      if (busy) { g.fillStyle = '#6FB7FF'; g.fillRect(x, y, bw * Math.min(1, (s.t - a.start) / Math.max(1, a.until - a.start)), 26); }
+      g.strokeStyle = busy ? '#6FB7FF' : '#2C3B72'; g.lineWidth = 1.5; g.strokeRect(x + 0.5, y + 0.5, bw - 1, 25);
+    }
+    var r = results(s);
+    $('qClock').textContent = clock(s.t);
+    $('qSl').textContent = r.sl === null ? '–' : fmt(r.sl * 100) + '%';
+    $('qSlBox').className = 'tp-stat ' + (r.sl === null ? '' : r.sl >= 0.8 ? 'good' : r.sl < 0.6 ? 'bad' : '');
+    $('qAsa').textContent = r.asa === null ? '–' : mmss(r.asa);
+    $('qAband').textContent = r.abandonPct === null ? '–' : fmt(r.abandonPct) + '% (' + r.abandoned + ')';
+    $('qOcc').textContent = r.occupancy === null ? '–' : fmt(r.occupancy * 100) + '%';
+    $('qLong').textContent = r.longest ? mmss(r.longest) : '–';
+  }
+  function pauseShift() { if (running) { clearInterval(running); running = null; $('qGo').textContent = '▶ Weiter'; } }
+  function startShift() {
+    if (running) { pauseShift(); return; }
+    $('qGo').textContent = '❚❚ Pause';
+    running = setInterval(function () { var p = qParams(); for (var k = 0; k < 3; k++) { step(shift, p); } drawQueue(); if (shift.t >= 8 * 3600) { pauseShift(); $('qGo').textContent = '▶ Schicht starten'; TP.track('shift_done', { tool: TOOL, sl: Math.round((results(shift).sl || 0) * 100) }); } }, 50);
+    TP.track('shift_start', { tool: TOOL });
+  }
+  function resetShift() { pauseShift(); shift = newShift(); $('qGo').textContent = '▶ Schicht starten'; drawQueue(); }
+  /* Run a whole shift at once, for tests: returns the results. */
+  function simulate(p, seconds, seed) { var s = newShift(seed); for (var i = 0; i < seconds; i++) { step(s, p); } return results(s); }
+  $('qGo').addEventListener('click', startShift);
+  $('qReset').addEventListener('click', resetShift);
+  $('qRush').addEventListener('click', function () { shift.rushUntil = shift.t + 15 * 60; if (!running) { startShift(); } TP.track('rush', { tool: TOOL }); });
+  TP.bind('qCalls', qNote); TP.bind('qAht', qNote, function (v) { return mmss(v); }); TP.bind('qAgents', qNote);
+  TP.bind('qPat', qNote, function (v) { return v === 0 ? 'legen nie auf' : mmss(v); });
+  function qNote() { if (!running) { drawQueue(); } }
+
+  /* ---------------------------------------------------------------- 4. Erlang C */
+  function num(id, lo, hi) { var v = Number($(id).value); if (!isFinite(v)) { v = lo; } return Math.max(lo, Math.min(hi, v)); }
+  function calcErlang() {
+    var o = { callsPerHour: num('eCalls', 1, 20000), aht: num('eAht', 10, 3600), targetSL: num('eSl', 1, 99) / 100, targetSec: num('eSec', 0, 600), shrinkage: num('eShr', 0, 60) / 100, maxOcc: num('eOcc', 50, 100) / 100 };
+    var r = VE.agentsFor(o), A = r.erlangs;
+    $('eErl').textContent = fmt(A, 2) + ' erlangs';
+    $('eN').textContent = r.agents; $('eRost').textContent = r.rostered;
+    $('eGot').textContent = fmt(r.serviceLevel * 100, 1) + '%'; $('eAsa').textContent = mmss(r.asa); $('eOccOut').textContent = fmt(r.occupancy * 100) + '%';
+    var lo = Math.max(1, Math.floor(A) + 1 - 1), first = Math.max(1, Math.min(lo, r.agents - 3)), rows = [], n;
+    for (n = first; n <= Math.max(r.agents + 4, first + 8); n++) { rows.push({ n: n, sl: VE.serviceLevel(A, n, o.aht, o.targetSec), asa: VE.asa(A, n, o.aht), occ: A / n, pw: VE.erlangC(A, n) }); }
+    var t = $('eTable'); t.innerHTML = '';
+    var head = t.insertRow(); ['Agenten', 'Servicelevel', 'Durchschn. Wartezeit', 'Anrufer, die warten', 'Auslastung'].forEach(function (h, i) { var th = TP.el('th', i ? 'num' : '', h); head.appendChild(th); });
+    rows.forEach(function (x) {
+      var row = t.insertRow(); if (x.n === r.agents) { row.className = 'is-pick'; }
+      [String(x.n), x.occ >= 1 ? 'queue never clears' : fmt(x.sl * 100, 1) + '%', x.occ >= 1 ? '∞' : mmss(x.asa), fmt(x.pw * 100) + '%', fmt(Math.min(1, x.occ) * 100) + '%'].forEach(function (v, i) { row.appendChild(TP.el('td', i ? 'num' : '', v)); });
+    });
+    /* chart: service level against agents */
+    var c = TP.fitCanvas($('eChart')), g = c.g, L = 44, B = 28, W = c.w - L - 12, H = c.h - B - 12, i;
+    g.clearRect(0, 0, c.w, c.h); g.font = '12px Nunito Sans, sans-serif'; g.fillStyle = '#C7D2EE'; g.strokeStyle = '#26356b'; g.lineWidth = 1;
+    for (i = 0; i <= 4; i++) { var gy = 12 + H - H * i / 4; g.beginPath(); g.moveTo(L, gy); g.lineTo(L + W, gy); g.stroke(); g.textAlign = 'right'; g.fillText(i * 25 + '%', L - 6, gy + 4); }
+    var ty = 12 + H - H * o.targetSL; g.strokeStyle = '#4CC38A'; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(L, ty); g.lineTo(L + W, ty); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = '#F4B942'; g.lineWidth = 2.5; g.beginPath();
+    rows.forEach(function (x, k) { var px = L + W * k / (rows.length - 1), py = 12 + H - H * x.sl; if (k === 0) { g.moveTo(px, py); } else { g.lineTo(px, py); } }); g.stroke();
+    rows.forEach(function (x, k) {
+      var px = L + W * k / (rows.length - 1), py = 12 + H - H * x.sl;
+      g.fillStyle = x.n === r.agents ? '#4CC38A' : '#F4B942'; g.beginPath(); g.arc(px, py, x.n === r.agents ? 6 : 3.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#C7D2EE'; g.textAlign = 'center'; g.fillText(String(x.n), px, c.h - 8);
+    });
+    g.textAlign = 'left';
+    return r;
+  }
+  ['eCalls', 'eAht', 'eSl', 'eSec', 'eShr', 'eOcc'].forEach(function (id) { $(id).addEventListener('input', calcErlang); });
+
+  var pq = null, pRight = 0, pDone = 0;
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function makeQ(type) {
+    type = type || pick(['erlangs', 'erlangs', 'occ', 'roster', 'aht', 'sl']);
+    var calls = pick([60, 90, 120, 180, 240, 300, 450]), aht = pick([120, 180, 240, 300, 360]), A = calls * aht / 3600;
+    if (type === 'erlangs') { return { type: type, q: 'Eine Hotline erhält ' + calls + ' Anrufe pro Stunde bei einer durchschnittlichen Bearbeitungszeit von ' + aht + ' Sekunden. Wie groß ist die Arbeitslast?', unit: 'erlangs', ans: A, why: calls + ' × ' + aht + ' ÷ 3,600' }; }
+    if (type === 'occ') { var n = Math.ceil(A) + pick([1, 2, 3, 5]); return { type: type, q: 'Die Arbeitslast beträgt ' + fmt(A, 2) + ' Erlang, und ' + n + ' Agenten sind am Telefon. Wie hoch ist ihre Auslastung?', unit: '%', ans: A / n * 100, why: fmt(A, 2) + ' ÷ ' + n + ' × 100' }; }
+    if (type === 'roster') { var need = pick([8, 12, 14, 21, 35]), sh = pick([20, 25, 30]); return { type: type, q: need + ' Agenten werden am Telefon gebraucht, und die Ausfallzeit beträgt ' + sh + '%. Wie viele müssen eingeplant werden? (Runde auf.)', unit: 'Agenten', ans: Math.ceil(need / (1 - sh / 100)), exact: true, why: need + ' ÷ ' + fmt(1 - sh / 100, 2) + ' = ' + fmt(need / (1 - sh / 100), 2) + ', aufgerundet' }; }
+    if (type === 'aht') { var talk = pick([150, 180, 210, 240]), hold = pick([10, 20, 30]), wrap = pick([30, 45, 60, 90]); return { type: type, q: 'Die durchschnittliche Gesprächszeit beträgt ' + talk + ' s, die Haltezeit ' + hold + ' s und die Nacharbeit ' + wrap + ' s. Wie groß ist die durchschnittliche Bearbeitungszeit?', unit: 'Sekunden', ans: talk + hold + wrap, exact: true, why: talk + ' + ' + hold + ' + ' + wrap }; }
+    var ans = pick([400, 520, 760, 900]), within = Math.round(ans * pick([0.6, 0.75, 0.8, 0.9])), ab = pick([20, 40, 60, 100]);
+    return { type: 'sl', q: 'In einer Stunde wurden ' + ans + ' Anrufe angenommen, ' + within + ' davon innerhalb von 20 Sekunden, und ' + ab + ' Anrufer haben aufgelegt. Wie hoch war der Servicelevel, wenn abgebrochene Anrufe als verpasst zählen?', unit: '%', ans: within / (ans + ab) * 100, why: within + ' ÷ (' + ans + ' + ' + ab + ') × 100' };
+  }
+  function isRight(v, q) { return isFinite(v) && (q.exact ? Math.abs(v - q.ans) < 1e-9 : Math.abs(v - q.ans) <= Math.max(Math.abs(q.ans) * 0.02, 0.05)); }
+  function nextQ(type) { pq = makeQ(typeof type === 'string' ? type : null); $('pQ').textContent = pq.q; $('pUnit').textContent = pq.unit; $('pIn').value = ''; $('pFb').textContent = ''; $('pFb').className = 'tp-status'; $('pCheck').disabled = false; }
+  function checkQ() {
+    if ($('pIn').value.trim() === '') { $('pFb').textContent = 'Gib zuerst deine Antwort ein.'; return; }
+    var v = Number(String($('pIn').value).replace(/,/g, '').replace(/[^0-9.\-]/g, '')), ok = isRight(v, pq);
+    pDone++; if (ok) { pRight++; }
+    $('pFb').textContent = (ok ? '✓ Richtig. ' : '✗ Die Antwort ist ' + fmt(pq.ans, 2) + ' ' + pq.unit + '. ') + pq.why + '.'; $('pFb').className = 'tp-status ' + (ok ? 'tp-ok' : 'tp-no');
+    $('pScore').textContent = pRight + ' richtig von ' + pDone; $('pCheck').disabled = true;
+    if (pDone % 10 === 0) { TP.track('calc_round', { tool: TOOL, score: pRight, total: pDone }); }
+  }
+  $('pCheck').addEventListener('click', checkQ); $('pNext').addEventListener('click', nextQ);
+  $('pIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { if ($('pCheck').disabled) { nextQ(); } else { checkQ(); } } });
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['Was macht eine ACD?', ['Sie verteilt eingehende Anrufe auf Agenten und stellt die übrigen in eine Warteschlange', 'Sie zeichnet jeden Anruf auf', 'Sie wandelt Sprache in Text um', 'Sie ruft Kunden automatisch an'], 'Die automatische Anrufverteilung ist das Herz eines Callcenters: Sie stellt Anrufe in Warteschlangen und leitet sie weiter.'],
+    ['Wofür steht IVR?', ['Interactive Voice Response (Sprachdialogsystem)', 'Internal Voice Router (interner Sprachrouter)', 'Integrated Voicemail Recorder (integrierte Mailbox)', 'Internet Voice Relay (Internet-Sprachrelais)'], 'Ein IVR spielt Ansagen ab und reagiert auf Tastendrücke oder Sprache.'],
+    ['Woher weiß ein IVR, welche Taste der Anrufer gedrückt hat?', ['Jede Taste sendet ein eigenes Tonpaar (DTMF)', 'Das Telefon schickt eine SMS', 'Es zählt Klicks in der Leitung', 'Die Nummer des Anrufers ändert sich'], 'Mehrfrequenzwahlverfahren (Dual-Tone Multi-Frequency): ein tiefer und ein hoher Ton pro Taste.'],
+    ['Ein Servicelevel von „80/20“ bedeutet …', ['80 % der Anrufe werden innerhalb von 20 Sekunden angenommen', '80 Anrufe werden von 20 Agenten angenommen', '20 % der Anrufe werden innerhalb von 80 Sekunden angenommen', 'Agenten sind 80 % der Zeit beschäftigt'], 'Der Servicelevel ist der Anteil der Anrufe, die innerhalb der Zielzeit angenommen werden.'],
+    ['Was gehört NICHT zur durchschnittlichen Bearbeitungszeit?', ['Die Zeit, die der Anrufer in der Warteschlange verbringt', 'Gesprächszeit', 'Haltezeit', 'Nacharbeit nach dem Gespräch'], 'Die AHT umfasst, was der Agent tut: Gespräch, Halten und Nacharbeit. Die Wartezeit wird gesondert gemessen.'],
+    ['Ein Callcenter erhält 180 Anrufe pro Stunde bei einer AHT von 200 Sekunden. Wie groß ist die Arbeitslast?', ['10 Erlang', '36 Erlang', '0.9 Erlang', '100 Erlang'], '180 × 200 ÷ 3600 = 10 Erlang.'],
+    ['Die Arbeitslast beträgt 10 Erlang. Was passiert mit genau 10 Agenten?', ['Die Warteschlange wächst grenzenlos', 'Jeder Anruf wird sofort angenommen', 'Der Servicelevel liegt bei genau 80 %', 'Die Agenten sind die Hälfte der Zeit untätig'], 'Anrufe kommen zufällig herein, also brauchen Agenten Reserven. Bei 100 % Auslastung leert sich die Warteschlange nie.'],
+    ['Was ist die Ausfallzeit (Shrinkage)?', ['Bezahlte Zeit, in der Agenten keine Anrufe annehmen können', 'Anrufe, die verloren gehen, wenn alle Leitungen belegt sind', 'Der Rückgang der Anrufe nach dem Mittagessen', 'Das Verkürzen des Menüs'], 'Pausen, Schulungen, Besprechungen, Urlaub und Krankheit verringern die Zeit, die Agenten am Telefon sind.'],
+    ['12 Agenten werden am Telefon gebraucht, und die Ausfallzeit beträgt 25 %. Wie viele müssen eingeplant werden?', ['16', '15', '9', '12'], '12 ÷ 0.75 = 16.'],
+    ['Was sagt die Erlang-C-Formel voraus?', ['Die Wahrscheinlichkeit, dass ein Anrufer warten muss', 'Die Kosten eines Anrufs', 'Die Zahl der Töne bei DTMF', 'Wie lange ein Anruf dauert'], 'Aus der Arbeitslast und der Zahl der Agenten ergibt sie die Wahrscheinlichkeit des Wartens und daraus den Servicelevel.'],
+    ['Warum ist eine sehr hohe Auslastung (über etwa 90 %) ein Problem?', ['Agenten haben zwischen den Anrufen keine Verschnaufpause, und die Warteschlangen werden instabil', 'Zu viele Agenten sind untätig', 'Anrufe werden billiger', 'Das IVR funktioniert nicht mehr'], 'Hohe Auslastung bedeutet lange Warteschlangen und erschöpftes Personal.'],
+    ['Welche IVR-Ansage ist besser?', ['„Für Störungen drücken Sie die 2“', '„Drücken Sie die 2 für Störungen“', '„2: Störungen“', '„Störungen sind Option 2 von 9“'], 'Nenn zuerst den Grund und zuletzt die Taste, damit der Anrufer die Taste genau dann hört, wenn er sich entscheidet.'],
+    ['Was ist skillbasiertes Routing?', ['Jeder Anruf geht an einen Agenten, der für diese Art von Anruf geschult ist', 'Anrufe gehen an den billigsten Agenten', 'Anrufer wählen ihren Agenten selbst', 'Anrufe werden nach dem Alter des Anrufers geleitet'], 'Die ACD ordnet den Grund des Anrufs Agenten mit den passenden Fähigkeiten zu.'],
+    ['Was ist ein „Screen-Pop“?', ['Der Datensatz des Anrufers erscheint auf dem Bildschirm des Agenten, sobald der Anruf eingeht', 'Eine Werbung, die dem Anrufer gezeigt wird', 'Eine Warnung, dass die Warteschlange voll ist', 'Der Pausentimer des Agenten'], 'Computer-Telefonie-Integration (CTI) verbindet die Telefonanlage mit der Kundendatenbank.']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  renderEditor(); drawQueue(); calcErlang(); nextQ();
+  window.addEventListener('resize', function () { drawQueue(); calcErlang(); });
+  window.__cc = { showTab: showTab, ivr: function () { return ivr; }, loadIvr: loadIvr, audit: audit, startCall: startCall, press: function (k) { pad.press(k); }, screen: function () { return $('iScreen').textContent; }, inCall: function () { return !!callState; },
+    simulate: simulate, startShift: startShift, pauseShift: pauseShift, shift: function () { return results(shift); }, calcErlang: calcErlang, makeQ: makeQ, isRight: isRight, BANK: BANK, quiz: quiz };
+})();
+</script>
+<script src="/electricity/assets/de/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 1.5, click: '#chain .tp-btn:nth-of-type(3)' },
+  { at: 9,   scrollTop: true },
+  { at: 10,  click: '[data-panel="p-ivr"]' },
+  { at: 12,  click: '#iCall' },
+  { at: 15,  click: function () { return document.querySelectorAll('#iPad .tp-key')[1]; } },
+  { at: 19,  click: '#iBad' },
+  { at: 22,  scroll: '#iChecks' },
+  { at: 26,  scrollTop: true },
+  { at: 27,  click: '[data-panel="p-q"]' },
+  { at: 29,  click: '#qGo' },
+  { at: 36,  run: function () { var s = TP.$('qAgents'); s.value = 9; s.dispatchEvent(new Event('input')); } },
+  { at: 46,  click: '#qGo' },
+  { at: 47,  scrollTop: true },
+  { at: 48,  click: '[data-panel="p-erl"]' },
+  { at: 51,  scroll: '#eChart' },
+  { at: 56,  hide: true }
+]);
+</script>
+</body>
+</html>

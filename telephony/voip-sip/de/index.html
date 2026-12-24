@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="de; source ca326c7b6c61">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoIP und SIP erklärt: Jitter, Paketverlust und SIP-Gesprächsablauf interaktiv | Ellis Knowledge Studio</title>
+<meta name="description" content="Kostenloses interaktives VoIP-Labor ab 16 Jahren: Schick deine Stimme durch ein simuliertes Internet, füge Verzögerung, Jitter und Paketverlust hinzu, stell den Jitter-Puffer ein, geh einen SIP-Anruf von INVITE bis BYE Schritt für Schritt durch und berechne die Bandbreite für VoIP.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/de/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/de/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/de/">
+<meta property="og:title" content="VoIP und SIP: Hör Jitter und Paketverlust und geh einen SIP-Anruf Schritt für Schritt durch">
+<meta property="og:description" content="Schick deine Stimme durch ein simuliertes Internet, stell den Jitter-Puffer ein und verfolge einen SIP-Anruf von INVITE bis BYE.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:.3em 0}
+  .lead{color:#C7D2EE;margin:0}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+</style>
+<!-- Shared Telephony styles: tabs, panels, buttons, sliders, quiz, diagrams -->
+<link rel="stylesheet" href="/telephony/assets/telephony.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "VoIP und SIP",
+  "description": "Kostenloses interaktives VoIP-Labor ab 16 Jahren: Schick deine Stimme durch ein simuliertes Internet, füge Verzögerung, Jitter und Paketverlust hinzu, stell den Jitter-Puffer ein, geh einen SIP-Anruf von INVITE bis BYE Schritt für Schritt durch und berechne die Bandbreite für VoIP.",
+  "url": "https://classroom.ellisknowledgestudio.com/telephony/voip-sip/",
+  "inLanguage": "en-GB",
+  "isAccessibleForFree": true,
+  "learningResourceType": "Interactive simulation",
+  "typicalAgeRange": "16-",
+  "educationalLevel": "A-level, BTEC Level 3, T Level, further education",
+  "teaches": "Voice over IP: packet switching, RTP, latency, jitter, packet loss, jitter buffers, SIP call set-up and VoIP bandwidth",
+  "keywords": "VoIP explained, SIP call flow, INVITE 180 Ringing 200 OK ACK BYE, RTP, jitter buffer, packet loss, latency, MOS, VoIP bandwidth calculator, G.711, circuit switching vs packet switching, PSTN switch-off, T Level Digital, BTEC IT networking",
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ellis Knowledge Studio",
+    "url": "https://ellisknowledgestudio.com/"
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Telefonie und Sprache",
+    "url": "https://classroom.ellisknowledgestudio.com/telephony/"
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Website">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/de/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/de/">Startseite</a><span class="eksn-label eksn-push">Mehr von Ellis</span><a href="https://ellisknowledgestudio.com/">Hauptseite</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Schach</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Sprache">&#127760; Deutsch</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/telephony/voip-sip/de/" lang="de" hreflang="de" aria-current="true">Deutsch</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Fächer</span><a href="https://classroom.ellisknowledgestudio.com/math/de/">Mathematik</a><a href="https://classroom.ellisknowledgestudio.com/science/de/">Naturwissenschaften</a><a href="https://classroom.ellisknowledgestudio.com/geography/de/">Erdkunde</a><a href="https://classroom.ellisknowledgestudio.com/space/de/">Weltraum</a><a href="https://classroom.ellisknowledgestudio.com/it/de/">Informatik</a><a href="https://classroom.ellisknowledgestudio.com/electricity/de/">Elektrizität und Elektronik</a><a href="https://classroom.ellisknowledgestudio.com/telephony/de/" aria-current="page">Telefonie und Sprache</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Geschichte</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap tp">
+  <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="https://classroom.ellisknowledgestudio.com/de/">Startseite</a> › <a href="https://classroom.ellisknowledgestudio.com/telephony/de/">Telefonie und Sprache</a> › VoIP und SIP</nav>
+  <h1>VoIP und SIP</h1>
+  <p class="lead">Telefongespräche brauchen keinen eigenen Draht mehr. Deine Stimme wird in Pakete zerlegt und zusammen mit allem anderen über das Internet geschickt. Hör, was Verzögerung, Jitter und Paketverlust mit einem Gespräch machen, und verfolge die Nachrichten, mit denen ein Gespräch aufgebaut wird.</p>
+  <div class="tp-level"><span class="tp-age">Ab 16 Jahren</span><span class="tp-age">Oberstufe</span><span class="tp-age">Berufsausbildung</span><span class="tp-age">Berufliche Schule</span><span class="tp-age">Hochschule</span></div>
+  <div class="tp-tabs" role="tablist">
+    <button class="tp-tab" data-panel="p-net" type="button">1. Leitungen oder Pakete</button>
+    <button class="tp-tab" data-panel="p-lab" type="button">2. Netzlabor</button>
+    <button class="tp-tab" data-panel="p-sip" type="button">3. Ein SIP-Anruf</button>
+    <button class="tp-tab" data-panel="p-bw" type="button">4. Bandbreite</button>
+    <button class="tp-tab" data-panel="p-quiz" type="button">Quiz</button>
+  </div>
+
+  <section class="tp-panel" id="p-net">
+    <h2>Zwei Arten, ein Gespräch zu übertragen</h2>
+    <p>Das alte Telefonnetz ist <span class="tp-term">leitungsvermittelt</span>: Es reserviert einen Weg für dein Gespräch und hält ihn, bis du auflegst. <span class="tp-term">Voice over IP (VoIP)</span> ist <span class="tp-term">paketvermittelt</span>: Deine Stimme wird in kleine Pakete zerlegt, die sich das Netz mit den Daten aller anderen teilen.</p>
+    <div id="netMap"></div>
+    <div class="tp-row">
+      <button class="tp-btn ghost" id="nCircuit" type="button">Leitungsvermitteltes Gespräch führen</button>
+      <button class="tp-btn" id="nPackets" type="button">VoIP-Gespräch senden</button>
+    </div>
+    <p class="tp-status" id="nStatus" aria-live="polite"></p>
+    <div class="tp-cols">
+      <div class="tp-box"><h3>Leitungsvermittelt (PSTN)</h3><p class="tp-small">Ein reservierter Weg für das ganze Gespräch. Jeder Abtastwert kommt in der richtigen Reihenfolge mit derselben Verzögerung an. Zuverlässig, aber der Weg bleibt auch in Sprechpausen belegt, und das Netz kann kaum etwas anderes tun.</p></div>
+      <div class="tp-box"><h3>Paketvermittelt (VoIP)</h3><p class="tp-small">Kein reservierter Weg. Pakete können verschiedene Wege nehmen, zu spät, in falscher Reihenfolge oder gar nicht ankommen. Billig und flexibel, aber der Empfänger muss den Datenstrom ordnen, bevor du ihn hörst.</p></div>
+    </div>
+    <div class="tp-explain"><strong>Gerade jetzt in Großbritannien.</strong> Das analoge öffentliche Telefonnetz (PSTN) wird stillgelegt; die Abschaltung ist für den 31. Januar 2027 geplant. Festnetzanschlüsse wechseln zu VoIP-Diensten wie Digital Voice von BT, bei denen das Telefon in den Breitband-Router gesteckt wird statt in die Telefondose.</div>
+    <h3>Was mit deiner Stimme passiert</h3>
+    <div id="chain"></div>
+  </section>
+
+  <section class="tp-panel" id="p-lab">
+    <h2>Stör das Netz und hör dir das Gespräch an</h2>
+    <p>Nimm einen Satz auf und schick ihn dann durch ein Netz, das du steuerst.</p>
+    <div id="src"></div>
+    <div id="labBody" hidden>
+      <div class="tp-row">
+        <span class="tp-lbl">Netze</span>
+        <button class="tp-btn small ghost" type="button" data-net="10,2,0,20">Büro-LAN</button>
+        <button class="tp-btn small ghost" type="button" data-net="40,8,0.5,40">WLAN zu Hause</button>
+        <button class="tp-btn small ghost" type="button" data-net="90,25,2,60">Ausgelastetes 4G</button>
+        <button class="tp-btn small ghost" type="button" data-net="280,5,0.5,40">Satellit</button>
+        <button class="tp-btn small ghost" type="button" data-net="150,60,8,40">Hotel-WLAN</button>
+      </div>
+      <div class="tp-ctrls">
+        <div class="tp-ctrl"><label for="vDelay">Netzverzögerung <output id="vDelayOut"></output></label><input type="range" id="vDelay" min="0" max="700" step="10" value="40"></div>
+        <div class="tp-ctrl"><label for="vJit">Jitter (Durchschnitt) <output id="vJitOut"></output></label><input type="range" id="vJit" min="0" max="120" step="1" value="10"></div>
+        <div class="tp-ctrl"><label for="vLoss">Paketverlust <output id="vLossOut"></output></label><input type="range" id="vLoss" min="0" max="30" step="0.5" value="1"></div>
+        <div class="tp-ctrl"><label for="vBuf">Jitter-Puffer <output id="vBufOut"></output></label><input type="range" id="vBuf" min="0" max="250" step="5" value="40"></div>
+      </div>
+      <label class="tp-check"><input type="checkbox" id="vPlc" checked> Verschleierung von Paketverlust (das letzte Paket wiederholen, um eine Lücke zu überdecken)</label>
+      <div class="tp-row">
+        <button class="tp-btn ghost" id="vPlayO" type="button">▶ Original</button>
+        <button class="tp-btn" id="vPlayN" type="button">▶ Gespräch anhören</button>
+        <button class="tp-btn ghost" id="vPing" type="button">Spür die Verzögerung</button>
+      </div>
+      <div class="tp-stats">
+        <div class="tp-stat" id="vM2eBox"><b id="vM2e"></b><span>Verzögerung vom Mund zum Ohr</span></div>
+        <div class="tp-stat"><b id="vLost"></b><span>Im Netz verloren</span></div>
+        <div class="tp-stat"><b id="vLate"></b><span>Zu spät angekommen</span></div>
+        <div class="tp-stat" id="vMosBox"><b id="vMos"></b><span>Geschätzte Qualität (MOS)</span></div>
+      </div>
+      <div class="tp-meter" aria-hidden="true"><i id="vMeter"></i></div>
+      <h3>Jedes Paket im Gespräch</h3>
+      <canvas class="tp-canvas" id="vStrip" style="height:74px" aria-label="Ein Block pro Paket, eingefärbt nach dem, was mit ihm passiert ist"></canvas>
+      <div class="tp-legend"><span style="--c:#4CC38A">Abgespielt</span><span style="--c:#FF6B6B">Verloren</span><span style="--c:#F4B942">Zu spät für den Puffer</span></div>
+      <div class="tp-explain" id="vTip"></div>
+    </div>
+    <div class="tp-cards">
+      <div class="tp-card"><h3>Latenz</h3><p>Die Zeit, die ein Paket braucht, um das Netz zu durchqueren. Unter etwa 150 ms vom Mund zum Ohr fühlt sich ein Gespräch natürlich an. Über 400 ms reden die Leute durcheinander.</p></div>
+      <div class="tp-card"><h3>Jitter</h3><p>Die Schwankung dieser Verzögerung. Pakete, die im Abstand von 20 ms gesendet werden, kommen gebündelt oder auseinandergezogen an, sodass der Empfänger sie nicht einfach so abspielen kann, wie sie kommen.</p></div>
+      <div class="tp-card"><h3>Jitter-Puffer</h3><p>Der Empfänger hält Pakete kurz zurück und spielt sie in gleichmäßigem Takt ab. Ein größerer Puffer rettet mehr verspätete Pakete, erhöht aber die Verzögerung.</p></div>
+      <div class="tp-card"><h3>Paketverlust</h3><p>Sprache nutzt UDP, das nie erneut sendet. Ein erneut gesendetes Paket käme zu spät, um noch nützlich zu sein, also ist ein verlorenes Paket eine Lücke von 20 ms.</p></div>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-sip">
+    <h2>Ein Gespräch mit SIP aufbauen</h2>
+    <p>Bevor Sprache fließt, müssen sich die beiden Telefone finden und vereinbaren, wie sie miteinander sprechen. Das <span class="tp-term">Session Initiation Protocol (SIP)</span> erledigt das mit Nachrichten im Klartext. Alice ruft Bob an:</p>
+    <div id="ladder"></div>
+    <div class="tp-cols">
+      <div class="tp-box"><h3>So sieht ein INVITE aus (gekürzt)</h3>
+<pre><b>INVITE</b> sip:bob@example.org SIP/2.0
+<b>From:</b> Alice &lt;sip:alice@example.com&gt;
+<b>To:</b> Bob &lt;sip:bob@example.org&gt;
+<b>Call-ID:</b> a84b4c76e66710
+<b>CSeq:</b> 1 INVITE
+<b>Content-Type:</b> application/sdp
+
+m=audio 49170 RTP/AVP 8 0
+a=rtpmap:8 PCMA/8000
+a=rtpmap:0 PCMU/8000</pre>
+        <p class="tp-small">Die letzten drei Zeilen sind das <span class="tp-term">SDP</span>-Angebot: „Schick mir Audio auf Port 49170; ich kann A-Law (PCMA) oder μ-Law (PCMU) mit 8.000 Hz.“</p>
+      </div>
+      <div class="tp-box"><h3>Antwortcodes</h3>
+        <div class="tp-tablewrap"><table class="tp-table">
+          <tr><th>Klasse</th><th>Bedeutung</th><th>Beispiel</th></tr>
+          <tr><td>1xx</td><td>In Bearbeitung</td><td>180 Ringing</td></tr>
+          <tr><td>2xx</td><td>Erfolg</td><td>200 OK</td></tr>
+          <tr><td>3xx</td><td>Woanders versuchen</td><td>302 Moved Temporarily</td></tr>
+          <tr><td>4xx</td><td>Anfrage fehlgeschlagen</td><td>404 Not Found, 486 Busy Here</td></tr>
+          <tr><td>5xx</td><td>Serverfehler</td><td>503 Service Unavailable</td></tr>
+          <tr><td>6xx</td><td>Überall abgelehnt</td><td>603 Decline</td></tr>
+        </table></div>
+        <p class="tp-small">Sie sehen aus wie Statuscodes im Web, weil SIP nach dem Vorbild von HTTP entworfen wurde.</p>
+      </div>
+    </div>
+    <div class="tp-box">
+      <h3>Bring das Gespräch in die richtige Reihenfolge</h3>
+      <p>Tippe die Nachrichten in der Reihenfolge an, in der sie bei einem erfolgreichen Gespräch vorkommen.</p>
+      <div class="tp-row" id="oPool"></div>
+      <div class="tp-display" id="oSeq" aria-live="polite"></div>
+      <p class="tp-status" id="oFb" aria-live="polite"></p>
+      <button class="tp-btn ghost small" id="oReset" type="button">Mischen und neu beginnen</button>
+    </div>
+  </section>
+
+  <section class="tp-panel" id="p-bw">
+    <h2>Wie viel Bandbreite braucht ein Gespräch?</h2>
+    <p>Jedes Paket trägt neben der Sprache auch Header: 12 Byte RTP, 8 Byte UDP und 20 Byte IP. Bei kleinen Sprachpaketen macht dieser Overhead einen großen Teil des Ganzen aus.</p>
+    <div class="tp-formula">Bandbreite = (<em>Sprachbytes</em> + <em>Headerbytes</em>) × 8 × <em>Pakete pro Sekunde</em></div>
+    <div class="tp-ctrls">
+      <div class="tp-ctrl"><label for="bCodec">Codec</label>
+        <select id="bCodec"><option value="64">G.711 (64 kbit/s, Telefonqualität)</option><option value="64">G.722 (64 kbit/s, HD-Sprache)</option><option value="24">Opus (etwa 24 kbit/s, HD-Sprache)</option><option value="8">G.729 (8 kbit/s, Telefonqualität)</option></select></div>
+      <div class="tp-ctrl"><label for="bPtime">Sprache pro Paket</label>
+        <select id="bPtime"><option value="10">10 ms</option><option value="20" selected>20 ms</option><option value="30">30 ms</option><option value="40">40 ms</option></select></div>
+      <div class="tp-ctrl"><span class="tp-lbl">Sicherungsschicht</span><label class="tp-check"><input type="checkbox" id="bEth"> Ethernet-Rahmen hinzufügen (18 Byte)</label></div>
+      <div class="tp-ctrl"><label for="bLink">Upload-Geschwindigkeit der Leitung (kbit/s)</label><input type="number" id="bLink" min="50" max="1000000" step="50" value="1000"></div>
+    </div>
+    <div class="tp-stats">
+      <div class="tp-stat"><b id="bPay"></b><span>Sprache pro Paket</span></div>
+      <div class="tp-stat"><b id="bPkt"></b><span>Ganzes Paket</span></div>
+      <div class="tp-stat"><b id="bPps"></b><span>Pakete pro Sekunde</span></div>
+      <div class="tp-stat"><b id="bKbps"></b><span>Je Richtung</span></div>
+      <div class="tp-stat"><b id="bOver"></b><span>Overhead</span></div>
+      <div class="tp-stat good"><b id="bCalls"></b><span>Gespräche, die passen</span></div>
+    </div>
+    <canvas class="tp-canvas" id="bBar" style="height:54px" aria-label="Balken, der zeigt, wie viel von jedem Paket Header und wie viel Sprache ist"></canvas>
+    <div class="tp-legend"><span style="--c:#6FB7FF">Header</span><span style="--c:#F4B942">Sprache</span></div>
+    <div class="tp-explain"><strong>Der Kompromiss.</strong> Ein Codec mit niedriger Bitrate wie G.729 spart weniger, als man denkt, denn die 40 Byte Header schrumpfen nicht. Längere Pakete senken den Overhead, aber dann reißt jedes verlorene Paket ein größeres Loch in die Sprache, und das Gespräch bekommt mehr Verzögerung.</div>
+  </section>
+
+  <section class="tp-panel" id="p-quiz"><h2>Quiz</h2><div id="quiz"></div></section>
+  <p class="tp-shop"><a href="https://classroom.ellisknowledgestudio.com/telephony/de/">← Alle Werkzeuge zu Telefonie und Sprache</a></p>
+</div>
+<script src="/telephony/assets/de/voice-engine.js"></script>
+<script src="/telephony/assets/de/voice-ui.js"></script>
+<script src="/telephony/assets/de/diagram.js"></script>
+<script>
+/* VoIP & SIP. The network simulation is VoiceEngine.network() and the quality estimate is VoiceEngine.mos(), both in /telephony/assets/voice-engine.js. */
+(function () {
+  'use strict';
+  var VE = VoiceEngine, $ = TP.$, fmt = TP.fmt, TOOL = 'voip-sip';
+  var showTab = TP.tabs({ tool: TOOL, onShow: function (id) { if (id === 'p-lab') { drawStrip(); } if (id === 'p-bw') { calcBw(); } } });
+
+  /* -------------------------------------------------- 1. circuits or packets */
+  var map = TPDiagram.network($('netMap'), { width: 720, height: 230, label: 'Zwei Telefone, verbunden über ein Netz aus Routern', nodes: [
+    { id: 'A', x: 50, y: 105, icon: '📞', label: 'Alice' }, { id: 'R1', x: 160, y: 105, shape: 'rect', label: 'Router' },
+    { id: 'N1', x: 290, y: 45, r: 16, labelDy: -24 }, { id: 'N2', x: 290, y: 165, r: 16 }, { id: 'N3', x: 430, y: 45, r: 16, labelDy: -24 }, { id: 'N4', x: 430, y: 165, r: 16 },
+    { id: 'R2', x: 560, y: 105, shape: 'rect', label: 'Router' }, { id: 'B', x: 670, y: 105, icon: '📞', label: 'Bob' }
+  ], links: [['A', 'R1'], ['R1', 'N1'], ['R1', 'N2'], ['N1', 'N3'], ['N2', 'N4'], ['N1', 'N4'], ['N2', 'N3'], ['N1', 'N2'], ['N3', 'N4'], ['N3', 'R2'], ['N4', 'R2'], ['R2', 'B']] });
+  var ROUTES = [['N1', 'N3'], ['N2', 'N4'], ['N1', 'N4'], ['N2', 'N3'], ['N1', 'N2', 'N4']], busy = false;
+  function lightAll(on, ids) { (ids || ['A', 'R1', 'N1', 'N2', 'N3', 'N4', 'R2', 'B']).forEach(function (id) { map.light(id, on); }); }
+  function circuit() {
+    if (busy) { return; } busy = true; lightAll(false); map.clear();
+    var path = ['A', 'R1', 'N1', 'N3', 'R2', 'B'], left = 12;
+    lightAll(true, path);
+    $('nStatus').className = 'tp-status'; $('nStatus').textContent = 'Zuerst wird ein Weg reserviert. Dann folgt ihm jeder Abtastwert, in der richtigen Reihenfolge und mit derselben Verzögerung.';
+    for (var i = 0; i < 12; i++) { map.send(path, { delay: 600 + i * 220, ms: 1800, color: '#6FB7FF', onDone: done }); }
+    function done() { left--; if (left === 0) { busy = false; $('nStatus').className = 'tp-status tp-ok'; $('nStatus').textContent = '✓ Alle 12 Abtastwerte kamen in der richtigen Reihenfolge an: 1 2 3 4 5 6 7 8 9 10 11 12. Der Weg bleibt reserviert, bis jemand auflegt.'; } }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { /* send() reports back straight away */ }
+    TP.track('net_demo', { tool: TOOL, mode: 'circuit' });
+  }
+  function packets() {
+    if (busy) { return; } busy = true; lightAll(false); map.clear();
+    var order = [], lostAt = 3 + Math.floor(Math.random() * 7), left = 12;
+    $('nStatus').className = 'tp-status'; $('nStatus').textContent = 'Es wird kein Weg reserviert. Jedes Paket wird einzeln weitergeleitet.';
+    for (var i = 0; i < 12; i++) {
+      (function (n) {
+        var mid = ROUTES[Math.floor(Math.random() * ROUTES.length)], path = ['A', 'R1'].concat(mid, ['R2', 'B']);
+        map.send(path, { delay: n * 200, ms: 1500 + Math.random() * 1500 + (mid.length - 2) * 500, color: '#F4B942', lane: (n % 3 - 1) * 4, dropAt: n === lostAt ? mid[mid.length - 1] : null,
+          onDone: function (arrived) {
+            if (arrived) { order.push(n + 1); }
+            left--;
+            if (left === 0) {
+              busy = false;
+              var inOrder = order.every(function (v, k) { return k === 0 || v > order[k - 1]; });
+              $('nStatus').className = 'tp-status tp-no';
+              $('nStatus').textContent = 'Ankunftsreihenfolge: ' + order.join(' ') + '. Paket ' + (lostAt + 1) + ' ging verloren' + (inOrder ? '.' : ' und andere kamen in falscher Reihenfolge an.') + ' Der Empfänger muss das ordnen, bevor du es hörst.';
+            }
+          } });
+      })(i);
+    }
+    TP.track('net_demo', { tool: TOOL, mode: 'packets' });
+  }
+  $('nCircuit').addEventListener('click', circuit);
+  $('nPackets').addEventListener('click', packets);
+
+  TPDiagram.signalPath($('chain'), { stages: [
+    { icon: '🎙️', label: 'Codec', sub: 'digitalisieren', text: 'Das Telefon tastet deine Stimme ab und codiert sie. G.711 erzeugt 64 kbit/s; neuere Codecs wie Opus klingen mit weniger Bits besser.' },
+    { icon: '✂️', label: 'Paketierer', sub: 'Stücke von 20 ms', text: 'Der Datenstrom wird in Stücke geschnitten, meist 20 Millisekunden lang. Das sind 50 Pakete pro Sekunde mit je 160 Byte G.711-Sprache.' },
+    { icon: '🏷️', label: 'RTP-Header', sub: 'Nummer + Zeit', text: 'Jedes Stück bekommt einen Header des Real-time Transport Protocol mit einer Folgenummer und einem Zeitstempel, damit der Empfänger die Pakete wieder ordnen und Lücken erkennen kann.' },
+    { icon: '✉️', label: 'UDP / IP', sub: 'adressiert', text: 'Das Paket wird in UDP und IP verpackt. UDP wird genutzt, weil es nie auf eine erneute Sendung wartet: Bei Live-Sprache ist ein verspätetes Paket genauso nutzlos wie ein verlorenes.' },
+    { icon: '🌐', label: 'Netz', sub: 'nach bestem Bemühen', text: 'Router leiten das Paket so schnell weiter, wie sie können, versprechen aber nichts. Warteschlangen wachsen, Wege ändern sich, und manche Pakete werden verworfen.' },
+    { icon: '⏳', label: 'Jitter-Puffer', sub: 'glättet den Fluss', text: 'Das empfangende Telefon hält Pakete einige zehn Millisekunden zurück, sortiert sie nach Folgenummer und gibt sie gleichmäßig mit 50 pro Sekunde weiter.' },
+    { icon: '🔊', label: 'Decoder', sub: 'zurück zum Klang', text: 'Der Codec verwandelt die Abtastwerte wieder in Klang. Fehlt ein Paket, überdeckt er die Lücke so gut er kann, oft indem er das letzte Paket leiser wiederholt.' }
+  ] });
+
+  /* ---------------------------------------------------------- 2. network lab */
+  var clip = null, call = null, seed = 1;
+  function netOpts() { return { ptimeMs: 20, delayMs: Number($('vDelay').value), jitterMs: Number($('vJit').value), lossPct: Number($('vLoss').value), bufferMs: Number($('vBuf').value), plc: $('vPlc').checked, seed: seed }; }
+  function compute() {
+    if (!clip) { return null; }
+    var o = netOpts();
+    call = VE.network(clip.samples, clip.rate, o);
+    call.opts = o;
+    call.quality = VE.mos({ delayMs: call.stats.mouthToEarMs, lossPct: call.stats.missingPct, plc: o.plc });
+    var s = call.stats, q = call.quality;
+    $('vM2e').textContent = fmt(s.mouthToEarMs) + ' ms';
+    $('vM2eBox').className = 'tp-stat ' + (s.mouthToEarMs <= 150 ? 'good' : s.mouthToEarMs > 400 ? 'bad' : '');
+    $('vLost').textContent = s.lost + ' von ' + s.sent;
+    $('vLate').textContent = s.late + ' von ' + s.sent;
+    $('vMos').textContent = fmt(q.mos, 1) + ' · ' + q.verdict;
+    $('vMosBox').className = 'tp-stat ' + (q.mos >= 4 ? 'good' : q.mos < 3.6 ? 'bad' : '');
+    $('vMeter').style.width = Math.round((q.mos - 1) / 3.5 * 100) + '%';
+    $('vMeter').style.background = q.mos >= 4 ? '#4CC38A' : q.mos >= 3.6 ? '#F4B942' : '#FF6B6B';
+    var tip;
+    if (s.late > s.lost && s.late / s.sent > 0.03) { tip = 'Der größte Schaden entsteht durch Pakete, die zu spät ankommen, nicht durch verlorene. Mach den Jitter-Puffer drei- bis viermal so groß wie den durchschnittlichen Jitter, dann werden sie gerettet, auf Kosten zusätzlicher Verzögerung.'; }
+    else if (s.missingPct > 8) { tip = 'Mehr als 1 von 12 Paketen fehlt. So häufige Lücken kann die Verschleierung nicht überdecken: Die Wörter zerbrechen. Keine Einstellung beim Empfänger kann ein Netz retten, das so viel verliert.'; }
+    else if (s.mouthToEarMs > 400) { tip = 'Die Sprache selbst ist sauber, aber die Verzögerung ist lang genug, um ein Gespräch zu ruinieren. Drück auf „Spür die Verzögerung“: Bis du eine Antwort hörst, hast du schon wieder angefangen zu reden.'; }
+    else if (o.bufferMs > o.jitterMs * 5 && o.bufferMs >= 100) { tip = 'Der Jitter-Puffer ist viel größer, als dieses Netz braucht. Jedes Paket ist pünktlich, aber du fügst umsonst Verzögerung hinzu. Echte Telefone nutzen adaptive Puffer, die schrumpfen, wenn das Netz stabil ist.'; }
+    else if (s.missingPct === 0) { tip = 'Jedes Paket kam rechtzeitig an. So klingt ein gut betriebenes Netz: genau wie das Original.'; }
+    else if (!o.plc) { tip = 'Ohne Verschleierung ist jedes fehlende Paket 20 ms Stille, hörbar als Knacken oder Aussetzer. Schalte sie wieder ein und hör dir dieselben Verluste an.'; }
+    else { tip = 'Ein paar Pakete fehlen, aber die Verschleierung überdeckt die meisten Lücken. Verluste unter etwa 1 % fallen Zuhörern selten auf.'; }
+    $('vTip').textContent = tip;
+    drawStrip();
+    return call;
+  }
+  function drawStrip() {
+    if (!call) { return; }
+    var c = TP.fitCanvas($('vStrip')), g = c.g, n = call.packets.length, rows = n > 160 ? 3 : n > 80 ? 2 : 1, per = Math.ceil(n / rows), bw = c.w / per, bh = (c.h - 4) / rows;
+    g.clearRect(0, 0, c.w, c.h);
+    call.packets.forEach(function (p, i) {
+      g.fillStyle = p.status === 'ok' ? '#4CC38A' : p.status === 'lost' ? '#FF6B6B' : '#F4B942';
+      g.fillRect((i % per) * bw + 0.5, Math.floor(i / per) * bh + 2, Math.max(1, bw - 1), bh - 2);
+    });
+  }
+  TP.voiceSource($('src'), { seconds: 5, tool: TOOL, onClip: function (c) { clip = c; $('labBody').hidden = false; compute(); } });
+  TP.bind('vDelay', compute, function (v) { return v + ' ms'; });
+  TP.bind('vJit', compute, function (v) { return v + ' ms'; });
+  TP.bind('vLoss', compute, function (v) { return v + '%'; });
+  TP.bind('vBuf', compute, function (v) { return v + ' ms'; });
+  $('vPlc').addEventListener('change', compute);
+  function setNet(d, j, l, b) {
+    $('vDelay').value = d; $('vJit').value = j; $('vLoss').value = l; $('vBuf').value = b;
+    ['vDelay', 'vJit', 'vLoss', 'vBuf'].forEach(function (id) { $(id).dispatchEvent(new Event('input')); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-net]'), function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-net').split(',').map(Number);
+      seed++; setNet(p[0], p[1], p[2], p[3]);
+      if (call) { TP.play(call.samples, call.rate); }
+      TP.track('net_preset', { tool: TOOL, preset: b.textContent });
+    });
+  });
+  $('vPlayO').addEventListener('click', function () { if (clip) { TP.play(clip.samples, clip.rate); } });
+  $('vPlayN').addEventListener('click', function () { seed++; if (compute()) { TP.play(call.samples, call.rate); TP.track('net_play', { tool: TOOL, mos: Math.round(call.quality.mos * 10) / 10 }); } });
+  $('vPing').addEventListener('click', function () {
+    var m2e = (call ? call.stats.mouthToEarMs : 20 + Number($('vDelay').value) + Number($('vBuf').value));
+    TP.playTone(880, 0.15);
+    $('vTip').textContent = 'Hoher Piepton: Du hörst auf zu sprechen. Tiefer Piepton: der früheste Moment, in dem du eine sofortige Antwort hören könntest, ' + fmt(m2e * 2) + ' ms später (' + fmt(m2e) + ' ms hin und ' + fmt(m2e) + ' ms zurück).';
+    setTimeout(function () { TP.playTone(440, 0.2, { mix: true }); }, 150 + m2e * 2);
+  });
+
+  /* ------------------------------------------------------------- 3. SIP call */
+  var ladder = TPDiagram.ladder($('ladder'), { parties: ['Telefon von Alice', 'SIP-Proxy', 'Telefon von Bob'], label: 'SIP-Nachrichten zwischen Alice, einem Proxyserver und Bob',
+    intro: 'Alice wählt Bobs Adresse, sip:bob@example.org. Drück auf „Nächste Nachricht“, um dem Gespräch zu folgen.',
+    messages: [
+      { from: 0, to: 1, label: 'INVITE', text: 'Das Telefon von Alice bittet darum, ein Gespräch zu beginnen. Es weiß nicht, wo Bob ist, also schickt es die Anfrage an einen Proxyserver. Darin steckt ein SDP-Angebot mit den Codecs, die Alice nutzen kann, und dem Port, auf dem sie lauschen wird.' },
+      { from: 1, to: 0, label: '100 Trying', kind: 'info', text: 'Der Proxy sagt: „Ich habe deine Anfrage und bin dran“, damit das Telefon von Alice sie nicht erneut sendet.' },
+      { from: 1, to: 2, label: 'INVITE', text: 'Der Proxy schlägt nach, wo sich Bobs Telefon zuletzt registriert hat, und leitet das INVITE dorthin weiter.' },
+      { from: 2, to: 1, label: '180 Ringing', kind: 'info', text: 'Bobs Telefon klingelt. Es teilt das dem Proxy mit.' },
+      { from: 1, to: 0, label: '180 Ringing', kind: 'info', text: 'Der Proxy gibt die Nachricht zurück. Das Telefon von Alice spielt einen Freiton.' },
+      { from: 2, to: 1, label: '200 OK', kind: 'ok', text: 'Bob nimmt ab. Sein Telefon nimmt das Gespräch an und antwortet mit seinem eigenen SDP: dem Codec, den es aus der Liste von Alice gewählt hat, und dem Port, auf dem es lauschen wird.' },
+      { from: 1, to: 0, label: '200 OK', kind: 'ok', text: 'Der Proxy leitet die Antwort an Alice weiter. Beide Telefone kennen jetzt die Adresse und den Codec des anderen.' },
+      { from: 0, to: 2, label: 'ACK', text: 'Alice bestätigt, dass sie die Antwort erhalten hat. Damit ist der „Drei-Wege-Handshake“ komplett: INVITE, 200 OK, ACK. Ab hier können die Telefone direkt miteinander sprechen.' },
+      { from: 0, to: 2, label: 'RTP-Sprachpakete', kind: 'media', text: 'Das Gespräch. Die Sprache reist als RTP-Pakete direkt zwischen den beiden Telefonen, 50 pro Sekunde in jede Richtung. SIP hat das Gespräch nur aufgebaut; es überträgt die Sprache nicht.' },
+      { from: 2, to: 0, label: 'BYE', kind: 'bad', text: 'Bob legt auf. Sein Telefon bittet darum, die Sitzung zu beenden.' },
+      { from: 0, to: 2, label: '200 OK', kind: 'ok', text: 'Das Telefon von Alice stimmt zu. Beide Seiten hören auf, RTP zu senden, und das Gespräch ist vorbei.' }
+    ] });
+
+  var ORDER = ['INVITE', '100 Trying', '180 Ringing', '200 OK', 'ACK', 'RTP-Sprache', 'BYE'], picked = [];
+  function resetOrder() {
+    picked = []; $('oPool').innerHTML = ''; $('oSeq').textContent = ''; $('oFb').textContent = ''; $('oFb').className = 'tp-status';
+    TP.shuffle(ORDER).forEach(function (m) {
+      var b = TP.el('button', 'tp-btn ghost small', m); b.type = 'button';
+      b.addEventListener('click', function () { pickOrder(m, b); });
+      $('oPool').appendChild(b);
+    });
+  }
+  function pickOrder(m, b) {
+    if (m !== ORDER[picked.length]) {
+      $('oFb').className = 'tp-status tp-no';
+      $('oFb').textContent = '✗ Noch nicht. ' + (picked.length === 0 ? 'Ein Gespräch beginnt mit der Bitte, eine Sitzung zu starten.' : 'Nach ' + picked[picked.length - 1] + ' kommt etwas anderes. Geh das Diagramm oben Schritt für Schritt durch und versuch es noch einmal.');
+      return;
+    }
+    picked.push(m); if (b) { b.disabled = true; }
+    $('oSeq').textContent = picked.join('  →  ');
+    $('oFb').className = 'tp-status tp-ok';
+    $('oFb').textContent = picked.length === ORDER.length ? '✓ Richtig: Das ist ein vollständiger SIP-Anruf.' : '✓';
+    if (picked.length === ORDER.length) { TP.track('sip_order_done', { tool: TOOL }); }
+  }
+  $('oReset').addEventListener('click', resetOrder);
+
+  /* ------------------------------------------------------------ 4. bandwidth */
+  function calcBw() {
+    var r = VE.packetBandwidth({ codecKbps: Number($('bCodec').value), ptimeMs: Number($('bPtime').value), overheadBytes: 40 + ($('bEth').checked ? 18 : 0) });
+    var link = Math.max(0, Number($('bLink').value) || 0);
+    $('bPay').textContent = fmt(r.payloadBytes) + ' Byte';
+    $('bPkt').textContent = fmt(r.packetBytes) + ' Byte';
+    $('bPps').textContent = fmt(r.packetsPerSecond, 1);
+    $('bKbps').textContent = fmt(r.kbps, 1) + ' kbit/s';
+    $('bOver').textContent = fmt(r.overheadPct) + '%';
+    $('bCalls').textContent = fmt(Math.floor(link / r.kbps));
+    var c = TP.fitCanvas($('bBar')), g = c.g, split = c.w * (r.packetBytes - r.payloadBytes) / r.packetBytes;
+    g.clearRect(0, 0, c.w, c.h);
+    g.fillStyle = '#6FB7FF'; g.fillRect(0, 8, split, c.h - 16);
+    g.fillStyle = '#F4B942'; g.fillRect(split, 8, c.w - split, c.h - 16);
+    g.fillStyle = '#0F1C3F'; g.font = '700 13px Nunito Sans, sans-serif'; g.textBaseline = 'middle';
+    if (split > 70) { g.fillText(fmt(r.packetBytes - r.payloadBytes) + ' Byte', 8, c.h / 2); }
+    if (c.w - split > 70) { g.fillText(fmt(r.payloadBytes) + ' Byte', split + 8, c.h / 2); }
+    r.calls = Math.floor(link / r.kbps);
+    return r;
+  }
+  ['bCodec', 'bPtime', 'bEth', 'bLink'].forEach(function (id) { $(id).addEventListener('input', calcBw); $(id).addEventListener('change', calcBw); });
+
+  /* -------------------------------------------------------------------- quiz */
+  var BANK = [
+    ['Wofür steht VoIP?', ['Voice over Internet Protocol (Sprache über das Internetprotokoll)', 'Voice on Internal Phones (Sprache auf internen Telefonen)', 'Virtual Office Internet Phone (virtuelles Büro-Internettelefon)', 'Voice over Integrated PSTN (Sprache über integriertes PSTN)'], 'VoIP überträgt Sprache als Pakete in einem IP-Netz.'],
+    ['Wie unterscheidet sich Paketvermittlung von Leitungsvermittlung?', ['Es wird kein Weg reserviert; jedes Paket wird einzeln weitergeleitet', 'Sie reserviert einen Weg für das ganze Gespräch', 'Sie funktioniert nur auf Kupferdraht', 'Sie sendet Sprache als analoges Signal'], 'Leitungsvermittlung reserviert einen Weg. Paketvermittlung teilt das Netz Paket für Paket.'],
+    ['Was ist Jitter?', ['Die Schwankung der Verzögerung von Paketen', 'Die gesamte Verzögerung vom Mund zum Ohr', 'Der Anteil verlorener Pakete', 'Ein Echo auf der Leitung'], 'Jitter gibt an, wie stark die Verzögerung von einem Paket zum nächsten schwankt.'],
+    ['Was macht ein Jitter-Puffer?', ['Er hält Pakete kurz zurück, damit sie in gleichmäßigem Takt abgespielt werden können', 'Er sendet verlorene Pakete erneut', 'Er komprimiert die Sprache', 'Er verschlüsselt das Gespräch'], 'Er tauscht ein wenig Verzögerung gegen einen gleichmäßigen Datenstrom.'],
+    ['Was kostet es, den Jitter-Puffer zu vergrößern?', ['Mehr Verzögerung', 'Mehr Paketverlust', 'Mehr Bandbreite', 'Niedrigere Abtastrate'], 'Jede Millisekunde Puffer ist eine Millisekunde mehr im Gespräch.'],
+    ['Warum überträgt VoIP Sprache über UDP statt über TCP?', ['Ein erneut gesendetes Paket käme zu spät, um noch nützlich zu sein', 'UDP ist verschlüsselt', 'UDP garantiert die Zustellung', 'TCP kann kein Audio übertragen'], 'Live-Sprache kann nicht auf eine erneute Sendung warten, deshalb zählt die Geschwindigkeit von UDP mehr als die Zuverlässigkeit von TCP.'],
+    ['Welches Protokoll überträgt während eines Gesprächs die Sprachpakete?', ['RTP', 'SIP', 'DNS', 'HTTP'], 'Das Real-time Transport Protocol überträgt die Medien. SIP baut das Gespräch nur auf.'],
+    ['Welche SIP-Anfrage startet ein Gespräch?', ['INVITE', 'REGISTER', 'ACK', 'BYE'], 'INVITE bittet die Gegenseite, einer Sitzung beizutreten.'],
+    ['Was sagt die SIP-Antwort „180 Ringing“ dem Anrufer?', ['Das andere Telefon macht seinen Nutzer auf den Anruf aufmerksam', 'Das Gespräch wurde angenommen', 'Die Nummer existiert nicht', 'Das Gespräch ist beendet'], '1xx-Antworten melden den Fortschritt. 180 bedeutet, dass das Telefon am anderen Ende klingelt.'],
+    ['Welche drei Nachrichten bilden den Handshake beim SIP-Verbindungsaufbau?', ['INVITE, 200 OK, ACK', 'INVITE, BYE, ACK', 'REGISTER, INVITE, BYE', 'SYN, SYN-ACK, ACK'], 'Der Anrufer sendet INVITE, der Angerufene antwortet mit 200 OK, und der Anrufer bestätigt mit ACK.'],
+    ['Wofür wird SDP bei einem SIP-Anruf verwendet?', ['Um die Medien zu beschreiben: Codecs, Adressen und Ports', 'Um die Sprache zu übertragen', 'Um das andere Telefon zu finden', 'Um das Gespräch abzurechnen'], 'Das Session Description Protocol ist das „Angebot“ und die „Antwort“ in INVITE und 200 OK.'],
+    ['Ein G.711-Gespräch sendet 50-mal pro Sekunde 160 Byte Sprache plus 40 Byte Header. Welche Bandbreite ist das?', ['80 kbit/s', '64 kbit/s', '40 kbit/s', '200 kbit/s'], '200 Byte × 8 Bit × 50 Pakete = 80.000 bit/s.'],
+    ['Unterhalb von ungefähr welcher Verzögerung in eine Richtung fühlt sich ein Gespräch natürlich an?', ['150 ms', '15 ms', '600 ms', '1.5 s'], 'Nach den Empfehlungen der ITU gelten bis etwa 150 ms vom Mund zum Ohr für die meisten Gespräche als angenehm.'],
+    ['Was passiert mit dem analogen Telefonnetz (PSTN) in Großbritannien?', ['Es wird abgeschaltet und durch VoIP-Dienste ersetzt', 'Es wird für 5G aufgerüstet', 'Es wird auf mehr Haushalte ausgeweitet', 'Nichts: Es läuft auf unbestimmte Zeit neben VoIP weiter'], 'Die Abschaltung des PSTN ist für den 31. Januar 2027 geplant; Festnetzanschlüsse wechseln zu digitaler Sprache.']
+  ];
+  var quiz = TP.quiz($('quiz'), { bank: BANK, n: 10, tool: TOOL });
+
+  resetOrder(); calcBw();
+  window.addEventListener('resize', function () { drawStrip(); calcBw(); });
+  window.__vs = { showTab: showTab, circuit: circuit, packets: packets, compute: compute, call: function () { return call; }, setNet: setNet, setClip: function (c) { clip = c; $('labBody').hidden = false; return compute(); },
+    ladder: ladder, ORDER: ORDER, pickOrder: pickOrder, picked: function () { return picked; }, resetOrder: resetOrder, calcBw: calcBw, BANK: BANK, quiz: quiz };
+})();
+</script>
+<script src="/electricity/assets/de/demo.js"></script>
+<script>
+/* Hands-free demo for screen recordings: add ?demo to the URL. */
+EKDemo.define([
+  { at: 1.5, click: '#nCircuit' },
+  { at: 8,   click: '#nPackets' },
+  { at: 15,  scrollTop: true },
+  { at: 16,  click: '[data-panel="p-lab"]' },
+  { at: 18,  click: '#src .tp-btn.ghost' },
+  { at: 21,  click: '[data-net="10,2,0,20"]' },
+  { at: 27,  click: '[data-net="150,60,8,40"]' },
+  { at: 34,  run: function () { var s = TP.$('vBuf'); s.value = 200; s.dispatchEvent(new Event('input')); } },
+  { at: 36,  click: '#vPlayN' },
+  { at: 42,  scrollTop: true },
+  { at: 43,  click: '[data-panel="p-sip"]' },
+  { at: 45,  click: '#ladder .tp-btn:nth-of-type(2)' },
+  { at: 47,  click: '#ladder .tp-btn:nth-of-type(2)' },
+  { at: 49,  click: '#ladder .tp-btn:nth-of-type(2)' },
+  { at: 51,  click: '#ladder .tp-btn:nth-of-type(2)' },
+  { at: 53,  run: function () { window.__vs.ladder.all(); } },
+  { at: 56,  click: '[data-panel="p-bw"]' },
+  { at: 59,  hide: true }
+]);
+</script>
+</body>
+</html>
