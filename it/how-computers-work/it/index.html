@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="it; source b7a590ce8334">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esplora gratis come funzionano i computer, per bambini | Ellis Knowledge Studio</title>
+<meta name="description" content="Strumento interattivo gratuito per bambini dai 7 agli 11 anni che mostra come funzionano i computer. Tocca le parti di un computer, segui i dati dalla tastiera allo schermo, classifica i dispositivi di input, di output e di archiviazione e fai un quiz con correzione automatica.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/it/">
+<link rel="alternate" hreflang="en" href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/">
+<link rel="alternate" hreflang="es" href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/es/">
+<link rel="alternate" hreflang="fr" href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/fr/">
+<link rel="alternate" hreflang="el" href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/el/">
+<link rel="alternate" hreflang="de" href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/de/">
+<link rel="alternate" hreflang="it" href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/it/">
+<link rel="alternate" hreflang="x-default" href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;
+--c-input:#5AA9FF;--c-output:#4CC38A;--c-process:#F4B942;--c-storage:#B48CFF;--c-support:#FF8FB1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.choice:focus-visible,.part:focus-visible,.scen:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.ipo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:10px 0 4px;font:800 17px "Baloo 2",sans-serif}
+.ipo span{border-radius:999px;padding:2px 12px;color:var(--navy)}
+.ipo i{font-style:normal;color:var(--muted)}
+/* explore */
+.scene{background:var(--navy);border-radius:16px;padding:8px;margin-top:12px}
+.scene svg{width:100%;height:auto;display:block}
+.part{cursor:pointer;transition:opacity .2s}
+.part:hover,.part.sel{filter:drop-shadow(0 0 6px #F4B942)}
+.part.dim{opacity:.22}
+.blades{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--navy);color:var(--ink);border:2px solid #2C3B72;border-radius:999px;padding:6px 12px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.chip .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.info{background:var(--navy);border-radius:16px;padding:16px;margin-top:12px;border-left:6px solid var(--gold)}
+.info h3{font-size:28px;line-height:1.1}
+.tag{display:inline-block;color:var(--navy);border-radius:999px;padding:1px 10px;font-weight:700;font-size:14px}
+.info p{margin:.5em 0}
+.info .like{color:var(--muted)}
+/* data flow */
+.scens{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.scen{background:var(--navy);color:var(--ink);border:2px solid #2C3B72;border-radius:14px;padding:8px 12px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.scen[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.flow{background:var(--navy);border-radius:16px;padding:8px;max-width:520px;margin:12px auto 0}
+.flow svg{width:100%;height:auto;display:block}
+.node rect{transition:fill .25s,stroke-width .25s}
+.node.lit rect{fill:#2C3B72;stroke-width:5}
+.edge{stroke:#2C3B72;stroke-width:4}
+.edge.lit{stroke:var(--gold)}
+.stepbox{background:var(--navy);border-radius:14px;padding:12px 16px;margin-top:12px;min-height:96px}
+.stepbox .n{color:var(--gold);font-weight:700}
+.bits{font-family:monospace;letter-spacing:.15em;color:var(--gold);font-weight:700}
+/* sort + quiz */
+.big{font-size:64px;line-height:1;margin:6px 0}
+.big svg{width:72px;height:72px}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choices.three{grid-template-columns:1fr 1fr 1fr}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.center{text-align:center}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.choices.three{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.blades{animation:none}.part{transition:none}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lang{flex:0 0 auto;font-size:14px;font-weight:700;color:#F4B942;text-decoration:none;border:2px solid #2C3B72;border-radius:999px;padding:3px 12px}.lang:hover{border-color:#F4B942}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Sito">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/italiano/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/italiano/">Home</a><span class="eksn-label eksn-push">Altro da Ellis</span><a href="https://ellisknowledgestudio.com/">Sito principale</a><a href="https://ellisknowledgestudio.com/educational-resources">Negozio</a><a href="https://chess.ellisknowledgestudio.com/">Scacchi</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a><details class="eksn-lang"><summary aria-label="Lingua">&#127760; Italiano</summary><div class="eksn-langlist"><a href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/" lang="en" hreflang="en">English</a><a href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/es/" lang="es" hreflang="es">Español</a><a href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/fr/" lang="fr" hreflang="fr">Français</a><a href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/el/" lang="el" hreflang="el">Ελληνικά</a><a href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/de/" lang="de" hreflang="de">Deutsch</a><a href="https://classroom.ellisknowledgestudio.com/it/how-computers-work/it/" lang="it" hreflang="it" aria-current="true">Italiano</a></div></details></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Materie</span><a href="https://classroom.ellisknowledgestudio.com/math/">Matematica</a><a href="https://classroom.ellisknowledgestudio.com/science/">Scienze</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geografia</a><a href="https://classroom.ellisknowledgestudio.com/space/">Lo spazio</a><a href="https://classroom.ellisknowledgestudio.com/it/it/" aria-current="page">Informatica</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Elettricità ed elettronica</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telefonia e voce</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">Storia</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <div class="top"><nav class="crumbs" aria-label="Percorso di navigazione"><a href="https://classroom.ellisknowledgestudio.com/italiano/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/it/">Informatica</a> › Come funzionano i computer</nav></div>
+  <h1>Come funzionano i computer 💻</h1>
+  <p class="lead">Che cosa c'è dentro un computer, e come fa una lettera ad apparire sullo schermo quando premi un tasto? Tocca le parti, segui i dati nel loro viaggio, classifica gli oggetti e poi mettiti alla prova. Dai 7 agli 11 anni.</p>
+
+  <div class="tabs" role="tablist" aria-label="Modalità di Come funzionano i computer">
+    <button class="tab" role="tab" id="t-explore" aria-controls="explore" aria-selected="true" data-p="explore">Esplora le parti</button>
+    <button class="tab" role="tab" id="t-flow" aria-controls="flow" aria-selected="false" tabindex="-1" data-p="flow">Segui i dati</button>
+    <button class="tab" role="tab" id="t-sort" aria-controls="sort" aria-selected="false" tabindex="-1" data-p="sort">Classifica!</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <!-- ============ EXPLORE ============ -->
+  <section class="panel on" id="explore" role="tabpanel" aria-labelledby="t-explore">
+    <h2>Guarda dentro un computer</h2>
+    <p>Ogni computer segue la stessa grande idea. Le informazioni <b>entrano</b>, il computer <b>le elabora</b> e il risultato <b>esce</b>. La memoria e l'archiviazione conservano le cose lungo il percorso.</p>
+    <div class="ipo" aria-label="Input, poi elaborazione, poi output">
+      <span style="background:var(--c-input)">Input</span><i>→</i><span style="background:var(--c-process)">Elaborazione</span><i>→</i><span style="background:var(--c-output)">Output</span>
+    </div>
+    <p class="muted center" style="margin-top:0">Abbiamo tolto il fianco del case del computer così puoi vedere dentro. Tocca una parte qualsiasi.</p>
+
+    <div class="scene">
+      <svg id="pc" viewBox="0 0 640 336" role="group" aria-label="Un computer fisso con il fianco del case tolto">
+        <line x1="0" y1="324" x2="640" y2="324" stroke="#26356b" stroke-width="4"/>
+        <!-- monitor -->
+        <g class="part" data-id="monitor" tabindex="0" role="button" aria-label="Monitor">
+          <rect x="40" y="40" width="260" height="170" rx="10" fill="#2B3A6E" stroke="#4CC38A" stroke-width="3"/>
+          <rect x="54" y="54" width="232" height="142" rx="4" fill="#0B1430"/>
+          <rect x="70" y="68" width="150" height="88" rx="6" fill="#1A2A55" stroke="#2C3B72"/>
+          <rect x="70" y="68" width="150" height="16" rx="6" fill="#2C3B72"/>
+          <text x="84" y="116" fill="#F4B942" font-size="26" font-family="Baloo 2, sans-serif" font-weight="800">Ciao!</text>
+          <rect x="232" y="70" width="40" height="30" rx="4" fill="#4CC38A" opacity=".6"/>
+          <rect x="232" y="110" width="40" height="30" rx="4" fill="#5AA9FF" opacity=".6"/>
+          <rect x="155" y="210" width="30" height="36" fill="#2B3A6E"/>
+          <rect x="115" y="244" width="110" height="10" rx="5" fill="#2B3A6E"/>
+        </g>
+        <!-- webcam -->
+        <g class="part" data-id="webcam" tabindex="0" role="button" aria-label="Webcam">
+          <rect x="146" y="20" width="48" height="22" rx="10" fill="#1d2333" stroke="#5AA9FF" stroke-width="3"/>
+          <circle cx="170" cy="31" r="6" fill="#5AA9FF"/>
+        </g>
+        <!-- speakers -->
+        <g class="part" data-id="speakers" tabindex="0" role="button" aria-label="Altoparlanti">
+          <rect x="4" y="138" width="30" height="112" rx="6" fill="#26356b" stroke="#4CC38A" stroke-width="3"/>
+          <circle cx="19" cy="164" r="7" fill="#0F1C3F"/><circle cx="19" cy="214" r="11" fill="#0F1C3F"/>
+          <rect x="306" y="138" width="30" height="112" rx="6" fill="#26356b" stroke="#4CC38A" stroke-width="3"/>
+          <circle cx="321" cy="164" r="7" fill="#0F1C3F"/><circle cx="321" cy="214" r="11" fill="#0F1C3F"/>
+        </g>
+        <!-- keyboard -->
+        <g class="part" data-id="keyboard" tabindex="0" role="button" aria-label="Tastiera">
+          <rect x="50" y="266" width="216" height="50" rx="8" fill="#26356b" stroke="#5AA9FF" stroke-width="3"/>
+          <g id="kbKeys"></g>
+        </g>
+        <!-- mouse -->
+        <g class="part" data-id="mouse" tabindex="0" role="button" aria-label="Mouse">
+          <ellipse cx="300" cy="292" rx="18" ry="26" fill="#26356b" stroke="#5AA9FF" stroke-width="3"/>
+          <line x1="300" y1="268" x2="300" y2="288" stroke="#5AA9FF" stroke-width="2"/>
+        </g>
+        <!-- case -->
+        <rect x="372" y="20" width="258" height="304" rx="14" fill="#16234E" stroke="#3A4C8A" stroke-width="3"/>
+        <!-- motherboard -->
+        <g class="part" data-id="motherboard" tabindex="0" role="button" aria-label="Scheda madre">
+          <rect x="386" y="36" width="164" height="210" rx="6" fill="#1F5E45" stroke="#FF8FB1" stroke-width="3"/>
+          <path d="M470 120 V150 H530 M440 120 V140 H400 M500 140 V200 M410 210 H540 M420 200 V230 M470 200 V236" stroke="#39A575" stroke-width="2" fill="none" opacity=".8"/>
+          <rect x="520" y="214" width="20" height="20" rx="3" fill="#174a37" stroke="#39A575"/>
+        </g>
+        <!-- cpu -->
+        <g class="part" data-id="cpu" tabindex="0" role="button" aria-label="CPU (processore)">
+          <rect x="406" y="56" width="58" height="58" rx="4" fill="#C9CED8" stroke="#F4B942" stroke-width="3"/>
+          <rect x="419" y="69" width="32" height="32" rx="2" fill="#9AA3B5"/>
+          <text x="435" y="90" font-size="12" text-anchor="middle" fill="#0F1C3F" font-weight="700" font-family="Nunito Sans, sans-serif">CPU</text>
+        </g>
+        <!-- ram -->
+        <g class="part" data-id="ram" tabindex="0" role="button" aria-label="RAM (memoria)">
+          <rect x="476" y="48" width="44" height="90" fill="#000" opacity="0"/>
+          <rect x="481" y="52" width="12" height="80" rx="2" fill="#3B3F8F" stroke="#B48CFF" stroke-width="2"/>
+          <rect x="501" y="52" width="12" height="80" rx="2" fill="#3B3F8F" stroke="#B48CFF" stroke-width="2"/>
+        </g>
+        <!-- gpu -->
+        <g class="part" data-id="gpu" tabindex="0" role="button" aria-label="Scheda grafica">
+          <rect x="396" y="158" width="144" height="36" rx="5" fill="#2A2F45" stroke="#F4B942" stroke-width="3"/>
+          <circle cx="432" cy="176" r="12" fill="#3E4563" stroke="#8C9BD1" stroke-width="2"/>
+          <circle cx="504" cy="176" r="12" fill="#3E4563" stroke="#8C9BD1" stroke-width="2"/>
+        </g>
+        <!-- storage -->
+        <g class="part" data-id="storage" tabindex="0" role="button" aria-label="Unità di archiviazione (SSD)">
+          <rect x="562" y="146" width="52" height="80" rx="5" fill="#2A2F45" stroke="#B48CFF" stroke-width="3"/>
+          <text x="588" y="191" font-size="13" text-anchor="middle" fill="#B48CFF" font-weight="700" font-family="Nunito Sans, sans-serif">SSD</text>
+        </g>
+        <!-- fan -->
+        <g class="part" data-id="fan" tabindex="0" role="button" aria-label="Ventola">
+          <circle cx="588" cy="82" r="31" fill="#0F1C3F" stroke="#FF8FB1" stroke-width="3"/>
+          <g class="blades">
+            <ellipse cx="588" cy="66" rx="7" ry="14" fill="#8C9BD1"/>
+            <ellipse cx="588" cy="98" rx="7" ry="14" fill="#8C9BD1"/>
+            <ellipse cx="572" cy="82" rx="14" ry="7" fill="#8C9BD1"/>
+            <ellipse cx="604" cy="82" rx="14" ry="7" fill="#8C9BD1"/>
+          </g>
+          <circle cx="588" cy="82" r="6" fill="#C7D2EE"/>
+        </g>
+        <!-- psu -->
+        <g class="part" data-id="psu" tabindex="0" role="button" aria-label="Alimentatore">
+          <rect x="386" y="256" width="164" height="56" rx="5" fill="#3A3F52" stroke="#FF8FB1" stroke-width="3"/>
+          <path d="M400 268 H440 M400 278 H440 M400 288 H440 M400 298 H440" stroke="#5B6178" stroke-width="3"/>
+          <text x="496" y="290" font-size="15" text-anchor="middle" fill="#FF8FB1" font-weight="700" font-family="Nunito Sans, sans-serif">⚡ ACCENSIONE</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="chips" id="catChips" role="group" aria-label="Mostra le parti in base al loro compito"></div>
+    <div class="chips" id="partChips" role="group" aria-label="Scegli una parte"></div>
+
+    <div class="info" id="info" aria-live="polite">
+      <h3 id="iName">Tocca una parte</h3>
+      <span class="tag" id="iTag" style="background:var(--gold)">Inizia da qui</span> <span class="muted" id="iJob"></span>
+      <p id="iWhat">Tocca una parte qualsiasi del computer nell'immagine, oppure usa i pulsanti qui sopra, per scoprire che cosa fa.</p>
+      <p id="iFact"></p>
+      <p class="like" id="iLike"></p>
+    </div>
+  </section>
+
+  <!-- ============ FOLLOW THE DATA ============ -->
+  <section class="panel" id="flow" role="tabpanel" aria-labelledby="t-flow">
+    <h2>Segui i dati</h2>
+    <p>Scegli una cosa che potresti fare con un computer, poi premi <b>Avanti</b> per seguire le informazioni mentre viaggiano tra le parti.</p>
+    <div class="scens" id="scens" role="group" aria-label="Scegli un viaggio"></div>
+    <div class="flow"><svg id="flowSvg" viewBox="0 0 400 440" role="img" aria-label="Schema delle parti di un computer e di come si muovono i dati tra di esse"></svg></div>
+    <div class="stepbox" aria-live="polite">
+      <div class="n" id="stepNum"></div>
+      <div id="stepText"></div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost" id="fBack">← Indietro</button>
+      <button class="btn" id="fNext">Avanti →</button>
+    </div>
+  </section>
+
+  <!-- ============ SORT ============ -->
+  <section class="panel" id="sort" role="tabpanel" aria-labelledby="t-sort">
+    <h2>Classifica! Input, output o archiviazione?</h2>
+    <p class="muted">I dispositivi di <b style="color:var(--c-input)">input</b> mandano informazioni dentro il computer. I dispositivi di <b style="color:var(--c-output)">output</b> fanno uscire i risultati. L'<b style="color:var(--c-storage)">archiviazione</b> conserva i file al sicuro per dopo. <span class="score" id="sScore">Punteggio: 0</span> · <span id="sCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="sBar"></i></div>
+    <div id="sBox" class="center">
+      <div class="big" id="sIcon" aria-hidden="true"></div>
+      <p class="q" id="sName"></p>
+      <div class="choices three" id="sChoices"></div>
+      <div class="fb" id="sFb" aria-live="polite"></div>
+      <p class="why" id="sWhy"></p>
+      <button class="btn" id="sNext" style="display:none">Oggetto successivo →</button>
+    </div>
+    <div id="sEnd" class="center" style="display:none">
+      <p class="q" id="sEndText"></p>
+      <button class="btn" id="sAgain">Gioca ancora</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Quiz su come funzionano i computer</h2>
+    <p class="muted">10 domande. <span class="score" id="qScore">Punteggio: 0</span> · <span id="qCount">Domanda 1 di 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <p class="why" id="qWhy"></p>
+      <button class="btn" id="qNext" style="display:none">Domanda successiva →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Gioca ancora</button>
+    </div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Lo sapevi?</b> Anche telefoni, tablet, console per videogiochi e altoparlanti intelligenti sono computer. Sono più piccoli, ma dentro hanno lo stesso tipo di parti: un processore, la memoria, l'archiviazione e dei modi per far entrare e uscire le informazioni.</p>
+
+  <p class="tip"><b>E poi:</b> i computer fanno tutto questo usando solo 1 e 0. Scopri come in <a href="https://classroom.ellisknowledgestudio.com/it/binary/it/">Il sistema binario: 1 e 0</a>.</p>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Sfoglia i pacchetti di schede stampabili nel negozio (in inglese) →</a></p>
+</div>
+<script>
+(function(){
+  var SVGNS="http://www.w3.org/2000/svg";
+  function $(id){return document.getElementById(id);}
+  function el(tag,attrs,parent){
+    var e=document.createElementNS(SVGNS,tag);
+    for(var k in attrs){if(attrs.hasOwnProperty(k))e.setAttribute(k,attrs[k]);}
+    if(parent)parent.appendChild(e);
+    return e;
+  }
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- data ---------- */
+  var CATS={
+    input:{name:"Input",col:"#5AA9FF",job:"Manda informazioni dentro il computer"},
+    output:{name:"Output",col:"#4CC38A",job:"Fa uscire informazioni dal computer"},
+    process:{name:"Elaborazione",col:"#F4B942",job:"Pensa e fa i calcoli"},
+    storage:{name:"Memoria e archiviazione",col:"#B48CFF",job:"Conserva le informazioni"},
+    support:{name:"Alimentazione e collegamenti",col:"#FF8FB1",job:"Fa funzionare tutto"}
+  };
+  var CAT_ORDER=["input","process","output","storage","support"];
+  var PARTS=[
+    {id:"keyboard",name:"Tastiera",cat:"input",
+     what:"Usi la tastiera per scrivere lettere, numeri e comandi. Sotto ogni tasto c'è un piccolo interruttore.",
+     fact:"Quando premi un tasto, la tastiera manda al computer un numero in codice per dire quale tasto era. La A maiuscola è il codice 65.",
+     like:"È come una cassetta delle lettere per le tue parole: tu imbuchi una lettera e il computer la ritira."},
+    {id:"mouse",name:"Mouse",cat:"input",
+     what:"Il mouse muove il puntatore sullo schermo e ti permette di cliccare sulle cose.",
+     fact:"Sotto, una minuscola luce e una fotocamera scattano migliaia di foto della scrivania ogni secondo. Confrontandole, il mouse capisce in che direzione si è mosso.",
+     like:"È come il tuo dito che indica le cose sullo schermo."},
+    {id:"webcam",name:"Webcam",cat:"input",
+     what:"La webcam è una piccola fotocamera. Ti permette di scattare foto e di partecipare alle videochiamate.",
+     fact:"Trasforma la luce in numeri. Ogni minuscolo puntino dell'immagine riceve dei numeri che dicono quanta luce rossa, verde e blu contiene.",
+     like:"È l'occhio del computer."},
+    {id:"monitor",name:"Monitor (schermo)",cat:"output",
+     what:"Il monitor ti mostra immagini, parole e video creati dal computer.",
+     fact:"Lo schermo è fatto di milioni di minuscoli puntini chiamati pixel. Ogni pixel mescola luce rossa, verde e blu per creare qualsiasi colore.",
+     like:"È come un mosaico gigante che può cambiare le sue tessere molte volte al secondo."},
+    {id:"speakers",name:"Altoparlanti",cat:"output",
+     what:"Gli altoparlanti riproducono suoni, musica e voci dal computer.",
+     fact:"I segnali elettrici fanno vibrare avanti e indietro molto velocemente una parte dentro l'altoparlante. Questo fa vibrare l'aria, e le tue orecchie la sentono come suono.",
+     like:"Sono la voce del computer."},
+    {id:"cpu",name:"CPU (processore)",cat:"process",
+     what:"La CPU segue le istruzioni dei programmi e fa i calcoli. CPU significa Central Processing Unit, cioè unità centrale di elaborazione.",
+     fact:"Una CPU può fare miliardi di minuscoli passaggi ogni secondo. Ogni passaggio è molto semplice, come sommare due numeri, ma farne così tanti così in fretta le permette di fare cose incredibili.",
+     like:"La gente lo chiama il cervello del computer."},
+    {id:"gpu",name:"Scheda grafica",cat:"process",
+     what:"La scheda grafica è un secondo processore bravissimo in un compito: creare le immagini per lo schermo.",
+     fact:"Per ogni fotogramma di un gioco calcola il colore di milioni di pixel, e può farlo più di 60 volte al secondo.",
+     like:"È come l'artista del computer, che dipinge ogni immagine prima che tu la veda."},
+    {id:"ram",name:"RAM (memoria)",cat:"storage",
+     what:"La RAM contiene i programmi e i file che stai usando in questo momento, così la CPU li può raggiungere molto velocemente.",
+     fact:"La RAM dimentica tutto quando il computer viene spento. Ecco perché devi salvare il tuo lavoro!",
+     like:"È come la tua scrivania: si raggiunge in fretta, ma viene sgomberata alla fine della giornata."},
+    {id:"storage",name:"Unità di archiviazione (SSD)",cat:"storage",
+     what:"L'unità di archiviazione conserva i tuoi file, le foto, i giochi e i programmi, anche quando il computer è spento.",
+     fact:"SSD significa Solid State Drive (unità a stato solido). Non ha parti mobili. I computer più vecchi usano i dischi rigidi, che memorizzano i file su un disco che gira.",
+     like:"È come una libreria: contiene tante cose, e restano lì finché non le togli."},
+    {id:"motherboard",name:"Scheda madre",cat:"support",
+     what:"La scheda madre è il grande circuito stampato a cui si collegano tutte le altre parti.",
+     fact:"Sottili linee di rame sulla scheda, chiamate piste, portano i segnali tra le parti.",
+     like:"È come le strade di una città, che collegano tutti gli edifici."},
+    {id:"psu",name:"Alimentatore",cat:"support",
+     what:"L'alimentatore prende l'elettricità dalla presa di corrente e la trasforma nella corrente stabile e più debole di cui ha bisogno ogni parte.",
+     fact:"Portatili, tablet e telefoni hanno anche una batteria, così possono continuare a funzionare lontano dalla presa.",
+     like:"È come la cucina del computer, che trasforma il cibo in pasti per tutti."},
+    {id:"fan",name:"Ventola",cat:"support",
+     what:"Le ventole soffiano aria nel case per evitare che le parti si scaldino troppo.",
+     fact:"Una CPU che lavora tanto si scalda. Se si scalda troppo rallenta da sola per restare al sicuro, quindi tenerla fresca aiuta il computer ad andare veloce.",
+     like:"È come se il computer si facesse aria sul viso in una giornata calda."}
+  ];
+  var BY_ID={};for(var p=0;p<PARTS.length;p++)BY_ID[PARTS[p].id]=PARTS[p];
+
+  /* ---------- explore ---------- */
+  (function drawKeys(){
+    var g=$("kbKeys");
+    for(var r=0;r<3;r++){
+      for(var c=0;c<12;c++){
+        el("rect",{x:60+c*16.6,y:274+r*12,width:13,height:9,rx:2,fill:"#4A5C9A"},g);
+      }
+    }
+  })();
+
+  var partEls=document.querySelectorAll("#pc .part");
+  var current=null,catFilter=null;
+
+  function showPart(id){
+    var d=BY_ID[id];current=id;
+    for(var i=0;i<partEls.length;i++){
+      partEls[i].setAttribute("class","part"+(partEls[i].getAttribute("data-id")===id?" sel":"")+
+        (catFilter&&BY_ID[partEls[i].getAttribute("data-id")].cat!==catFilter?" dim":""));
+      partEls[i].setAttribute("aria-pressed",partEls[i].getAttribute("data-id")===id?"true":"false");
+    }
+    var pcs=$("partChips").children;
+    for(var j=0;j<pcs.length;j++)pcs[j].setAttribute("aria-pressed",pcs[j].getAttribute("data-id")===id?"true":"false");
+    var c=CATS[d.cat];
+    $("iName").textContent=d.name;
+    $("iTag").textContent=c.name;
+    $("iJob").textContent=c.job+".";
+    $("iTag").style.background=c.col;
+    $("info").style.borderLeftColor=c.col;
+    $("iWhat").textContent=d.what;
+    $("iFact").innerHTML="<b>Fatto incredibile:<\/b> ";
+    $("iFact").appendChild(document.createTextNode(d.fact));
+    $("iLike").textContent=d.like;
+  }
+  function setFilter(cat){
+    catFilter=cat;
+    var cc=$("catChips").children;
+    for(var i=0;i<cc.length;i++)cc[i].setAttribute("aria-pressed",(cc[i].getAttribute("data-cat")||null)===cat||(!cat&&!cc[i].getAttribute("data-cat"))?"true":"false");
+    for(var k=0;k<partEls.length;k++){
+      var pid=partEls[k].getAttribute("data-id");
+      partEls[k].setAttribute("class","part"+(pid===current?" sel":"")+(cat&&BY_ID[pid].cat!==cat?" dim":""));
+    }
+    var pcs=$("partChips").children;
+    for(var j=0;j<pcs.length;j++)pcs[j].style.display=(!cat||BY_ID[pcs[j].getAttribute("data-id")].cat===cat)?"":"none";
+  }
+  (function buildChips(){
+    var all=document.createElement("button");
+    all.className="chip";all.textContent="Tutte le parti";all.setAttribute("aria-pressed","true");
+    all.addEventListener("click",function(){setFilter(null);});
+    $("catChips").appendChild(all);
+    for(var i=0;i<CAT_ORDER.length;i++){
+      (function(k){
+        var b=document.createElement("button");
+        b.className="chip";b.setAttribute("data-cat",k);b.setAttribute("aria-pressed","false");
+        b.innerHTML='<span class="dot" style="background:'+CATS[k].col+'"></span>';
+        b.appendChild(document.createTextNode(CATS[k].name));
+        b.addEventListener("click",function(){setFilter(k);});
+        $("catChips").appendChild(b);
+      })(CAT_ORDER[i]);
+    }
+    for(var j=0;j<PARTS.length;j++){
+      (function(d){
+        var b=document.createElement("button");
+        b.className="chip";b.setAttribute("data-id",d.id);b.setAttribute("aria-pressed","false");
+        b.innerHTML='<span class="dot" style="background:'+CATS[d.cat].col+'"></span>';
+        b.appendChild(document.createTextNode(d.name));
+        b.addEventListener("click",function(){showPart(d.id);});
+        $("partChips").appendChild(b);
+      })(PARTS[j]);
+    }
+    for(var m=0;m<partEls.length;m++){
+      partEls[m].addEventListener("click",function(){showPart(this.getAttribute("data-id"));});
+      partEls[m].addEventListener("keydown",function(e){
+        if(e.key==="Enter"||e.key===" "){showPart(this.getAttribute("data-id"));e.preventDefault();}
+      });
+    }
+  })();
+
+  /* ---------- follow the data ---------- */
+  var NODES={
+    keyboard:{x:70,y:45,label:"Tastiera",icon:"⌨️",cat:"input"},
+    mouse:{x:200,y:45,label:"Mouse",icon:"🖱️",cat:"input"},
+    webcam:{x:330,y:45,label:"Webcam",icon:"📷",cat:"input"},
+    ram:{x:70,y:190,label:"RAM",icon:"📝",cat:"storage"},
+    cpu:{x:200,y:190,label:"CPU",icon:"🧠",cat:"process",big:true},
+    storage:{x:330,y:190,label:"Archiviazione",icon:"💾",cat:"storage"},
+    gpu:{x:110,y:295,label:"Grafica",icon:"🎨",cat:"process"},
+    monitor:{x:110,y:395,label:"Monitor",icon:"🖥️",cat:"output"},
+    speakers:{x:290,y:395,label:"Altoparlanti",icon:"🔊",cat:"output"}
+  };
+  var EDGES=[["keyboard","cpu"],["mouse","cpu"],["webcam","cpu"],["cpu","ram"],["cpu","storage"],["cpu","gpu"],["gpu","monitor"],["cpu","speakers"]];
+  var SCENARIOS=[
+    {name:"⌨️ Scrivere una lettera",steps:[
+      {on:"keyboard",text:"Premi il tasto A. Dentro la tastiera, un piccolo interruttore sotto il tasto viene schiacciato."},
+      {from:"keyboard",to:"cpu",pkt:"65",text:"La tastiera manda un codice al computer. Il codice della A maiuscola è 65. Dentro il computer i numeri sono memorizzati come 1 e 0, quindi 65 viaggia come <span class=\"bits\">01000001<\/span>."},
+      {from:"cpu",to:"ram",pkt:"A",text:"La CPU segue le istruzioni del tuo programma di scrittura: aggiungi una A al documento. Il documento su cui stai lavorando è conservato nella RAM, quindi la A va lì."},
+      {from:"cpu",to:"gpu",pkt:"A",text:"La CPU chiede alla scheda grafica di mostrare la nuova lettera. La scheda grafica calcola esattamente quali pixel devono cambiare colore per formare una A."},
+      {from:"gpu",to:"monitor",pkt:"A",text:"La nuova immagine viene mandata al monitor, che accende i suoi pixel, e sullo schermo appare una A. Tutto questo è successo in una minuscola frazione di secondo!"}
+    ]},
+    {name:"🎵 Ascoltare una canzone",steps:[
+      {on:"mouse",text:"Sposti il puntatore sul pulsante Play e clicchi con il mouse."},
+      {from:"mouse",to:"cpu",pkt:"click",text:"Il mouse dice al computer che si è mosso e che hai cliccato. La CPU capisce che il puntatore era sul pulsante Play."},
+      {from:"storage",to:"cpu",pkt:"♪",text:"La canzone è salvata come file nell'archiviazione. La CPU la chiede all'unità di archiviazione…"},
+      {from:"cpu",to:"ram",pkt:"♪",text:"…e la canzone viene copiata nella RAM, perché mentre la canzone suona la CPU raggiunge la RAM molto più in fretta."},
+      {from:"ram",to:"cpu",pkt:"♪",text:"I file delle canzoni sono compressi per occupare meno spazio. La CPU decomprime la canzone, un pezzetto alla volta, e la trasforma in segnali sonori."},
+      {from:"cpu",to:"speakers",pkt:"♪",text:"I segnali sonori vanno agli altoparlanti, che fanno vibrare l'aria. Le tue orecchie sentono la musica!"}
+    ]},
+    {name:"💾 Salvare un disegno",steps:[
+      {on:"ram",text:"Stai facendo un disegno. Mentre lavori, il disegno è conservato nella RAM. La RAM è veloce, ma dimentica tutto se va via la corrente!"},
+      {from:"keyboard",to:"cpu",pkt:"S",text:"Tieni premuto Ctrl e premi S, la scorciatoia per Salva. La tastiera manda alla CPU i codici di entrambi i tasti."},
+      {from:"ram",to:"cpu",pkt:"🖼️",text:"La CPU prende il disegno dalla RAM…"},
+      {from:"cpu",to:"storage",pkt:"🖼️",text:"…e ne scrive una copia nell'archiviazione come file. L'archiviazione lo tiene al sicuro, anche quando il computer è spento."},
+      {from:"cpu",to:"gpu",pkt:"✓",text:"La CPU chiede alla scheda grafica di disegnare un messaggio che dice che il file è stato salvato."},
+      {from:"gpu",to:"monitor",pkt:"✓",text:"Il messaggio appare sullo schermo. Domani potrai aprire il tuo disegno dall'archiviazione e continuare."}
+    ]},
+    {name:"📷 Scattare una foto",steps:[
+      {on:"webcam",text:"Sorridi e clicchi per scattare una foto. La luce del tuo viso entra nell'obiettivo della webcam."},
+      {from:"webcam",to:"cpu",pkt:"📷",text:"La webcam trasforma la luce in numeri. Ogni pixel riceve tre numeri: quanto rosso, quanto verde e quanto blu."},
+      {from:"cpu",to:"ram",pkt:"📷",text:"La foto viene tenuta nella RAM mentre la CPU ci lavora, per esempio per aggiungere un filtro divertente."},
+      {from:"cpu",to:"gpu",pkt:"📷",text:"La scheda grafica trasforma di nuovo tutti quei numeri in un'immagine…"},
+      {from:"gpu",to:"monitor",pkt:"📷",text:"…e il monitor mostra la tua foto sullo schermo."},
+      {from:"cpu",to:"storage",pkt:"📷",text:"Alla fine la foto viene salvata nell'archiviazione come file, così potrai guardarla anche la settimana prossima."}
+    ]}
+  ];
+  var nodeEls={},edgeEls={},pkt,pktText,scen=0,step=0,anim=null;
+  function edgeKey(a,b){return a<b?a+"|"+b:b+"|"+a;}
+  (function drawFlow(){
+    var svg=$("flowSvg");
+    var eg=el("g",{},svg);
+    for(var i=0;i<EDGES.length;i++){
+      var a=NODES[EDGES[i][0]],b=NODES[EDGES[i][1]];
+      edgeEls[edgeKey(EDGES[i][0],EDGES[i][1])]=el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,"class":"edge","stroke-linecap":"round"},eg);
+    }
+    for(var k in NODES){
+      if(!NODES.hasOwnProperty(k))continue;
+      var n=NODES[k],w=n.big?132:112,h=n.big?62:52;
+      var g=el("g",{"class":"node"},svg);
+      el("rect",{x:n.x-w/2,y:n.y-h/2,width:w,height:h,rx:12,fill:"#1A2A55",stroke:CATS[n.cat].col,"stroke-width":3},g);
+      var t=el("text",{x:n.x,y:n.y+6,"text-anchor":"middle",fill:"#F5F7FF","font-size":n.big?20:16,"font-weight":"700","font-family":"Nunito Sans, sans-serif"},g);
+      t.textContent=n.icon+" "+n.label;
+      nodeEls[k]=g;
+    }
+    pkt=el("g",{opacity:0},svg);
+    el("circle",{cx:0,cy:0,r:19,fill:"#F4B942",stroke:"#0F1C3F","stroke-width":3},pkt);
+    pktText=el("text",{x:0,y:5,"text-anchor":"middle",fill:"#0F1C3F","font-size":14,"font-weight":"800","font-family":"Nunito Sans, sans-serif"},pkt);
+  })();
+  function placePkt(x,y){pkt.setAttribute("transform","translate("+x+","+y+")");}
+  function renderStep(){
+    var S=SCENARIOS[scen].steps,s=S[step];
+    if(anim){cancelAnimationFrame(anim);anim=null;}
+    for(var k in nodeEls){if(nodeEls.hasOwnProperty(k))nodeEls[k].setAttribute("class","node");}
+    for(var e in edgeEls){if(edgeEls.hasOwnProperty(e))edgeEls[e].setAttribute("class","edge");}
+    $("stepNum").textContent="Passo "+(step+1)+" di "+S.length;
+    $("stepText").innerHTML=s.text;
+    $("fBack").disabled=step===0;
+    $("fNext").textContent=step===S.length-1?"Ricomincia ↺":"Avanti →";
+    if(s.on){
+      nodeEls[s.on].setAttribute("class","node lit");
+      pkt.setAttribute("opacity",0);
+      return;
+    }
+    nodeEls[s.from].setAttribute("class","node lit");
+    nodeEls[s.to].setAttribute("class","node lit");
+    edgeEls[edgeKey(s.from,s.to)].setAttribute("class","edge lit");
+    pktText.textContent=s.pkt;
+    pktText.setAttribute("font-size",s.pkt.length>3?11:(s.pkt.length>2?13:15));
+    pkt.setAttribute("opacity",1);
+    var a=NODES[s.from],b=NODES[s.to];
+    /* travel only along the gap between the two boxes so the dot never covers a label */
+    var dx=b.x-a.x,dy=b.y-a.y;
+    function clip(n){var hw=(n.big?66:56)+4,hh=(n.big?31:26)+4;return Math.min(dx?hw/Math.abs(dx):9,dy?hh/Math.abs(dy):9);}
+    var tS=clip(a),tE=1-clip(b);
+    if(tE<tS){tS=tE=(tS+tE)/2;}
+    var sx=a.x+dx*tS,sy=a.y+dy*tS,ex=a.x+dx*tE,ey=a.y+dy*tE;
+    if(reduceMotion){placePkt(ex,ey);return;}
+    var t0=null,dur=1100;
+    function tick(ts){
+      if(t0===null)t0=ts;
+      var f=Math.min(1,(ts-t0)/dur);
+      var ease=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+      placePkt(sx+(ex-sx)*ease,sy+(ey-sy)*ease);
+      if(f<1)anim=requestAnimationFrame(tick);else anim=null;
+    }
+    placePkt(sx,sy);
+    anim=requestAnimationFrame(tick);
+  }
+  function setScen(i){
+    scen=i;step=0;
+    var bs=$("scens").children;
+    for(var j=0;j<bs.length;j++)bs[j].setAttribute("aria-pressed",j===i?"true":"false");
+    renderStep();
+  }
+  for(var si=0;si<SCENARIOS.length;si++){
+    (function(i){
+      var b=document.createElement("button");
+      b.className="scen";b.textContent=SCENARIOS[i].name;
+      b.addEventListener("click",function(){setScen(i);});
+      $("scens").appendChild(b);
+    })(si);
+  }
+  $("fNext").addEventListener("click",function(){
+    var S=SCENARIOS[scen].steps;
+    step=step===S.length-1?0:step+1;renderStep();
+  });
+  $("fBack").addEventListener("click",function(){if(step>0){step--;renderStep();}});
+  setScen(0);
+
+  /* ---------- sort it ---------- */
+  var USB_SVG='<svg viewBox="0 0 72 72"><rect x="22" y="4" width="28" height="18" rx="2" fill="#C9CED8"/><rect x="28" y="9" width="5" height="5" fill="#0F1C3F"/><rect x="39" y="9" width="5" height="5" fill="#0F1C3F"/><rect x="16" y="22" width="40" height="46" rx="8" fill="#5AA9FF"/></svg>';
+  var SD_SVG='<svg viewBox="0 0 72 72"><path d="M16 6 H46 L58 18 V66 H16 Z" fill="#2A2F45" stroke="#B48CFF" stroke-width="3"/><rect x="22" y="10" width="4" height="12" fill="#F4B942"/><rect x="30" y="10" width="4" height="12" fill="#F4B942"/><rect x="38" y="10" width="4" height="12" fill="#F4B942"/><text x="37" y="50" font-size="16" text-anchor="middle" fill="#B48CFF" font-weight="700" font-family="sans-serif">SD<\/text><\/svg>';
+  var HDD_SVG='<svg viewBox="0 0 72 72"><rect x="10" y="6" width="52" height="60" rx="5" fill="#9AA3B5"/><circle cx="36" cy="32" r="20" fill="#C9CED8" stroke="#5B6178" stroke-width="2"/><circle cx="36" cy="32" r="4" fill="#5B6178"/><path d="M54 58 L40 36" stroke="#2A2F45" stroke-width="4" stroke-linecap="round"/></svg>';
+  var GADGETS=[
+    {icon:"🎤",name:"Microfono",cat:"input",why:"Un microfono trasforma la tua voce in segnali che entrano nel computer."},
+    {icon:"🎮",name:"Controller per videogiochi",cat:"input",why:"Premere i pulsanti e muovere le levette manda le tue mosse dentro il computer."},
+    {icon:"⌨️",name:"Tastiera",cat:"input",why:"Ogni tasto che premi manda un codice dentro il computer."},
+    {icon:"🖱️",name:"Mouse",cat:"input",why:"Il mouse manda movimenti e clic dentro il computer."},
+    {icon:"📷",name:"Webcam",cat:"input",why:"Una webcam trasforma la luce in numeri e manda immagini dentro il computer."},
+    {icon:"🖨️",name:"Stampante",cat:"output",why:"Una stampante fa uscire su carta il lavoro del computer."},
+    {icon:"🎧",name:"Cuffie",cat:"output",why:"Le cuffie riproducono il suono che esce dal computer."},
+    {icon:"🔊",name:"Altoparlanti",cat:"output",why:"Gli altoparlanti trasformano i segnali del computer in suoni che puoi sentire."},
+    {icon:"📽️",name:"Proiettore",cat:"output",why:"Un proiettore proietta l'immagine del computer su un grande schermo o su un muro."},
+    {icon:"🖥️",name:"Monitor",cat:"output",why:"Il monitor mostra le immagini che escono dal computer."},
+    {icon:USB_SVG,name:"Chiavetta USB",cat:"storage",why:"Una chiavetta conserva i file così puoi portarli su un altro computer."},
+    {icon:SD_SVG,name:"Scheda di memoria SD",cat:"storage",why:"Fotocamere e console conservano foto e giochi sulle schede SD."},
+    {icon:HDD_SVG,name:"Disco rigido",cat:"storage",why:"Un disco rigido conserva i file su un disco che gira, anche a corrente spenta."},
+    {icon:"💿",name:"DVD",cat:"storage",why:"Un DVD memorizza film o file come minuscoli segni letti da un laser."}
+  ];
+  var SN=10,sList=[],si2=0,sRight=0;
+  function showGadget(){
+    var g=sList[si2];
+    $("sCount").textContent="Oggetto "+(si2+1)+" di "+SN;
+    $("sBar").style.width=(si2/SN*100)+"%";
+    $("sIcon").innerHTML=g.icon;
+    $("sName").textContent=g.name;
+    $("sFb").textContent="";$("sFb").className="fb";$("sWhy").textContent="";
+    $("sNext").style.display="none";
+    var box=$("sChoices");box.innerHTML="";
+    var opts=["input","output","storage"];
+    for(var i=0;i<opts.length;i++){
+      (function(k){
+        var b=document.createElement("button");
+        b.className="choice";b.textContent=CATS[k].name==="Memory & storage"?"Archiviazione":CATS[k].name;
+        b.style.borderColor=CATS[k].col;
+        b.setAttribute("data-k",k);
+        b.addEventListener("click",function(){answerGadget(k,b);});
+        box.appendChild(b);
+      })(opts[i]);
+    }
+    box.children[0].focus({preventScroll:true});
+  }
+  function answerGadget(k,btn){
+    var g=sList[si2],bs=$("sChoices").children;
+    for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].getAttribute("data-k")===g.cat)bs[i].className="choice ok";}
+    if(k===g.cat){sRight++;$("sFb").textContent="✓ Corretto!";$("sFb").className="fb ok";}
+    else{btn.className="choice no";$("sFb").textContent="✗ Non proprio. È: "+(g.cat==="storage"?"storage":g.cat)+".";$("sFb").className="fb no";}
+    $("sWhy").textContent=g.why;
+    $("sScore").textContent="Punteggio: "+sRight;
+    $("sNext").style.display="";$("sNext").focus({preventScroll:true});
+  }
+  $("sNext").addEventListener("click",function(){
+    si2++;
+    if(si2>=SN){
+      $("sBar").style.width="100%";
+      $("sBox").style.display="none";$("sEnd").style.display="";
+      var msg=sRight===SN?"Classificazione perfetta! ":sRight>=7?"Super classificatore! ":sRight>=4?"Bel lavoro! ":"Continua a esercitarti! ";
+      $("sEndText").textContent=msg+"Hai classificato correttamente "+sRight+" su "+SN+" oggetti.";
+      $("sAgain").focus({preventScroll:true});
+    } else showGadget();
+  });
+  function startSort(){sList=shuffle(GADGETS).slice(0,SN);si2=0;sRight=0;$("sScore").textContent="Punteggio: 0";$("sEnd").style.display="none";$("sBox").style.display="";showGadget();}
+  $("sAgain").addEventListener("click",startSort);
+
+  /* ---------- quiz ---------- */
+  var BANK=[
+    {q:"Quale parte viene spesso chiamata il cervello del computer?",a:"CPU",w:["Monitor","Mouse","Altoparlanti"],why:"La CPU (unità centrale di elaborazione) segue le istruzioni e fa i calcoli."},
+    {q:"Quale di questi è un dispositivo di input?",a:"Tastiera",w:["Monitor","Altoparlanti","Stampante"],why:"Una tastiera manda informazioni dentro il computer."},
+    {q:"Quale di questi è un dispositivo di output?",a:"Altoparlanti",w:["Mouse","Microfono","Tastiera"],why:"Gli altoparlanti fanno uscire il suono dal computer."},
+    {q:"Che cosa fa la RAM?",a:"Contiene ciò che il computer sta usando in questo momento",w:["Mostra le immagini sullo schermo","Tiene fresche le parti","Riproduce i suoni"],why:"La RAM è la memoria di lavoro veloce del computer, come una scrivania."},
+    {q:"Che cosa succede a tutto ciò che c'è nella RAM quando il computer viene spento?",a:"Viene dimenticato",w:["Viene stampato","Si sposta nel mouse","Niente, resta lì"],why:"La RAM ha bisogno di corrente per ricordare. Ecco perché salviamo il nostro lavoro nell'archiviazione."},
+    {q:"Dove vengono conservati le tue foto e i tuoi giochi quando il computer è spento?",a:"Nell'archiviazione (SSD o disco rigido)",w:["Nella RAM","Nella CPU","Nella ventola"],why:"L'archiviazione conserva i file al sicuro anche senza corrente."},
+    {q:"Come si chiamano i minuscoli puntini che formano l'immagine su uno schermo?",a:"Pixel",w:["Byte","Chip","Piste"],why:"Ogni pixel mescola luce rossa, verde e blu."},
+    {q:"Quale parte trasforma l'elettricità della presa di corrente nella corrente di cui hanno bisogno le parti?",a:"Alimentatore",w:["Scheda grafica","Webcam","RAM"],why:"L'alimentatore dà a ogni parte la corrente stabile di cui ha bisogno."},
+    {q:"A quale parte si collegano tutte le altre?",a:"Scheda madre",w:["Tastiera","Monitor","Altoparlanti"],why:"La scheda madre collega tutto, come le strade di una città."},
+    {q:"Perché i computer hanno le ventole?",a:"Per evitare che le parti si scaldino troppo",w:["Per fare musica","Per muovere il mouse","Per salvare i file"],why:"Una CPU troppo calda rallenta da sola, quindi le ventole la tengono fresca."},
+    {q:"Quale schema seguono tutti i computer?",a:"Input → Elaborazione → Output",w:["Output → Input → Elaborazione","Elaborazione → Output → Input","Output → Elaborazione → Input"],why:"Le informazioni entrano, vengono elaborate e poi il risultato esce."},
+    {q:"Quale parte è particolarmente brava a creare immagini per lo schermo?",a:"Scheda grafica",w:["Alimentatore","Microfono","Unità di archiviazione"],why:"La scheda grafica calcola il colore di milioni di pixel molto velocemente."},
+    {q:"Quando premi un tasto, che cosa manda la tastiera al computer?",a:"Un numero in codice",w:["Una minuscola immagine","Un po' di elettricità dalla presa","Un suono"],why:"Ogni tasto ha il suo codice. La A maiuscola è 65."},
+    {q:"Un microfono è…",a:"un dispositivo di input",w:["un dispositivo di output","un dispositivo di archiviazione","un processore"],why:"Trasforma la tua voce in segnali che entrano nel computer."},
+    {q:"Che cosa raggiunge più in fretta la CPU?",a:"RAM",w:["Un DVD","Una chiavetta USB","Una stampante"],why:"La RAM è il posto più veloce da cui la CPU può prendere le informazioni."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function showQ(){
+    var it=qList[qi];
+    $("qCount").textContent="Domanda "+(qi+1)+" di "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    $("qText").textContent=it.q;
+    $("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";
+    $("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";
+    var opts=shuffle([it.a].concat(it.w));
+    for(var i=0;i<opts.length;i++){
+      (function(o){
+        var b=document.createElement("button");
+        b.className="choice";b.textContent=o;
+        b.addEventListener("click",function(){answerQ(o,b);});
+        box.appendChild(b);
+      })(opts[i]);
+    }
+  }
+  function answerQ(o,btn){
+    var it=qList[qi],bs=$("qChoices").children;
+    for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Corretto!";$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="✗ Non proprio. La risposta è: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;
+    $("qScore").textContent="Punteggio: "+qRight;
+    $("qNext").style.display="";$("qNext").focus({preventScroll:true});
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Genio dei computer! ":qRight>=7?"Ottimo lavoro! ":qRight>=4?"Bel tentativo! ":"Continua a esplorare! ";
+      $("qEndText").textContent=msg+"Hai totalizzato "+qRight+" su "+QN+". "+stars;
+      $("qAgain").focus({preventScroll:true});
+    } else showQ();
+  });
+  function startQuiz(){qList=shuffle(BANK).slice(0,QN);qi=0;qRight=0;$("qScore").textContent="Punteggio: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+    var p=t.getAttribute("data-p");
+    if(p==="sort"&&!started.sort){started.sort=1;startSort();}
+    if(p==="quiz"&&!started.quiz){started.quiz=1;startQuiz();}
+    if(p==="flow")renderStep();
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__hcw={PARTS:PARTS,SCENARIOS:SCENARIOS,EDGES:EDGES,GADGETS:GADGETS,BANK:BANK,edgeKey:edgeKey,edgeEls:edgeEls};
+})();
+</script>
+</body>
+</html>
