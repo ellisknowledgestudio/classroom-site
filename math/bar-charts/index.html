@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Bar Charts and Tally Charts Maker and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive bar charts and tally charts tool for ages 7-11. Collect votes in a tally chart, watch the bar chart grow with a scale of 1, 2 or 5, then take an auto-marked quiz on reading bar charts.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/math/bar-charts/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--sky:#6FB7FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:4px 12px;min-width:44px;min-height:40px}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.lvl:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.q .n{color:var(--gold)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.lvl{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.lvl[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.box{background:var(--navy);border-radius:14px;padding:10px;min-width:0;overflow-x:auto}
+.box svg{display:block;width:100%;height:auto}
+table.tally{width:100%;border-collapse:collapse}
+table.tally th,table.tally td{border-bottom:1px solid #2C3B72;padding:6px 4px;text-align:left;vertical-align:middle}
+table.tally th{color:var(--gold);font-family:"Baloo 2",sans-serif}
+.freq{font:800 20px "Baloo 2",sans-serif;color:var(--gold);text-align:center!important}
+.marks svg{width:auto;height:30px;display:block}
+.pm{white-space:nowrap}
+select{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:10px;padding:6px 10px;font:700 15px "Nunito Sans",sans-serif}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:12px}.box{padding:8px}table.tally th,table.tally td{padding:5px 2px}.btn.sm{min-width:36px;padding:4px 8px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/" aria-current="page">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/math/">Math</a> › Bar Charts and Tally Charts</nav>
+  <h1>Bar Charts and Tally Charts 📊</h1>
+  <p class="lead">Run your own class survey: count the votes with tally marks, watch the bar chart grow, and change the scale. Then test yourself on reading bar charts in the quiz. Ages 7-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Bar chart modes">
+    <button class="tab" role="tab" id="t-make" aria-controls="make" aria-selected="true" data-p="make">Survey Maker</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Bar Chart Quiz</button>
+  </div>
+
+  <section class="panel on" id="make" role="tabpanel" aria-labelledby="t-make">
+    <div class="row">
+      <label for="topicSel" class="muted">Survey question:</label>
+      <select id="topicSel"></select>
+    </div>
+    <div class="row" role="group" aria-label="Scale on the bar chart">
+      <span class="muted">Scale goes up in:</span>
+      <button class="lvl sc" type="button" data-s="1" aria-pressed="true">1s</button>
+      <button class="lvl sc" type="button" data-s="2" aria-pressed="false">2s</button>
+      <button class="lvl sc" type="button" data-s="5" aria-pressed="false">5s</button>
+    </div>
+    <div class="grid2">
+      <div class="box">
+        <h3>Tally chart</h3>
+        <table class="tally">
+          <thead><tr><th scope="col">Choice</th><th scope="col">Tally</th><th scope="col">Total</th><th scope="col"><span class="sr">Add or take away</span></th></tr></thead>
+          <tbody id="tallyBody"></tbody>
+        </table>
+        <div class="row">
+          <button class="btn ghost" id="randVotes" type="button">Random class of 30</button>
+          <button class="btn ghost" id="clearVotes" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Bar chart</h3>
+        <div id="makeChart" role="img" aria-label="Bar chart"></div>
+      </div>
+    </div>
+    <p id="summary" aria-live="polite"></p>
+    <p class="tip"><b>Tally marks:</b> draw one line for each vote. The 5th line goes across the other four to make a "gate", so you can count in 5s. <b>Bar charts:</b> the height of each bar shows how many. Read across from the top of the bar to the scale on the side. If the scale goes up in 2s or 5s, a bar that stops halfway between two lines is halfway between those numbers.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Bar Chart Quiz</h2>
+    <div class="row" role="group" aria-label="Quiz level">
+      <button class="lvl ql" type="button" data-l="1" aria-pressed="true">Level 1: scale of 1</button>
+      <button class="lvl ql" type="button" data-l="2" aria-pressed="false">Level 2: scale of 2</button>
+      <button class="lvl ql" type="button" data-l="5" aria-pressed="false">Level 3: scale of 5</button>
+    </div>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="box" id="qChart" role="img" aria-label="Bar chart for this question"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" type="button" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain" type="button">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Get printable maths practice packs in the shop →</a></p>
+</div>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  var TOPICS=[
+    {q:"What is your favourite fruit?",unit:"children",items:[["🍎","Apple"],["🍌","Banana"],["🍊","Orange"],["🍇","Grapes"],["🍓","Strawberry"]]},
+    {q:"What pet do you have?",unit:"children",items:[["🐶","Dog"],["🐱","Cat"],["🐟","Fish"],["🐰","Rabbit"],["🐹","Hamster"]]},
+    {q:"How do you get to school?",unit:"children",items:[["🚶","Walk"],["🚗","Car"],["🚌","Bus"],["🚲","Bike"],["🛴","Scooter"]]},
+    {q:"What is your favourite sport?",unit:"children",items:[["⚽","Football"],["🏀","Basketball"],["🎾","Tennis"],["🏊","Swimming"],["🏏","Cricket"]]},
+    {q:"What is your favourite colour?",unit:"children",items:[["🔴","Red"],["🔵","Blue"],["🟢","Green"],["🟡","Yellow"],["🟣","Purple"]]}
+  ];
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  /* ---------- drawing ---------- */
+  function tallySVG(n){
+    if(n===0){return "<svg viewBox=\"0 0 20 30\" xmlns=\"http://www.w3.org/2000/svg\"></svg>";}
+    var gates=Math.floor(n/5),rest=n%5,w=gates*44+rest*9+4,s="",x=4,g,k;
+    for(g=0;g<gates;g++){
+      for(k=0;k<4;k++){s+="<line x1=\""+(x+k*9)+"\" y1=\"3\" x2=\""+(x+k*9)+"\" y2=\"27\" stroke=\"#F5F7FF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>";}
+      s+="<line x1=\""+(x-3)+"\" y1=\"24\" x2=\""+(x+30)+"\" y2=\"6\" stroke=\"#F4B942\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>";
+      x+=44;
+    }
+    for(k=0;k<rest;k++){s+="<line x1=\""+(x+k*9)+"\" y1=\"3\" x2=\""+(x+k*9)+"\" y2=\"27\" stroke=\"#F5F7FF\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>";}
+    return "<svg viewBox=\"0 0 "+w+" 30\" style=\"height:30px;width:"+w+"px\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">"+s+"</svg>";
+  }
+  var COLS=["#F4B942","#6FB7FF","#4CC38A","#FF8FA3","#B79CFF"];
+  function axisTop(vals,scale){
+    var mx=0;for(var i=0;i<vals.length;i++){if(vals[i]>mx){mx=vals[i];}}
+    var top=Math.ceil(mx/scale)*scale;if(top<mx+1){top+=scale;}
+    if(top<scale*4){top=scale*4;}
+    return top;
+  }
+  function chartSVG(labels,vals,scale,title){
+    var W=560,H=340,L=56,R=540,T=34,B=270,top=axisTop(vals,scale),n=vals.length,i,s;
+    var bw=(R-L)/n;
+    s="<svg viewBox=\"0 0 "+W+" "+H+"\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Nunito Sans,sans-serif\">";
+    s+="<text x=\""+((L+R)/2)+"\" y=\"20\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#F5F7FF\">"+title+"</text>";
+    for(var v=0;v<=top;v+=scale){
+      var y=B-(v/top)*(B-T);
+      s+="<line x1=\""+L+"\" y1=\""+y+"\" x2=\""+R+"\" y2=\""+y+"\" stroke=\""+(v===0?"#F5F7FF":"#3A4C85")+"\" stroke-width=\""+(v===0?2.5:1)+"\"/>";
+      s+="<text x=\""+(L-8)+"\" y=\""+(y+5)+"\" text-anchor=\"end\" font-size=\"15\" fill=\"#B8C2E0\">"+v+"</text>";
+    }
+    s+="<line x1=\""+L+"\" y1=\""+T+"\" x2=\""+L+"\" y2=\""+B+"\" stroke=\"#F5F7FF\" stroke-width=\"2.5\"/>";
+    s+="<text x=\"16\" y=\""+((T+B)/2)+"\" text-anchor=\"middle\" font-size=\"14\" fill=\"#B8C2E0\" transform=\"rotate(-90 16 "+((T+B)/2)+")\">Number of children</text>";
+    for(i=0;i<n;i++){
+      var h=(vals[i]/top)*(B-T),x=L+i*bw+bw*0.18,w=bw*0.64;
+      if(h>0){s+="<rect x=\""+x+"\" y=\""+(B-h)+"\" width=\""+w+"\" height=\""+h+"\" rx=\"4\" fill=\""+COLS[i%5]+"\"/>";}
+      s+="<text x=\""+(x+w/2)+"\" y=\""+(B+26)+"\" text-anchor=\"middle\" font-size=\"22\">"+labels[i][0]+"</text>";
+      s+="<text x=\""+(x+w/2)+"\" y=\""+(B+48)+"\" text-anchor=\"middle\" font-size=\"14\" fill=\"#F5F7FF\">"+labels[i][1]+"</text>";
+    }
+    s+="</svg>";
+    return s;
+  }
+  function describe(labels,vals){
+    var p=[];for(var i=0;i<labels.length;i++){p.push(labels[i][1]+" "+vals[i]);}
+    return p.join(", ");
+  }
+
+  /* ---------- survey maker ---------- */
+  var topic=0,scale=1,votes=[0,0,0,0,0];
+  var sel=$("topicSel");
+  for(var t=0;t<TOPICS.length;t++){var o=document.createElement("option");o.value=String(t);o.textContent=TOPICS[t].q;sel.appendChild(o);}
+  function buildTable(){
+    var tb=$("tallyBody"),items=TOPICS[topic].items,h="";
+    for(var i=0;i<items.length;i++){
+      h+="<tr><td>"+items[i][0]+" "+items[i][1]+"</td><td class=\"marks\" id=\"m"+i+"\"></td><td class=\"freq\" id=\"f"+i+"\">0</td>";
+      h+="<td class=\"pm\"><button class=\"btn ghost sm\" type=\"button\" data-i=\""+i+"\" data-d=\"-1\" aria-label=\"Take one vote from "+items[i][1]+"\">−</button> ";
+      h+="<button class=\"btn sm\" type=\"button\" data-i=\""+i+"\" data-d=\"1\" aria-label=\"Add one vote for "+items[i][1]+"\">+</button></td></tr>";
+    }
+    tb.innerHTML=h;
+    var bs=tb.getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){
+      bs[k].addEventListener("click",function(){
+        var i=parseInt(this.getAttribute("data-i"),10),d=parseInt(this.getAttribute("data-d"),10);
+        votes[i]=Math.max(0,Math.min(40,votes[i]+d));drawMake();
+      });
+    }
+  }
+  function drawMake(){
+    var items=TOPICS[topic].items,total=0,mx=-1,mi=[],i;
+    for(i=0;i<items.length;i++){
+      $("m"+i).innerHTML=tallySVG(votes[i]);$("f"+i).textContent=String(votes[i]);total+=votes[i];
+      if(votes[i]>mx){mx=votes[i];mi=[items[i][1]];}else if(votes[i]===mx){mi.push(items[i][1]);}
+    }
+    $("makeChart").innerHTML=chartSVG(items,votes,scale,TOPICS[topic].q);
+    $("makeChart").setAttribute("aria-label","Bar chart: "+describe(items,votes));
+    if(total===0){$("summary").textContent="Press + to add votes, or try a random class of 30.";return;}
+    $("summary").textContent=total+" "+(total===1?"vote":"votes")+" altogether. "+(mi.length===1?"Most popular: "+mi[0]+" with "+mx+".":"Joint most popular: "+mi.join(" and ")+" with "+mx+" each.");
+  }
+  sel.addEventListener("change",function(){topic=parseInt(sel.value,10);buildTable();drawMake();});
+  $("randVotes").addEventListener("click",function(){
+    votes=[0,0,0,0,0];for(var k=0;k<30;k++){votes[rnd(0,4)]++;}drawMake();
+  });
+  $("clearVotes").addEventListener("click",function(){votes=[0,0,0,0,0];drawMake();});
+  var scs=document.querySelectorAll(".sc");
+  for(var si=0;si<scs.length;si++){
+    scs[si].addEventListener("click",function(){
+      for(var j=0;j<scs.length;j++){scs[j].setAttribute("aria-pressed",scs[j]===this?"true":"false");}
+      scale=parseInt(this.getAttribute("data-s"),10);drawMake();
+    });
+  }
+  votes=[6,9,4,7,3];
+  buildTable();drawMake();
+
+  /* ---------- quiz ---------- */
+  var QN=10,level=1,qi=0,qRight=0,cur=null,answered=false;
+  /* values: whole steps of the scale, plus (level 2) some odd numbers that sit halfway between lines */
+  function makeData(lv){
+    var n=rnd(4,5),vals=[],i,ok=false,tries=0;
+    while(!ok&&tries<500){
+      tries++;vals=[];
+      for(i=0;i<n;i++){
+        var steps=rnd(1,lv===1?10:8),v=steps*lv;
+        if(lv===2&&Math.random()<0.3&&steps>1){v-=1;}
+        vals.push(v);
+      }
+      /* need a single biggest and single smallest bar, and all different */
+      var seen={},dup=false;for(i=0;i<n;i++){if(seen[vals[i]]){dup=true;}seen[vals[i]]=1;}
+      ok=!dup;
+    }
+    return vals;
+  }
+  function numOpts(ans,lv){
+    var c=[ans+lv,ans-lv,ans+2*lv,ans-2*lv,ans+1,ans-1,ans+lv/2,ans-lv/2,ans+3*lv],out=[],seen={};seen[ans]=1;
+    shuffle(c);
+    for(var i=0;i<c.length&&out.length<3;i++){var v=c[i];if(v>=0&&v===Math.round(v)&&!seen[v]){seen[v]=1;out.push(v);}}
+    return out;
+  }
+  function makeQuestion(lv){
+    var tp=TOPICS[rnd(0,TOPICS.length-1)],vals=makeData(lv),n=vals.length,labels=tp.items.slice(0,n);
+    var type=rnd(0,4),q={labels:labels,vals:vals,scale:lv,title:tp.q},i,a,b;
+    var maxI=0,minI=0,total=0;
+    for(i=0;i<n;i++){if(vals[i]>vals[maxI]){maxI=i;}if(vals[i]<vals[minI]){minI=i;}total+=vals[i];}
+    if(type===0){
+      a=rnd(0,n-1);
+      q.text="How many children chose <span class=\"n\">"+labels[a][1]+"</span>?";
+      q.ans=vals[a];q.opts=numOpts(q.ans,lv);
+      q.why="The "+labels[a][1]+" bar reaches "+vals[a]+".";
+    } else if(type===1||type===2){
+      var most=type===1,k=most?maxI:minI;
+      q.text="Which was the <span class=\"n\">"+(most?"most":"least")+" popular</span> choice?";
+      q.ans=labels[k][1];q.opts=[];
+      for(i=0;i<n;i++){if(i!==k&&q.opts.length<3){q.opts.push(labels[i][1]);}}
+      q.why=labels[k][1]+" has the "+(most?"tallest":"shortest")+" bar, with "+vals[k]+".";
+    } else if(type===3){
+      a=rnd(0,n-1);do{b=rnd(0,n-1);}while(b===a);
+      if(vals[a]<vals[b]){var t2=a;a=b;b=t2;}
+      q.text="How many <span class=\"n\">more</span> children chose "+labels[a][1]+" than "+labels[b][1]+"?";
+      q.ans=vals[a]-vals[b];q.opts=numOpts(q.ans,lv);
+      q.why=labels[a][1]+" has "+vals[a]+" and "+labels[b][1]+" has "+vals[b]+". "+vals[a]+" − "+vals[b]+" = "+q.ans+".";
+    } else {
+      q.text="How many children took part in the survey <span class=\"n\">altogether</span>?";
+      q.ans=total;q.opts=numOpts(q.ans,lv);
+      q.why="Add every bar: "+vals.join(" + ")+" = "+total+".";
+    }
+    q.opts=q.opts.slice(0,3);q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion(level);
+    $("qChart").innerHTML=chartSVG(cur.labels,cur.vals,cur.scale,cur.title);
+    $("qChart").setAttribute("aria-label","Bar chart: "+cur.title+" "+describe(cur.labels,cur.vals)+". Scale goes up in "+cur.scale+"s.");
+    $("qText").innerHTML=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=String(opt);
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===String(cur.ans)){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Perfect, chart champion! ":qRight>=7?"Brilliant work! ":qRight>=4?"Good effort! ":"Keep practising! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  var lvls=document.querySelectorAll(".ql");
+  for(var li=0;li<lvls.length;li++){
+    lvls[li].addEventListener("click",function(){
+      for(var j=0;j<lvls.length;j++){lvls[j].setAttribute("aria-pressed",lvls[j]===this?"true":"false");}
+      level=parseInt(this.getAttribute("data-l"),10);startQuiz();
+    });
+  }
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(tb){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===tb;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__bc={makeQuestion:makeQuestion,axisTop:axisTop,cur:function(){return cur;}};
+})();
+</script>
+</body>
+</html>
