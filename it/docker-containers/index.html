@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Docker and Containers Intro Tool: Images, Containers, Dockerfiles | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive Docker tool for ages 16+ and adult learners. Pull images and run, stop and remove containers in a safe practice terminal, map ports, watch Dockerfile layer caching, compare containers with virtual machines and take an auto-marked quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/it/docker-containers/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B;--hi:#5AA9FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn.ghost.sel{background:var(--gold);color:var(--navy)}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0;white-space:pre-line}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 17px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.why{color:var(--muted);min-height:24px;margin:4px 0 14px}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+.tw{overflow-x:auto;margin:10px 0;border-radius:12px}
+.msg{background:var(--navy);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;min-height:44px}
+.mono{font-family:Consolas,"Courier New",monospace;font-weight:700}
+table.res{border-collapse:collapse;width:100%;margin:6px 0}
+table.res th,table.res td{border-bottom:1px solid #2C3B72;padding:7px 8px;text-align:left;vertical-align:middle}
+table.res th{color:var(--muted);font-weight:700}
+.card{background:var(--navy);border-radius:14px;padding:12px 14px}
+.card h3{font-size:19px}
+pre.term{background:#0B1530;border-radius:12px;padding:12px 14px;margin:10px 0 0;overflow:auto;font:700 14px/1.5 Consolas,"Courier New",monospace;color:#D7E3FF;white-space:pre-wrap;word-break:break-word;min-height:180px;max-height:360px}
+.prompt{display:flex;gap:8px;align-items:center;background:#0B1530;border-radius:0 0 12px 12px;padding:6px 10px;border-top:1px solid #2C3B72}
+.prompt span{color:var(--good);font:700 14px Consolas,"Courier New",monospace}
+.prompt input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:700 15px Consolas,"Courier New",monospace;padding:6px}
+.tasks{list-style:none;padding:0;margin:8px 0}
+.tasks li{padding:4px 0}
+.tasks li.done{color:var(--good)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.c-run{background:#1d4a3a;color:#A8F0CC}.c-stop{background:#4a3a12;color:#FFD98A}
+.lay{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;margin:3px 0;border-radius:10px;font:700 14px Consolas,"Courier New",monospace;background:#0B1530}
+.lay.cached{border-left:5px solid var(--good)}
+.lay.built{border-left:5px solid var(--gold)}
+.lay .st{white-space:nowrap;font-family:"Nunito Sans",sans-serif}
+.stk{display:flex;flex-direction:column;gap:3px}
+.blk{border-radius:8px;padding:6px 8px;text-align:center;font-weight:700;font-size:14px}
+.b-hw{background:#2C3B72}.b-os{background:#123a5a;color:#A9D4FF}.b-hy{background:#3a2a5a;color:#D8C4FF}.b-g{background:#4a1d27;color:#FFB3B3}.b-app{background:#1d4a3a;color:#A8F0CC}.b-lib{background:#4a3a12;color:#FFD98A}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;margin:12px 0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+input[type=range]{width:100%;accent-color:#F4B942}
+@media (max-width:620px){.cols{grid-template-columns:1fr}}
+@media (max-width:520px){.choices{grid-template-columns:1fr}.panel{padding:14px 10px}table.res th,table.res td{padding:6px 4px;font-size:13px}pre.term{font-size:12px}.blk{font-size:12px;padding:5px 3px}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/" aria-current="page">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a> › Docker and Containers Intro</nav>
+  <h1>Docker and Containers Intro 🐳</h1>
+  <p class="lead">A <b>container</b> packages an app with everything it needs to run (its code, libraries and settings), so it runs the same way on a laptop, a school server or the cloud. <b>Docker</b> is the most popular tool for building and running containers. Practise real Docker commands in a safe terminal, see how a Dockerfile builds an image in layers and compare containers with virtual machines. <span style="white-space:nowrap">Ages 16+.</span></p>
+
+  <div class="tabs" role="tablist" aria-label="Docker modes">
+    <button class="tab" role="tab" id="t-tm" aria-controls="p-tm" aria-selected="true" data-p="p-tm">Practice Terminal</button>
+    <button class="tab" role="tab" id="t-df" aria-controls="p-df" aria-selected="false" tabindex="-1" data-p="p-df">Dockerfile and Layers</button>
+    <button class="tab" role="tab" id="t-vm" aria-controls="p-vm" aria-selected="false" tabindex="-1" data-p="p-vm">Containers v VMs</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Quiz</button>
+  </div>
+
+  <section class="panel on" id="p-tm" role="tabpanel" aria-labelledby="t-tm">
+    <h2>Images and containers: a practice terminal</h2>
+    <p class="muted">An <b>image</b> is a read-only template, like a recipe or a class in programming. A <b>container</b> is a running copy made from an image, like a meal cooked from the recipe or an object made from a class. One image can start many containers. Type commands below (or tap a suggestion). Nothing here touches a real computer. Type <span class="mono">help</span> for the full list.</p>
+    <div class="cols">
+      <div>
+        <pre class="term" id="tmOut" aria-live="polite" aria-label="Terminal output"></pre>
+        <form class="prompt" id="tmForm" autocomplete="off"><span>$</span><label for="tmIn" class="muted" style="position:absolute;left:-9999px">Docker command</label><input id="tmIn" spellcheck="false" autocapitalize="off" placeholder="docker pull nginx"><button class="btn sm" type="submit">Run</button></form>
+        <div class="row" id="tmSug" aria-label="Suggested commands"></div>
+      </div>
+      <div>
+        <div class="card"><h3>Challenge: run a web server</h3><ol class="tasks" id="tmTasks"></ol></div>
+        <div class="card" style="margin-top:10px"><h3>Browser 🌐</h3><div class="row"><label for="brPort" class="mono">http://localhost:</label><input id="brPort" type="number" min="1" max="65535" value="8080" style="width:90px;font:700 15px Consolas,monospace;padding:6px;border-radius:8px;border:2px solid var(--muted);background:#0B1530;color:var(--ink)"><button class="btn sm" id="brGo">Open</button></div><p class="msg" id="brOut" aria-live="polite"></p></div>
+        <div class="card" style="margin-top:10px"><h3>On this computer</h3><div id="tmState" aria-live="polite"></div></div>
+      </div>
+    </div>
+    <p class="tip"><b>Ports.</b> <span class="mono">-p 8080:80</span> means "send traffic arriving at port <b>8080</b> on this computer (the host) to port <b>80</b> inside the container". The host port comes first. Each host port can only be used by one running container at a time, but many containers can use port 80 inside themselves.</p>
+  </section>
+
+  <section class="panel" id="p-df" role="tabpanel" aria-labelledby="t-df">
+    <h2>Building an image from a Dockerfile</h2>
+    <p class="muted">A <b>Dockerfile</b> is a text file of instructions. <span class="mono">docker build</span> runs them in order and saves the result of each one as a <b>layer</b>. When you build again, Docker reuses (caches) every layer whose instruction and files have not changed, up to the first change. Everything after a change is built again. Edit a file, then build, and watch which steps come from the cache.</p>
+    <div class="row" role="group" aria-label="Choose a Dockerfile"><button class="btn ghost sm" data-df="good">Good order</button><button class="btn ghost sm" data-df="bad">Slow order</button></div>
+    <div class="row"><button class="btn" id="dfBuild">docker build -t myapp .</button><button class="btn ghost sm" id="dfApp">✏️ Edit app.py</button><button class="btn ghost sm" id="dfReq">✏️ Edit requirements.txt</button><button class="btn ghost sm" id="dfClear">Clear the cache</button></div>
+    <p class="muted" id="dfFiles"></p>
+    <div id="dfLayers" aria-live="polite"></div>
+    <p class="msg" id="dfOut" aria-live="polite"></p>
+    <div class="tw"><table class="res">
+      <tr><th scope="col">Instruction</th><th scope="col">What it does</th></tr>
+      <tr><td class="mono">FROM</td><td>The base image to start from, e.g. a small Linux with Python installed</td></tr>
+      <tr><td class="mono">WORKDIR</td><td>Sets the folder inside the image where the next steps happen</td></tr>
+      <tr><td class="mono">COPY</td><td>Copies files from your project into the image</td></tr>
+      <tr><td class="mono">RUN</td><td>Runs a command while building, e.g. installing libraries</td></tr>
+      <tr><td class="mono">EXPOSE</td><td>Notes which port the app listens on (it does not publish it: <span class="mono">-p</span> does that)</td></tr>
+      <tr><td class="mono">CMD</td><td>The default command a container runs when it starts</td></tr>
+    </table></div>
+    <p class="tip"><b>Why the order matters.</b> Installing libraries is slow; your own code changes all the time. Copy <span class="mono">requirements.txt</span> and install first, then copy the rest of your code. Then an edit to your code only rebuilds the last quick steps. Step times here are made-up examples.</p>
+  </section>
+
+  <section class="panel" id="p-vm" role="tabpanel" aria-labelledby="t-vm">
+    <h2>Containers or virtual machines?</h2>
+    <p class="muted">A <b>virtual machine</b> (VM) pretends to be a whole computer, so each one needs its own complete guest operating system. <b>Containers</b> share the host's operating system kernel and only package the app and its libraries. That makes them smaller and quicker to start (usually seconds rather than minutes), but they are less separated from each other than VMs.</p>
+    <div class="cols">
+      <div class="card"><h3>Virtual machines</h3><div class="stk"><div class="trio"><div class="blk b-app">App A</div><div class="blk b-app">App B</div><div class="blk b-app">App C</div></div><div class="trio"><div class="blk b-lib">Libs</div><div class="blk b-lib">Libs</div><div class="blk b-lib">Libs</div></div><div class="trio"><div class="blk b-g">Guest OS</div><div class="blk b-g">Guest OS</div><div class="blk b-g">Guest OS</div></div><div class="blk b-hy">Hypervisor</div><div class="blk b-os">Host operating system</div><div class="blk b-hw">Server hardware</div></div></div>
+      <div class="card"><h3>Containers</h3><div class="stk"><div class="trio"><div class="blk b-app">App A</div><div class="blk b-app">App B</div><div class="blk b-app">App C</div></div><div class="trio"><div class="blk b-lib">Libs</div><div class="blk b-lib">Libs</div><div class="blk b-lib">Libs</div></div><div class="blk b-hy">Container engine (Docker)</div><div class="blk b-os">Host operating system (shared kernel)</div><div class="blk b-hw">Server hardware</div></div></div>
+    </div>
+    <h3>How many apps fit on one server?</h3>
+    <p class="muted">The host keeps 2 GB of memory for itself. Each VM needs a guest OS plus the app; each container needs just the app. These are simple example sizes.</p>
+    <div class="ctl">
+      <label>Server memory: <b id="vmRv"></b><input type="range" id="vmR" min="8" max="128" step="8" value="32"></label>
+      <label>Memory per app: <b id="vmAv"></b><input type="range" id="vmA" min="1" max="8" value="2"></label>
+      <label>Guest OS per VM: <b id="vmGv"></b><input type="range" id="vmG" min="4" max="16" value="8"></label>
+    </div>
+    <p class="msg" id="vmOut" aria-live="polite"></p>
+    <div class="tw"><table class="res">
+      <tr><th scope="col"></th><th scope="col">Virtual machine</th><th scope="col">Container</th></tr>
+      <tr><td>Operating system</td><td>Each has its own full guest OS</td><td>Shares the host's kernel</td></tr>
+      <tr><td>Typical size</td><td>Gigabytes</td><td>Megabytes to a few hundred MB</td></tr>
+      <tr><td>Start-up</td><td>Usually minutes</td><td>Usually seconds or less</td></tr>
+      <tr><td>Isolation</td><td>Strong: separate kernels</td><td>Lighter: separate processes on one kernel</td></tr>
+      <tr><td>Run a different OS?</td><td>Yes, e.g. Windows on a Linux host</td><td>Linux containers need a Linux kernel (Docker Desktop runs one in a small VM on Windows and macOS)</td></tr>
+    </table></div>
+    <p class="tip"><b>Why containers matter.</b> "It works on my machine" stops being a problem: the same image runs in development, testing and production. Containers start fast, so systems can scale up quickly, and tools such as <b>Kubernetes</b> run and restart large numbers of containers across many servers.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Docker and Containers Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore"></span> · <span id="qCount"></span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox"><div class="q" id="qText"></div><div class="choices" id="qChoices"></div><div class="fb" id="qFb" aria-live="polite"></div><p class="why" id="qWhy"></p><button class="btn" id="qNext" style="display:none">Next question →</button></div>
+    <div id="qEnd" style="display:none"><p class="q" id="qEndText"></p><button class="btn" id="qAgain">Play again</button></div>
+  </section>
+
+  <p class="tip" style="margin-top:18px"><b>Want to know more?</b> Run containers in the cloud with <a href="https://classroom.ellisknowledgestudio.com/it/cloud-computing/">Cloud Computing Basics</a>, keep your Dockerfile under version control with <a href="https://classroom.ellisknowledgestudio.com/it/git-github-basics/">Git and GitHub Basics</a>, see how processes and memory are shared in <a href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/">Operating Systems and Memory</a>, learn how ports carry traffic in <a href="https://classroom.ellisknowledgestudio.com/it/network-protocols/">Network Protocols and Layers</a> and get comfortable in the terminal with <a href="https://classroom.ellisknowledgestudio.com/adult-it/linux-shell/">Linux 1: The Shell and Getting Help</a>.</p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable worksheet packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function uniq(a){var o=[];for(var i=0;i<a.length;i++){if(o.indexOf(a[i])<0)o.push(a[i]);}return o;}
+  function others(ans,pool){return shuffle(uniq(pool).filter(function(v){return v!==ans;})).slice(0,3);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function pad(s,n){s=String(s);while(s.length<n)s+=" ";return s;}
+  function hex(n){var h="";for(var i=0;i<n;i++)h+="0123456789abcdef".charAt(Math.floor(Math.random()*16));return h;}
+
+  /* ---------- DOCKER ENGINE (simulated) ---------- */
+  var REGISTRY={"nginx":{port:80,web:true},"hello-world":{port:0},"redis":{port:6379},"python":{port:0},"postgres":{port:5432},"httpd":{port:80,web:true},"node":{port:0}};
+  function newEngine(){return {images:[],containers:[],n:0};}
+  function normImg(s){var p=s.split(":");return {repo:p[0],tag:p[1]||"latest",full:p[0]+":"+(p[1]||"latest")};}
+  function findImg(E,full){for(var i=0;i<E.images.length;i++){if(E.images[i].full===full)return E.images[i];}return null;}
+  function findCt(E,key){for(var i=0;i<E.containers.length;i++){var c=E.containers[i];if(c.name===key||c.id.indexOf(key)===0)return c;}return null;}
+  var NAMES=["happy_turing","brave_lovelace","clever_hopper","eager_babbage","calm_berners","quirky_shannon","jolly_knuth","sharp_ritchie"];
+  function pull(E,im,out){if(!REGISTRY[im.repo]){out.push("Error response from daemon: pull access denied for "+im.repo+", repository does not exist (this simulator knows: "+Object.keys(REGISTRY).join(", ")+")");return false;}
+    if(findImg(E,im.full)){out.push(im.tag+": Pulling from library/"+im.repo);out.push("Status: Image is up to date for "+im.full);return true;}
+    out.push(im.tag+": Pulling from library/"+im.repo);out.push(hex(12)+": Pull complete");out.push("Status: Downloaded newer image for "+im.full);
+    E.images.push({repo:im.repo,tag:im.tag,full:im.full,id:hex(12)});return true;}
+  function portUser(E,hp){for(var i=0;i<E.containers.length;i++){var c=E.containers[i];if(c.status==="running"&&c.hp===hp)return c;}return null;}
+  /* run one command line; returns array of output lines */
+  function exec(E,line){var out=[],t=line.replace(/^\s+|\s+$/g,"").split(/\s+/);
+    if(!t[0])return out;
+    if(t[0]==="help"){return ["Commands in this simulator:","  docker pull IMAGE          download an image (e.g. nginx, redis, hello-world)","  docker images              list images on this computer","  docker run [-d] [--name NAME] [-p HOST:CONTAINER] IMAGE","  docker ps                  list running containers","  docker ps -a               list all containers, including stopped ones","  docker stop NAME | start NAME | logs NAME","  docker rm NAME             remove a stopped container (rm -f also stops it)","  docker rmi IMAGE           remove an image no container uses","  clear                      clear the screen"];}
+    if(t[0]!=="docker")return ["bash: "+t[0]+": command not found here. Docker commands start with docker. Type help."];
+    var cmd=t[1]||"",a=t.slice(2);
+    if(cmd==="image"&&a[0]==="ls"){cmd="images";a=a.slice(1);}
+    if(cmd==="container"&&a[0]==="ls"){cmd="ps";a=a.slice(1);}
+    if(cmd==="pull"){if(!a[0])return ["\"docker pull\" requires exactly 1 argument."];pull(E,normImg(a[0]),out);return out;}
+    if(cmd==="images"){out.push(pad("REPOSITORY",14)+pad("TAG",10)+"IMAGE ID");E.images.forEach(function(i){out.push(pad(i.repo,14)+pad(i.tag,10)+i.id);});return out;}
+    if(cmd==="ps"){var all=a[0]==="-a"||a[0]==="--all";out.push(pad("CONTAINER ID",14)+pad("IMAGE",14)+pad("STATUS",10)+pad("PORTS",22)+"NAMES");
+      E.containers.forEach(function(c){if(all||c.status==="running")out.push(pad(c.id,14)+pad(c.image.repo,14)+pad(c.status==="running"?"Up":"Exited",10)+pad(c.hp&&c.status==="running"?"0.0.0.0:"+c.hp+"->"+c.cp+"/tcp":"",22)+c.name);});return out;}
+    if(cmd==="run"){var d=false,name=null,hp=null,cp=null,img=null;
+      for(var i=0;i<a.length;i++){var x=a[i];
+        if(x==="-d"||x==="--detach")d=true;
+        else if(x==="-it"||x==="-i"||x==="-t"||x==="--rm"){}
+        else if(x==="--name"){name=a[++i];if(!name)return ["flag needs an argument: --name"];}
+        else if(x==="-p"||x==="--publish"){var pm=(a[++i]||"").split(":");if(pm.length!==2||!/^\d+$/.test(pm[0])||!/^\d+$/.test(pm[1]))return ["invalid port mapping: use -p HOST:CONTAINER, e.g. -p 8080:80"];hp=+pm[0];cp=+pm[1];if(hp<1||hp>65535||cp<1||cp>65535)return ["invalid port: ports go from 1 to 65535"];}
+        else if(x.charAt(0)==="-")return ["unknown flag: "+x+" (this simulator knows -d, --name, -p)"];
+        else{img=x;break;}}
+      if(!img)return ["\"docker run\" requires at least 1 argument: the image name."];
+      var im=normImg(img);
+      if(name&&findCt(E,name)&&findCt(E,name).name===name)return ["docker: Error response from daemon: Conflict. The container name \"/"+name+"\" is already in use. Remove it (docker rm "+name+") or choose another name."];
+      if(hp&&portUser(E,hp))return ["docker: Error response from daemon: Bind for 0.0.0.0:"+hp+" failed: port is already allocated (used by "+portUser(E,hp).name+")."];
+      if(!findImg(E,im.full)){out.push("Unable to find image '"+im.full+"' locally");if(!pull(E,im,out))return out;}
+      E.n++;var c={id:hex(12),name:name||NAMES[(E.n-1)%NAMES.length]+(E.n>NAMES.length?"_"+E.n:""),image:findImg(E,im.full),hp:hp,cp:cp,status:"running",logs:[]};
+      if(im.repo==="hello-world"){c.status="exited";c.logs=["Hello from Docker!","This message shows that your installation appears to be working correctly."];E.containers.push(c);return out.concat(c.logs,["(the container printed its message and exited)"]);}
+      if(im.repo==="python"||im.repo==="node"){c.status="exited";c.logs=[];E.containers.push(c);out.push(d?c.id+"...":"");out.push("(with no program to run, the "+im.repo+" container exits straight away; docker ps -a shows it)");return out;}
+      c.logs=im.repo==="nginx"||im.repo==="httpd"?["Server started, listening on port 80"]:["Ready to accept connections on port "+REGISTRY[im.repo].port];
+      E.containers.push(c);out.push(d?c.id+hex(4):c.logs[0]);if(!d)out.push("(in a real terminal this would stay attached; use -d to run in the background)");return out;}
+    if(cmd==="stop"||cmd==="start"||cmd==="logs"||cmd==="rm"){var force=false;if(cmd==="rm"&&(a[0]==="-f"||a[0]==="--force")){force=true;a=a.slice(1);}
+      if(!a[0])return ["\"docker "+cmd+"\" requires a container name or ID."];
+      var ct=findCt(E,a[0]);if(!ct)return ["Error response from daemon: No such container: "+a[0]];
+      if(cmd==="logs")return ct.logs.length?ct.logs:["(no output)"];
+      if(cmd==="stop"){ct.status="exited";return [ct.name];}
+      if(cmd==="start"){if(ct.status==="running")return [ct.name];if(ct.hp&&portUser(E,ct.hp))return ["Error response from daemon: port "+ct.hp+" is already allocated"];ct.status="running";return [ct.name];}
+      if(ct.status==="running"&&!force)return ["Error response from daemon: cannot remove container \""+ct.name+"\": container is running: stop the container before removing or use docker rm -f"];
+      E.containers.splice(E.containers.indexOf(ct),1);return [ct.name];}
+    if(cmd==="rmi"){if(!a[0])return ["\"docker rmi\" requires an image name."];var im2=normImg(a[0]),ig=findImg(E,im2.full);if(!ig)return ["Error response from daemon: No such image: "+im2.full];
+      for(var k=0;k<E.containers.length;k++){if(E.containers[k].image===ig)return ["Error response from daemon: conflict: unable to remove "+im2.full+": container "+E.containers[k].id+" ("+E.containers[k].name+") is using it. Remove the container first."];}
+      E.images.splice(E.images.indexOf(ig),1);return ["Untagged: "+im2.full,"Deleted: sha256:"+ig.id];}
+    if(cmd==="build")return ["Try docker build in the Dockerfile and Layers tab."];
+    if(cmd==="exec")return ["docker exec runs a command inside a running container. This simulator does not open a shell inside containers."];
+    return ["docker: '"+cmd+"' is not a docker command in this simulator. Type help."];}
+  function browse(E,hp){var c=portUser(E,hp);if(!c)return {ok:false,t:"This site can't be reached: nothing is listening on localhost:"+hp+"."};
+    if(c.image.repo==="nginx"&&c.cp===80)return {ok:true,t:"✅ Welcome to nginx! (served by container "+c.name+", host port "+hp+" → container port 80)"};
+    if(c.image.repo==="httpd"&&c.cp===80)return {ok:true,t:"✅ It works! (Apache httpd in container "+c.name+")"};
+    return {ok:false,t:"Port "+hp+" reaches container "+c.name+", but nothing in it answers web requests on container port "+c.cp+". Check the second number in -p."};}
+
+  var TE=newEngine(),tmHist=[];
+  var TASKS=[
+    {t:"Download the nginx web server image",c:function(E){return !!findImg(E,"nginx:latest");}},
+    {t:"Run nginx in the background named web, host port 8080 to container port 80",c:function(E){var c=findCt(E,"web");return !!(c&&c.name==="web"&&c.status==="running"&&c.hp===8080&&c.cp===80&&c.image.repo==="nginx");}},
+    {t:"List the running containers",c:function(){return tmHist.indexOf("ps")>=0;}},
+    {t:"Open localhost:8080 in the browser",c:function(){return tmHist.indexOf("browse8080")>=0;}},
+    {t:"Stop the web container",c:function(){return tmHist.indexOf("stopweb")>=0;}},
+    {t:"Remove the web container",c:function(E){return tmHist.indexOf("stopweb")>=0&&!findCt(E,"web");}}];
+  var tmDone=[false,false,false,false,false,false];
+  function tmTasks(){for(var i=0;i<TASKS.length;i++){if(!tmDone[i]&&(i===0||tmDone[i-1])&&TASKS[i].c(TE))tmDone[i]=true;}
+    var h="";for(var j=0;j<TASKS.length;j++)h+='<li class="'+(tmDone[j]?"done":"")+'">'+(tmDone[j]?"✅ ":"⬜ ")+TASKS[j].t+"</li>";
+    if(tmDone[5])h+='<li class="done">🎉 Challenge complete! Try running a second container on port 8081.</li>';$("tmTasks").innerHTML=h;}
+  function tmState(){var h="<p><b>Images:</b> "+(TE.images.length?TE.images.map(function(i){return '<span class="mono">'+esc(i.full)+"</span>";}).join(", "):"none yet")+"</p><p><b>Containers:</b> ";
+    h+=TE.containers.length?TE.containers.map(function(c){return '<span class="chip '+(c.status==="running"?"c-run":"c-stop")+'">'+esc(c.name)+" · "+(c.status==="running"?"running":"stopped")+(c.hp?" · "+c.hp+"→"+c.cp:"")+"</span>";}).join(" "):"none";
+    $("tmState").innerHTML=h+"</p>";}
+  function tmRun(line){var o=$("tmOut");if(/^\s*clear\s*$/.test(line)){o.textContent="";return;}
+    var t=line.replace(/^\s+|\s+$/g,"").split(/\s+/);
+    var res=exec(TE,line);
+    if(t[0]==="docker"&&(t[1]==="ps"||(t[1]==="container"&&t[2]==="ls")))tmHist.push("ps");
+    if(t[0]==="docker"&&t[1]==="stop"&&t[2]&&res[0]==="web")tmHist.push("stopweb");
+    o.textContent+=(o.textContent?"\n":"")+"$ "+line+"\n"+res.join("\n");o.scrollTop=o.scrollHeight;tmTasks();tmState();}
+  var SUG=["docker pull nginx","docker images","docker run -d --name web -p 8080:80 nginx","docker ps","docker stop web","docker ps -a","docker rm web","docker run hello-world"];
+  function tmInit(){$("tmOut").textContent="Welcome to the Docker practice terminal. Type help to see the commands.";
+    SUG.forEach(function(s){var b=document.createElement("button");b.className="btn ghost sm mono";b.type="button";b.textContent=s;b.addEventListener("click",function(){$("tmIn").value=s;$("tmIn").focus();});$("tmSug").appendChild(b);});
+    $("tmForm").addEventListener("submit",function(e){e.preventDefault();var v=$("tmIn").value;if(!v.replace(/\s/g,""))return;tmRun(v);$("tmIn").value="";});
+    $("brGo").addEventListener("click",function(){var p=+$("brPort").value,r=browse(TE,p);$("brOut").textContent=r.t;if(r.ok&&p===8080)tmHist.push("browse8080");tmTasks();});
+    tmTasks();tmState();}
+
+  /* ---------- DOCKERFILE AND LAYERS ---------- */
+  var DF={
+    good:[{i:"FROM python:3.12-slim",f:[],s:5},{i:"WORKDIR /app",f:[],s:1},{i:"COPY requirements.txt .",f:["req"],s:1},{i:"RUN pip install -r requirements.txt",f:[],s:40},{i:"COPY . .",f:["req","app"],s:1},{i:"CMD [\"python\", \"app.py\"]",f:[],s:1}],
+    bad:[{i:"FROM python:3.12-slim",f:[],s:5},{i:"WORKDIR /app",f:[],s:1},{i:"COPY . .",f:["req","app"],s:1},{i:"RUN pip install -r requirements.txt",f:[],s:40},{i:"CMD [\"python\", \"app.py\"]",f:[],s:1}]};
+  /* A layer's cache key = previous key + instruction + versions of the files it copies. */
+  function build(steps,files,cache){var key="",res=[],broke=false;
+    for(var i=0;i<steps.length;i++){var st=steps[i];key+="|"+st.i+st.f.map(function(f){return f+files[f];}).join(",");
+      var hit=!broke&&cache[key]===true;if(!hit)broke=true;cache[key]=true;res.push({i:st.i,cached:hit,s:hit?0:st.s});}
+    return res;}
+  var dfMode="good",dfFiles={req:1,app:1},dfCache={},dfLast=null;
+  function dfDraw(){var bs=document.querySelectorAll("[data-df]");for(var j=0;j<bs.length;j++){var on=bs[j].getAttribute("data-df")===dfMode;bs[j].className="btn ghost sm"+(on?" sel":"");bs[j].setAttribute("aria-pressed",on?"true":"false");}
+    $("dfFiles").innerHTML="Project files: <span class=\"mono\">app.py</span> (version "+dfFiles.app+"), <span class=\"mono\">requirements.txt</span> (version "+dfFiles.req+")";
+    var h="";DF[dfMode].forEach(function(st,i){var r=dfLast&&dfLast.mode===dfMode?dfLast.res[i]:null;
+      h+='<div class="lay'+(r?(r.cached?" cached":" built"):"")+'"><span>'+(i+1)+". "+esc(st.i)+'</span><span class="st">'+(r?(r.cached?"✅ CACHED":"🔨 built "+r.s+"s"):"")+"</span></div>";});
+    $("dfLayers").innerHTML=h;}
+  function dfInit(){var bs=document.querySelectorAll("[data-df]");for(var j=0;j<bs.length;j++){bs[j].addEventListener("click",function(){dfMode=this.getAttribute("data-df");dfLast=null;$("dfOut").textContent="Press docker build to build this Dockerfile.";dfDraw();});}
+    $("dfBuild").addEventListener("click",function(){var res=build(DF[dfMode],dfFiles,dfCache),tot=0,c=0;res.forEach(function(r){tot+=r.s;if(r.cached)c++;});dfLast={mode:dfMode,res:res};
+      $("dfOut").textContent=c===res.length?"Every layer came from the cache: build took 0s. Nothing changed since the last build.":c+" of "+res.length+" steps came from the cache. Build time about "+tot+" seconds."+(c>0&&!res[3].cached&&dfMode==="bad"?" In this order, any change to your code re-runs the slow pip install.":"");dfDraw();});
+    $("dfApp").addEventListener("click",function(){dfFiles.app++;$("dfOut").textContent="You changed app.py. Build again to see what is reused.";dfDraw();});
+    $("dfReq").addEventListener("click",function(){dfFiles.req++;$("dfOut").textContent="You added a library to requirements.txt. Build again.";dfDraw();});
+    $("dfClear").addEventListener("click",function(){dfCache={};dfLast=null;$("dfOut").textContent="Cache cleared: the next build starts from nothing.";dfDraw();});
+    $("dfOut").textContent="Press docker build to build the image for the first time.";dfDraw();}
+
+  /* ---------- CONTAINERS V VMS ---------- */
+  var RESERVE=2;
+  /* memory values in GB; app and guest in half-GB steps from the sliders */
+  function fit(R,A,G){var free=R-RESERVE;return {vms:Math.floor(free/(G+A)+1e-9),cts:Math.floor(free/A+1e-9)};}
+  function vmDraw(){var R=+$("vmR").value,A=+$("vmA").value/2,G=+$("vmG").value/2,f=fit(R,A,G);
+    $("vmRv").textContent=R+" GB";$("vmAv").textContent=A+" GB";$("vmGv").textContent=G+" GB";
+    $("vmOut").innerHTML="Free memory: "+R+" − 2 = "+(R-RESERVE)+" GB. <b>VMs:</b> "+(R-RESERVE)+" ÷ ("+G+" + "+A+") = <b>"+f.vms+"</b> apps. <b>Containers:</b> "+(R-RESERVE)+" ÷ "+A+" = <b>"+f.cts+"</b> apps. That is "+(f.cts-f.vms)+" more apps on the same server.";}
+  function vmInit(){["vmR","vmA","vmG"].forEach(function(id){$(id).addEventListener("input",vmDraw);$(id).addEventListener("change",vmDraw);});vmDraw();}
+
+  /* ---------- QUIZ ---------- */
+  var CMDS=[["list the running containers","docker ps"],["list all containers, including stopped ones","docker ps -a"],["download an image without running it","docker pull"],["list the images on this computer","docker images"],["delete a stopped container","docker rm"],["delete an image","docker rmi"],["see what a container has printed","docker logs"],["build an image from a Dockerfile","docker build"],["run a command inside a running container","docker exec"],["stop a running container","docker stop"]];
+  var GEN={
+    port:function(){var hp=pick([3000,5000,8000,8080,8081,9090]),a="localhost:"+hp;
+      return {q:"You run:\ndocker run -d -p "+hp+":80 nginx\nWhich address do you open in your browser to see the web page?",a:a,w:others(a,["localhost:80","localhost:"+(hp+80),"localhost:"+hp+"80","nginx:"+hp,"localhost:"+(hp===8080?8000:8080)]),why:"In -p HOST:CONTAINER the first number is the port on your computer. Traffic to "+hp+" is sent to port 80 inside the container.",t:"port",hp:hp};},
+    flag:function(){var cp=pick([3000,5000,8000]),hp=pick([80,8080,9000]),a="-p "+hp+":"+cp;
+      return {q:"An app inside a container listens on port "+cp+". You want people to reach it on port "+hp+" of the host. Which option do you add to docker run?",a:a,w:["-p "+cp+":"+hp,"-p "+cp,"--port "+hp+"-"+cp],why:"The host port comes first, then the container port: -p "+hp+":"+cp+".",t:"flag",hp:hp,cp:cp};},
+    ps:function(){var k=rnd(2,5),j=rnd(1,k-1),all=Math.random()<0.5,a=all?k:k-j,cmd=all?"docker ps -a":"docker ps";
+      var pool=[];for(var n=0;n<=k+2;n++)if(n!==a)pool.push(String(n));
+      return {q:"You start "+k+" containers with docker run -d, then stop "+j+" of them. How many containers does "+cmd+" list?",a:String(a),w:shuffle(pool).slice(0,3),why:all?"docker ps -a lists every container, running or stopped: "+k+".":"docker ps lists only running containers: "+k+" − "+j+" = "+(k-j)+".",t:"ps",k:k,j:j,all:all};},
+    cache:function(){var mode=pick(["good","bad"]),ch=pick(["app","req"]),files={req:1,app:1},cache={},steps=DF[mode];build(steps,files,cache);files[ch]++;
+      var r=build(steps,files,cache),c=0;r.forEach(function(x){if(x.cached)c++;});
+      var list=steps.map(function(s){return s.i;}).join("\n");var pool=[];for(var n=0;n<=steps.length;n++)if(n!==c)pool.push(String(n));
+      return {q:"This Dockerfile has been built once:\n"+list+"\nYou edit only "+(ch==="app"?"app.py":"requirements.txt")+" and build again. How many steps come from the cache?",a:String(c),w:shuffle(pool).slice(0,3),why:"Layers are reused up to the first COPY that includes the changed file. That step and every step after it are rebuilt, so "+c+" of "+steps.length+" are cached.",t:"cache",mode:mode,ch:ch};},
+    vm:function(){var R=pick([16,32,64]),A=pick([1,2]),G=pick([2,4]),f=fit(R,A,G),a=f.cts-f.vms;
+      return {q:"A server has "+R+" GB of memory and the host keeps 2 GB. Each app needs "+A+" GB. A VM also needs "+G+" GB for its guest OS. How many MORE apps fit using containers instead of VMs?",a:String(a),w:others(String(a),[String(f.cts),String(f.vms),String(Math.floor(R/A)-Math.floor(R/(A+G))+1),String(a+A),String(a*2),String(a-1)]),why:"Containers: "+(R-2)+" ÷ "+A+" = "+f.cts+". VMs: "+(R-2)+" ÷ "+(A+G)+" = "+f.vms+" (rounded down). Difference: "+a+".",t:"vm",R:R,A:A,G:G};},
+    cmd:function(){var c=pick(CMDS);return {q:"Which command would you use to "+c[0]+"?",a:c[1],w:others(c[1],CMDS.map(function(x){return x[1];})),why:c[1]+": "+c[0]+".",t:"cmd",c:c};}
+  };
+  var GKEYS=["port","flag","ps","cache","vm","cmd"];
+  function genQuestion(k){return GEN[k]();}
+  var BANK=[
+    {q:"What is the difference between an image and a container?",a:"An image is a read-only template; a container is a running copy made from it",w:["They are two names for the same thing","A container is a file; an image is a running program","An image is a virtual machine"],why:"Like a recipe and a meal: one image can start many containers."},
+    {q:"What is a Dockerfile?",a:"A text file of instructions for building an image",w:["A running container","A list of every Docker user","A backup of your hard drive"],why:"docker build reads the Dockerfile and runs each instruction in order."},
+    {q:"Why do containers usually start faster than virtual machines?",a:"They share the host's kernel, so no guest OS has to boot",w:["They are written in a faster language","They do not use memory","They only run at night"],why:"A VM boots a whole operating system; a container just starts a process."},
+    {q:"What is Docker Hub?",a:"An online registry where images are stored and shared",w:["The power supply in a data centre","A type of network cable","A Linux command for copying files"],why:"docker pull downloads images from a registry such as Docker Hub."},
+    {q:"What does the -d option in docker run do?",a:"Runs the container in the background (detached)",w:["Deletes the container when it stops","Downloads a new Docker version","Doubles the memory"],why:"Detached mode gives you your prompt back while the container keeps running."},
+    {q:"What happens to files written inside a container when you remove it with docker rm?",a:"They are lost, unless they were saved to a volume",w:["They move into the image","They are emailed to you","They are kept forever automatically"],why:"A container's own writable layer is deleted with it. Volumes keep data outside the container."},
+    {q:"Which statement about containers and VMs is true?",a:"VMs give stronger isolation because each has its own kernel",w:["Containers each include a full guest OS","VMs always start in under a second","Containers cannot run web servers"],why:"Containers share one kernel, so they are lighter but less separated."},
+    {q:"Which problem do containers help solve?",a:"An app that works on one computer but not on another",w:["Slow broadband in rural areas","Forgetting your password","Printer paper jams"],why:"The image carries the app's libraries and settings, so it runs the same everywhere."},
+    {q:"What does EXPOSE 80 in a Dockerfile do?",a:"Records that the app listens on port 80; it does not publish the port",w:["Opens port 80 to the internet straight away","Deletes port 80","Makes the image 80 MB smaller"],why:"You still need -p HOST:80 when you run the container to reach it from the host."},
+    {q:"What is Kubernetes used for?",a:"Running and managing many containers across many servers",w:["Writing Dockerfiles automatically","Editing photos","Replacing the Linux kernel"],why:"It is an orchestration tool: it starts, restarts and scales containers."}
+  ];
+  var QN=10,qList=[],qi=0,qRight=0;
+  function startQuiz(){var g=shuffle(GKEYS).map(genQuestion);qList=shuffle(g.concat(shuffle(BANK).slice(0,4)));qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function showQ(){var it=qList[qi];$("qCount").textContent="Question "+(qi+1)+" of "+QN;$("qBar").style.width=(qi/QN*100)+"%";
+    $("qText").textContent=it.q;$("qFb").textContent="";$("qFb").className="fb";$("qWhy").textContent="";$("qNext").style.display="none";
+    var box=$("qChoices");box.innerHTML="";shuffle([it.a].concat(it.w)).forEach(function(o){var b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",function(){answerQ(o,b);});box.appendChild(b);});}
+  function answerQ(o,btn){var it=qList[qi],bs=$("qChoices").children;if(bs[0].disabled)return;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent===it.a)bs[i].className="choice ok";}
+    if(o===it.a){qRight++;$("qFb").textContent="✓ Correct!";$("qFb").className="fb ok";}else{btn.className="choice no";$("qFb").textContent="✗ Not quite. The answer is: "+it.a;$("qFb").className="fb no";}
+    $("qWhy").textContent=it.why;$("qScore").textContent="Score: "+qRight;$("qNext").style.display="";$("qNext").focus({preventScroll:true});}
+  $("qNext").addEventListener("click",function(){qi++;if(qi>=QN){$("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+    $("qEndText").textContent=(qRight===QN?"Container captain!":qRight>=7?"Brilliant work!":qRight>=4?"Good effort!":"Keep practising!")+" You scored "+qRight+" out of "+QN+". "+stars;$("qAgain").focus({preventScroll:true});}else showQ();});
+  $("qAgain").addEventListener("click",startQuiz);
+
+  /* ---------- TABS ---------- */
+  var tabs=document.querySelectorAll(".tab"),started={};
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}
+    if(t.getAttribute("data-p")==="quiz"&&!started.q){started.q=1;startQuiz();}
+  }
+  for(var ti=0;ti<tabs.length;ti++){tabs[ti].addEventListener("click",function(){setTab(this);});tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});}
+  tmInit();dfInit();vmInit();
+  window.__docker={genQuestion:genQuestion,GKEYS:GKEYS,BANK:BANK,DF:DF,build:build,fit:fit,newEngine:newEngine,exec:exec,browse:browse,CMDS:CMDS,tmRun:tmRun,TE:function(){return TE;},qState:function(){return {qi:qi,qRight:qRight,qList:qList};}};
+})();
+</script>
+</body>
+</html>
