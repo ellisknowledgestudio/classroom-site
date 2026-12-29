@@ -293,6 +293,13 @@ input[type=range]{accent-color:#F4B942;height:32px}
     {q:"Pourquoi les cyclistes portent-ils des bandes réfléchissantes la nuit ?",a:"Elles réfléchissent la lumière des phares, et les conducteurs les voient",o:["Elles produisent leur propre lumière","Elles font aller le vélo plus vite","Elles tiennent chaud au cycliste"]}
   ];
   var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  /* no repeated questions within one round */
+  var __usedQ={};
+  function __qKey(q){try{return JSON.stringify(q,function(k,v){if(k==="opts"||k==="options"||k==="choices"||k==="wrong"||k==="distractors"||k==="why"||k==="rot"||typeof v==="function"){return undefined;}return v;});}catch(e){return String(q&&(q.text||q.q));}}
+  function __qKey2(q){var o=(q&&(q.opts||q.options||q.choices))||[];return "T:"+(q&&(q.text||q.q))+"|"+(q&&(q.ans||q.a))+"|"+o.slice(0).sort().join(",");}
+  function __seen(q){return __usedQ[__qKey(q)]||__usedQ[__qKey2(q)];}
+  function uniqQ(gen){var q=gen(),t=0;while(__seen(q)&&t<200){q=gen();t++;}__usedQ[__qKey(q)]=true;__usedQ[__qKey2(q)]=true;return q;}
+
   function makeQuestion(){
     var type=Math.floor(Math.random()*5), q, i;
     if(type===0){
@@ -321,7 +328,7 @@ input[type=range]{accent-color:#F4B942;height:32px}
     return q;
   }
   function showQ(){
-    answered=false;cur=makeQuestion();
+    answered=false;cur=uniqQ(function(){return makeQuestion();});
     var pic=$("qPic");pic.className="qpic";pic.innerHTML=cur.pic||"";
     $("qText").textContent=cur.text;
     $("qFb").textContent="";$("qFb").className="fb";
@@ -358,7 +365,7 @@ input[type=range]{accent-color:#F4B942;height:32px}
       $("qAgain").focus();
     } else {showQ();}
   });
-  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score : 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function startQuiz(){qi=0;qRight=0;__usedQ={};$("qScore").textContent="Score : 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
   $("qAgain").addEventListener("click",startQuiz);
   startQuiz();
 
