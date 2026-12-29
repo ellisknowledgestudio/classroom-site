@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Animal Classification Explorer and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive animal classification tool for ages 7-11. Learn the five vertebrate groups and invertebrates, sort animals with a yes/no classification key, then take an auto-marked quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/science/animal-classification/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:focus-visible,.tab:focus-visible,.gcard:focus-visible,.choice:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.split{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.split h3{width:100%;font-size:18px;color:var(--gold);margin:4px 0 0}
+.gcard{flex:1 1 140px;background:var(--navy);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:12px 8px;cursor:pointer;font:800 17px "Baloo 2",sans-serif;text-align:center}
+.gcard .em{display:block;font-size:34px;line-height:1.1}
+.gcard[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.info{background:var(--navy);border-radius:16px;padding:14px 18px;margin-top:12px}
+.info ul{margin:6px 0;padding-left:20px}
+.info .ex{font-size:26px;letter-spacing:4px}
+.animal{text-align:center;margin:8px 0}
+.animal .big{font-size:64px;line-height:1.1;display:block}
+.animal .nm{font:800 26px "Baloo 2",sans-serif}
+.path{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:14px}
+.path span{background:var(--navy);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.qem{font-size:56px;line-height:1;margin:6px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/" aria-current="page">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/science/">Science</a> › Animal Classification</nav>
+  <h1>Animal Classification 🦁🐸🦋</h1>
+  <p class="lead">Scientists sort animals into groups by what they have in common. Meet the five groups of animals with a backbone and the invertebrates, use a yes/no classification key to sort animals yourself, then try the quiz. Ages 7-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Animal Classification modes">
+    <button class="tab" role="tab" id="t-groups" aria-controls="groups" aria-selected="true" data-p="groups">The Groups</button>
+    <button class="tab" role="tab" id="t-key" aria-controls="key" aria-selected="false" tabindex="-1" data-p="key">Classification Key</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Animal Quiz</button>
+  </div>
+
+  <section class="panel on" id="groups" role="tabpanel" aria-labelledby="t-groups">
+    <h2>Backbone or no backbone?</h2>
+    <p>Animals <b>with a backbone</b> are called <b>vertebrates</b>. They are split into five groups. Animals <b>without a backbone</b> are called <b>invertebrates</b>. Tap a group to see what makes it special.</p>
+    <div class="split" id="gcards"></div>
+    <div class="info" id="ginfo" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="key" role="tabpanel" aria-labelledby="t-key">
+    <h2>Use the classification key</h2>
+    <p>Answer each yes/no question about the animal. The key will lead you to its group. <span class="score" id="kScore">Animals sorted: 0 · Perfect: 0</span></p>
+    <div class="animal"><span class="big" id="kEm" aria-hidden="true"></span><span class="nm" id="kName"></span></div>
+    <div class="path" id="kPath" aria-label="Your answers so far"></div>
+    <p class="q" id="kQ"></p>
+    <div class="row" id="kBtns" style="justify-content:center">
+      <button class="btn" id="kYes" type="button">✔ Yes</button>
+      <button class="btn" id="kNo" type="button">✘ No</button>
+    </div>
+    <div class="fb" id="kFb" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost" id="kNext" type="button">Next animal →</button></div>
+    <p class="tip"><b>How a key works:</b> each question splits the animals into two smaller sets. Keep answering until only one group is left. Scientists use keys like this to name living things they find.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Animal Quiz</h2>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <div class="qem" id="qPic"></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Find printable science packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+  /* ---------- data ---------- */
+  var GROUPS={
+    mam:{n:"Mammals",e:"🐘",vert:true,f:["Hair or fur on their bodies","Feed their babies milk","Most give birth to live young","Breathe air with lungs","Warm-blooded"]},
+    bir:{n:"Birds",e:"🦅",vert:true,f:["Feathers and wings (not all can fly)","A beak","Lay eggs with hard shells","Breathe air with lungs","Warm-blooded"]},
+    fis:{n:"Fish",e:"🐟",vert:true,f:["Live in water all their lives","Breathe with gills","Fins for swimming","Most have scales","Most lay eggs in water"]},
+    rep:{n:"Reptiles",e:"🐊",vert:true,f:["Dry, scaly skin","Most lay eggs with leathery shells on land","Breathe air with lungs","Cold-blooded: they warm up in the sun"]},
+    amp:{n:"Amphibians",e:"🐸",vert:true,f:["Smooth, moist skin","Lay jelly-covered eggs in water","Young (like tadpoles) live in water and breathe with gills","Adults grow lungs and many live on land","Cold-blooded"]},
+    inv:{n:"Invertebrates",e:"🦋",vert:false,f:["No backbone","The biggest group: most animals on Earth are invertebrates","Includes insects, spiders, worms, snails, crabs and octopuses","Many have a hard outer shell or skin instead of bones"]}
+  };
+  var ORDER=["mam","bir","fis","rep","amp","inv"];
+  var ANIMALS=[
+    {n:"Dog",e:"🐕",g:"mam",why:"Dogs have fur and feed their puppies milk."},
+    {n:"Elephant",e:"🐘",g:"mam",why:"Elephants have hair and feed their calves milk."},
+    {n:"Kangaroo",e:"🦘",g:"mam",why:"Kangaroos have fur and feed their joeys milk."},
+    {n:"Mouse",e:"🐁",g:"mam",why:"Mice have fur and feed their babies milk."},
+    {n:"Bat",e:"🦇",g:"mam",why:"Bats can fly, but they have fur and feed their babies milk, so they are mammals."},
+    {n:"Whale",e:"🐋",g:"mam",why:"Whales live in the sea, but they breathe air with lungs and feed their calves milk, so they are mammals."},
+    {n:"Dolphin",e:"🐬",g:"mam",why:"Dolphins breathe air through a blowhole and feed their calves milk, so they are mammals, not fish."},
+    {n:"Horse",e:"🐎",g:"mam",why:"Horses have hair and feed their foals milk."},
+    {n:"Eagle",e:"🦅",g:"bir",why:"Eagles have feathers, a beak and lay eggs."},
+    {n:"Penguin",e:"🐧",g:"bir",why:"Penguins cannot fly, but they have feathers and lay eggs, so they are birds."},
+    {n:"Owl",e:"🦉",g:"bir",why:"Owls have feathers, a beak and lay eggs."},
+    {n:"Parrot",e:"🦜",g:"bir",why:"Parrots have feathers, a beak and lay eggs."},
+    {n:"Chicken",e:"🐔",g:"bir",why:"Chickens have feathers and lay hard-shelled eggs."},
+    {n:"Duck",e:"🦆",g:"bir",why:"Ducks have feathers and lay hard-shelled eggs."},
+    {n:"Shark",e:"🦈",g:"fis",why:"Sharks breathe with gills and swim with fins, so they are fish."},
+    {n:"Goldfish",e:"🐟",g:"fis",why:"Goldfish have scales and fins and breathe with gills."},
+    {n:"Clownfish",e:"🐠",g:"fis",why:"Clownfish have fins and breathe with gills."},
+    {n:"Pufferfish",e:"🐡",g:"fis",why:"Pufferfish have fins and breathe with gills."},
+    {n:"Snake",e:"🐍",g:"rep",why:"Snakes have dry, scaly skin, so they are reptiles."},
+    {n:"Crocodile",e:"🐊",g:"rep",why:"Crocodiles have dry, scaly skin and lay eggs on land."},
+    {n:"Lizard",e:"🦎",g:"rep",why:"Lizards have dry, scaly skin, so they are reptiles."},
+    {n:"Tortoise",e:"🐢",g:"rep",why:"Tortoises have dry, scaly skin and lay eggs on land, so they are reptiles."},
+    {n:"Frog",e:"🐸",g:"amp",why:"Frogs have smooth, moist skin and start life as tadpoles in water."},
+    {n:"Toad",e:"🐾",g:"amp",why:"Toads lay their eggs in water and start life as tadpoles, so they are amphibians."},
+    {n:"Newt",e:"🐾",g:"amp",why:"Newts have moist skin and lay their eggs in water, so they are amphibians."},
+    {n:"Salamander",e:"🐾",g:"amp",why:"Salamanders look a bit like lizards, but they have smooth, moist skin, so they are amphibians."},
+    {n:"Butterfly",e:"🦋",g:"inv",why:"Butterflies are insects. They have no backbone."},
+    {n:"Bee",e:"🐝",g:"inv",why:"Bees are insects. They have no backbone."},
+    {n:"Ant",e:"🐜",g:"inv",why:"Ants are insects. They have no backbone."},
+    {n:"Spider",e:"🕷️",g:"inv",why:"Spiders have eight legs and no backbone."},
+    {n:"Snail",e:"🐌",g:"inv",why:"Snails have a soft body and a shell, but no backbone."},
+    {n:"Earthworm",e:"🪱",g:"inv",why:"Earthworms have a soft body and no backbone."},
+    {n:"Octopus",e:"🐙",g:"inv",why:"Octopuses have no bones at all, so they are invertebrates."},
+    {n:"Crab",e:"🦀",g:"inv",why:"Crabs have a hard shell but no backbone."},
+    {n:"Ladybird",e:"🐞",g:"inv",why:"Ladybirds are insects. They have no backbone."}
+  ];
+
+  /* ---------- groups explorer ---------- */
+  var gBtns=[];
+  function showGroup(k){
+    var G=GROUPS[k], ex=[], i;
+    for(i=0;i<ANIMALS.length;i++){if(ANIMALS[i].g===k&&ANIMALS[i].e!=="🐾"){ex.push(ANIMALS[i].e);}}
+    var h='<h3>'+G.e+' '+G.n+'</h3><p class="muted">'+(G.vert?"Vertebrates: they have a backbone.":"No backbone.")+'</p><ul>';
+    for(i=0;i<G.f.length;i++){h+='<li>'+G.f[i]+'</li>';}
+    h+='</ul><p>Examples: <span class="ex" aria-hidden="true">'+ex.join(" ")+'</span></p>';
+    $("ginfo").innerHTML=h;
+    for(i=0;i<gBtns.length;i++){gBtns[i].setAttribute("aria-pressed",gBtns[i].getAttribute("data-g")===k?"true":"false");}
+  }
+  (function(){
+    var box=$("gcards"), h1=document.createElement("h3");h1.textContent="Vertebrates (with a backbone)";box.appendChild(h1);
+    for(var i=0;i<ORDER.length;i++){
+      if(ORDER[i]==="inv"){var h2=document.createElement("h3");h2.textContent="Invertebrates (no backbone)";box.appendChild(h2);}
+      (function(k){
+        var b=document.createElement("button");b.type="button";b.className="gcard";b.setAttribute("data-g",k);
+        b.innerHTML='<span class="em" aria-hidden="true">'+GROUPS[k].e+'</span>'+GROUPS[k].n;
+        b.addEventListener("click",function(){showGroup(k);});
+        gBtns.push(b);box.appendChild(b);
+      })(ORDER[i]);
+    }
+    showGroup("mam");
+  })();
+
+  /* ---------- classification key ---------- */
+  /* each node: question; "yes" leads to group y (or, for the backbone node, onwards); "no" leads onwards */
+  var KEY=[
+    {q:"Does it have a backbone?",noTo:"inv"},
+    {q:"Does it have feathers?",y:"bir"},
+    {q:"Does it have hair or fur, and feed its babies milk?",y:"mam"},
+    {q:"Does it have fins and breathe with gills all its life?",y:"fis"},
+    {q:"Does it have dry, scaly skin?",y:"rep",noTo:"amp"}
+  ];
+  /* correct answer at node i for an animal in group g */
+  function keyAnswer(i,g){return i===0?g!=="inv":g===KEY[i].y;}
+  /* follow the key with correct answers; returns the group reached */
+  function runKey(g){
+    for(var i=0;i<KEY.length;i++){
+      var yes=keyAnswer(i,g);
+      if(i===0){if(!yes){return KEY[0].noTo;}continue;}
+      if(yes){return KEY[i].y;}
+      if(KEY[i].noTo){return KEY[i].noTo;}
+    }
+    return null;
+  }
+  var kAnimal=null, kNode=0, kMistakes=0, kDone=false, kSorted=0, kPerfect=0, kBag=[];
+  function nextAnimal(){
+    if(!kBag.length){kBag=shuffle(ANIMALS.slice(0));}
+    kAnimal=kBag.pop();kNode=0;kMistakes=0;kDone=false;
+    $("kEm").textContent=kAnimal.e;$("kName").textContent=kAnimal.n;
+    $("kPath").innerHTML="";$("kFb").textContent="";$("kFb").className="fb";
+    $("kBtns").style.display="";
+    $("kQ").textContent=KEY[0].q;
+  }
+  function keyReply(said){
+    if(kDone){return;}
+    var right=keyAnswer(kNode,kAnimal.g);
+    if(said!==right){
+      kMistakes++;
+      $("kFb").className="fb no";
+      $("kFb").textContent="Think again! A "+kAnimal.n.toLowerCase()+" is "+(right?"a YES":"a NO")+" here. "+kAnimal.why;
+      return;
+    }
+    $("kFb").textContent="";$("kFb").className="fb";
+    var s=document.createElement("span");s.textContent=KEY[kNode].q.replace("?","")+": "+(said?"yes":"no");$("kPath").appendChild(s);
+    var reached=null;
+    if(kNode===0){if(!said){reached=KEY[0].noTo;}}
+    else if(said){reached=KEY[kNode].y;}
+    else if(KEY[kNode].noTo){reached=KEY[kNode].noTo;}
+    if(reached){
+      kDone=true;kSorted++;if(kMistakes===0){kPerfect++;}
+      $("kBtns").style.display="none";
+      $("kQ").textContent="It's in the "+GROUPS[reached].n.toLowerCase()+" group! "+GROUPS[reached].e;
+      $("kFb").className="fb ok";
+      $("kFb").textContent=(kMistakes===0?"Perfect sorting! ":"Sorted! ")+kAnimal.why;
+      $("kScore").textContent="Animals sorted: "+kSorted+" · Perfect: "+kPerfect;
+      $("kNext").focus();
+    } else {
+      kNode++;$("kQ").textContent=KEY[kNode].q;
+    }
+  }
+  $("kYes").addEventListener("click",function(){keyReply(true);});
+  $("kNo").addEventListener("click",function(){keyReply(false);});
+  $("kNext").addEventListener("click",nextAnimal);
+  nextAnimal();
+
+  /* ---------- quiz ---------- */
+  var FEATURES=[
+    {q:"Which group of animals has feathers?",g:"bir"},
+    {q:"Which group has hair or fur and feeds its babies milk?",g:"mam"},
+    {q:"Which group lives in water all its life and breathes with gills?",g:"fis"},
+    {q:"Which group has dry, scaly skin and lays leathery eggs on land?",g:"rep"},
+    {q:"Which group has smooth, moist skin and lays jelly-covered eggs in water?",g:"amp"},
+    {q:"Which group of animals has NO backbone?",g:"inv"},
+    {q:"Which group starts life as tadpoles that breathe with gills?",g:"amp"}
+  ];
+  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  function groupOptions(ans){
+    var o=[], rest=shuffle(ORDER.slice(0));
+    for(var i=0;i<rest.length&&o.length<3;i++){if(rest[i]!==ans){o.push(GROUPS[rest[i]].n);}}
+    return o;
+  }
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*3), q, A;
+    if(type===0){
+      A=pick(ANIMALS);
+      q={em:A.e==="🐾"?"":A.e,text:"Which group does a "+A.n.toLowerCase()+" belong to?",ans:GROUPS[A.g].n,opts:groupOptions(A.g),why:A.why,animal:A,kind:"group"};
+    } else if(type===1){
+      var F=pick(FEATURES);
+      q={em:"",text:F.q,ans:GROUPS[F.g].n,opts:groupOptions(F.g),why:GROUPS[F.g].n+": "+GROUPS[F.g].f[0].toLowerCase()+".",feature:F,kind:"feature"};
+    } else {
+      A=pick(ANIMALS);
+      var v=A.g!=="inv"?"Vertebrate":"Invertebrate";
+      q={em:A.e==="🐾"?"":A.e,text:"Is a "+A.n.toLowerCase()+" a vertebrate or an invertebrate?",ans:v,opts:[v==="Vertebrate"?"Invertebrate":"Vertebrate"],
+         why:(v==="Vertebrate"?"It has a backbone. ":"It has no backbone. ")+A.why,animal:A,kind:"vert"};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=makeQuestion();
+    $("qPic").innerHTML=cur.em?'<span aria-hidden="true">'+cur.em+'</span>':"";
+    $("qText").textContent=cur.text;
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite, it's "+cur.ans+". "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Top zoologist! ":qRight>=7?"Brilliant scientist! ":qRight>=4?"Good work! ":"Keep exploring! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__animals={GROUPS:GROUPS,ANIMALS:ANIMALS,FEATURES:FEATURES,makeQuestion:makeQuestion,runKey:runKey,keyAnswer:keyAnswer,cur:function(){return cur;}};
+})();
+</script>
+</body>
+</html>
