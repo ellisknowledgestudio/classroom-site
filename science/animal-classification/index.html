@@ -300,13 +300,21 @@ h1{font-size:clamp(28px,6vw,42px)}
     {q:"Which group of animals has NO backbone?",g:"inv"},
     {q:"Which group starts life as tadpoles that breathe with gills?",g:"amp"}
   ];
-  var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  var QN=10, qi=0, qRight=0, cur=null, answered=false, used={};
   function groupOptions(ans){
     var o=[], rest=shuffle(ORDER.slice(0));
     for(var i=0;i<rest.length&&o.length<3;i++){if(rest[i]!==ans){o.push(GROUPS[rest[i]].n);}}
     return o;
   }
+  /* one round never repeats an animal or a feature question */
+  function qKey(q){return q.animal?"a:"+q.animal.n:"f:"+q.feature.q;}
   function makeQuestion(){
+    var q=makeOne(), tries=0;
+    while(used[qKey(q)]&&tries<200){q=makeOne();tries++;}
+    used[qKey(q)]=true;
+    return q;
+  }
+  function makeOne(){
     var type=Math.floor(Math.random()*3), q, A;
     if(type===0){
       A=pick(ANIMALS);
@@ -361,7 +369,7 @@ h1{font-size:clamp(28px,6vw,42px)}
       $("qAgain").focus();
     } else {showQ();}
   });
-  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function startQuiz(){qi=0;qRight=0;used={};$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
   $("qAgain").addEventListener("click",startQuiz);
   startQuiz();
 
@@ -385,7 +393,7 @@ h1{font-size:clamp(28px,6vw,42px)}
       }
     });
   }
-  window.__animals={GROUPS:GROUPS,ANIMALS:ANIMALS,FEATURES:FEATURES,makeQuestion:makeQuestion,runKey:runKey,keyAnswer:keyAnswer,cur:function(){return cur;}};
+  window.__animals={GROUPS:GROUPS,ANIMALS:ANIMALS,FEATURES:FEATURES,makeQuestion:makeQuestion,runKey:runKey,keyAnswer:keyAnswer,cur:function(){return cur;},resetUsed:function(){used={};}};
 })();
 </script>
 </body>
