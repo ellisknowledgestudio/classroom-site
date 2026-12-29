@@ -646,7 +646,7 @@ def units_of(en_rel):
         elif ctx and not seen[key][1]:
             seen[key] = (seen[key][0], ctx)
         return None
-    translate_file(en_rel, read(en_rel), fn)
+    translate_file(en_rel, pack_links().strip(read(en_rel)), fn)
     _UNITS[en_rel] = seen
     return seen
 
@@ -701,7 +701,7 @@ def cmd_apply(en_rel, lang, tr_path, allow_missing=False):
         problems.append("unknown ids (page changed since extract?): " + ", ".join(sorted(extra)[:10]))
     if problems:
         sys.exit("ERROR: " + "\n  ".join(problems))
-    src = read(en_rel)
+    src = pack_links().strip(read(en_rel))
     rel = lang_rel(en_rel, lang)
     if en_rel.endswith(".js"):
         out = walk_js(en_rel, src, lambda key, kind, ctx: table.get(key))
@@ -780,7 +780,13 @@ def payhip():
     return payhip_packs
 
 
-def refresh_page(rel, en_rel, lang, payhip_links):
+def pack_links():
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import pack_links as p
+    return p
+
+
+def refresh_page(rel, en_rel, lang, payhip_links, pack_rows):
     h = read(rel)
     old = h
     eol = "\r\n" if "\r\n" in h else "\n"
@@ -814,6 +820,7 @@ def refresh_page(rel, en_rel, lang, payhip_links):
         if not k:
             h = h.replace("</title>", "</title>" + eol + block, 1)
     h = payhip().place(h, en_rel, lang, payhip_links)
+    h = pack_links().place(h, en_rel, lang, pack_rows)
     if h != old:
         write(rel, h)
         return True
@@ -833,8 +840,9 @@ def cmd_refresh():
     globe_lang().sync()
     n = 0
     payhip_links = payhip().links()
+    pack_rows = pack_links().links()
     for rel, en, lang in all_pages():
-        if refresh_page(rel, en, lang, payhip_links):
+        if refresh_page(rel, en, lang, payhip_links, pack_rows):
             n += 1
             print("i18n ->", rel)
     sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -903,6 +911,7 @@ def cmd_plan(budget):
 def cmd_check():
     errs = []
     payhip_links = payhip().links()
+    pack_rows = pack_links().links()
     pages = set()
     for rel, en, lang in all_pages():
         h = read(rel)
@@ -910,6 +919,8 @@ def cmd_check():
         pages.add((en[:-len("/index.html")] if en.endswith("/index.html") else en, lang))
         if payhip().place(h, en, lang, payhip_links) != h:
             errs.append("%s: Payhip pack link does not match tools/payhip_packs.json" % rel)
+        if pack_links().place(h, en, lang, pack_rows) != h:
+            errs.append("%s: pack links do not match tools/pack_links.json" % rel)
         if not lang and "payhip.com" in h:
             errs.append("%s: English pages do not link to Payhip" % rel)
         if lang:
@@ -927,6 +938,8 @@ def cmd_check():
             errs.append("%s: the globe is not reading its own language's cards" % rel)
     for page, lang in sorted(set(payhip_links) - pages):
         errs.append("tools/payhip_packs.json: no page %s in %s" % (page, lang))
+    for page in sorted(set(pack_rows) - {p for p, lang in pages if not lang}):
+        errs.append("tools/pack_links.json: no page %s" % page)
     globe_errs, globe_work = globe_lang().check()
     errs += globe_errs
     sys.path.insert(0, os.path.join(ROOT, "tools"))
