@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Linux Permissions and chmod Practice Terminal (rwx, 755, 644) | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive Linux permissions tool for ages 16+, college and adult learners. Read rwx permission strings, owners and groups, convert to octal such as 644 and 755, use chmod in number and symbolic form, then practise in a safe in-browser terminal with ten missions and a quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/adult-it/linux-permissions-users/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/adult-it/assets/terminal.css">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--line:#2C3B72;--good:#4CC38A;--hi:#8CC4FF;--grn:#6FE39A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.6}
+a{color:var(--gold)}
+a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.2;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,40px)}
+h2{font-size:clamp(22px,4.5vw,28px);margin-top:1.6em}
+h3{font-size:19px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 0}
+.lead{color:var(--muted);margin-top:0;font-size:17px;max-width:66ch}
+.jump{display:inline-block;margin:4px 0 6px;font-weight:700}
+.panel{background:var(--navy2);border-radius:16px;padding:18px 20px;margin:14px 0}
+.panel p{margin:.5em 0}
+.panel>:first-child{margin-top:0}.panel>:last-child{margin-bottom:0}
+code,kbd,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace}
+code{background:#0B1530;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.93em;white-space:nowrap}
+kbd{background:#0B1530;border:1px solid #4a5d9e;border-bottom-width:3px;border-radius:6px;padding:0 6px;font-size:.88em;white-space:nowrap}
+.anat{background:#0B1020;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;overflow-x:auto}
+.anat .line{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;font-size:clamp(18px,4.6vw,26px);font-weight:700;white-space:nowrap}
+.p1{color:var(--grn)}.p2{color:#E7A6FF}.p3{color:var(--hi)}.p4{color:var(--gold)}.p5{color:#FF9E9E}
+.parts{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px}
+.parts li{padding-left:12px;border-left:4px solid currentColor;font-size:15px}
+.parts li span{color:var(--ink)}
+.parts b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table.ref{border-collapse:collapse;width:100%;margin:8px 0}
+table.ref th,table.ref td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.ref th{color:var(--muted);font-size:14px}
+table.ref td:first-child{white-space:nowrap}
+.tw{overflow-x:auto}
+.tip{background:#0B1530;border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;color:var(--muted);font-size:15px;margin:12px 0}
+.tip b{color:var(--ink)}
+.pack{background:var(--navy2);border:1px solid var(--gold);border-radius:16px;padding:18px 20px;margin:28px 0 14px}
+.pack h2{margin-top:0}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;text-decoration:none;margin-top:6px}
+.btn:hover{background:#ffd06b}
+.next{display:flex;flex-wrap:wrap;gap:10px 24px;margin:18px 0 30px;font-weight:700}
+.muted{color:var(--muted)}
+.tree{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;background:#0B1020;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;white-space:pre;overflow-x:auto;font-size:15px;line-height:1.5}
+.tree .d{color:var(--hi);font-weight:700}.tree .c{color:var(--muted)}.tree .h{color:var(--gold);font-weight:700}
+noscript p{background:#4a1d27;border-radius:10px;padding:12px 14px}
+@media (max-width:520px){.panel{padding:14px}.wrap{padding:12px}}
+table.pb{border-collapse:collapse;margin:10px 0;min-width:320px}
+table.pb th,table.pb td{border-bottom:1px solid var(--line);padding:6px 12px;text-align:center}
+table.pb th[scope=row]{text-align:left;white-space:nowrap}
+table.pb input[type=checkbox]{width:22px;height:22px;accent-color:#F4B942;cursor:pointer}
+.pbd{font-size:20px;font-weight:700;color:var(--gold)}
+.pb-type{display:flex;gap:18px;margin:6px 0}
+.pb-type label{cursor:pointer}
+.pb-io{display:flex;flex-wrap:wrap;gap:12px 24px;margin:10px 0}
+.pb-io label{display:flex;align-items:center;gap:8px;font-weight:700}
+.pb-io input{background:#0B1530;color:var(--ink);border:1px solid #4a5d9e;border-radius:8px;padding:6px 10px;font-size:18px;width:9.5em}
+.pb-io input[aria-invalid=true]{border-color:#FF9E9E}
+.pb-out{background:#0B1020;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.pb-out ul{margin:.4em 0;padding-left:1.2em}
+.pbline{font-size:clamp(22px,6vw,30px);font-weight:700;color:var(--grn);margin:0}
+.warn{color:#FF9E9E;font-weight:700}
+.qq{font-size:17px}
+.qopts{display:grid;gap:8px}
+.qopt{text-align:left;background:#0B1530;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 14px;font:700 16px "Nunito Sans",sans-serif;cursor:pointer}
+.qopt.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px}
+.qopt:hover:not(:disabled),.qopt:focus-visible{border-color:var(--gold);outline:none}
+.qopt.right{border-color:var(--good);background:#123a2a}
+.qopt.wrong{border-color:#FF9E9E;background:#3a1620}
+.qopt:disabled{cursor:default}
+.qfb{min-height:1.4em;font-weight:700}.qfb.ok{color:var(--good)}.qfb.no{color:#FFB3B3}
+.qnext:disabled{opacity:.5;cursor:default}
+button.btn{border:0;cursor:pointer}
+.shop{text-align:center;margin:0 0 30px}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/" aria-current="page">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a> › Permissions and Users</nav>
+  <p class="kicker">Linux · Part 5 of 10 · Ages 16+</p>
+  <h1>Linux Permissions and Users</h1>
+  <p class="lead">Every file and directory on a Linux machine has an owner, a group and three sets of permissions. They decide who can read it, change it or run it. This part shows you how to read a permission string such as <code>-rwxr-x---</code>, how to turn it into a number such as <code>750</code>, and how to change it with <code>chmod</code>. Then you lock down a practice server in a terminal that runs in this page.</p>
+  <a class="jump" href="#practice">Skip the reading and go to the practice terminal ↓</a>
+
+  <h2 id="read">Reading a long listing</h2>
+  <div class="panel">
+    <p><code>ls -l</code> shows the permissions, owner and group at the start of each line. Here is one line, split into its parts:</p>
+    <div class="anat" role="img" aria-label="The line -rwxr-x--- 1 sam devs 512 Dec 29 09:15 deploy.sh split into parts: type, owner permissions, group permissions, others permissions, owner sam and group devs.">
+      <div class="line"><span class="p5">-</span><span class="p1">rwx</span><span class="p2">r-x</span><span class="p3">---</span> 1 <span class="p4">sam</span> <span class="p4">devs</span> 512 Dec 29 09:15 deploy.sh</div>
+    </div>
+    <ul class="parts">
+      <li class="p5"><span><b>-</b> The type. <code>-</code> is an ordinary file and <code>d</code> is a directory.</span></li>
+      <li class="p1"><span><b>rwx</b> The <b>owner</b> (user, u): what sam can do.</span></li>
+      <li class="p2"><span><b>r-x</b> The <b>group</b> (g): what members of devs can do.</span></li>
+      <li class="p3"><span><b>---</b> <b>Others</b> (o): everyone else on the machine.</span></li>
+      <li class="p4"><span><b>sam devs</b> The file's owner, then its group.</span></li>
+    </ul>
+    <p>Each set always has three places, in the order <b>r</b>, <b>w</b>, <b>x</b>. A letter means the permission is on and a dash means it is off. Linux checks only <b>one</b> set for each person: the owner set if you own the file, otherwise the group set if you are in its group, otherwise the others set.</p>
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Letter</th><th scope="col">On a file</th><th scope="col">On a directory</th></tr></thead>
+      <tbody>
+        <tr><td><code>r</code> read</td><td>Open and read what is in it.</td><td>List the names inside it with <code>ls</code>.</td></tr>
+        <tr><td><code>w</code> write</td><td>Change or empty it.</td><td>Create, delete and rename entries inside it (it needs <code>x</code> as well).</td></tr>
+        <tr><td><code>x</code> execute</td><td>Run it as a program or script.</td><td>Enter it with <code>cd</code> and reach the files inside it.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tip"><b>Deleting a file is a change to its directory.</b> Whether you can delete a file depends on the <code>w</code> and <code>x</code> permissions of the directory it is in, not on the file's own permissions.</p>
+  </div>
+
+  <h2 id="users">Users, groups and root</h2>
+  <div class="panel">
+    <p>Every person, and many services, has a <b>user account</b>. <code>whoami</code> prints your user name. Users can also be members of <b>groups</b>, so that a whole team can share files without giving them to everyone.</p>
+    <p>On most systems each new user gets a private group with the same name, so your own files usually show <code>learner learner</code>. A team folder might belong to the user <code>sam</code> and the group <code>devs</code>.</p>
+    <p>The user <b>root</b> is the administrator. Permissions do not stop root. Only a file's owner, or root, can change its permissions with <code>chmod</code>. Everyone else gets <code>Operation not permitted</code>.</p>
+  </div>
+
+  <h2 id="octal">Permissions as numbers</h2>
+  <div class="panel">
+    <p>Each permission has a value: <b>r = 4</b>, <b>w = 2</b>, <b>x = 1</b>. Add up each set of three to get one digit, giving three digits in the order owner, group, others.</p>
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Number</th><th scope="col">String</th><th scope="col">Typical use</th></tr></thead>
+      <tbody>
+        <tr><td><code>644</code></td><td><code>rw-r--r--</code></td><td>Ordinary file: you edit it, everyone can read it.</td></tr>
+        <tr><td><code>600</code></td><td><code>rw-------</code></td><td>Private file, such as a key or password file.</td></tr>
+        <tr><td><code>755</code></td><td><code>rwxr-xr-x</code></td><td>Script or program everyone may run; ordinary directory.</td></tr>
+        <tr><td><code>700</code></td><td><code>rwx------</code></td><td>Private directory, or a script only you should run.</td></tr>
+        <tr><td><code>640</code></td><td><code>rw-r-----</code></td><td>Shared with your group, hidden from everyone else.</td></tr>
+        <tr><td><code>444</code></td><td><code>r--r--r--</code></td><td>Read-only for everyone, to stop accidental edits.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tip"><b>Avoid 777.</b> <code>rwxrwxrwx</code> lets every user on the machine change or replace the file. It "fixes" permission errors by removing all protection, so look for the right owner or group instead.</p>
+  </div>
+
+  <h2 id="builder">Permission builder</h2>
+  <div class="panel" id="builder-panel">
+    <p>Tick the boxes, or type a number or a string, and watch the other forms change.</p>
+    <div class="pb-type" role="radiogroup" aria-label="Type">
+      <label><input type="radio" name="pbtype" value="-" checked> File</label>
+      <label><input type="radio" name="pbtype" value="d"> Directory</label>
+    </div>
+    <div class="tw"><table class="pb" aria-describedby="pbOut">
+      <thead><tr><th scope="col"></th><th scope="col">r (4)</th><th scope="col">w (2)</th><th scope="col">x (1)</th><th scope="col">Digit</th></tr></thead>
+      <tbody id="pbRows"></tbody>
+    </table></div>
+    <div class="pb-io">
+      <label>Number <input id="pbOct" class="mono" inputmode="numeric" maxlength="3" value="644" autocomplete="off" spellcheck="false"></label>
+      <label>String <input id="pbStr" class="mono" maxlength="9" value="rw-r--r--" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <div id="pbOut" class="pb-out" aria-live="polite"></div>
+  </div>
+
+  <h2 id="chmod">Changing permissions with chmod</h2>
+  <div class="panel">
+    <p><code>chmod</code> (change mode) takes the new permissions, then one or more files. There are two ways to write the permissions.</p>
+    <h3>Numbers: set all nine at once</h3>
+    <p><code>chmod 600 api-key.txt</code> sets the permissions to exactly <code>rw-------</code>, whatever they were before.</p>
+    <h3>Symbols: change just part</h3>
+    <p>Write <b>who</b> (<code>u</code> owner, <code>g</code> group, <code>o</code> others, <code>a</code> all), then an <b>action</b> (<code>+</code> add, <code>-</code> take away, <code>=</code> set exactly), then the <b>permissions</b>.</p>
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Command</th><th scope="col">Effect</th><th scope="col">Before → after</th></tr></thead>
+      <tbody>
+        <tr><td><code>chmod u+x deploy.sh</code></td><td>Let the owner run it.</td><td><code>rw-r--r--</code> → <code>rwxr--r--</code></td></tr>
+        <tr><td><code>chmod go-w notes.txt</code></td><td>Stop the group and others changing it.</td><td><code>rw-rw-rw-</code> → <code>rw-r--r--</code></td></tr>
+        <tr><td><code>chmod o= report.txt</code></td><td>Take everything away from others.</td><td><code>rw-r--r--</code> → <code>rw-r-----</code></td></tr>
+        <tr><td><code>chmod a-w budget.csv</code></td><td>Read-only for everyone.</td><td><code>rw-r--r--</code> → <code>r--r--r--</code></td></tr>
+        <tr><td><code>chmod u+x,g+x run.sh</code></td><td>Two changes at once, separated by a comma (no space).</td><td><code>rw-r--r--</code> → <code>rwxr-xr--</code></td></tr>
+        <tr><td><code>chmod -R go-rwx private</code></td><td><code>-R</code> changes a directory and everything inside it.</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="tip"><b>Check your work.</b> <code>chmod</code> prints nothing when it succeeds. Run <code>ls -l FILE</code> afterwards, or <code>ls -ld DIRECTORY</code> to see a directory's own permissions rather than its contents.</p>
+    <p class="tip"><b>Where new files start.</b> A setting called the <b>umask</b> (usually <code>022</code>) takes write away from the group and others, so new files usually start as <code>644</code> and new directories as <code>755</code>.</p>
+  </div>
+
+  <h2 id="practice">Practice terminal</h2>
+  <p class="muted">Ten missions on a practice server. You are the user <code>learner</code>. You cannot break anything: Reset puts every file back. Your progress is saved in this browser.</p>
+  <noscript><p>The practice terminal needs JavaScript. Please turn it on in your browser to use this tool.</p></noscript>
+  <div id="terminal"></div>
+
+  <h2 id="quiz">Quiz</h2>
+  <div class="panel" id="quizPanel">
+    <p class="muted" id="qProgress">Question 1 of 10</p>
+    <div id="qBox"></div>
+    <p id="qFeedback" class="qfb" aria-live="polite"></p>
+    <p class="qscore" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qTotal">0</span></p>
+    <button type="button" class="btn qnext" id="qNext" disabled>Next question</button>
+  </div>
+
+  <h2 id="recap">Quick reference</h2>
+  <div class="panel">
+    <div class="tw"><table class="ref">
+      <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>whoami</code></td><td>Prints your user name.</td></tr>
+        <tr><td><code>ls -l</code></td><td>Long listing: type, permissions, owner, group, size, date, name.</td></tr>
+        <tr><td><code>ls -ld DIR</code></td><td>The directory's own permissions, not its contents.</td></tr>
+        <tr><td><code>chmod 640 FILE</code></td><td>Set exact permissions with a number.</td></tr>
+        <tr><td><code>chmod u+x FILE</code></td><td>Add or remove permissions with symbols: u g o a, + - =, r w x.</td></tr>
+        <tr><td><code>chmod -R MODE DIR</code></td><td>Change a directory and everything inside it.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="font-size:15px">The practice terminal behaves like bash on a Debian or Ubuntu system set to the C.UTF-8 locale and UTC time. Where it cannot do something that real Linux can, it tells you in a line starting <span class="mono">[practice terminal]</span>.</p>
+  </div>
+
+  <section class="pack" aria-labelledby="packTitle">
+    <h2 id="packTitle">Get the printable pack</h2>
+    <p>A printable A4 workbook goes with this tool: permission-string and octal conversion drills, chmod "before and after" tables, "who can do what?" puzzles, a 10-question test and a full answer key. Until it is listed, you can browse the packs that are ready now.</p>
+    <!-- PACK LINK: when the pack for this tool is listed, replace the href below with the product URL. -->
+    <a class="btn" href="https://ellisknowledgestudio.com/educational-resources" target="_blank" rel="noopener">Get the printable pack →</a>
+  </section>
+
+  <h2 id="more">Want to know more?</h2>
+  <div class="panel">
+    <p><a href="https://classroom.ellisknowledgestudio.com/it/operating-systems-memory/">Operating Systems and Memory</a> · <a href="https://classroom.ellisknowledgestudio.com/it/cyber-safety-passwords/">Cyber Safety and Passwords</a> · <a href="https://classroom.ellisknowledgestudio.com/it/cyber-threats/">Cyber Threats</a> · <a href="https://classroom.ellisknowledgestudio.com/it/binary/">Binary</a></p>
+  </div>
+
+  <p class="next"><a href="https://classroom.ellisknowledgestudio.com/adult-it/linux-navigating/">← Linux 2: Navigating</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">All Adult IT Skills tools</a><span class="muted">Next in Linux: Pipes and Redirection (coming soon)</span></p>
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Browse printable workbooks in the shop →</a></p>
+</div>
+<script>
+/* PERMCORE:START (pure logic, also used by the tests) */
+var PermCore = (function () {
+  var SETS = ['u', 'g', 'o'];
+  function toStr(mode) {
+    var s = '', bits = 'rwxrwxrwx', i;
+    for (i = 0; i < 9; i++) { s += (mode & (1 << (8 - i))) ? bits.charAt(i) : '-'; }
+    return s;
+  }
+  function fromStr(s) {
+    var i, m = 0, bits = 'rwxrwxrwx';
+    if (!/^[r-][w-][x-][r-][w-][x-][r-][w-][x-]$/.test(s)) { return null; }
+    for (i = 0; i < 9; i++) { if (s.charAt(i) === bits.charAt(i)) { m |= 1 << (8 - i); } }
+    return m;
+  }
+  function toOct(mode) { return ((mode >> 6) & 7).toString() + ((mode >> 3) & 7).toString() + (mode & 7).toString(); }
+  function fromOct(t) { return /^[0-7]{3}$/.test(t) ? parseInt(t, 8) : null; }
+  function setBits(mode, who) { return who === 'u' ? (mode >> 6) & 7 : (who === 'g' ? (mode >> 3) & 7 : mode & 7); }
+  function words(bits, isDir) {
+    var w = [];
+    if (bits & 4) { w.push(isDir ? 'list' : 'read'); }
+    if (bits & 2) { w.push(isDir ? 'create and delete files in' : 'change'); }
+    if (bits & 1) { w.push(isDir ? 'enter' : 'run'); }
+    if (!w.length) { return 'nothing'; }
+    if (w.length === 1) { return w[0]; }
+    return w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1];
+  }
+  /* symbolic chmod without umask effects (who is always given here) */
+  function applySym(mode, text) {
+    var clauses = text.split(','), i, m, who, op, perms, bits, k, sh, mask;
+    for (i = 0; i < clauses.length; i++) {
+      m = /^([ugoa]+)([-+=])([rwx]*)$/.exec(clauses[i]);
+      if (!m) { return null; }
+      who = m[1].indexOf('a') >= 0 ? 'ugo' : m[1]; op = m[2]; perms = m[3];
+      bits = (perms.indexOf('r') >= 0 ? 4 : 0) | (perms.indexOf('w') >= 0 ? 2 : 0) | (perms.indexOf('x') >= 0 ? 1 : 0);
+      for (k = 0; k < who.length; k++) {
+        sh = who.charAt(k) === 'u' ? 6 : (who.charAt(k) === 'g' ? 3 : 0);
+        mask = 7 << sh;
+        if (op === '+') { mode |= bits << sh; }
+        else if (op === '-') { mode &= ~(bits << sh); }
+        else { mode = (mode & ~mask) | (bits << sh); }
+      }
+    }
+    return mode;
+  }
+  /* which set applies to a person: owner, else group member, else others */
+  function classFor(person, owner, group, members) {
+    if (person === owner) { return 'u'; }
+    if (members.indexOf(person) >= 0) { return 'g'; }
+    return 'o';
+  }
+  function rnd(n, r) { return Math.floor((r || Math.random)() * n); }
+  function shuffle(a, r) { var i, j, t; for (i = a.length - 1; i > 0; i--) { j = rnd(i + 1, r); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var COMMON = ['644', '600', '755', '700', '640', '750', '444', '664', '775', '711', '400', '660', '754', '744', '500', '540'];
+  function pickMode(r) { return parseInt(COMMON[rnd(COMMON.length, r)], 8); }
+  function opts4(correct, wrongs, r) {
+    var list = [correct], i;
+    for (i = 0; i < wrongs.length && list.length < 4; i++) { if (list.indexOf(wrongs[i]) < 0) { list.push(wrongs[i]); } }
+    return shuffle(list, r);
+  }
+  function nearModes(m, r) {
+    var out = [], tries = 0, x;
+    while (out.length < 8 && tries < 60) {
+      tries++;
+      x = m ^ (1 << rnd(9, r));
+      if (rnd(2, r)) { x = x ^ (1 << rnd(9, r)); }
+      if (x !== m && out.indexOf(x) < 0) { out.push(x); }
+    }
+    return out;
+  }
+  var GEN = {
+    octToStr: function (r) {
+      var m = pickMode(r), w = nearModes(m, r).map(toStr);
+      return { q: 'Which permission string does <code>chmod ' + toOct(m) + '</code> give a file?', choices: opts4(toStr(m), w, r), answer: toStr(m), mono: true,
+        why: toOct(m) + ' is ' + toOct(m).split('').map(function (d) { return d + ' = ' + toStr(parseInt(d, 8)).substring(6); }).join(', ') + ', so the string is ' + toStr(m) + '.' };
+    },
+    strToOct: function (r) {
+      var m = pickMode(r), w = nearModes(m, r).map(toOct);
+      return { q: 'What number gives <code>-' + toStr(m) + '</code>?', choices: opts4(toOct(m), w, r), answer: toOct(m), mono: true,
+        why: 'Add r = 4, w = 2, x = 1 in each set of three: ' + toStr(m).substring(0, 3) + ' ' + toStr(m).substring(3, 6) + ' ' + toStr(m).substring(6) + ' gives ' + toOct(m) + '.' };
+    },
+    symbolic: function (r) {
+      var cases = [['644', 'u+x'], ['644', 'go-r'], ['666', 'go-w'], ['755', 'o-rx'], ['600', 'g+r'], ['640', 'o=r'], ['755', 'g-x,o-x'], ['700', 'g+rx'], ['644', 'a-w'], ['750', 'g=r'], ['664', 'o-r'], ['444', 'u+w'], ['755', 'go='], ['600', 'u+x,g+r']];
+      var c = cases[rnd(cases.length, r)], before = parseInt(c[0], 8), after = applySym(before, c[1]);
+      var w = nearModes(after, r).map(toStr); w.unshift(toStr(before));
+      return { q: 'A file is <code>' + toStr(before) + '</code>. What is it after <code>chmod ' + c[1] + '</code>?', choices: opts4(toStr(after), w, r), answer: toStr(after), mono: true,
+        why: 'chmod ' + c[1] + ' changes only the sets it names, giving ' + toStr(after) + ' (' + toOct(after) + ').' };
+    },
+    whoCan: function (r) {
+      var m = pickMode(r), people = ['sam', 'priya', 'alex'], who = people[rnd(3, r)], cls = classFor(who, 'sam', 'devs', ['priya']);
+      var correct = words(setBits(m, cls), false), all = ['nothing', 'read', 'read and change', 'read and run', 'read, change and run', 'change', 'run', 'change and run'];
+      var desc = who === 'sam' ? 'the owner' : (who === 'priya' ? 'a member of devs' : 'not sam and not in devs');
+      return { q: '<code>-' + toStr(m) + ' 1 sam devs 900 Dec 29 report.sh</code>. ' + who.charAt(0).toUpperCase() + who.substring(1) + ' is ' + desc + '. What can ' + who + ' do with the file?',
+        choices: opts4(correct, shuffle(all.slice(), r), r), answer: correct,
+        why: who + ' is checked against the ' + (cls === 'u' ? 'owner' : (cls === 'g' ? 'group' : 'others')) + ' set, ' + toStr(m).substring(cls === 'u' ? 0 : (cls === 'g' ? 3 : 6), cls === 'u' ? 3 : (cls === 'g' ? 6 : 9)) + ', so: ' + correct + '.' };
+    }
+  };
+  var FACTS = [
+    { q: 'On a <b>directory</b>, what does the <code>x</code> permission allow?', choices: ['Entering it with cd and reaching the files inside', 'Running every file inside it', 'Listing the names inside it', 'Deleting the directory'], answer: 'Entering it with cd and reaching the files inside', why: 'For a directory, x means search: you can cd into it and reach the files in it. r is what lets you list the names.' },
+    { q: 'Who can change a file\'s permissions with chmod?', choices: ['Its owner, or root', 'Anyone with w permission on the file', 'Anyone in the file\'s group', 'Only root'], answer: 'Its owner, or root', why: 'Only the owner or root may chmod a file. Anyone else gets "Operation not permitted".' },
+    { q: 'Why is <code>chmod 777</code> a bad fix for a permission error?', choices: ['Every user on the machine can change or replace the file', 'It deletes the file\'s owner', 'It makes the file hidden', 'It only works for root'], answer: 'Every user on the machine can change or replace the file', why: '777 gives read, write and execute to everyone, which removes all protection.' },
+    { q: 'With the usual umask of 022, what permissions does a new file get?', choices: ['rw-r--r-- (644)', 'rwxrwxrwx (777)', 'rw-rw-rw- (666)', 'rw------- (600)'], answer: 'rw-r--r-- (644)', why: 'Files start from 666 and the umask 022 removes write from the group and others, giving 644.' },
+    { q: 'You own a file. Its permissions are <code>---rwxrwx</code>. Can you read it?', choices: ['No: only the owner set is checked for the owner', 'Yes: the group set allows it', 'Yes: the others set allows it', 'Only with ls -l'], answer: 'No: only the owner set is checked for the owner', why: 'Linux uses only one set per person. As the owner you get the owner set, ---, even though the other sets are generous.' },
+    { q: 'Which command shows a directory\'s <b>own</b> permissions rather than its contents?', choices: ['ls -ld DIR', 'ls -l DIR', 'ls -a DIR', 'chmod DIR'], answer: 'ls -ld DIR', why: '-d lists the directory itself; -l adds the long format.' },
+    { q: 'What decides whether you can <b>delete</b> a file?', choices: ['The w and x permissions on the directory it is in', 'The w permission on the file itself', 'The x permission on the file', 'Whether the file is empty'], answer: 'The w and x permissions on the directory it is in', why: 'Deleting removes a name from the directory, so it is the directory\'s permissions that count.' },
+    { q: 'What does <code>chmod -R go-rwx private</code> do?', choices: ['Takes all permissions from group and others on private and everything inside it', 'Gives everyone read access to private', 'Removes the private directory', 'Changes only the private directory, not the files inside'], answer: 'Takes all permissions from group and others on private and everything inside it', why: '-R works recursively, and go-rwx removes r, w and x from group and others.' }
+  ];
+  function makeQuiz(r) {
+    var qs = [], kinds = ['octToStr', 'strToOct', 'symbolic', 'whoCan', 'octToStr', 'strToOct', 'symbolic', 'whoCan'], i, facts = shuffle(FACTS.slice(), r);
+    for (i = 0; i < kinds.length; i++) { qs.push(GEN[kinds[i]](r)); }
+    qs.push(facts[0]); qs.push(facts[1]);
+    return shuffle(qs, r);
+  }
+  return { toStr: toStr, fromStr: fromStr, toOct: toOct, fromOct: fromOct, setBits: setBits, words: words, applySym: applySym, classFor: classFor, GEN: GEN, FACTS: FACTS, makeQuiz: makeQuiz };
+})();
+if (typeof module !== 'undefined') { module.exports = PermCore; }
+/* PERMCORE:END */
+</script>
+<script>
+(function () {
+  var P = PermCore, mode = parseInt('644', 8), isDir = false;
+  var rows = document.getElementById('pbRows'), oIn = document.getElementById('pbOct'), sIn = document.getElementById('pbStr'), out = document.getElementById('pbOut');
+  var names = [['u', 'Owner (u)'], ['g', 'Group (g)'], ['o', 'Others (o)']], letters = ['r', 'w', 'x'], boxes = [];
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var html = '', i, j;
+  for (i = 0; i < 3; i++) {
+    html += '<tr><th scope="row">' + names[i][1] + '</th>';
+    for (j = 0; j < 3; j++) { html += '<td><input type="checkbox" id="pb' + i + j + '" aria-label="' + names[i][1] + ' ' + letters[j] + '"></td>'; }
+    html += '<td class="mono pbd" id="pbd' + i + '"></td></tr>';
+  }
+  rows.innerHTML = html;
+  for (i = 0; i < 3; i++) { for (j = 0; j < 3; j++) { boxes.push(document.getElementById('pb' + i + j)); } }
+  function draw(skip) {
+    var k, s = P.toStr(mode), o = P.toOct(mode), sets = ['u', 'g', 'o'], who = ['The owner', 'Group members', 'Everyone else'], txt = '';
+    for (k = 0; k < 9; k++) { boxes[k].checked = (mode & (1 << (8 - k))) !== 0; }
+    for (k = 0; k < 3; k++) { document.getElementById('pbd' + k).textContent = o.charAt(k); }
+    if (skip !== 'o') { oIn.value = o; }
+    if (skip !== 's') { sIn.value = s; }
+    for (k = 0; k < 3; k++) { txt += '<li><b>' + who[k] + '</b> can ' + esc(P.words(P.setBits(mode, sets[k]), isDir)) + '.</li>'; }
+    out.innerHTML = '<p class="mono pbline">' + (isDir ? 'd' : '-') + s + '</p><p>Command: <code>chmod ' + o + ' ' + (isDir ? 'mydir' : 'myfile') + '</code> · symbolic: <code>chmod u=' + sym(0) + ',g=' + sym(1) + ',o=' + sym(2) + '</code></p><ul>' + txt + '</ul>' +
+      (o.charAt(2) === '7' || o.charAt(2) === '6' || o.charAt(2) === '3' || o.charAt(2) === '2' ? '<p class="warn">Warning: everyone else can ' + (isDir ? 'change what is inside this directory' : 'change this file') + '.</p>' : '');
+    function sym(n) { var b = P.setBits(mode, sets[n]); return (b & 4 ? 'r' : '') + (b & 2 ? 'w' : '') + (b & 1 ? 'x' : ''); }
+  }
+  for (i = 0; i < 9; i++) {
+    (function (k) { boxes[k].addEventListener('change', function () { if (boxes[k].checked) { mode |= 1 << (8 - k); } else { mode &= ~(1 << (8 - k)); } draw(); }); })(i);
+  }
+  oIn.addEventListener('input', function () { var m = P.fromOct(oIn.value); if (m !== null) { mode = m; draw('o'); oIn.removeAttribute('aria-invalid'); } else { oIn.setAttribute('aria-invalid', 'true'); } });
+  sIn.addEventListener('input', function () { var m = P.fromStr(sIn.value); if (m !== null) { mode = m; draw('s'); sIn.removeAttribute('aria-invalid'); } else { sIn.setAttribute('aria-invalid', 'true'); } });
+  var radios = document.getElementsByName('pbtype');
+  for (i = 0; i < radios.length; i++) { radios[i].addEventListener('change', function () { isDir = this.value === 'd'; draw(); }); }
+  draw();
+
+  /* quiz */
+  var quiz = P.makeQuiz(), qi = 0, score = 0, answered = 0;
+  var box = document.getElementById('qBox'), fb = document.getElementById('qFeedback'), nextBtn = document.getElementById('qNext');
+  function showQ() {
+    var q = quiz[qi], h = '<p class="qq">' + q.q + '</p><div class="qopts">', k;
+    document.getElementById('qProgress').textContent = 'Question ' + (qi + 1) + ' of ' + quiz.length;
+    for (k = 0; k < q.choices.length; k++) { h += '<button type="button" class="qopt' + (q.mono ? ' mono' : '') + '" data-i="' + k + '">' + esc(q.choices[k]) + '</button>'; }
+    box.innerHTML = h + '</div>';
+    fb.textContent = ''; fb.className = 'qfb'; nextBtn.disabled = true;
+    var btns = box.getElementsByTagName('button');
+    for (k = 0; k < btns.length; k++) { btns[k].addEventListener('click', pick); }
+  }
+  function pick() {
+    var q = quiz[qi], choice = q.choices[+this.getAttribute('data-i')], btns = box.getElementsByTagName('button'), k, ok = choice === q.answer;
+    for (k = 0; k < btns.length; k++) { btns[k].disabled = true; if (q.choices[k] === q.answer) { btns[k].className += ' right'; } }
+    if (!ok) { this.className += ' wrong'; }
+    answered++; if (ok) { score++; }
+    document.getElementById('qScore').textContent = score; document.getElementById('qTotal').textContent = answered;
+    fb.className = 'qfb ' + (ok ? 'ok' : 'no');
+    fb.textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.why;
+    nextBtn.disabled = false;
+    nextBtn.textContent = qi === quiz.length - 1 ? 'Finish' : 'Next question';
+  }
+  var finished = false;
+  nextBtn.addEventListener('click', function () {
+    if (finished) { finished = false; quiz = P.makeQuiz(); qi = 0; score = 0; answered = 0; document.getElementById('qScore').textContent = '0'; document.getElementById('qTotal').textContent = '0'; showQ(); return; }
+    if (qi < quiz.length - 1) { qi++; showQ(); return; }
+    finished = true;
+    box.innerHTML = '<p class="qq">You scored ' + score + ' out of ' + quiz.length + '. ' + (score >= 9 ? 'Excellent: you can read and set Linux permissions with confidence.' : (score >= 6 ? 'Good work. Use the builder above to practise the ones you missed.' : 'Keep going: try the permission builder and the terminal missions, then have another go.')) + '</p>';
+    fb.textContent = ''; nextBtn.textContent = 'Try a new quiz'; nextBtn.disabled = false;
+  });
+  showQ();
+})();
+</script>
+<script src="/adult-it/assets/terminal.js"></script>
+<script>
+(function () {
+  var T = window.EKSTerminal;
+  if (!T) { return; }
+  var DAY = 60 * 24, o8 = function (s) { return parseInt(s, 8); };
+  var home = {
+    'notes.txt': T.file('Meeting notes: move the deploy to Friday.\n', { mode: o8('666'), ageMinutes: 50 }),
+    'deploy.sh': T.file('#!/bin/bash\n# copies the website to the web server\necho "Deploying..."\n', { ageMinutes: DAY }),
+    'budget.csv': T.file('item,cost\nhosting,120\ndomain,12\n', { ageMinutes: DAY * 3 }),
+    secrets: T.dir({ 'api-key.txt': T.file('API_KEY=practice-only-not-a-real-key\n', { ageMinutes: DAY * 2 }) }, { ageMinutes: DAY * 2 }),
+    reports: T.dir({ 'q4.txt': T.file('Q4: 1,240 visitors, 38 orders.\n', { ageMinutes: DAY * 4 }) }, { mode: o8('644'), ageMinutes: DAY * 4 })
+  };
+  function setup(shell) {
+    var root = shell.fs.lookup('/', '/', { user: 'root' }).node;
+    shell.fs.build(root, {
+      srv: T.dir({
+        team: T.dir({
+          'rota.txt': T.file('Mon: Sam  Tue: Priya  Wed: Alex\n', { mode: o8('640'), owner: 'sam', group: 'sam', ageMinutes: DAY * 6 }),
+          'README.txt': T.file('Team files. Ask Sam for access to the rota.\n', { owner: 'sam', group: 'sam', ageMinutes: DAY * 6 })
+        }, { owner: 'sam', group: 'sam', ageMinutes: DAY * 6 })
+      }, { ageMinutes: DAY * 30 })
+    }, 'root', 'root');
+  }
+  function node(state, p) { var r = state.fs.lookup(p, state.cwd, { user: 'root' }); return r.node; }
+  function setMode(state, p, m) { var n = state.fs.lookup(p, '/', { user: 'root' }).node; if (n) { n.mode = (n.mode & ~o8('777')) | o8(m); } }
+  function args(info) { return info.commands.length ? info.commands[0] : []; }
+  function H(state, p) { return state.home + '/' + p; }
+  function home0(state) { if (state.cwd !== state.home) { state.shell.oldpwd = state.shell.cwd; state.shell.cwd = state.home; } }
+  var missions = [
+    { title: 'Who are you?', task: 'Permissions depend on who you are. Print your user name.',
+      hint: 'Type <code>whoami</code> and press Enter.', success: 'You are learner. Files you own show learner as their owner.',
+      check: function (s, c, out, info) { return args(info)[0] === 'whoami' && /^learner\n?$/.test(out); } },
+    { title: 'Read the permissions', task: 'List the files in your home directory in <b>long format</b> so you can see their permissions, owner and group.',
+      hint: '<code>ls -l</code> gives the long format.', success: 'Each line starts with the type and nine permission letters, then the owner and group.',
+      setup: function (s) { home0(s); },
+      check: function (s, c, out, info) { var a = args(info); return a[0] === 'ls' && info.status === 0 && /^-[rwx-]{9} /m.test(out); } },
+    { title: 'Permission denied', task: 'Try to read <code>/srv/team/rota.txt</code> with <code>cat</code>. Then look at why with <code>ls -l /srv/team</code>.',
+      hint: 'First <code>cat /srv/team/rota.txt</code>, then <code>ls -l /srv/team</code>. The file is <code>rw-r-----</code> and owned by sam, so learner falls into "others", who get nothing.',
+      success: 'rota.txt is rw-r----- and owned by sam:sam. You are neither, so the others set (---) applies.',
+      check: function (s, c, out, info) { var a = args(info); if (a[0] === 'cat' && /Permission denied/.test(out)) { s.memo.denied = true; } if (a[0] === 'ls' && /rota\.txt/.test(out) && / sam /.test(out)) { s.memo.listed = true; } return !!(s.memo.denied && s.memo.listed); } },
+    { title: 'Make a script runnable', task: '<code>deploy.sh</code> is <code>rw-r--r--</code>. Give <b>the owner only</b> permission to run it, using symbolic mode.',
+      hint: '<code>chmod u+x deploy.sh</code>. Check with <code>ls -l deploy.sh</code>.', success: 'Now rwxr--r-- (744): you can run it; the group and others can only read it.',
+      setup: function (s) { setMode(s, H(s, 'deploy.sh'), '644'); },
+      check: function (s) { return s.shell.modeOf(H(s, 'deploy.sh')) === '744'; } },
+    { title: 'Lock up a key', task: '<code>secrets/api-key.txt</code> is readable by everyone. Use a <b>number</b> to make it read and write for the owner only.',
+      hint: 'Owner rw = 4 + 2 = 6, group and others 0: <code>chmod 600 secrets/api-key.txt</code>.', success: 'rw------- (600) is the usual setting for keys and passwords.',
+      setup: function (s) { setMode(s, H(s, 'secrets/api-key.txt'), '644'); setMode(s, H(s, 'secrets'), '755'); },
+      check: function (s, c, out, info) { var a = args(info); return s.shell.modeOf(H(s, 'secrets/api-key.txt')) === '600' && a[0] === 'chmod' && /^[0-7]+$/.test(a[1] || ''); } },
+    { title: 'A private directory', task: 'Now make the <code>secrets</code> directory itself private: full access for the owner, nothing for anyone else.',
+      hint: 'rwx = 7 for the owner, 0 for the rest: <code>chmod 700 secrets</code>.', success: 'drwx------: nobody else can even list or enter it.',
+      setup: function (s) { setMode(s, H(s, 'secrets'), '755'); },
+      check: function (s) { return s.shell.modeOf(H(s, 'secrets')) === '700'; } },
+    { title: 'Check your work', task: 'Show the <b>secrets directory\'s own</b> permissions in long format (not the files inside it).',
+      hint: 'Add -d to list the directory itself: <code>ls -ld secrets</code>.', success: 'drwx------ confirms it. Always check after a chmod: it prints nothing when it works.',
+      setup: function (s) { setMode(s, H(s, 'secrets'), '700'); },
+      check: function (s, c, out, info) { return args(info)[0] === 'ls' && /^drwx------ .*secrets$/m.test(out); } },
+    { title: 'Take write away', task: '<code>notes.txt</code> is <code>rw-rw-rw-</code>: anyone can change it. Take <b>write</b> away from the <b>group and others</b> in one symbolic command.',
+      hint: '<code>chmod go-w notes.txt</code> removes w from g and o and leaves the owner alone.', success: 'rw-r--r-- (644): you can still edit it, everyone else can only read it.',
+      setup: function (s) { setMode(s, H(s, 'notes.txt'), '666'); },
+      check: function (s, c, out, info) { var a = args(info); return s.shell.modeOf(H(s, 'notes.txt')) === '644' && a[0] === 'chmod' && !/^[0-7]+$/.test(a[1] || ''); } },
+    { title: 'A directory you cannot enter', task: 'Try <code>cd reports</code>. It fails because the directory has no <code>x</code>. Fix it so you (the owner) can enter, then go in.',
+      hint: '<code>chmod u+x reports</code>, then <code>cd reports</code>. On a directory, x means "may enter".', success: 'On a directory, r lets you list the names but x is what lets you go in.',
+      setup: function (s) { home0(s); setMode(s, H(s, 'reports'), '644'); },
+      check: function (s) { return s.cwd === H(s, 'reports'); } },
+    { title: 'Read-only for everyone', task: 'Go back home and make <code>budget.csv</code> read-only for <b>everyone</b>, yourself included, so nobody changes it by accident.',
+      hint: '<code>cd</code> to go home, then <code>chmod a-w budget.csv</code> (or <code>chmod 444 budget.csv</code>).', success: 'r--r--r-- (444). As the owner you can still chmod it back when you need to edit it.',
+      setup: function (s) { setMode(s, H(s, 'budget.csv'), '644'); },
+      check: function (s) { return s.shell.modeOf(H(s, 'budget.csv')) === '444'; } }
+  ];
+  T.mount(document.getElementById('terminal'), {
+    mode: 'bash', storageKey: 'adult-it/linux-permissions-users', home: home, setup: setup, missions: missions,
+    intro: 'Practice server. Type a command after the prompt and press Enter.',
+    doneTitle: 'All ten missions complete',
+    doneText: 'You can read permission strings, set them with numbers and symbols, and fix a directory you cannot enter. Try <code>chmod 644 /srv/team/rota.txt</code> to see what happens when you change a file you do not own, or press Reset to start again.'
+  });
+})();
+</script>
+</body>
+</html>
