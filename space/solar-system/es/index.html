@@ -440,9 +440,16 @@ select{font:700 15px "Nunito Sans",sans-serif;border-radius:10px;padding:6px 8px
 
   /* ---------- Quiz ---------- */
   var QN=10,qi=0,qRight=0,qCur=null,qDone=false,qLast="";
+  /* no repeated questions within one round */
+  var __usedQ={};
+  function __qKey(q){try{return JSON.stringify(q,function(k,v){if(k==="opts"||k==="options"||k==="choices"||k==="wrong"||k==="distractors"||k==="why"||k==="rot"||typeof v==="function"){return undefined;}return v;});}catch(e){return String(q&&(q.text||q.q));}}
+  function __qKey2(q){var o=(q&&(q.opts||q.options||q.choices))||[];return "T:"+(q&&(q.text||q.q))+"|"+(q&&(q.ans||q.a))+"|"+o.slice(0).sort().join(",");}
+  function __seen(q){return __usedQ[__qKey(q)]||__usedQ[__qKey2(q)];}
+  function uniqQ(gen){var q=gen(),t=0;while(__seen(q)&&t<200){q=gen();t++;}__usedQ[__qKey(q)]=true;__usedQ[__qKey2(q)]=true;return q;}
+
   function qRender(){
     var tries=0;
-    do{qCur=makeQ();tries++;}while(qCur.text===qLast&&tries<20);
+    qCur=uniqQ(makeQ);
     qLast=qCur.text;qDone=false;
     $("qText").textContent=qCur.text;
     $("qFb").textContent="";$("qFb").className="fb";
@@ -469,7 +476,7 @@ select{font:700 15px "Nunito Sans",sans-serif;border-radius:10px;padding:6px 8px
     $("qNext").style.display="";
     $("qNext").textContent=qi>=QN?"Ver mi puntuación":"Siguiente pregunta";
   }
-  function qStart(){qi=0;qRight=0;qLast="";$("qScore").textContent="Puntos: 0 / 0";$("qBar").style.width="0%";$("qBox").style.display="";$("qEnd").style.display="none";qRender();}
+  function qStart(){qi=0;qRight=0;__usedQ={};qLast="";$("qScore").textContent="Puntos: 0 / 0";$("qBar").style.width="0%";$("qBox").style.display="";$("qEnd").style.display="none";qRender();}
   $("qNext").onclick=function(){
     if(!qDone)return;
     if(qi>=QN){

@@ -205,6 +205,13 @@ input[type=text]:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
   /* ---------- quiz ---------- */
   var QN=10, qi=0, qRight=0, cur=null, answered=false;
+  /* no repeated questions within one round */
+  var __usedQ={};
+  function __qKey(q){try{return JSON.stringify(q,function(k,v){if(k==="opts"||k==="options"||k==="choices"||k==="wrong"||k==="distractors"||k==="why"||k==="rot"||typeof v==="function"){return undefined;}return v;});}catch(e){return String(q&&(q.text||q.q));}}
+  function __qKey2(q){var o=(q&&(q.opts||q.options||q.choices))||[];return "T:"+(q&&(q.text||q.q))+"|"+(q&&(q.ans||q.a))+"|"+o.slice(0).sort().join(",");}
+  function __seen(q){return __usedQ[__qKey(q)]||__usedQ[__qKey2(q)];}
+  function uniqQ(gen){var q=gen(),t=0;while(__seen(q)&&t<200){q=gen();t++;}__usedQ[__qKey(q)]=true;__usedQ[__qKey2(q)]=true;return q;}
+
   function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
   function pickFrom(pool,test,k,avoid){
@@ -250,7 +257,7 @@ input[type=text]:focus-visible{outline:3px solid #fff;outline-offset:2px}
     return q;
   }
   function showQ(){
-    answered=false;cur=makeQuestion();
+    answered=false;cur=uniqQ(function(){return makeQuestion();});
     $("qText").innerHTML=cur.html;
     $("qFb").textContent="";$("qFb").className="fb";
     $("qNext").style.display="none";
@@ -286,7 +293,7 @@ input[type=text]:focus-visible{outline:3px solid #fff;outline-offset:2px}
       $("qAgain").focus();
     } else {showQ();}
   });
-  function startQuiz(){qi=0;qRight=0;$("qScore").textContent="Pontos: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  function startQuiz(){qi=0;qRight=0;__usedQ={};$("qScore").textContent="Pontos: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
   $("qAgain").addEventListener("click",startQuiz);
   startQuiz();
 
