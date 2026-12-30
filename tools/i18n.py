@@ -42,7 +42,7 @@ SKIP_DIRS = {".git", ".github", "eks2", "output", "templates", "fragments", "too
 # English-only for now: the English-language section, Space Explorer (its words live
 # in shared data files, not in the page), and Adult IT Skills (real commands, error
 # messages and mission checks must stay in English).
-EXCLUDE = ("english/", "space/explorer/", "adult-it/")
+EXCLUDE = ("english/", "space/explorer/", "adult-it/", "languages/")
 # Folders whose other .html files are translated too, to <dir>/<lang>/<same name>:
 # the framed tool and the element pages of the periodic table.
 PART_DIRS = ("science/periodic-table/",)

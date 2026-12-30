@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verb Conjugator: Greek and Spanish Verbs Acted Out by Stick People | Ellis Knowledge Studio</title>
+<meta name="description" content="Free verb conjugator for learners of Greek and Spanish. Stick people act out who is doing what: 20 common verbs in the past, present and future, with the endings highlighted. Ages 9+.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/languages/verb-conjugator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/languages/verb-conjugator/">
+<meta property="og:title" content="Verb Conjugator: Greek and Spanish verbs acted out">
+<meta property="og:description" content="Pick a verb and a tense and watch stick people show who is doing it, with the ending highlighted. 20 common verbs in Greek and Spanish.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:6px 0 4px}
+  .lead{color:#C7D2EE;margin:0 0 18px;max-width:640px}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  [hidden]{display:none !important}
+  .controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:16px}
+  .seg{display:inline-flex;background:#16234E;border:1px solid #26356b;border-radius:999px;padding:4px}
+  .seg button{font:inherit;font-weight:800;color:#C7D2EE;background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#F4B942;color:#0F1C3F}
+  .seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5FB3F6;outline-offset:2px}
+  .pick{display:flex;align-items:center;gap:8px;font-weight:700;color:#C7D2EE}
+  select{font:inherit;font-weight:700;color:#F7F9FC;background:#16234E;border:1px solid #26356b;border-radius:12px;padding:9px 12px;max-width:100%}
+  #panels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:10px 10px 14px;text-align:center;min-width:0}
+  .scene svg{display:block;width:100%;height:auto}
+  .form{font-family:'Baloo 2','Nunito Sans',sans-serif;font-weight:700;font-size:28px;line-height:1.15;overflow-wrap:anywhere;margin-top:4px}
+  .form .ending{color:#F4B942}
+  .latin{font-size:15px;color:#9FD0FA;font-style:italic;overflow-wrap:anywhere}
+  .english{font-size:14px;color:#C7D2EE;margin-top:2px}
+  .options{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;color:#C7D2EE;font-size:15px}
+  .options label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+  .options input{width:18px;height:18px;accent-color:#F4B942}
+  .key{margin:22px 0 0;padding:14px 16px;background:#16234E;border:1px solid #26356b;border-radius:14px;color:#C7D2EE;font-size:14px}
+  .key h2{font-family:'Baloo 2',sans-serif;font-size:18px;color:#F4B942;margin:0 0 6px}
+  .key ul{margin:0;padding-left:18px}
+  .key li{margin:3px 0}
+  .key b{color:#F7F9FC}
+  /* stick people */
+  svg line,svg path,svg circle,svg rect,svg ellipse{fill:none;stroke:#F7F9FC;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  svg .head{fill:#16234E}
+  svg .thin{stroke-width:2}
+  svg .ground{stroke:#2C3B72;stroke-width:2}
+  svg .fill{fill:#5FB3F6;stroke:#5FB3F6;stroke-width:1.5}
+  svg .dark{fill:#F4B942;stroke:#F4B942;stroke-width:2}
+  svg .cloud{fill:#16234E;stroke:#C7D2EE;stroke-width:2}
+  svg .dots{stroke:#F4B942;stroke-width:2;stroke-dasharray:1 5}
+  svg .me line,svg .me .head{stroke:#F4B942}
+  svg .memark{fill:#F4B942;stroke:#F4B942;stroke-width:1}
+  svg .fist,svg .finger{fill:#F4B942;stroke:#0F1C3F;stroke-width:1.5}
+  svg .sleeve{fill:#5FB3F6;stroke:#0F1C3F;stroke-width:1.5}
+  svg .thumb{fill:none;stroke:#F4B942;stroke-width:4}
+  svg .calbox{fill:#16234E;stroke:#C7D2EE;stroke-width:2}
+  svg .calhead{fill:#E2574C;stroke:#E2574C;stroke-width:1}
+  svg .cal .thin{stroke:#C7D2EE}
+  svg .bubbleline{stroke:#9FD0FA;stroke-width:2;stroke-dasharray:6 6}
+  svg .bubbledot{stroke:#9FD0FA;stroke-width:2}
+  svg text.zz{fill:#9FD0FA;stroke:none;font:800 10px 'Baloo 2',sans-serif}
+  svg text.zz.big{font-size:13px}
+  svg text.zz.bigger{font-size:17px}
+  svg.t-past .figs,svg.t-past .prop{opacity:.45}
+  svg.t-future .fig line,svg.t-future .fig .head{stroke-dasharray:2 5}
+  .fig,[class^="p-"]{transform-box:fill-box;transform-origin:50% 100%}
+  .f-bob{animation:bob 1.6s ease-in-out infinite}
+  .f-walk{animation:walk 1.8s ease-in-out infinite}
+  .f-run{animation:walk .7s ease-in-out infinite}
+  .f-kick{animation:lean 1s ease-in-out infinite}
+  .f-lift{animation:bob .9s ease-in-out infinite}
+  .f-reach{animation:lean 1.4s ease-in-out infinite}
+  .f-tip{animation:tip 1.6s ease-in-out infinite}
+  .f-grow{animation:grow 1.6s ease-in-out infinite}
+  .f-breathe{animation:breathe 2.4s ease-in-out infinite}
+  .p-pulse{animation:pulse 1.2s ease-in-out infinite}
+  .p-float{animation:float 2.4s ease-in-out infinite}
+  .p-slideR{animation:slide 1s ease-in-out infinite}
+  .p-scribble{animation:slide .4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-2.5px)}}
+  @keyframes walk{0%{transform:translateX(-4px)}50%{transform:translateX(4px)}100%{transform:translateX(-4px)}}
+  @keyframes lean{50%{transform:rotate(5deg)}}
+  @keyframes tip{50%{transform:rotate(-5deg)}}
+  @keyframes grow{0%{transform:scale(.9)}50%{transform:scale(1.06)}100%{transform:scale(.9)}}
+  @keyframes breathe{50%{transform:scaleY(1.06)}}
+  @keyframes pulse{50%{opacity:.45}}
+  @keyframes float{0%{transform:translateY(2px);opacity:.3}60%{opacity:1}100%{transform:translateY(-5px);opacity:.3}}
+  @keyframes slide{50%{transform:translateX(4px)}}
+  @media (prefers-reduced-motion: reduce){.fig,[class^="p-"]{animation:none}}
+  @media (max-width: 480px){
+    body{padding:12px}
+    h1{font-size:26px}
+    #panels{grid-template-columns:repeat(2,1fr);gap:10px}
+    .form{font-size:22px}
+    .seg button{padding:8px 12px}
+  }
+</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "03967f8ff4584d3dad8f98556a0bd13f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/languages/">Languages</a> &rsaquo; Verb Conjugator</p>
+  <h1>Verb Conjugator</h1>
+  <p class="lead">Pick a language, a verb and a time. The stick people show who is doing it, and the gold letters are the ending that tells you.</p>
+
+  <div class="controls">
+    <div class="seg" id="lang" role="group" aria-label="Language to learn">
+      <button type="button" data-lang="el" aria-pressed="true">Ελληνικά</button>
+      <button type="button" data-lang="es" aria-pressed="false">Español</button>
+    </div>
+    <label class="pick">Verb <select id="verb"></select></label>
+    <div class="seg" id="tense" role="group" aria-label="Time">
+      <button type="button" data-tense="past" aria-pressed="false">Past</button>
+      <button type="button" data-tense="present" aria-pressed="true">Present</button>
+      <button type="button" data-tense="future" aria-pressed="false">Future</button>
+    </div>
+  </div>
+
+  <div id="panels" aria-live="polite"></div>
+
+  <div class="options">
+    <label><input type="checkbox" id="showEnglish" checked> Show English</label>
+    <label id="latinOpt"><input type="checkbox" id="showLatin"> Show Latin letters</label>
+  </div>
+
+  <div class="key">
+    <h2>Reading the pictures</h2>
+    <ul>
+      <li><b>Gold figure</b> with a marker above: that is me. On its own it means I, in a group it means we.</li>
+      <li><b>A hand pointing at them</b>: you. One figure is you, a group is you all.</li>
+      <li><b>Plain figures</b>: he or she, or they.</li>
+      <li><b>Faded with a calendar</b>: it already happened. <b>Dotted in a bubble</b>: it has not happened yet.</li>
+    </ul>
+  </div>
+</div>
+
+<script id="engine">
+/* ---------- Stick-people scenes and Greek-to-Latin letters (no page access in here) ---------- */
+var SVG_NS = 'http://www.w3.org/2000/svg';
+
+function ln(x1, y1, x2, y2, cls) {
+  return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (cls ? ' class="' + cls + '"' : '') + '/>';
+}
+function circ(x, y, r, cls) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + (cls ? ' class="' + cls + '"' : '') + '/>'; }
+function rect(x, y, w, h, cls, rx) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '"' + (cls ? ' class="' + cls + '"' : '') + '/>';
+}
+function path(d, cls) { return '<path d="' + d + '"' + (cls ? ' class="' + cls + '"' : '') + '/>'; }
+function arrow(x1, y1, x2, y2) {
+  var a = Math.atan2(y2 - y1, x2 - x1), h = 6;
+  var ax = x2 - h * Math.cos(a - 0.5), ay = y2 - h * Math.sin(a - 0.5);
+  var bx = x2 - h * Math.cos(a + 0.5), by = y2 - h * Math.sin(a + 0.5);
+  return ln(x1, y1, x2, y2, 'thin') + path('M' + r1(ax) + ' ' + r1(ay) + ' L' + x2 + ' ' + y2 + ' L' + r1(bx) + ' ' + r1(by), 'thin');
+}
+function r1(n) { return Math.round(n * 10) / 10; }
+
+/* A pose is where the hands and feet go. Feet stand at (0,0); the head is at the top. */
+function pose(la, ra, ll, rl, lie) { return { la: la, ra: ra, ll: ll || [-8, 0], rl: rl || [8, 0], lie: !!lie }; }
+var STAND = pose([-10, -22], [10, -22]);
+var WALK = pose([-10, -26], [10, -28], [-10, 0], [10, -2]);
+
+var DESK = ln(8, -20, 36, -20) + ln(12, -20, 12, 0, 'thin') + ln(32, -20, 32, 0, 'thin');
+function gift(x, y) { return rect(x, y, 12, 10, 'fill') + ln(x + 6, y, x + 6, y + 10, 'thin') + path('M' + (x + 6) + ' ' + y + ' q-5 -7 -6 0 M' + (x + 6) + ' ' + y + ' q5 -7 6 0', 'thin'); }
+function badge(mark) { return rect(-8, -40, 16, 11, 'fill', 2) + mark; }
+
+/* One pose, one prop and one movement per verb. */
+var VERB_SCENES = {
+  'be':       { pose: STAND, anim: 'bob', prop: badge(ln(-4, -34, 4, -34, 'dark')) },
+  'be-ser':   { pose: STAND, anim: 'bob', prop: badge(circ(0, -34.5, 2.5, 'dark')) },
+  'be-estar': { pose: STAND, anim: 'bob', prop: '<ellipse cx="0" cy="1" rx="16" ry="4" class="fill"/>' + path('M24 -52 a7 7 0 1 1 0.1 0 L24 -38 Z', 'fill') + circ(24, -59, 2.2, 'dark') },
+  'have':     { pose: pose([-10, -22], [14, -34]), anim: 'bob', prop: circ(19, -39, 6.5, 'fill') },
+  'want':     { pose: pose([-10, -22], [18, -50]), anim: 'reach', prop: '<ellipse cx="32" cy="-70" rx="15" ry="12" class="cloud"/>' + circ(19, -56, 2, 'cloud') + path('M27 -70 L37 -70 L32 -60 Z', 'fill') + circ(32, -73, 4.5, 'fill') },
+  'can':      { pose: pose([-14, -72], [14, -72]), anim: 'lift', markSide: true, prop: ln(-24, -72, 24, -72) + circ(-24, -72, 6, 'fill') + circ(24, -72, 6, 'fill') },
+  'know':     { pose: STAND, anim: 'bob', pAnim: 'pulse', markSide: true, prop: circ(0, -80, 6.5, 'fill') + rect(-2.5, -74, 5, 4, 'dark') + ln(-12, -80, -16, -80, 'thin') + ln(12, -80, 16, -80, 'thin') + ln(-8, -89, -11, -93, 'thin') + ln(8, -89, 11, -93, 'thin') + ln(0, -90, 0, -95, 'thin') },
+  'do':       { pose: pose([10, -30], [14, -24]), anim: 'bob', prop: rect(16, -12, 12, 12, 'fill') + rect(22, -24, 12, 12, 'fill') + rect(16, -36, 12, 12, 'fill') + rect(28, -12, 12, 12, 'fill') },
+  'go':       { pose: WALK, anim: 'walk', prop: arrow(14, -50, 30, -50), shared: true },
+  'come':     { pose: WALK, anim: 'grow', prop: arrow(22, -44, 22, -10) + '<ellipse cx="-5" cy="6" rx="3" ry="1.6" class="dark"/><ellipse cx="6" cy="9" rx="3" ry="1.6" class="dark"/>' },
+  'say':      { pose: pose([-10, -22], [12, -32]), anim: 'bob', pAnim: 'pulse', prop: rect(10, -86, 32, 20, 'cloud', 6) + path('M16 -66 L12 -58 L22 -66', 'cloud') + ln(16, -79, 36, -79, 'thin') + ln(16, -73, 30, -73, 'thin') },
+  'see':      { pose: STAND, anim: 'bob', prop: circ(5, -56, 1.3, 'dark') + ln(10, -56, 34, -56, 'dots') + path('M42 -64 l2.5 5.5 6 0.6 -4.5 4 1.3 6 -5.3 -3.2 -5.3 3.2 1.3 -6 -4.5 -4 6 -0.6 Z', 'fill') },
+  'give':     { pose: pose([-10, -22], [18, -34]), anim: 'bob', pAnim: 'slideR', prop: gift(20, -46) + arrow(36, -40, 48, -40) },
+  'take':     { pose: pose([-18, -34], [10, -22]), anim: 'bob', pAnim: 'slideR', prop: gift(-34, -46) + arrow(-50, -40, -38, -40) },
+  'play':     { pose: pose([-12, -28], [12, -30], [-8, 0], [14, -8]), anim: 'kick', pAnim: 'slideR', prop: circ(23, -6, 6, 'fill') + path('M19 -9 l8 6 M27 -9 l-8 6', 'thin') },
+  'eat':      { pose: pose([10, -24], [6, -51]), anim: 'bob', prop: path('M8 -24 a9 9 0 0 0 18 0 Z', 'fill') + ln(6, -51, 12, -44, 'thin') + ln(6, -12, 28, -12) + ln(17, -12, 17, 0, 'thin') + ln(17, -15, 17, -12, 'thin') },
+  'drink':    { pose: pose([-10, -22], [9, -52]), anim: 'tip', prop: path('M8 -60 l10 3 -3 9 -8 -2.4 Z', 'fill') },
+  'sleep':    { pose: pose([-10, -22], [10, -22], [-6, 0], [6, 0], true), anim: 'breathe', pAnim: 'float', prop: '<text x="-18" y="-22" class="zz">z</text><text x="-9" y="-31" class="zz big">z</text><text x="2" y="-42" class="zz bigger">Z</text>' },
+  'run':      { pose: pose([-14, -34], [14, -28], [-14, -4], [12, -6]), anim: 'run', prop: ln(-34, -40, -22, -40, 'thin') + ln(-38, -28, -22, -28, 'thin') + ln(-34, -16, -22, -16, 'thin') },
+  'read':     { pose: pose([8, -30], [13, -30]), anim: 'bob', prop: path('M4 -44 l8 3 0 12 -8 -3 Z', 'fill') + path('M20 -44 l-8 3 0 12 8 -3 Z', 'fill') },
+  'write':    { pose: pose([-10, -22], [14, -24]), anim: 'bob', pAnim: 'scribble', prop: DESK + rect(16, -23, 14, 3, 'fill') + ln(14, -24, 20, -34, 'dark') },
+  'work':     { pose: pose([12, -24], [16, -24]), anim: 'bob', prop: DESK + rect(18, -36, 16, 12, 'fill', 1.5) + ln(15, -22, 36, -22, 'dark') }
+};
+
+function figure(spec, me) {
+  var p = spec.pose;
+  var body = circ(0, -55, 9, 'head') + ln(0, -46, 0, -18) +
+    ln(0, -40, p.la[0], p.la[1]) + ln(0, -40, p.ra[0], p.ra[1]) +
+    ln(0, -18, p.ll[0], p.ll[1]) + ln(0, -18, p.rl[0], p.rl[1]);
+  if (p.lie) body = '<g transform="translate(26 -8) rotate(-90)">' + body + '</g>';
+  /* The marker normally sits above the head; when the prop is up there it moves to the side. */
+  var mark = !me ? '' : (spec.markSide ? path('M-30 -61 L-30 -49 L-21 -55 Z', 'memark') : path('M-6 -78 L6 -78 L0 -69 Z', 'memark'));
+  return '<g class="fig' + (me ? ' me' : '') + ' f-' + spec.anim + '">' + body + mark + '</g>';
+}
+
+function places(person, shared) {
+  var group = person > 2, pointed = (person === 1 || person === 4);
+  /* "You" scenes move right to leave room for the pointing hand on the left. */
+  if (pointed && shared) return group ? [[60, 0.66], [94, 0.66], [128, 0.66]] : [[82, 1.15]];
+  if (pointed) return group ? [[76, 0.72], [121, 0.72], [166, 0.72]] : [[114, 1.25]];
+  if (shared) return group ? [[34, 0.75], [78, 0.75], [122, 0.75]] : [[person === 2 ? 86 : 66, 1.2]];
+  if (group) return [[46, 0.8], [100, 0.8], [154, 0.8]];
+  return [[person === 2 ? 122 : 100, 1.25]];
+}
+
+/* A hand reaching in from the left edge, index finger out, at the figures' chest height. */
+function hand(y) {
+  return '<g class="pointer">' + rect(-4, y - 6, 12, 15, 'sleeve') + rect(6, y - 8, 17, 19, 'fist', 6) +
+    rect(20, y - 7, 18, 7, 'finger', 3.5) + path('M9 ' + (y - 7) + ' q4 -7 9 -1', 'thumb') + '</g>';
+}
+
+var HOUSE = path('M150 122 L150 94 L170 78 L190 94 L190 122 Z', 'fill') + rect(165, 104, 10, 18, 'dark');
+
+/* scene(verbId, person 0-5, tense) -> one <svg> string, the same picture in every language. */
+function scene(verbId, person, tense) {
+  var spec = VERB_SCENES[verbId] || VERB_SCENES['be'];
+  var spots = places(person, spec.shared);
+  var figs = '', props = '';
+  for (var i = 0; i < spots.length; i++) {
+    var me = (person === 0) || (person === 3 && i === 1);
+    var t = '<g transform="translate(' + spots[i][0] + ' 122) scale(' + spots[i][1] + ')">';
+    figs += t + figure(spec, me) + '</g>';
+    props += t + '<g class="p-' + (spec.pAnim || 'still') + '">' + spec.prop + '</g></g>';
+  }
+  if (spec.shared) props += HOUSE;
+  var extra = '';
+  if (person === 1 || person === 4) {
+    extra += hand(Math.round(122 - 38 * spots[0][1]));
+  }
+  if (tense === 'past') {
+    extra += '<g class="cal">' + rect(8, 8, 26, 24, 'calbox', 3) + rect(8, 8, 26, 7, 'calhead', 3) + path('M27 24 a6 5 0 1 0 -9 2', 'thin') + path('M15 22 l3 5 4 -4', 'thin') + '</g>';
+  }
+  if (tense === 'future') {
+    extra += '<g class="bubble">' + rect(5, 5, 190, 118, 'bubbleline', 30) + circ(178, 130, 4, 'bubbledot') + circ(190, 137, 2.2, 'bubbledot') + '</g>';
+  }
+  return '<svg xmlns="' + SVG_NS + '" viewBox="0 0 200 140" class="t-' + tense + '" aria-hidden="true">' +
+    ln(10, 122, 190, 122, 'ground') + '<g class="figs">' + figs + '</g><g class="prop">' + props + '</g>' + extra + '</svg>';
+}
+
+/* Greek to Latin letters, keeping the stress mark, e.g. "παίζουμε" -> "paízoume". */
+var LATIN = { 'α': 'a', 'ά': 'á', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'έ': 'é', 'ζ': 'z', 'η': 'i', 'ή': 'í', 'θ': 'th',
+  'ι': 'i', 'ί': 'í', 'ϊ': 'ï', 'ΐ': 'ḯ', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n', 'ξ': 'x', 'ο': 'o', 'ό': 'ó', 'π': 'p', 'ρ': 'r',
+  'σ': 's', 'ς': 's', 'τ': 't', 'υ': 'y', 'ύ': 'ý', 'ϋ': 'ÿ', 'ΰ': 'ÿ́', 'φ': 'f', 'χ': 'ch', 'ψ': 'ps', 'ω': 'o', 'ώ': 'ó' };
+var VOICELESS = 'θκξπστφχψς';
+function latinise(greek) {
+  var s = String(greek).toLowerCase(), out = '', i = 0;
+  while (i < s.length) {
+    var c = s.charAt(i), n = s.charAt(i + 1), startOfWord = (i === 0 || s.charAt(i - 1) === ' ');
+    if (c === 'ο' && (n === 'υ' || n === 'ύ')) { out += (n === 'ύ' ? 'oú' : 'ou'); i += 2; continue; }
+    if ((c === 'α' || c === 'ε') && (n === 'υ' || n === 'ύ')) {
+      var after = s.charAt(i + 2);
+      var hard = (after === '' || after === ' ' || VOICELESS.indexOf(after) !== -1);
+      var vowel = (c === 'α') ? (n === 'ύ' ? 'á' : 'a') : (n === 'ύ' ? 'é' : 'e');
+      out += vowel + (hard ? 'f' : 'v'); i += 2; continue;
+    }
+    if (c === 'μ' && n === 'π') { out += startOfWord ? 'b' : 'mp'; i += 2; continue; }
+    if (c === 'ν' && n === 'τ') { out += startOfWord ? 'd' : 'nt'; i += 2; continue; }
+    if (c === 'γ' && n === 'κ') { out += startOfWord ? 'g' : 'ng'; i += 2; continue; }
+    if (c === 'γ' && n === 'γ') { out += 'ng'; i += 2; continue; }
+    out += (LATIN.hasOwnProperty(c) ? LATIN[c] : c); i += 1;
+  }
+  return out;
+}
+</script>
+<script>
+/*VERB_DATA*/
+</script>
+<script>
+(function () {
+  var TENSE_ORDER = ['past', 'present', 'future'];
+  var PERSON_LABELS = ['I', 'you', 'he or she', 'we', 'you all', 'they'];
+  var state = { lang: 'el', verb: 'play', tense: 'present' };
+  var $ = function (id) { return document.getElementById(id); };
+  var panels = $('panels'), verbSel = $('verb'), showEnglish = $('showEnglish'), showLatin = $('showLatin');
+
+  function verbsOf(lang) { return VERB_DATA[lang].verbs; }
+  function findVerb(lang, id) {
+    var list = verbsOf(lang);
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function meaning(id) { return id.indexOf('be') === 0 ? 'be' : (id === 'do' ? 'do / make' : id); }
+
+  function fillVerbs() {
+    verbSel.textContent = '';
+    verbsOf(state.lang).forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v.id;
+      o.textContent = meaning(v.id) + '  \u00b7  ' + v.headword;
+      verbSel.appendChild(o);
+    });
+    verbSel.value = state.verb;
+  }
+
+  function setPressed(groupId, attr, value) {
+    var buttons = $(groupId).querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute(attr) === value ? 'true' : 'false');
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function render() {
+    var verb = findVerb(state.lang, state.verb);
+    var forms = verb.forms[state.tense];
+    /* A verb can carry its own English line for a tense where the shared one would mislead. */
+    var english = (verb.en && verb.en[state.tense]) || VERB_DATA.en[verb.id][state.tense];
+    var greek = state.lang === 'el';
+    document.documentElement.setAttribute('data-learning', state.lang);
+    $('latinOpt').hidden = !greek;
+    panels.textContent = '';
+    for (var i = 0; i < 6; i++) {
+      var parts = forms[i].split('|');
+      var plain = parts[0] + parts[1];
+      var panel = el('div', 'panel');
+      panel.setAttribute('role', 'group');
+      panel.setAttribute('aria-label', PERSON_LABELS[i]);
+      var sc = el('div', 'scene');
+      sc.innerHTML = scene(verb.id, i, state.tense);
+      panel.appendChild(sc);
+      var form = el('div', 'form');
+      form.lang = state.lang;
+      /* A form that starts with the marker has no separate ending to pick out. */
+      if (parts[0] === '') { form.appendChild(document.createTextNode(plain)); form.appendChild(el('span', 'ending', '')); }
+      else { form.appendChild(document.createTextNode(parts[0])); form.appendChild(el('span', 'ending', parts[1])); }
+      panel.appendChild(form);
+      var latin = el('div', 'latin', greek ? latinise(plain) : '');
+      latin.hidden = !(greek && showLatin.checked);
+      panel.appendChild(latin);
+      var eng = el('div', 'english', english[i]);
+      eng.hidden = !showEnglish.checked;
+      panel.appendChild(eng);
+      panels.appendChild(panel);
+    }
+    setPressed('lang', 'data-lang', state.lang);
+    setPressed('tense', 'data-tense', state.tense);
+  }
+
+  function setLang(lang) {
+    if (!VERB_DATA[lang] || lang === state.lang) return;
+    state.lang = lang;
+    if (!findVerb(lang, state.verb)) {
+      var list = verbsOf(lang), pick = list[0].id;
+      if (state.verb.indexOf('be') === 0) {
+        for (var i = 0; i < list.length; i++) if (list[i].id.indexOf('be') === 0) { pick = list[i].id; break; }
+      }
+      state.verb = pick;
+    }
+    fillVerbs();
+    render();
+  }
+
+  $('lang').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-lang]') : null;
+    if (b) setLang(b.getAttribute('data-lang'));
+  });
+  $('tense').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-tense]') : null;
+    if (b && TENSE_ORDER.indexOf(b.getAttribute('data-tense')) !== -1) { state.tense = b.getAttribute('data-tense'); render(); }
+  });
+  verbSel.addEventListener('change', function () {
+    if (findVerb(state.lang, verbSel.value)) { state.verb = verbSel.value; render(); }
+  });
+  showEnglish.addEventListener('change', render);
+  showLatin.addEventListener('change', render);
+
+  fillVerbs();
+  render();
+})();
+</script>
+</body>
+</html>
