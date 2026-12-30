@@ -1,0 +1,125 @@
+<script id="engine">
+/* ---------- Stick-people scenes and Greek-to-Latin letters (no page access in here) ---------- */
+var SVG_NS = 'http://www.w3.org/2000/svg';
+
+function ln(x1, y1, x2, y2, cls) {
+  return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (cls ? ' class="' + cls + '"' : '') + '/>';
+}
+function circ(x, y, r, cls) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + (cls ? ' class="' + cls + '"' : '') + '/>'; }
+function rect(x, y, w, h, cls, rx) {
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '"' + (cls ? ' class="' + cls + '"' : '') + '/>';
+}
+function path(d, cls) { return '<path d="' + d + '"' + (cls ? ' class="' + cls + '"' : '') + '/>'; }
+function arrow(x1, y1, x2, y2) {
+  var a = Math.atan2(y2 - y1, x2 - x1), h = 6;
+  var ax = x2 - h * Math.cos(a - 0.5), ay = y2 - h * Math.sin(a - 0.5);
+  var bx = x2 - h * Math.cos(a + 0.5), by = y2 - h * Math.sin(a + 0.5);
+  return ln(x1, y1, x2, y2, 'thin') + path('M' + r1(ax) + ' ' + r1(ay) + ' L' + x2 + ' ' + y2 + ' L' + r1(bx) + ' ' + r1(by), 'thin');
+}
+function r1(n) { return Math.round(n * 10) / 10; }
+
+/* A pose is where the hands and feet go. Feet stand at (0,0); the head is at the top. */
+function pose(la, ra, ll, rl, lie) { return { la: la, ra: ra, ll: ll || [-8, 0], rl: rl || [8, 0], lie: !!lie }; }
+var STAND = pose([-10, -22], [10, -22]);
+var WALK = pose([-10, -26], [10, -28], [-10, 0], [10, -2]);
+
+var DESK = ln(8, -20, 36, -20) + ln(12, -20, 12, 0, 'thin') + ln(32, -20, 32, 0, 'thin');
+function gift(x, y) { return rect(x, y, 12, 10, 'fill') + ln(x + 6, y, x + 6, y + 10, 'thin') + path('M' + (x + 6) + ' ' + y + ' q-5 -7 -6 0 M' + (x + 6) + ' ' + y + ' q5 -7 6 0', 'thin'); }
+function badge(mark) { return rect(-8, -40, 16, 11, 'fill', 2) + mark; }
+
+/* One pose, one prop and one movement per verb. */
+var VERB_SCENES = {
+  'be':       { pose: STAND, anim: 'bob', prop: badge(ln(-4, -34, 4, -34, 'dark')) },
+  'be-ser':   { pose: STAND, anim: 'bob', prop: badge(circ(0, -34.5, 2.5, 'dark')) },
+  'be-estar': { pose: STAND, anim: 'bob', prop: '<ellipse cx="0" cy="1" rx="16" ry="4" class="fill"/>' + path('M24 -52 a7 7 0 1 1 0.1 0 L24 -38 Z', 'fill') + circ(24, -59, 2.2, 'dark') },
+  'have':     { pose: pose([-10, -22], [14, -34]), anim: 'bob', prop: circ(19, -39, 6.5, 'fill') },
+  'want':     { pose: pose([-10, -22], [18, -50]), anim: 'reach', prop: '<ellipse cx="32" cy="-70" rx="15" ry="12" class="cloud"/>' + circ(19, -56, 2, 'cloud') + path('M27 -70 L37 -70 L32 -60 Z', 'fill') + circ(32, -73, 4.5, 'fill') },
+  'can':      { pose: pose([-14, -72], [14, -72]), anim: 'lift', prop: ln(-24, -72, 24, -72) + circ(-24, -72, 6, 'fill') + circ(24, -72, 6, 'fill') },
+  'know':     { pose: STAND, anim: 'bob', pAnim: 'pulse', prop: circ(0, -80, 6.5, 'fill') + rect(-2.5, -74, 5, 4, 'dark') + ln(-12, -80, -16, -80, 'thin') + ln(12, -80, 16, -80, 'thin') + ln(-8, -89, -11, -93, 'thin') + ln(8, -89, 11, -93, 'thin') + ln(0, -90, 0, -95, 'thin') },
+  'do':       { pose: pose([10, -30], [14, -24]), anim: 'bob', prop: rect(16, -12, 12, 12, 'fill') + rect(22, -24, 12, 12, 'fill') + rect(16, -36, 12, 12, 'fill') + rect(28, -12, 12, 12, 'fill') },
+  'go':       { pose: WALK, anim: 'walk', prop: arrow(14, -50, 30, -50), shared: true },
+  'come':     { pose: WALK, anim: 'grow', prop: arrow(22, -44, 22, -10) + '<ellipse cx="-5" cy="6" rx="3" ry="1.6" class="dark"/><ellipse cx="6" cy="9" rx="3" ry="1.6" class="dark"/>' },
+  'say':      { pose: pose([-10, -22], [12, -32]), anim: 'bob', pAnim: 'pulse', prop: rect(10, -86, 32, 20, 'cloud', 6) + path('M16 -66 L12 -58 L22 -66', 'cloud') + ln(16, -79, 36, -79, 'thin') + ln(16, -73, 30, -73, 'thin') },
+  'see':      { pose: STAND, anim: 'bob', prop: circ(5, -56, 1.3, 'dark') + ln(10, -56, 34, -56, 'dots') + path('M42 -64 l2.5 5.5 6 0.6 -4.5 4 1.3 6 -5.3 -3.2 -5.3 3.2 1.3 -6 -4.5 -4 6 -0.6 Z', 'fill') },
+  'give':     { pose: pose([-10, -22], [18, -34]), anim: 'bob', pAnim: 'slideR', prop: gift(20, -46) + arrow(36, -40, 48, -40) },
+  'take':     { pose: pose([-18, -34], [10, -22]), anim: 'bob', pAnim: 'slideR', prop: gift(-34, -46) + arrow(-50, -40, -38, -40) },
+  'play':     { pose: pose([-12, -28], [12, -30], [-8, 0], [14, -8]), anim: 'kick', pAnim: 'slideR', prop: circ(23, -6, 6, 'fill') + path('M19 -9 l8 6 M27 -9 l-8 6', 'thin') },
+  'eat':      { pose: pose([10, -24], [6, -51]), anim: 'bob', prop: path('M8 -24 a9 9 0 0 0 18 0 Z', 'fill') + ln(6, -51, 12, -44, 'thin') + ln(6, -12, 28, -12) + ln(17, -12, 17, 0, 'thin') + ln(17, -15, 17, -12, 'thin') },
+  'drink':    { pose: pose([-10, -22], [9, -52]), anim: 'tip', prop: path('M8 -60 l10 3 -3 9 -8 -2.4 Z', 'fill') },
+  'sleep':    { pose: pose([-10, -22], [10, -22], [-6, 0], [6, 0], true), anim: 'breathe', pAnim: 'float', prop: '<text x="-18" y="-22" class="zz">z</text><text x="-9" y="-31" class="zz big">z</text><text x="2" y="-42" class="zz bigger">Z</text>' },
+  'run':      { pose: pose([-14, -34], [14, -28], [-14, -4], [12, -6]), anim: 'run', prop: ln(-34, -40, -22, -40, 'thin') + ln(-38, -28, -22, -28, 'thin') + ln(-34, -16, -22, -16, 'thin') },
+  'read':     { pose: pose([8, -30], [13, -30]), anim: 'bob', prop: path('M4 -44 l8 3 0 12 -8 -3 Z', 'fill') + path('M20 -44 l-8 3 0 12 8 -3 Z', 'fill') },
+  'write':    { pose: pose([-10, -22], [14, -24]), anim: 'bob', pAnim: 'scribble', prop: DESK + rect(16, -23, 14, 3, 'fill') + ln(14, -24, 20, -34, 'dark') },
+  'work':     { pose: pose([12, -24], [16, -24]), anim: 'bob', prop: DESK + rect(18, -36, 16, 12, 'fill', 1.5) + ln(15, -22, 36, -22, 'dark') }
+};
+
+function figure(spec, me) {
+  var p = spec.pose;
+  var body = circ(0, -55, 9, 'head') + ln(0, -46, 0, -18) +
+    ln(0, -40, p.la[0], p.la[1]) + ln(0, -40, p.ra[0], p.ra[1]) +
+    ln(0, -18, p.ll[0], p.ll[1]) + ln(0, -18, p.rl[0], p.rl[1]);
+  if (p.lie) body = '<g transform="translate(26 -8) rotate(-90)">' + body + '</g>';
+  var mark = me ? path('M-6 -78 L6 -78 L0 -69 Z', 'memark') : '';
+  return '<g class="fig' + (me ? ' me' : '') + ' f-' + spec.anim + '">' + body + mark + '</g>';
+}
+
+function places(person, shared) {
+  var group = person > 2;
+  if (shared) return group ? [[34, 0.75], [78, 0.75], [122, 0.75]] : [[person === 2 ? 86 : 66, 1.2]];
+  if (group) return [[46, 0.8], [100, 0.8], [154, 0.8]];
+  return [[person === 2 ? 122 : 100, 1.25]];
+}
+
+var HOUSE = path('M150 122 L150 94 L170 78 L190 94 L190 122 Z', 'fill') + rect(165, 104, 10, 18, 'dark');
+
+/* scene(verbId, person 0-5, tense) -> one <svg> string, the same picture in every language. */
+function scene(verbId, person, tense) {
+  var spec = VERB_SCENES[verbId] || VERB_SCENES['be'];
+  var spots = places(person, spec.shared);
+  var figs = '', props = '';
+  for (var i = 0; i < spots.length; i++) {
+    var me = (person === 0) || (person === 3 && i === 1);
+    var t = '<g transform="translate(' + spots[i][0] + ' 122) scale(' + spots[i][1] + ')">';
+    figs += t + figure(spec, me) + '</g>';
+    props += t + '<g class="p-' + (spec.pAnim || 'still') + '">' + spec.prop + '</g></g>';
+  }
+  if (spec.shared) props += HOUSE;
+  var extra = '';
+  if (person === 1 || person === 4) {
+    extra += '<g class="pointer">' + path('M6 136 L26 122', 'point') + path('M18 121 L28 121 L24 130 Z', 'pointfill') + circ(8, 135, 5, 'pointfill') + '</g>';
+  }
+  if (tense === 'past') {
+    extra += '<g class="cal">' + rect(8, 8, 26, 24, 'calbox', 3) + rect(8, 8, 26, 7, 'calhead', 3) + path('M27 24 a6 5 0 1 0 -9 2', 'thin') + path('M15 22 l3 5 4 -4', 'thin') + '</g>';
+  }
+  if (tense === 'future') {
+    extra += '<g class="bubble">' + rect(5, 5, 190, 118, 'bubbleline', 30) + circ(178, 130, 4, 'bubbleline') + circ(190, 137, 2.2, 'bubbleline') + '</g>';
+  }
+  return '<svg xmlns="' + SVG_NS + '" viewBox="0 0 200 140" class="t-' + tense + '" role="img" aria-hidden="true">' +
+    ln(10, 122, 190, 122, 'ground') + '<g class="figs">' + figs + '</g><g class="prop">' + props + '</g>' + extra + '</svg>';
+}
+
+/* Greek to Latin letters, keeping the stress mark, e.g. "παίζουμε" -> "paízoume". */
+var LATIN = { 'α': 'a', 'ά': 'á', 'β': 'v', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'έ': 'é', 'ζ': 'z', 'η': 'i', 'ή': 'í', 'θ': 'th',
+  'ι': 'i', 'ί': 'í', 'ϊ': 'ï', 'ΐ': 'ḯ', 'κ': 'k', 'λ': 'l', 'μ': 'm', 'ν': 'n', 'ξ': 'x', 'ο': 'o', 'ό': 'ó', 'π': 'p', 'ρ': 'r',
+  'σ': 's', 'ς': 's', 'τ': 't', 'υ': 'y', 'ύ': 'ý', 'ϋ': 'ÿ', 'ΰ': 'ÿ́', 'φ': 'f', 'χ': 'ch', 'ψ': 'ps', 'ω': 'o', 'ώ': 'ó' };
+var VOICELESS = 'θκξπστφχψς';
+function latinise(greek) {
+  var s = String(greek).toLowerCase(), out = '', i = 0;
+  while (i < s.length) {
+    var c = s.charAt(i), n = s.charAt(i + 1), startOfWord = (i === 0 || s.charAt(i - 1) === ' ');
+    if (c === 'ο' && (n === 'υ' || n === 'ύ')) { out += (n === 'ύ' ? 'oú' : 'ou'); i += 2; continue; }
+    if ((c === 'α' || c === 'ε') && (n === 'υ' || n === 'ύ')) {
+      var after = s.charAt(i + 2);
+      var hard = (after === '' || after === ' ' || VOICELESS.indexOf(after) !== -1);
+      var vowel = (c === 'α') ? (n === 'ύ' ? 'á' : 'a') : (n === 'ύ' ? 'é' : 'e');
+      out += vowel + (hard ? 'f' : 'v'); i += 2; continue;
+    }
+    if (c === 'μ' && n === 'π') { out += startOfWord ? 'b' : 'mp'; i += 2; continue; }
+    if (c === 'ν' && n === 'τ') { out += startOfWord ? 'd' : 'nt'; i += 2; continue; }
+    if (c === 'γ' && n === 'κ') { out += startOfWord ? 'g' : 'ng'; i += 2; continue; }
+    if (c === 'γ' && n === 'γ') { out += 'ng'; i += 2; continue; }
+    out += (LATIN.hasOwnProperty(c) ? LATIN[c] : c); i += 1;
+  }
+  return out;
+}
+</script>
