@@ -1,3 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verb Conjugator: Greek and Spanish Verbs Acted Out by Stick People | Ellis Knowledge Studio</title>
+<meta name="description" content="Free verb conjugator for learners of Greek and Spanish. Stick people act out who is doing what: 20 common verbs in the past, present and future, with the endings highlighted. Ages 9+.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/languages/verb-conjugator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ellis Knowledge Studio Classroom">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://classroom.ellisknowledgestudio.com/languages/verb-conjugator/">
+<meta property="og:title" content="Verb Conjugator: Greek and Spanish verbs acted out">
+<meta property="og:description" content="Pick a verb and a tense and watch stick people show who is doing it, with the ending highlighted. 20 common verbs in Greek and Spanish.">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:'Nunito Sans',sans-serif;background:#0F1C3F;color:#F7F9FC;padding:20px}
+  .wrap{max-width:900px;margin:0 auto}
+  h1{font-family:'Baloo 2',sans-serif;font-size:32px;margin:6px 0 4px}
+  .lead{color:#C7D2EE;margin:0 0 18px;max-width:640px}
+  .crumbs{font-size:14px;color:#C7D2EE}
+  .crumbs a{color:#C7D2EE;text-decoration:none}
+  [hidden]{display:none !important}
+  .controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:16px}
+  .seg{display:inline-flex;background:#16234E;border:1px solid #26356b;border-radius:999px;padding:4px}
+  .seg button{font:inherit;font-weight:800;color:#C7D2EE;background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#F4B942;color:#0F1C3F}
+  .seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5FB3F6;outline-offset:2px}
+  .pick{display:flex;align-items:center;gap:8px;font-weight:700;color:#C7D2EE}
+  select{font:inherit;font-weight:700;color:#F7F9FC;background:#16234E;border:1px solid #26356b;border-radius:12px;padding:9px 12px;max-width:100%}
+  #panels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:10px 10px 14px;text-align:center;min-width:0}
+  .scene svg{display:block;width:100%;height:auto}
+  .form{font-family:'Baloo 2',sans-serif;font-size:28px;line-height:1.15;overflow-wrap:anywhere;margin-top:4px}
+  .form .ending{color:#F4B942}
+  .latin{font-size:15px;color:#9FD0FA;font-style:italic;overflow-wrap:anywhere}
+  .english{font-size:14px;color:#C7D2EE;margin-top:2px}
+  .options{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;color:#C7D2EE;font-size:15px}
+  .options label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+  .options input{width:18px;height:18px;accent-color:#F4B942}
+  .key{margin:22px 0 0;padding:14px 16px;background:#16234E;border:1px solid #26356b;border-radius:14px;color:#C7D2EE;font-size:14px}
+  .key h2{font-family:'Baloo 2',sans-serif;font-size:18px;color:#F4B942;margin:0 0 6px}
+  .key ul{margin:0;padding-left:18px}
+  .key li{margin:3px 0}
+  .key b{color:#F7F9FC}
+  /* stick people */
+  svg line,svg path,svg circle,svg rect,svg ellipse{fill:none;stroke:#F7F9FC;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  svg .head{fill:#16234E}
+  svg .thin{stroke-width:2}
+  svg .ground{stroke:#2C3B72;stroke-width:2}
+  svg .fill{fill:#5FB3F6;stroke:#5FB3F6;stroke-width:1.5}
+  svg .dark{fill:#F4B942;stroke:#F4B942;stroke-width:2}
+  svg .cloud{fill:#16234E;stroke:#C7D2EE;stroke-width:2}
+  svg .dots{stroke:#F4B942;stroke-width:2;stroke-dasharray:1 5}
+  svg .me line,svg .me .head{stroke:#F4B942}
+  svg .memark{fill:#F4B942;stroke:#F4B942;stroke-width:1}
+  svg .point{stroke:#F4B942;stroke-width:4}
+  svg .pointfill{fill:#F4B942;stroke:#F4B942;stroke-width:1}
+  svg .calbox{fill:#16234E;stroke:#C7D2EE;stroke-width:2}
+  svg .calhead{fill:#E2574C;stroke:#E2574C;stroke-width:1}
+  svg .cal .thin{stroke:#C7D2EE}
+  svg .bubbleline{stroke:#9FD0FA;stroke-width:2;stroke-dasharray:6 6}
+  svg .bubbledot{stroke:#9FD0FA;stroke-width:2}
+  svg text.zz{fill:#9FD0FA;stroke:none;font:800 10px 'Baloo 2',sans-serif}
+  svg text.zz.big{font-size:13px}
+  svg text.zz.bigger{font-size:17px}
+  svg.t-past .figs,svg.t-past .prop{opacity:.45}
+  svg.t-future .fig line,svg.t-future .fig .head{stroke-dasharray:2 5}
+  .fig,[class^="p-"]{transform-box:fill-box;transform-origin:50% 100%}
+  .f-bob{animation:bob 1.6s ease-in-out infinite}
+  .f-walk{animation:walk 1.8s ease-in-out infinite}
+  .f-run{animation:walk .7s ease-in-out infinite}
+  .f-kick{animation:lean 1s ease-in-out infinite}
+  .f-lift{animation:bob .9s ease-in-out infinite}
+  .f-reach{animation:lean 1.4s ease-in-out infinite}
+  .f-tip{animation:tip 1.6s ease-in-out infinite}
+  .f-grow{animation:grow 1.6s ease-in-out infinite}
+  .f-breathe{animation:breathe 2.4s ease-in-out infinite}
+  .p-pulse{animation:pulse 1.2s ease-in-out infinite}
+  .p-float{animation:float 2.4s ease-in-out infinite}
+  .p-slideR{animation:slide 1s ease-in-out infinite}
+  .p-scribble{animation:slide .4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-2.5px)}}
+  @keyframes walk{0%{transform:translateX(-4px)}50%{transform:translateX(4px)}100%{transform:translateX(-4px)}}
+  @keyframes lean{50%{transform:rotate(5deg)}}
+  @keyframes tip{50%{transform:rotate(-5deg)}}
+  @keyframes grow{0%{transform:scale(.9)}50%{transform:scale(1.06)}100%{transform:scale(.9)}}
+  @keyframes breathe{50%{transform:scaleY(1.06)}}
+  @keyframes pulse{50%{opacity:.45}}
+  @keyframes float{0%{transform:translateY(2px);opacity:.3}60%{opacity:1}100%{transform:translateY(-5px);opacity:.3}}
+  @keyframes slide{50%{transform:translateX(4px)}}
+  @media (prefers-reduced-motion: reduce){.fig,[class^="p-"]{animation:none}}
+  @media (max-width: 480px){
+    body{padding:12px}
+    h1{font-size:26px}
+    #panels{grid-template-columns:repeat(2,1fr);gap:10px}
+    .form{font-size:22px}
+    .seg button{padding:8px 12px}
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/languages/">Languages</a> &rsaquo; Verb Conjugator</p>
+  <h1>Verb Conjugator</h1>
+  <p class="lead">Pick a language, a verb and a time. The stick people show who is doing it, and the gold letters are the ending that tells you.</p>
+
+  <div class="controls">
+    <div class="seg" id="lang" role="group" aria-label="Language to learn">
+      <button type="button" data-lang="el" aria-pressed="true">Ελληνικά</button>
+      <button type="button" data-lang="es" aria-pressed="false">Español</button>
+    </div>
+    <label class="pick">Verb <select id="verb"></select></label>
+    <div class="seg" id="tense" role="group" aria-label="Time">
+      <button type="button" data-tense="past" aria-pressed="false">Past</button>
+      <button type="button" data-tense="present" aria-pressed="true">Present</button>
+      <button type="button" data-tense="future" aria-pressed="false">Future</button>
+    </div>
+  </div>
+
+  <div id="panels" aria-live="polite"></div>
+
+  <div class="options">
+    <label><input type="checkbox" id="showEnglish" checked> Show English</label>
+    <label id="latinOpt"><input type="checkbox" id="showLatin"> Show Latin letters</label>
+  </div>
+
+  <div class="key">
+    <h2>Reading the pictures</h2>
+    <ul>
+      <li><b>Gold figure</b> with a marker above: that is me. On its own it means I, in a group it means we.</li>
+      <li><b>Pointing hand</b>: you. One figure is you, a group is you all.</li>
+      <li><b>Plain figures</b>: he or she, or they.</li>
+      <li><b>Faded with a calendar</b>: it already happened. <b>Dotted in a bubble</b>: it has not happened yet.</li>
+    </ul>
+  </div>
+</div>
+
 <script id="engine">
 /* ---------- Stick-people scenes and Greek-to-Latin letters (no page access in here) ---------- */
 var SVG_NS = 'http://www.w3.org/2000/svg';
@@ -92,7 +239,7 @@ function scene(verbId, person, tense) {
     extra += '<g class="cal">' + rect(8, 8, 26, 24, 'calbox', 3) + rect(8, 8, 26, 7, 'calhead', 3) + path('M27 24 a6 5 0 1 0 -9 2', 'thin') + path('M15 22 l3 5 4 -4', 'thin') + '</g>';
   }
   if (tense === 'future') {
-    extra += '<g class="bubble">' + rect(5, 5, 190, 118, 'bubbleline', 30) + circ(178, 130, 4, 'bubbleline') + circ(190, 137, 2.2, 'bubbleline') + '</g>';
+    extra += '<g class="bubble">' + rect(5, 5, 190, 118, 'bubbleline', 30) + circ(178, 130, 4, 'bubbledot') + circ(190, 137, 2.2, 'bubbledot') + '</g>';
   }
   return '<svg xmlns="' + SVG_NS + '" viewBox="0 0 200 140" class="t-' + tense + '" role="img" aria-hidden="true">' +
     ln(10, 122, 190, 122, 'ground') + '<g class="figs">' + figs + '</g><g class="prop">' + props + '</g>' + extra + '</svg>';
@@ -123,3 +270,111 @@ function latinise(greek) {
   return out;
 }
 </script>
+<script>
+/*VERB_DATA*/
+</script>
+<script>
+(function () {
+  var TENSE_ORDER = ['past', 'present', 'future'];
+  var state = { lang: 'el', verb: 'play', tense: 'present' };
+  var $ = function (id) { return document.getElementById(id); };
+  var panels = $('panels'), verbSel = $('verb'), showEnglish = $('showEnglish'), showLatin = $('showLatin');
+
+  function verbsOf(lang) { return VERB_DATA[lang].verbs; }
+  function findVerb(lang, id) {
+    var list = verbsOf(lang);
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function meaning(id) { return id.indexOf('be') === 0 ? 'be' : (id === 'do' ? 'do / make' : id); }
+
+  function fillVerbs() {
+    verbSel.textContent = '';
+    verbsOf(state.lang).forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v.id;
+      o.textContent = meaning(v.id) + '  \u00b7  ' + v.headword;
+      verbSel.appendChild(o);
+    });
+    verbSel.value = state.verb;
+  }
+
+  function setPressed(groupId, attr, value) {
+    var buttons = $(groupId).querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute(attr) === value ? 'true' : 'false');
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function render() {
+    var verb = findVerb(state.lang, state.verb);
+    var forms = verb.forms[state.tense];
+    var english = VERB_DATA.en[verb.id][state.tense];
+    var greek = state.lang === 'el';
+    document.documentElement.setAttribute('data-learning', state.lang);
+    $('latinOpt').hidden = !greek;
+    panels.textContent = '';
+    for (var i = 0; i < 6; i++) {
+      var parts = forms[i].split('|');
+      var plain = parts[0] + parts[1];
+      var panel = el('div', 'panel');
+      var sc = el('div', 'scene');
+      sc.innerHTML = scene(verb.id, i, state.tense);
+      panel.appendChild(sc);
+      var form = el('div', 'form');
+      form.lang = state.lang;
+      /* A form that starts with the marker has no separate ending to pick out. */
+      if (parts[0] === '') { form.appendChild(document.createTextNode(plain)); form.appendChild(el('span', 'ending', '')); }
+      else { form.appendChild(document.createTextNode(parts[0])); form.appendChild(el('span', 'ending', parts[1])); }
+      panel.appendChild(form);
+      var latin = el('div', 'latin', greek ? latinise(plain) : '');
+      latin.hidden = !(greek && showLatin.checked);
+      panel.appendChild(latin);
+      var eng = el('div', 'english', english[i]);
+      eng.hidden = !showEnglish.checked;
+      panel.appendChild(eng);
+      panels.appendChild(panel);
+    }
+    setPressed('lang', 'data-lang', state.lang);
+    setPressed('tense', 'data-tense', state.tense);
+  }
+
+  function setLang(lang) {
+    if (!VERB_DATA[lang] || lang === state.lang) return;
+    state.lang = lang;
+    if (!findVerb(lang, state.verb)) {
+      var list = verbsOf(lang), pick = list[0].id;
+      if (state.verb.indexOf('be') === 0) {
+        for (var i = 0; i < list.length; i++) if (list[i].id.indexOf('be') === 0) { pick = list[i].id; break; }
+      }
+      state.verb = pick;
+    }
+    fillVerbs();
+    render();
+  }
+
+  $('lang').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-lang]') : null;
+    if (b) setLang(b.getAttribute('data-lang'));
+  });
+  $('tense').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-tense]') : null;
+    if (b && TENSE_ORDER.indexOf(b.getAttribute('data-tense')) !== -1) { state.tense = b.getAttribute('data-tense'); render(); }
+  });
+  verbSel.addEventListener('change', function () {
+    if (findVerb(state.lang, verbSel.value)) { state.verb = verbSel.value; render(); }
+  });
+  showEnglish.addEventListener('change', render);
+  showLatin.addEventListener('change', render);
+
+  fillVerbs();
+  render();
+})();
+</script>
+</body>
+</html>
