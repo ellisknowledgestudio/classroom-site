@@ -86,7 +86,11 @@ if (engine) {
   });
 }
 
-if (!ONLY_ENGINE) require('./page.test.js')(test, eq, ok, PAGE);
+if (!ONLY_ENGINE) {
+  var pageTests = require('./page.test.js');
+  pageTests(test, eq, ok, PAGE);
+  pageTests.reviewSheet(test, eq, ok, path.join(ROOT, 'tools/languages/review-sheet.html'));
+}
 
 console.log(passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

@@ -108,3 +108,25 @@ module.exports = function (test, eq, ok, PAGE) {
     ok(html.indexOf('/*VERB_DATA*/') === -1, 'data slot filled');
   });
 };
+
+// Review sheet for the fluent-speaker read-through (tools/languages/review-sheet.html).
+module.exports.reviewSheet = function (test, eq, ok, SHEET) {
+  test('review sheet lists every verb in both languages', function () {
+    ok(fs.existsSync(SHEET), 'review sheet not found: ' + SHEET);
+    var d = new JSDOM(fs.readFileSync(SHEET, 'utf8')).window.document;
+    eq(d.querySelectorAll('table.verb').length, 41, 'verb tables');
+    eq(d.querySelectorAll('section[lang="el"] table.verb').length, 20, 'Greek tables');
+    eq(d.querySelectorAll('section[lang="es"] table.verb').length, 21, 'Spanish tables');
+    eq(d.querySelectorAll('script').length, 0, 'no scripts');
+    var play = d.querySelector('section[lang="el"] table.verb[data-verb="play"]');
+    eq(play.querySelectorAll('tbody tr').length, 6, 'six person rows');
+    var cells = play.querySelectorAll('tbody tr')[3].querySelectorAll('td');
+    eq(cells.length, 3, 'three tense columns');
+    eq(cells[1].querySelector('.f').textContent, 'παίζουμε');
+    eq(cells[1].querySelector('.f b').textContent, 'ουμε');
+    eq(cells[1].querySelector('.lat').textContent, 'paízoume');
+    eq(cells[1].querySelector('.en').textContent, 'we play');
+    eq(cells[0].querySelector('.f').textContent, 'παίξαμε');
+    eq(d.querySelectorAll('section[lang="es"] .lat').length, 0, 'no Latin line for Spanish');
+  });
+};
