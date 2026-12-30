@@ -5,10 +5,10 @@
 
 Checks the verb tables (tools/languages/check_verbs.js), then writes
 languages/verb-conjugator/index.html with the tables inlined, and
-tools/languages/review-sheet.html, a printable table of every form for a fluent
+tools/languages/_review-sheet.html, a printable table of every form for a fluent
 speaker to read through.
 To change a verb form, edit tools/languages/verbs/<lang>.json and run this again.
-Never edit the built page by hand.
+Never edit the built page by hand. The build re-runs tools/site_nav.py so the page keeps its nav bar.
 """
 import html, json, os, re, subprocess, sys
 
@@ -93,7 +93,7 @@ def main():
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     if "`" in blob or "</" in blob:
         sys.exit("ERROR: verb tables contain a backtick or '</'")
-    with open(os.path.join(HERE, "conjugator-template.html"), encoding="utf-8") as f:
+    with open(os.path.join(HERE, "_conjugator-template.html"), encoding="utf-8") as f:
         template = f.read()
     if template.count(SLOT) != 1:
         sys.exit("ERROR: template must contain %s exactly once" % SLOT)
@@ -103,9 +103,13 @@ def main():
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
     print("built languages/verb-conjugator/index.html")
-    with open(os.path.join(HERE, "review-sheet.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "_review-sheet.html"), "w", encoding="utf-8") as f:
         f.write(review_sheet(data, template))
-    print("built tools/languages/review-sheet.html")
+    print("built tools/languages/_review-sheet.html")
+    # The site nav bar is added by tools/site_nav.py, so put it back on the fresh page.
+    nav = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "site_nav.py")], capture_output=True, text=True)
+    if nav.returncode != 0:
+        sys.exit("ERROR: tools/site_nav.py failed:\n" + nav.stdout + nav.stderr)
 
 
 if __name__ == "__main__":

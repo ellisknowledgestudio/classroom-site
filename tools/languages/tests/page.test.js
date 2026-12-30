@@ -149,10 +149,11 @@ module.exports = function (test, eq, ok, PAGE) {
     eq(html.split('googletagmanager.com/gtag/js?id=G-BKF789W3RD').length - 1, 1, 'gtag script count');
     ok(html.indexOf('rel="canonical" href="https://classroom.ellisknowledgestudio.com/languages/verb-conjugator/"') !== -1, 'canonical');
     ok(html.indexOf('/*VERB_DATA*/') === -1, 'data slot filled');
+    eq(html.split('<!-- EKS-SITE-NAV:START -->').length - 1, 1, 'site nav bar present after a build');
   });
 };
 
-// Review sheet for the fluent-speaker read-through (tools/languages/review-sheet.html).
+// Review sheet for the fluent-speaker read-through (tools/languages/_review-sheet.html).
 module.exports.reviewSheet = function (test, eq, ok, SHEET) {
   test('review sheet lists every verb in both languages', function () {
     ok(fs.existsSync(SHEET), 'review sheet not found: ' + SHEET);

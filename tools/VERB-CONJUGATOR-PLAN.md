@@ -38,10 +38,10 @@
 | `tools/languages/verbs/el.json`, `es.json` | Verb tables, one per language |
 | `tools/languages/verbs/en.json` | English helper lines, keyed by verb id |
 | `tools/languages/check_verbs.js` | Fails if any table is incomplete or malformed |
-| `tools/languages/conjugator-template.html` | Page markup, styles and scripts with a `/*VERB_DATA*/` slot |
+| `tools/languages/_conjugator-template.html` | Page markup, styles and scripts with a `/*VERB_DATA*/` slot |
 | `tools/languages/build_conjugator.py` | Inlines data into the template, writes the page |
 | `tools/languages/tests/conjugator.test.js` | jsdom tests of the built page |
-| `tools/languages/review-sheet.html` (built) | Plain table of every form, for the fluent-speaker read-through |
+| `tools/languages/_review-sheet.html` (built) | Plain table of every form, for the fluent-speaker read-through |
 | `languages/index.html`, `languages/verb-conjugator/index.html` | Hub and tool pages |
 
 ---
@@ -67,7 +67,7 @@
 ### Task 2: Stick scenes and Latin letters
 
 **Files:**
-- Create: `tools/languages/conjugator-template.html` (scripts only at this stage), `tools/languages/tests/conjugator.test.js`
+- Create: `tools/languages/_conjugator-template.html` (scripts only at this stage), `tools/languages/tests/conjugator.test.js`
 
 **Interfaces:**
 - Produces `scene(verbId, person, tense) -> string` (an `<svg>` string, `viewBox="0 0 200 140"`). `person` is 0-5, `tense` is `"past" | "present" | "future"`. `be-ser` and `be-estar` have their own scenes.
@@ -88,7 +88,7 @@
 ### Task 3: The page
 
 **Files:**
-- Modify: `tools/languages/conjugator-template.html`, `tools/languages/tests/conjugator.test.js`
+- Modify: `tools/languages/_conjugator-template.html`, `tools/languages/tests/conjugator.test.js`
 - Create: `tools/languages/build_conjugator.py`, `languages/verb-conjugator/index.html` (built)
 
 **Interfaces:**

@@ -1,6 +1,6 @@
 # Verb Conjugator (stick people) — design
 
-Date: 30 Dec 2026. Status: design approved 30 Dec 2026. Page built and tested; awaiting the fluent-speaker read-through before it goes on the site.
+Date: 30 Dec 2026. Status: design approved 30 Dec 2026. Page built and tested; James gave the all-clear on the forms on 30 Dec 2026; hub card, homepage card and nav link added the same day.
 
 ## What it is and why
 

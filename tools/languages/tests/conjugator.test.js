@@ -6,7 +6,7 @@ var fs = require('fs');
 var path = require('path');
 var JSDOM = require('jsdom').JSDOM;
 var ROOT = path.join(__dirname, '..', '..', '..');
-var TEMPLATE = path.join(ROOT, 'tools/languages/conjugator-template.html');
+var TEMPLATE = path.join(ROOT, 'tools/languages/_conjugator-template.html');
 var PAGE = path.join(ROOT, 'languages/verb-conjugator/index.html');
 var ONLY_ENGINE = process.argv[2] === 'engine';
 var passed = 0, failed = 0;
@@ -110,7 +110,7 @@ if (engine) {
 if (!ONLY_ENGINE) {
   var pageTests = require('./page.test.js');
   pageTests(test, eq, ok, PAGE);
-  pageTests.reviewSheet(test, eq, ok, path.join(ROOT, 'tools/languages/review-sheet.html'));
+  pageTests.reviewSheet(test, eq, ok, path.join(ROOT, 'tools/languages/_review-sheet.html'));
 }
 
 console.log(passed + ' passed, ' + failed + ' failed');
