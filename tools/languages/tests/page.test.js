@@ -77,6 +77,15 @@ module.exports = function (test, eq, ok, PAGE) {
     eq(p.d.querySelector('#verb').value, 'be');
     eq(p.text(0, '.form'), 'είμαι');
   });
+  test('a form with no separable ending has nothing picked out, in every tense', function () {
+    var p = open();
+    p.pickVerb('be');
+    ['past', 'present', 'future'].forEach(function (t) {
+      p.click('#tense [data-tense="' + t + '"]');
+      eq(p.text(0, '.form .ending'), '', 'Greek be ' + t);
+    });
+    eq(p.text(0, '.form'), 'θα είμαι');
+  });
   test('switching language keeps a shared verb', function () {
     var p = open();
     p.pickVerb('sleep');
