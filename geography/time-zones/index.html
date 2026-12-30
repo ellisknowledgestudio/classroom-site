@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Time Zones Explorer and Quiz for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive time zones tool for ages 8-11. Turn the world clock to see the time in 18 cities, learn about the Greenwich Meridian, UTC, the International Date Line and why places east are ahead, then take an auto-marked time zones quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/geography/time-zones/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.sbtn{background:var(--navy);color:var(--gold);border:2px solid var(--gold);border-radius:12px;padding:6px 14px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;min-width:48px}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.sbtn:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--navy);border-radius:14px;padding:12px;margin:10px 0}
+.ctrl input[type=range]{flex:1 1 200px;accent-color:var(--gold)}
+.big{font:800 26px "Baloo 2",sans-serif;color:var(--gold)}
+.ribbon{background:var(--navy);border-radius:14px;padding:8px;margin:10px 0;overflow-x:auto}
+.ribbon svg{width:100%;min-width:620px;height:auto;display:block}
+.cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
+.city{background:var(--navy);border-radius:14px;padding:10px 12px;border:2px solid transparent}
+.city.home{border-color:var(--gold)}
+.city h3{font-size:19px;margin:0}
+.city .t{font:800 24px "Baloo 2",sans-serif}
+.city .d{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px;color:var(--navy);background:#7FD1FF}
+.tag.next{background:var(--gold)}.tag.prev{background:#C9A7FF}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.fact{background:var(--navy);border-radius:14px;padding:12px}
+.fact h3{color:var(--gold);font-size:20px;margin:0 0 4px}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+select{background:var(--navy2);color:var(--ink);border:2px solid var(--muted);border-radius:10px;padding:6px;font:700 15px "Nunito Sans",sans-serif}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/" aria-current="page">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a> › Time Zones</nav>
+  <h1>Time Zones Explorer 🌍🕒</h1>
+  <p class="lead">When it is lunchtime in London, people in Tokyo are getting ready for bed! Turn the world clock, find out why places have different times, then test yourself. Ages 8-11.</p>
+
+  <div class="tabs" role="tablist" aria-label="Time Zones Explorer modes">
+    <button class="tab" role="tab" id="t-clock" aria-controls="clock" aria-selected="true" data-p="clock">World Clock</button>
+    <button class="tab" role="tab" id="t-learn" aria-controls="learn" aria-selected="false" tabindex="-1" data-p="learn">How Time Zones Work</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Time Zones Quiz</button>
+  </div>
+
+  <section class="panel on" id="clock" role="tabpanel" aria-labelledby="t-clock">
+    <h2>Turn the world clock</h2>
+    <p>Choose a home city and move the slider to change its time. Every other city's clock changes too.</p>
+    <div class="ctrl">
+      <label for="home">Home city:</label>
+      <select id="home"></select>
+      <button class="sbtn" id="minus" type="button" aria-label="One hour earlier">−1h</button>
+      <input type="range" id="hour" min="0" max="23" step="1" value="12" aria-label="Time in the home city">
+      <button class="sbtn" id="plus" type="button" aria-label="One hour later">+1h</button>
+      <span class="big" id="homeTime" aria-live="polite"></span>
+    </div>
+    <div class="ribbon" id="ribbon"></div>
+    <div class="cities" id="cities"></div>
+    <p class="tip"><b>Standard time.</b> These clocks show each city's <b>standard time</b>. Many countries move their clocks 1 hour forward in their summer (called <b>daylight saving time</b>), so real clocks can be 1 hour different for part of the year.</p>
+  </section>
+
+  <section class="panel" id="learn" role="tabpanel" aria-labelledby="t-learn">
+    <h2>How time zones work</h2>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Time Zones Quiz</h2>
+    <p class="muted">10 questions, using standard time. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="q" id="qText"></p>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Get the printable geography packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  /* standard-time offsets from UTC, in hours */
+  var CITIES=[
+    {n:"Honolulu",c:"USA",o:-10},
+    {n:"Los Angeles",c:"USA",o:-8},
+    {n:"Denver",c:"USA",o:-7},
+    {n:"Chicago",c:"USA",o:-6},
+    {n:"New York",c:"USA",o:-5},
+    {n:"Rio de Janeiro",c:"Brazil",o:-3},
+    {n:"London",c:"UK",o:0},
+    {n:"Lagos",c:"Nigeria",o:1},
+    {n:"Paris",c:"France",o:1},
+    {n:"Cairo",c:"Egypt",o:2},
+    {n:"Nairobi",c:"Kenya",o:3},
+    {n:"Moscow",c:"Russia",o:3},
+    {n:"Dubai",c:"UAE",o:4},
+    {n:"New Delhi",c:"India",o:5.5},
+    {n:"Bangkok",c:"Thailand",o:7},
+    {n:"Beijing",c:"China",o:8},
+    {n:"Tokyo",c:"Japan",o:9},
+    {n:"Sydney",c:"Australia",o:10},
+    {n:"Auckland",c:"New Zealand",o:12}
+  ];
+  var FACTS=[
+    {h:"Why different times?",t:"The Earth spins once every 24 hours. As it turns, the Sun shines on different places, so it is daytime on one side of the world and night-time on the other. If every clock said the same time, noon would be in the middle of the night for some people!"},
+    {h:"24 time zones",t:"The world is split into about 24 main time zones, one for each hour of the day. The Earth turns 360° in 24 hours, so each hour is 15° of longitude (360 ÷ 24 = 15)."},
+    {h:"The Prime Meridian",t:"Time zones are counted from the Prime Meridian, the line of 0° longitude that runs through Greenwich in London. Time there is called UTC (Coordinated Universal Time), and in winter UK clocks show Greenwich Mean Time (GMT)."},
+    {h:"East is ahead",t:"The Sun rises in the east, so places east of London get morning first. Their clocks are ahead of London (UTC+). Places to the west, like New York, are behind London (UTC−)."},
+    {h:"The International Date Line",t:"Halfway round the world from Greenwich, near 180° longitude in the Pacific Ocean, is the International Date Line. Cross it going west and you jump forward a day; cross it going east and you go back a day."},
+    {h:"Zig-zag borders",t:"Time zone borders bend around countries so that people in one country or region can share the same time. China is very wide but uses just one time zone (UTC+8). Russia is so big it has 11!"},
+    {h:"Half hours too",t:"Not every zone is a whole hour. India uses UTC+5:30, so when it is 12:00 noon in London it is 5:30 pm in New Delhi."},
+    {h:"Daylight saving time",t:"Many countries put their clocks forward 1 hour in summer to get lighter evenings, then back again in autumn: \"spring forward, fall back\". The UK switches from GMT to British Summer Time (BST, UTC+1)."}
+  ];
+  /* ---------- time helpers ---------- */
+  function mod(a,n){return ((a%n)+n)%n;}
+  function fmt(mins){ /* minutes after midnight -> "3:30 pm" */
+    var h=Math.floor(mins/60),m=mins%60,ap=h<12?"am":"pm",h12=h%12;if(h12===0){h12=12;}
+    return h12+":"+(m<10?"0":"")+m+" "+ap;
+  }
+  function fmt24(mins){var h=Math.floor(mins/60),m=mins%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;}
+  /* local time in city B when it is homeMins in city A. returns {m:minutes 0-1439, d:-1/0/1 day shift} */
+  function convert(homeMins,a,b){
+    var raw=homeMins+Math.round((b.o-a.o)*60);
+    return {m:mod(raw,1440),d:Math.floor(raw/1440)};
+  }
+  function offLabel(o){
+    if(o===0){return "UTC±0";}
+    var s=o>0?"+":"−",ab=Math.abs(o),h=Math.floor(ab),m=Math.round((ab-h)*60);
+    return "UTC"+s+h+(m?":"+(m<10?"0":"")+m:"");
+  }
+  function dayWord(d){return d===1?"next day":d===-1?"previous day":"";}
+  function isDay(m){return m>=360&&m<1080;}
+
+  /* ---------- world clock ---------- */
+  var homeSel=$("home");
+  for(var i=0;i<CITIES.length;i++){var op=document.createElement("option");op.value=i;op.textContent=CITIES[i].n+" ("+offLabel(CITIES[i].o)+")";if(CITIES[i].n==="London"){op.selected=true;}homeSel.appendChild(op);}
+  function drawRibbon(home,homeMins){
+    /* 24 columns for UTC-11 .. UTC+12, coloured day or night */
+    var w=720,cw=30,s='<svg viewBox="0 0 '+w+' 92" role="img" aria-label="Time zone strip from UTC minus 11 in the west to UTC plus 12 in the east, showing which zones are in daytime and night-time">';
+    for(var z=-11;z<=12;z++){
+      var x=(z+11)*cw,loc=convert(homeMins,home,{o:z}).m,day=isDay(loc);
+      s+='<rect x="'+x+'" y="18" width="'+(cw-2)+'" height="44" rx="4" fill="'+(day?'#7FD1FF':'#28366e')+'"/>';
+      s+='<text x="'+(x+cw/2-1)+'" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="'+(day?'#0F1C3F':'#F5F7FF')+'">'+Math.floor(loc/60)+'</text>';
+      s+='<text x="'+(x+cw/2-1)+'" y="78" text-anchor="middle" font-size="10" fill="#B8C2E0">'+(z>0?'+'+z:z===0?'0':'−'+(-z))+'</text>';
+    }
+    var gx=11*cw+cw/2-1;
+    s+='<line x1="'+gx+'" y1="10" x2="'+gx+'" y2="66" stroke="#F4B942" stroke-width="2" stroke-dasharray="3 3"/>';
+    s+='<text x="'+gx+'" y="11" text-anchor="middle" font-size="10" fill="#F4B942">Greenwich</text>';
+    s+='<text x="4" y="11" font-size="10" fill="#B8C2E0">← West (behind)</text><text x="'+(w-4)+'" y="11" text-anchor="end" font-size="10" fill="#B8C2E0">East (ahead) →</text>';
+    s+='<text x="'+(w/2)+'" y="91" text-anchor="middle" font-size="10" fill="#B8C2E0">Hours from UTC · number in box = hour on the 24-hour clock · light = daytime, dark = night</text>';
+    $("ribbon").innerHTML=s+'</svg>';
+  }
+  function render(){
+    var home=CITIES[+homeSel.value],hm=(+$("hour").value)*60;
+    $("homeTime").textContent=fmt(hm)+" in "+home.n;
+    drawRibbon(home,hm);
+    var html="";
+    for(var i=0;i<CITIES.length;i++){
+      var c=CITIES[i],r=convert(hm,home,c),diff=c.o-home.o,dw=dayWord(r.d);
+      var rel=diff===0?"same time":(Math.abs(diff)+(Math.abs(diff)===1?" hour ":" hours ")+(diff>0?"ahead":"behind"));
+      html+='<div class="city'+(c===home?' home':'')+'"><h3>'+(isDay(r.m)?'☀️ ':'🌙 ')+c.n+'</h3><div class="d">'+c.c+' · '+offLabel(c.o)+'</div><div class="t">'+fmt(r.m)+'</div><div class="d">'+fmt24(r.m)+' · '+(c===home?'home city':rel)+(dw?' <span class="tag '+(r.d>0?'next':'prev')+'">'+dw+'</span>':'')+'</div></div>';
+    }
+    $("cities").innerHTML=html;
+  }
+  homeSel.addEventListener("change",render);
+  $("hour").addEventListener("input",render);
+  $("minus").addEventListener("click",function(){$("hour").value=mod(+$("hour").value-1,24);render();});
+  $("plus").addEventListener("click",function(){$("hour").value=mod(+$("hour").value+1,24);render();});
+  render();
+
+  var fh="";for(var f=0;f<FACTS.length;f++){fh+='<div class="fact"><h3>'+FACTS[f].h+'</h3><p>'+FACTS[f].t+'</p></div>';}
+  $("facts").innerHTML=fh;
+
+  /* ---------- quiz ---------- */
+  var WHOLE=[];for(var w=0;w<CITIES.length;w++){if(CITIES[w].o%1===0){WHOLE.push(CITIES[w]);}}
+  var FQ=[
+    {q:"The Prime Meridian (0° longitude) runs through which place?",a:"Greenwich, London",o:["Paris","New York","Tokyo"]},
+    {q:"How many degrees of longitude make one hour of time?",a:"15°",o:["10°","24°","30°"]},
+    {q:"Places EAST of London have clocks that are...",a:"ahead of London",o:["behind London","the same as London","always at midnight"]},
+    {q:"Roughly how many main time zones is the world split into?",a:"24",o:["12","7","60"]},
+    {q:"What happens if you cross the International Date Line going west?",a:"You jump forward a day",o:["You go back a day","Nothing changes","You lose one hour"]},
+    {q:"What do many countries do to their clocks in summer?",a:"Put them forward 1 hour",o:["Put them back 1 hour","Stop them","Put them forward 12 hours"]},
+    {q:"China is very wide. How many time zones does it use?",a:"1",o:["5","3","11"]},
+    {q:"New Delhi is UTC+5:30. When it is 12:00 noon in London, what time is it in New Delhi?",a:"5:30 pm",o:["5:00 pm","6:30 am","7:30 pm"]}
+  ];
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function twoCities(){var a,b;do{a=pick(WHOLE);b=pick(WHOLE);}while(a.o===b.o);return [a,b];}
+  function tlabel(m,d){var w=dayWord(d);return fmt(m)+(w?" ("+w+")":"");}
+  function makeQuestion(){
+    var type=Math.floor(Math.random()*7),q,p,a,b;
+    if(type<=2){ /* convert a time */
+      p=twoCities();a=p[0];b=p[1];
+      var hm=pick([1,3,6,7,8,9,10,12,13,15,17,18,20,22])*60;
+      var r=convert(hm,a,b),ans=tlabel(r.m,r.d),opts=[],diff=Math.round(b.o-a.o);
+      var tries=[-diff*2,1,-1,2,-2,3]; /* wrong-way answer first, then near misses */
+      for(var k=0;k<tries.length&&opts.length<3;k++){
+        var raw=hm+(diff+tries[k])*60,lab=tlabel(mod(raw,1440),Math.floor(raw/1440));
+        if(lab!==ans&&opts.indexOf(lab)<0){opts.push(lab);}
+      }
+      q={text:"When it is "+fmt(hm)+" in "+a.n+", what time is it in "+b.n+"?",ans:ans,opts:opts,
+         why:b.n+" ("+offLabel(b.o)+") is "+Math.abs(diff)+(Math.abs(diff)===1?" hour ":" hours ")+(diff>0?"ahead of ":"behind ")+a.n+" ("+offLabel(a.o)+"), so it is "+ans+" there."};
+    } else if(type===3){ /* how many hours difference */
+      p=twoCities();a=p[0];b=p[1];var dd=Math.abs(b.o-a.o),o3=[];
+      var cand=[dd+1,dd-1,dd+2,dd-2,dd+3];
+      for(var c=0;c<cand.length&&o3.length<3;c++){if(cand[c]>0&&cand[c]!==dd){o3.push(String(cand[c]));}}
+      q={text:"How many hours apart are the clocks in "+a.n+" and "+b.n+"?",ans:String(dd),opts:o3,
+         why:a.n+" is "+offLabel(a.o)+" and "+b.n+" is "+offLabel(b.o)+", so they are "+dd+(dd===1?" hour":" hours")+" apart."};
+    } else if(type===4){ /* ahead or behind London */
+      var cc;do{cc=pick(CITIES);}while(cc.o===0);
+      var an=cc.o>0?"Ahead of London":"Behind London";
+      q={text:"Are clocks in "+cc.n+" ahead of London or behind London?",ans:an,opts:[cc.o>0?"Behind London":"Ahead of London"],
+         why:cc.n+" is "+offLabel(cc.o)+", so it is "+(cc.o>0?"east of London and ahead":"west of London and behind")+"."};
+    } else {
+      var F=pick(FQ);q={text:F.q,ans:F.a,opts:F.o.slice(0),why:"The answer is: "+F.a+"."};
+    }
+    q.opts.push(q.ans);shuffle(q.opts);return q;
+  }
+  var QN=10,qi=0,qRight=0,cur=null,answered=false,used={};
+  function uniqQ(){var q=makeQuestion(),t=0;while(used[q.text]&&t<200){q=makeQuestion();t++;}used[q.text]=true;return q;}
+  function showQ(){
+    answered=false;cur=uniqQ();
+    $("qText").textContent=cur.text;$("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";$("qCount").textContent="Question "+(qi+1)+" of "+QN;$("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){(function(opt){var bt=document.createElement("button");bt.className="choice";bt.type="button";bt.textContent=opt;bt.addEventListener("click",function(){answer(bt,opt);});box.appendChild(bt);})(cur.opts[k]);}
+  }
+  function answer(btn,opt){
+    if(answered){return;}answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;$("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";$("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Perfect timing! ":qRight>=7?"Brilliant time traveller! ":qRight>=4?"Good work! ":"Keep exploring! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;$("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;used={};$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tabs .tab");
+  function setTab(t){for(var i=0;i<tabs.length;i++){var on=tabs[i]===t;tabs[i].setAttribute("aria-selected",on?"true":"false");tabs[i].setAttribute("tabindex",on?"0":"-1");$(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");}}
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){var idx=Array.prototype.indexOf.call(tabs,this);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;setTab(tabs[n]);tabs[n].focus();e.preventDefault();}});
+  }
+  window.__tz={CITIES:CITIES,FQ:FQ,convert:convert,fmt:fmt,makeQuestion:makeQuestion};
+})();
+</script>
+</body>
+</html>
