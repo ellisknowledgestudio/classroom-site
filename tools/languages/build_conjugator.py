@@ -75,7 +75,8 @@ def review_sheet(data, template):
                     stem, ending = v["forms"][t][i].split("|")
                     form = e(stem + ending) if stem == "" else "%s<b>%s</b>" % (e(stem), e(ending))
                     lat = '<div class="lat">%s</div>' % e(latin[stem + ending]) if lang == "el" else ""
-                    cells.append('<td><div class="f">%s</div>%s<div class="en">%s</div></td>' % (form, lat, e(en[t][i])))
+                    line = v.get("en", {}).get(t, en[t])[i]
+                    cells.append('<td><div class="f">%s</div>%s<div class="en">%s</div></td>' % (form, lat, e(line)))
                 out.append('<tr><th class="p">%s</th>%s</tr>' % (person, "".join(cells)))
             out.append("</tbody></table>")
         out.append("</section>")

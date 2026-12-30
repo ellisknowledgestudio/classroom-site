@@ -1,6 +1,6 @@
 # Verb Conjugator (stick people) — design
 
-Date: 30 Dec 2026. Status: awaiting James's approval. Nothing is built yet.
+Date: 30 Dec 2026. Status: design approved 30 Dec 2026. Page built and tested; awaiting the fluent-speaker read-through before it goes on the site.
 
 ## What it is and why
 
@@ -108,10 +108,14 @@ James chose 1 (30 Dec 2026).
 - **Greek:** present, simple past (έπαιξα), future (θα παίξω). Stress marks always shown.
   Optional line in Latin letters. Verbs listed under their "I" form (Greek has no "to play" form).
   A few verbs have only one past (είμαι → ήμουν, έχω → είχα, ξέρω → ήξερα); show that form.
+  θέλω and μπορώ also show their everyday past (ήθελα, μπορούσα), because θέλησα and μπόρεσα
+  mean something narrower than "I wanted" and "I could".
   The ongoing past (έπαιζα) comes in the next wave, shown as a looping scene against a
   once-and-done one.
 - **Spanish:** Latin American, matching the site. No vosotros; "you all" is ustedes.
   Singular "you" is tú. Presente, pretérito, futuro. Ser and estar are two entries.
+  Where the pretérito changes the meaning, the English line says so (supe = I found out,
+  pude = I managed to).
 
 ## Checks before it goes live
 

@@ -86,6 +86,40 @@ module.exports = function (test, eq, ok, PAGE) {
     });
     eq(p.text(0, '.form'), 'θα είμαι');
   });
+  test('each panel is labelled with its person even when English is hidden', function () {
+    var p = open();
+    p.tick('#showEnglish', false);
+    var want = ['I', 'you', 'he or she', 'we', 'you all', 'they'];
+    for (var i = 0; i < 6; i++) {
+      eq(p.panel(i).getAttribute('role'), 'group', 'panel ' + i + ' role');
+      eq(p.panel(i).getAttribute('aria-label'), want[i], 'panel ' + i + ' label');
+    }
+  });
+  test('Greek "want" and "can" use the everyday past', function () {
+    var p = open();
+    p.click('#tense [data-tense="past"]');
+    p.pickVerb('want');
+    eq(p.text(0, '.form'), 'ήθελα'); eq(p.text(3, '.form'), 'θέλαμε'); eq(p.text(0, '.english'), 'I wanted');
+    p.pickVerb('can');
+    eq(p.text(0, '.form'), 'μπορούσα'); eq(p.text(5, '.form'), 'μπορούσαν'); eq(p.text(0, '.english'), 'I could');
+    p.click('#tense [data-tense="future"]');
+    p.pickVerb('want');
+    eq(p.text(0, '.form'), 'θα θέλω');
+  });
+  test('Spanish past lines say what the pretérito means', function () {
+    var p = open();
+    p.click('#lang [data-lang="es"]');
+    p.click('#tense [data-tense="past"]');
+    p.pickVerb('know');
+    eq(p.text(0, '.form'), 'supe'); eq(p.text(0, '.english'), 'I found out'); eq(p.text(2, '.english'), 'he/she found out');
+    p.pickVerb('can');
+    eq(p.text(0, '.form'), 'pude'); eq(p.text(0, '.english'), 'I managed to');
+    p.click('#lang [data-lang="el"]');
+    eq(p.text(0, '.english'), 'I could', 'Greek keeps the shared line');
+  });
+  test('verb forms are bold so Greek matches Spanish', function () {
+    ok(/\.form\s*\{[^}]*font-weight:\s*700/.test(css));
+  });
   test('switching language keeps a shared verb', function () {
     var p = open();
     p.pickVerb('sleep');
@@ -136,6 +170,8 @@ module.exports.reviewSheet = function (test, eq, ok, SHEET) {
     eq(cells[1].querySelector('.lat').textContent, 'paízoume');
     eq(cells[1].querySelector('.en').textContent, 'we play');
     eq(cells[0].querySelector('.f').textContent, 'παίξαμε');
+    var know = d.querySelector('section[lang="es"] table.verb[data-verb="know"]').querySelectorAll('tbody tr')[0].querySelectorAll('td');
+    eq(know[0].querySelector('.en').textContent, 'I found out', 'sheet uses the Spanish line');
     eq(d.querySelectorAll('section[lang="es"] .lat').length, 0, 'no Latin line for Spanish');
   });
 };

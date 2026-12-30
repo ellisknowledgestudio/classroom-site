@@ -72,6 +72,27 @@ if (engine) {
       seen[s] = id;
     });
   });
+  test('the "me" marker sits beside the head when the prop is above it', function () {
+    ['know', 'can'].forEach(function (id) {
+      var mark = svgDoc(engine.scene(id, 0, 'present')).querySelector('.memark');
+      var xs = mark.getAttribute('d').match(/-?\d+(\.\d+)?/g).filter(function (v, i) { return i % 2 === 0; }).map(Number);
+      ok(Math.max.apply(null, xs) <= -12, id + ': marker should be left of the head, got x up to ' + Math.max.apply(null, xs));
+    });
+    var normal = svgDoc(engine.scene('eat', 0, 'present')).querySelector('.memark').getAttribute('d');
+    ok(/^M-6 -78/.test(normal), 'other verbs keep the marker above the head');
+  });
+  test('the pointing hand is a hand aimed at the figures, not at the ground', function () {
+    [['eat', 1], ['eat', 4], ['go', 1], ['go', 4], ['sleep', 4]].forEach(function (c) {
+      var d = svgDoc(engine.scene(c[0], c[1], 'present'));
+      var finger = d.querySelector('.pointer .finger'), fist = d.querySelector('.pointer .fist');
+      ok(finger && fist, c.join(' ') + ': hand needs a fist and a finger');
+      var tip = Number(finger.getAttribute('x')) + Number(finger.getAttribute('width'));
+      var y = Number(finger.getAttribute('y'));
+      ok(y >= 50 && y <= 105, c.join(' ') + ': finger should be at body height, got y ' + y);
+      var first = d.querySelector('.figs > g').getAttribute('transform').match(/translate\((-?[\d.]+)/);
+      ok(tip + 8 <= Number(first[1]), c.join(' ') + ': finger tip ' + tip + ' should stop short of the first figure at ' + first[1]);
+    });
+  });
   test('scenes contain no backticks', function () {
     ok(fs.readFileSync(TEMPLATE, 'utf8').replace(/<style>[\s\S]*?<\/style>/g, '').indexOf('`') === -1);
   });

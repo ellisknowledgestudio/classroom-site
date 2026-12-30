@@ -59,6 +59,9 @@ Object.keys(IDS).forEach(function (lang) {
       if (!Array.isArray(forms) || forms.length !== 6) { errors.push(lang + ' ' + v.id + ' ' + t + ': needs exactly 6 forms'); return; }
       forms.forEach(function (f, i) { checkForm(lang, v.id, t, i, f); });
     });
+    Object.keys(v.en || {}).forEach(function (t) {
+      if (TENSES.indexOf(t) === -1 || !Array.isArray(v.en[t]) || v.en[t].length !== 6 || v.en[t].some(function (x) { return !x; })) errors.push(lang + ' ' + v.id + ' en ' + t + ': an English override needs exactly 6 lines for a known tense');
+    });
     if (en) {
       var e = en[v.id];
       if (!e) errors.push(lang + ' ' + v.id + ': no entry in en.json');

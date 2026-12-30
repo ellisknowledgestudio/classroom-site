@@ -32,7 +32,7 @@
   #panels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .panel{background:#16234E;border:1px solid #26356b;border-radius:14px;padding:10px 10px 14px;text-align:center;min-width:0}
   .scene svg{display:block;width:100%;height:auto}
-  .form{font-family:'Baloo 2',sans-serif;font-size:28px;line-height:1.15;overflow-wrap:anywhere;margin-top:4px}
+  .form{font-family:'Baloo 2','Nunito Sans',sans-serif;font-weight:700;font-size:28px;line-height:1.15;overflow-wrap:anywhere;margin-top:4px}
   .form .ending{color:#F4B942}
   .latin{font-size:15px;color:#9FD0FA;font-style:italic;overflow-wrap:anywhere}
   .english{font-size:14px;color:#C7D2EE;margin-top:2px}
@@ -55,8 +55,9 @@
   svg .dots{stroke:#F4B942;stroke-width:2;stroke-dasharray:1 5}
   svg .me line,svg .me .head{stroke:#F4B942}
   svg .memark{fill:#F4B942;stroke:#F4B942;stroke-width:1}
-  svg .point{stroke:#F4B942;stroke-width:4}
-  svg .pointfill{fill:#F4B942;stroke:#F4B942;stroke-width:1}
+  svg .fist,svg .finger{fill:#F4B942;stroke:#0F1C3F;stroke-width:1.5}
+  svg .sleeve{fill:#5FB3F6;stroke:#0F1C3F;stroke-width:1.5}
+  svg .thumb{fill:none;stroke:#F4B942;stroke-width:4}
   svg .calbox{fill:#16234E;stroke:#C7D2EE;stroke-width:2}
   svg .calhead{fill:#E2574C;stroke:#E2574C;stroke-width:1}
   svg .cal .thin{stroke:#C7D2EE}
@@ -138,7 +139,7 @@
     <h2>Reading the pictures</h2>
     <ul>
       <li><b>Gold figure</b> with a marker above: that is me. On its own it means I, in a group it means we.</li>
-      <li><b>Pointing hand</b>: you. One figure is you, a group is you all.</li>
+      <li><b>A hand pointing at them</b>: you. One figure is you, a group is you all.</li>
       <li><b>Plain figures</b>: he or she, or they.</li>
       <li><b>Faded with a calendar</b>: it already happened. <b>Dotted in a bubble</b>: it has not happened yet.</li>
     </ul>
@@ -181,8 +182,8 @@ var VERB_SCENES = {
   'be-estar': { pose: STAND, anim: 'bob', prop: '<ellipse cx="0" cy="1" rx="16" ry="4" class="fill"/>' + path('M24 -52 a7 7 0 1 1 0.1 0 L24 -38 Z', 'fill') + circ(24, -59, 2.2, 'dark') },
   'have':     { pose: pose([-10, -22], [14, -34]), anim: 'bob', prop: circ(19, -39, 6.5, 'fill') },
   'want':     { pose: pose([-10, -22], [18, -50]), anim: 'reach', prop: '<ellipse cx="32" cy="-70" rx="15" ry="12" class="cloud"/>' + circ(19, -56, 2, 'cloud') + path('M27 -70 L37 -70 L32 -60 Z', 'fill') + circ(32, -73, 4.5, 'fill') },
-  'can':      { pose: pose([-14, -72], [14, -72]), anim: 'lift', prop: ln(-24, -72, 24, -72) + circ(-24, -72, 6, 'fill') + circ(24, -72, 6, 'fill') },
-  'know':     { pose: STAND, anim: 'bob', pAnim: 'pulse', prop: circ(0, -80, 6.5, 'fill') + rect(-2.5, -74, 5, 4, 'dark') + ln(-12, -80, -16, -80, 'thin') + ln(12, -80, 16, -80, 'thin') + ln(-8, -89, -11, -93, 'thin') + ln(8, -89, 11, -93, 'thin') + ln(0, -90, 0, -95, 'thin') },
+  'can':      { pose: pose([-14, -72], [14, -72]), anim: 'lift', markSide: true, prop: ln(-24, -72, 24, -72) + circ(-24, -72, 6, 'fill') + circ(24, -72, 6, 'fill') },
+  'know':     { pose: STAND, anim: 'bob', pAnim: 'pulse', markSide: true, prop: circ(0, -80, 6.5, 'fill') + rect(-2.5, -74, 5, 4, 'dark') + ln(-12, -80, -16, -80, 'thin') + ln(12, -80, 16, -80, 'thin') + ln(-8, -89, -11, -93, 'thin') + ln(8, -89, 11, -93, 'thin') + ln(0, -90, 0, -95, 'thin') },
   'do':       { pose: pose([10, -30], [14, -24]), anim: 'bob', prop: rect(16, -12, 12, 12, 'fill') + rect(22, -24, 12, 12, 'fill') + rect(16, -36, 12, 12, 'fill') + rect(28, -12, 12, 12, 'fill') },
   'go':       { pose: WALK, anim: 'walk', prop: arrow(14, -50, 30, -50), shared: true },
   'come':     { pose: WALK, anim: 'grow', prop: arrow(22, -44, 22, -10) + '<ellipse cx="-5" cy="6" rx="3" ry="1.6" class="dark"/><ellipse cx="6" cy="9" rx="3" ry="1.6" class="dark"/>' },
@@ -206,15 +207,25 @@ function figure(spec, me) {
     ln(0, -40, p.la[0], p.la[1]) + ln(0, -40, p.ra[0], p.ra[1]) +
     ln(0, -18, p.ll[0], p.ll[1]) + ln(0, -18, p.rl[0], p.rl[1]);
   if (p.lie) body = '<g transform="translate(26 -8) rotate(-90)">' + body + '</g>';
-  var mark = me ? path('M-6 -78 L6 -78 L0 -69 Z', 'memark') : '';
+  /* The marker normally sits above the head; when the prop is up there it moves to the side. */
+  var mark = !me ? '' : (spec.markSide ? path('M-30 -61 L-30 -49 L-21 -55 Z', 'memark') : path('M-6 -78 L6 -78 L0 -69 Z', 'memark'));
   return '<g class="fig' + (me ? ' me' : '') + ' f-' + spec.anim + '">' + body + mark + '</g>';
 }
 
 function places(person, shared) {
-  var group = person > 2;
+  var group = person > 2, pointed = (person === 1 || person === 4);
+  /* "You" scenes move right to leave room for the pointing hand on the left. */
+  if (pointed && shared) return group ? [[60, 0.66], [94, 0.66], [128, 0.66]] : [[82, 1.15]];
+  if (pointed) return group ? [[76, 0.72], [121, 0.72], [166, 0.72]] : [[114, 1.25]];
   if (shared) return group ? [[34, 0.75], [78, 0.75], [122, 0.75]] : [[person === 2 ? 86 : 66, 1.2]];
   if (group) return [[46, 0.8], [100, 0.8], [154, 0.8]];
   return [[person === 2 ? 122 : 100, 1.25]];
+}
+
+/* A hand reaching in from the left edge, index finger out, at the figures' chest height. */
+function hand(y) {
+  return '<g class="pointer">' + rect(-4, y - 6, 12, 15, 'sleeve') + rect(6, y - 8, 17, 19, 'fist', 6) +
+    rect(20, y - 7, 18, 7, 'finger', 3.5) + path('M9 ' + (y - 7) + ' q4 -7 9 -1', 'thumb') + '</g>';
 }
 
 var HOUSE = path('M150 122 L150 94 L170 78 L190 94 L190 122 Z', 'fill') + rect(165, 104, 10, 18, 'dark');
@@ -233,7 +244,7 @@ function scene(verbId, person, tense) {
   if (spec.shared) props += HOUSE;
   var extra = '';
   if (person === 1 || person === 4) {
-    extra += '<g class="pointer">' + path('M6 136 L26 122', 'point') + path('M18 121 L28 121 L24 130 Z', 'pointfill') + circ(8, 135, 5, 'pointfill') + '</g>';
+    extra += hand(Math.round(122 - 38 * spots[0][1]));
   }
   if (tense === 'past') {
     extra += '<g class="cal">' + rect(8, 8, 26, 24, 'calbox', 3) + rect(8, 8, 26, 7, 'calhead', 3) + path('M27 24 a6 5 0 1 0 -9 2', 'thin') + path('M15 22 l3 5 4 -4', 'thin') + '</g>';
@@ -241,7 +252,7 @@ function scene(verbId, person, tense) {
   if (tense === 'future') {
     extra += '<g class="bubble">' + rect(5, 5, 190, 118, 'bubbleline', 30) + circ(178, 130, 4, 'bubbledot') + circ(190, 137, 2.2, 'bubbledot') + '</g>';
   }
-  return '<svg xmlns="' + SVG_NS + '" viewBox="0 0 200 140" class="t-' + tense + '" role="img" aria-hidden="true">' +
+  return '<svg xmlns="' + SVG_NS + '" viewBox="0 0 200 140" class="t-' + tense + '" aria-hidden="true">' +
     ln(10, 122, 190, 122, 'ground') + '<g class="figs">' + figs + '</g><g class="prop">' + props + '</g>' + extra + '</svg>';
 }
 
@@ -276,6 +287,7 @@ function latinise(greek) {
 <script>
 (function () {
   var TENSE_ORDER = ['past', 'present', 'future'];
+  var PERSON_LABELS = ['I', 'you', 'he or she', 'we', 'you all', 'they'];
   var state = { lang: 'el', verb: 'play', tense: 'present' };
   var $ = function (id) { return document.getElementById(id); };
   var panels = $('panels'), verbSel = $('verb'), showEnglish = $('showEnglish'), showLatin = $('showLatin');
@@ -314,7 +326,8 @@ function latinise(greek) {
   function render() {
     var verb = findVerb(state.lang, state.verb);
     var forms = verb.forms[state.tense];
-    var english = VERB_DATA.en[verb.id][state.tense];
+    /* A verb can carry its own English line for a tense where the shared one would mislead. */
+    var english = (verb.en && verb.en[state.tense]) || VERB_DATA.en[verb.id][state.tense];
     var greek = state.lang === 'el';
     document.documentElement.setAttribute('data-learning', state.lang);
     $('latinOpt').hidden = !greek;
@@ -323,6 +336,8 @@ function latinise(greek) {
       var parts = forms[i].split('|');
       var plain = parts[0] + parts[1];
       var panel = el('div', 'panel');
+      panel.setAttribute('role', 'group');
+      panel.setAttribute('aria-label', PERSON_LABELS[i]);
       var sc = el('div', 'scene');
       sc.innerHTML = scene(verb.id, i, state.tense);
       panel.appendChild(sc);
