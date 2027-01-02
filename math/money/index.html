@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Money and Coins Counting and Change Game for Kids | Ellis Knowledge Studio</title>
+<meta name="description" content="Free interactive UK money tool for ages 6-10. Meet every coin from 1p to £2, tap coins into a purse to make amounts, find the fewest coins, work out change, then take an auto-marked money quiz.">
+<link rel="canonical" href="https://classroom.ellisknowledgestudio.com/math/money/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BKF789W3RD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BKF789W3RD');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1C3F;--navy2:#1A2A55;--gold:#F4B942;--ink:#F5F7FF;--muted:#B8C2E0;--good:#4CC38A;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Nunito Sans",sans-serif;line-height:1.5}
+a{color:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.crumbs{font-size:14px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;margin:.3em 0}
+h1{font-size:clamp(28px,6vw,42px)}
+.lead{color:var(--muted);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{background:var(--navy2);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 16px;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--navy2);border-radius:18px;padding:20px;display:none}
+.panel.on{display:block}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:10px 18px;font:800 16px "Baloo 2",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:focus-visible,.tab:focus-visible,.choice:focus-visible,.lvl:focus-visible,.coinbtn:focus-visible,.inpurse:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+.tip{background:var(--navy);border-radius:12px;padding:10px 14px;color:var(--muted);font-size:15px}
+.tip b{color:var(--ink)}
+.coins{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.coinbtn,.inpurse{background:none;border:0;padding:2px;cursor:pointer;border-radius:50%;line-height:0}
+.coinbtn svg,.inpurse svg,.show svg{display:block}
+.purse{background:var(--navy);border:2px dashed var(--muted);border-radius:16px;min-height:90px;padding:10px;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.purse .empty{color:var(--muted)}
+.total{font:800 clamp(24px,6vw,34px) "Baloo 2",sans-serif;margin:6px 0}
+.total .n{color:var(--gold)}
+.goal{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif}
+.goal .n{color:var(--gold)}
+.fb{min-height:28px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
+.fact{background:var(--navy);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;font-size:14px}
+.fact b{font-family:"Baloo 2",sans-serif;font-size:18px;color:var(--gold)}
+.q{font:800 clamp(20px,5vw,26px) "Baloo 2",sans-serif;line-height:1.25;margin:10px 0}
+.q .n{color:var(--gold)}
+.show{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--navy);border-radius:14px;padding:10px;margin:8px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.choice{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:14px;padding:12px;font:800 19px "Baloo 2",sans-serif;cursor:pointer;min-height:56px}
+.choice.ok{border-color:var(--good);background:#1d4a3a}
+.choice.no{border-color:var(--bad);background:#4a1d27}
+.choice:disabled{cursor:default}
+.lvl{background:var(--navy);color:var(--ink);border:2px solid var(--muted);border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+.lvl[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.score{color:var(--gold);font-weight:700}
+.bar{height:10px;background:var(--navy);border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.shop{margin:24px 0;text-align:center}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- EKS-SITE-NAV:START -->
+<style>
+#eks-sitenav,#eks-sitenav *{box-sizing:border-box}
+#eks-sitenav{position:relative;z-index:40;max-width:1100px;margin:10px auto 18px;padding:8px 12px;background:#0A1330;border:1px solid #26356b;border-radius:14px;font:700 14px/1.3 'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#F7F9FC;text-align:left;letter-spacing:normal;text-transform:none}
+#eks-sitenav.eksn-bottom{margin:40px auto 110px}
+#eks-sitenav .eksn-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+#eks-sitenav .eksn-row+.eksn-row{margin-top:6px;padding-top:6px;border-top:1px solid #1f2d5c}
+#eks-sitenav a{display:inline-block;color:#C7D2EE;text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid transparent;white-space:nowrap;font:inherit;background:none}
+#eks-sitenav a:hover,#eks-sitenav a:focus-visible{color:#F7F9FC;border-color:#2C3B72;background:#16234E}
+#eks-sitenav a[aria-current="page"]{color:#0A1330;background:#F4B942;border-color:#F4B942}
+#eks-sitenav .eksn-brand{color:#F4B942;font-family:'Baloo 2','Nunito Sans',system-ui,sans-serif;font-weight:800;font-size:16px;padding-left:4px}
+#eks-sitenav .eksn-label{white-space:nowrap;color:#7F8FBF;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 4px 0 6px}
+#eks-sitenav .eksn-push{margin-left:auto}
+@media (max-width:640px){#eks-sitenav{margin:8px 8px 16px}#eks-sitenav.eksn-bottom{margin:32px 8px 110px}#eks-sitenav .eksn-subjects{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#eks-sitenav .eksn-subjects::-webkit-scrollbar{display:none}#eks-sitenav .eksn-push{flex-basis:100%;margin:2px 0 0 4px}#eks-sitenav a{padding:4px 8px}}
+#eks-sitenav .eksn-lang{position:relative;display:inline-block}
+#eks-sitenav .eksn-lang summary{list-style:none;cursor:pointer;color:#F4B942;padding:4px 10px;border-radius:999px;border:1px solid #2C3B72;white-space:nowrap}
+#eks-sitenav .eksn-lang summary::-webkit-details-marker{display:none}
+#eks-sitenav .eksn-lang[open] summary,#eks-sitenav .eksn-lang summary:hover{border-color:#F4B942}
+#eks-sitenav .eksn-langlist{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;min-width:150px;padding:6px;background:#0A1330;border:1px solid #2C3B72;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#eks-sitenav .eksn-langlist a{border-radius:8px}
+@media (max-width:900px){#eks-sitenav .eksn-langlist{left:0;right:auto;max-width:calc(100vw - 32px)}}
+@media print{#eks-sitenav{display:none}}
+</style>
+<nav id="eks-sitenav" aria-label="Site">
+  <div class="eksn-row"><a class="eksn-brand" href="https://classroom.ellisknowledgestudio.com/">Ellis Knowledge Classroom</a><a href="https://classroom.ellisknowledgestudio.com/">Home</a><span class="eksn-label eksn-push">More from Ellis</span><a href="https://ellisknowledgestudio.com/">Main site</a><a href="https://ellisknowledgestudio.com/educational-resources">Shop</a><a href="https://chess.ellisknowledgestudio.com/">Chess</a><a href="https://studio.ellisknowledgestudio.com/">Studio</a><a href="https://web.ellisknowledgestudio.com/">Web</a></div>
+  <div class="eksn-row eksn-subjects"><span class="eksn-label">Subjects</span><a href="https://classroom.ellisknowledgestudio.com/math/" aria-current="page">Math</a><a href="https://classroom.ellisknowledgestudio.com/science/">Science</a><a href="https://classroom.ellisknowledgestudio.com/geography/">Geography</a><a href="https://classroom.ellisknowledgestudio.com/space/">Space</a><a href="https://classroom.ellisknowledgestudio.com/it/">IT &amp; Computing</a><a href="https://classroom.ellisknowledgestudio.com/electricity/">Electricity &amp; Electronics</a><a href="https://classroom.ellisknowledgestudio.com/telephony/">Telephony &amp; Voice</a><a href="https://classroom.ellisknowledgestudio.com/english/">English</a><a href="https://classroom.ellisknowledgestudio.com/languages/">Languages</a><a href="https://classroom.ellisknowledgestudio.com/history/">History</a><a href="https://classroom.ellisknowledgestudio.com/adult-it/">Adult IT Skills</a></div>
+</nav>
+<!-- EKS-SITE-NAV:END -->
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://classroom.ellisknowledgestudio.com/">Home</a> › <a href="https://classroom.ellisknowledgestudio.com/math/">Math</a> › Money and Coins</nav>
+  <h1>Money and Coins 💷</h1>
+  <p class="lead">Meet all eight UK coins, tap them into the purse to make amounts, find the fewest coins and work out change, then test yourself in the money quiz. 100p = £1. Ages 6-10.</p>
+
+  <div class="tabs" role="tablist" aria-label="Money modes">
+    <button class="tab" role="tab" id="t-purse" aria-controls="purse" aria-selected="true" data-p="purse">Coin Purse</button>
+    <button class="tab" role="tab" id="t-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1" data-p="quiz">Money Quiz</button>
+  </div>
+
+  <section class="panel on" id="purse" role="tabpanel" aria-labelledby="t-purse">
+    <p class="goal" id="goal" aria-live="polite"></p>
+    <p class="muted">Tap a coin to put it in the purse. Tap a coin in the purse to take it out.</p>
+    <div class="coins" id="bank" role="group" aria-label="Coins to add"></div>
+    <div class="purse" id="purseBox" aria-label="Coins in the purse"></div>
+    <p class="total" aria-live="polite">Purse total: <span class="n" id="total">0p</span></p>
+    <div class="fb" id="pFb" aria-live="polite"></div>
+    <div class="row">
+      <button class="btn" id="check" type="button">Check my purse</button>
+      <button class="btn ghost" id="newGoal" type="button">New amount</button>
+      <button class="btn ghost" id="empty" type="button">Empty purse</button>
+      <button class="btn ghost" id="fewest" type="button">Show fewest coins</button>
+    </div>
+    <h2>Know your coins</h2>
+    <div class="facts" id="facts"></div>
+    <p class="tip"><b>Fewest coins trick:</b> start with the biggest coin that fits, take it away, then do the same again with what is left. <b>Change:</b> count on from the price to the money you paid, or take the price away from what you paid.</p>
+  </section>
+
+  <section class="panel" id="quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <h2>Money Quiz</h2>
+    <div class="row" role="group" aria-label="Quiz level">
+      <button class="lvl ql" type="button" data-l="1" aria-pressed="true">Count the coins</button>
+      <button class="lvl ql" type="button" data-l="2" aria-pressed="false">Fewest coins</button>
+      <button class="lvl ql" type="button" data-l="3" aria-pressed="false">Give change</button>
+      <button class="lvl ql" type="button" data-l="0" aria-pressed="false">Mixed</button>
+    </div>
+    <p class="muted">10 questions. <span class="score" id="qScore">Score: 0</span> · <span id="qCount">Question 1 of 10</span></p>
+    <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+    <div id="qBox">
+      <p class="q" id="qText"></p>
+      <div class="show" id="qShow" style="display:none"></div>
+      <div class="choices" id="qChoices"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <button class="btn" id="qNext" type="button" style="display:none">Next question →</button>
+    </div>
+    <div id="qEnd" style="display:none">
+      <p class="q" id="qEndText"></p>
+      <button class="btn" id="qAgain" type="button">Play again</button>
+    </div>
+  </section>
+
+  <p class="shop"><a href="https://ellisknowledgestudio.com/educational-resources">Get printable maths practice packs in the shop →</a></p>
+</div>
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+  /* UK coins in pence. shape: r = round, 7 = seven-sided, 12 = twelve-sided. */
+  var COINS=[
+    {v:1,label:"1p",size:20.3,shape:"r",col:"#C87533",fact:"Copper colour, round. 100 of them make £1."},
+    {v:2,label:"2p",size:25.9,shape:"r",col:"#C87533",fact:"Copper colour, round, bigger than 1p."},
+    {v:5,label:"5p",size:18,shape:"r",col:"#C9CED6",fact:"Silver colour, round. The smallest UK coin."},
+    {v:10,label:"10p",size:24.5,shape:"r",col:"#C9CED6",fact:"Silver colour, round. 10 of them make £1."},
+    {v:20,label:"20p",size:21.4,shape:"7",col:"#C9CED6",fact:"Silver colour, seven sides."},
+    {v:50,label:"50p",size:27.3,shape:"7",col:"#C9CED6",fact:"Silver colour, seven sides. 2 of them make £1."},
+    {v:100,label:"£1",size:23.43,shape:"12",col:"#E3B341",inner:"#C9CED6",fact:"Gold outside, silver middle, twelve sides."},
+    {v:200,label:"£2",size:28.4,shape:"r",col:"#E3B341",inner:"#C9CED6",fact:"Gold ring, silver middle, round. The biggest coin."}
+  ];
+  var BYV={};for(var ci=0;ci<COINS.length;ci++){BYV[COINS[ci].v]=COINS[ci];}
+  var DESC=[200,100,50,20,10,5,2,1];
+
+  function fmt(p){
+    if(p<100){return p+"p";}
+    var pounds=Math.floor(p/100),pence=p%100;
+    return "£"+pounds+"."+(pence<10?"0":"")+pence;
+  }
+  function sumCoins(a){var s=0;for(var i=0;i<a.length;i++){s+=a[i];}return s;}
+  /* UK coins are a "canonical" set, so biggest-first always gives the fewest coins */
+  function fewest(p){var out=[];for(var i=0;i<DESC.length;i++){while(p>=DESC[i]){out.push(DESC[i]);p-=DESC[i];}}return out;}
+  function polyPts(n,cx,cy,r){
+    var s="";for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;s+=(cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1)+" ";}
+    return s;
+  }
+  function shapeSVG(c,cx,cy,r,fill){
+    if(c.shape==="r"){return "<circle cx=\""+cx+"\" cy=\""+cy+"\" r=\""+r+"\" fill=\""+fill+"\" stroke=\"#0F1C3F\" stroke-width=\"1.5\"/>";}
+    return "<polygon points=\""+polyPts(parseInt(c.shape,10),cx,cy,r)+"\" fill=\""+fill+"\" stroke=\"#0F1C3F\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>";
+  }
+  function coinSVG(v,scale){
+    var c=BYV[v],d=Math.round(c.size*(scale||2.2)),r=d/2,s;
+    s="<svg width=\""+(d+4)+"\" height=\""+(d+4)+"\" viewBox=\"0 0 "+(d+4)+" "+(d+4)+"\" aria-hidden=\"true\">";
+    s+=shapeSVG(c,r+2,r+2,r,c.col);
+    if(c.inner){s+="<circle cx=\""+(r+2)+"\" cy=\""+(r+2)+"\" r=\""+(r*0.62).toFixed(1)+"\" fill=\""+c.inner+"\"/>";}
+    else{s+=shapeSVG(c,r+2,r+2,r*0.84,"none").replace("stroke-width=\"1.5\"","stroke-width=\"1\" opacity=\"0.45\"");}
+    var fs=Math.max(11,Math.round(d*(c.label.length>2?0.3:0.36)));
+    s+="<text x=\""+(r+2)+"\" y=\""+(r+2+fs*0.36)+"\" text-anchor=\"middle\" font-family=\"Baloo 2,sans-serif\" font-weight=\"800\" font-size=\""+fs+"\" fill=\"#0F1C3F\">"+c.label+"</text></svg>";
+    return s;
+  }
+  function coinsWords(a){
+    var parts=[],i=0;
+    while(i<a.length){var j=i;while(j<a.length&&a[j]===a[i]){j++;}parts.push((j-i)+" × "+BYV[a[i]].label);i=j;}
+    return parts.join(", ");
+  }
+
+  /* ---------- purse ---------- */
+  var purse=[],goal=0;
+  function rnd(lo,hi){return lo+Math.floor(Math.random()*(hi-lo+1));}
+  function drawPurse(){
+    var box=$("purseBox");box.innerHTML="";
+    if(!purse.length){box.innerHTML="<span class=\"empty\">The purse is empty.</span>";}
+    for(var i=0;i<purse.length;i++){
+      (function(idx){
+        var b=document.createElement("button");b.type="button";b.className="inpurse";
+        b.setAttribute("aria-label","Take out "+BYV[purse[idx]].label);
+        b.innerHTML=coinSVG(purse[idx],1.6);
+        b.addEventListener("click",function(){purse.splice(idx,1);drawPurse();});
+        box.appendChild(b);
+      })(i);
+    }
+    $("total").textContent=fmt(sumCoins(purse));
+    $("pFb").textContent="";$("pFb").className="fb";
+  }
+  function newGoal(){
+    goal=Math.random()<0.6?rnd(3,99):rnd(101,500);
+    $("goal").innerHTML="Make <span class=\"n\">"+fmt(goal)+"</span> in the purse.";
+    purse=[];drawPurse();
+  }
+  var bank=$("bank");
+  for(var bi=0;bi<COINS.length;bi++){
+    (function(c){
+      var b=document.createElement("button");b.type="button";b.className="coinbtn";
+      b.setAttribute("aria-label","Add "+c.label);b.innerHTML=coinSVG(c.v,2.2);
+      b.addEventListener("click",function(){purse.push(c.v);purse.sort(function(x,y){return y-x;});drawPurse();});
+      bank.appendChild(b);
+    })(COINS[bi]);
+  }
+  var fh="";
+  for(var fi=0;fi<COINS.length;fi++){fh+="<div class=\"fact\">"+coinSVG(COINS[fi].v,1.5)+"<div><b>"+COINS[fi].label+"</b>"+(COINS[fi].v>=100?" = "+COINS[fi].v+"p":"")+"<br>"+COINS[fi].fact+"</div></div>";}
+  $("facts").innerHTML=fh;
+  $("check").addEventListener("click",function(){
+    var t=sumCoins(purse),best=fewest(goal),fb=$("pFb");
+    if(t===goal){
+      fb.className="fb ok";
+      fb.textContent=purse.length===best.length?"Spot on! You made "+fmt(goal)+" with the fewest coins possible ("+best.length+").":"Correct, that makes "+fmt(goal)+"! Can you do it with fewer coins? It can be done with "+best.length+".";
+    } else if(t<goal){fb.className="fb no";fb.textContent="Not yet: you have "+fmt(t)+". You need "+fmt(goal-t)+" more.";}
+    else{fb.className="fb no";fb.textContent="Too much: you have "+fmt(t)+", which is "+fmt(t-goal)+" too much.";}
+  });
+  $("newGoal").addEventListener("click",newGoal);
+  $("empty").addEventListener("click",function(){purse=[];drawPurse();});
+  $("fewest").addEventListener("click",function(){purse=fewest(goal);drawPurse();$("pFb").className="fb ok";$("pFb").textContent="The fewest coins for "+fmt(goal)+": "+coinsWords(purse)+" ("+purse.length+" coins).";});
+  newGoal();
+
+  /* ---------- quiz ---------- */
+  var QN=10,level=1,qi=0,qRight=0,cur=null,answered=false;
+  var __usedQ={};
+  function __qKey(q){return q.type+":"+q.html+"|"+(q.coins?q.coins.join(","):"");}
+  function uniqQ(gen){var q=gen(),t=0;while(__usedQ[__qKey(q)]&&t<200){q=gen();t++;}__usedQ[__qKey(q)]=true;return q;}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function opts(ans,cands,fmtf){
+    var out=[],seen={};seen[ans]=1;
+    for(var i=0;i<cands.length&&out.length<3;i++){var c=cands[i];if(c>0&&!seen[c]){seen[c]=1;out.push(c);}}
+    var k=1;while(out.length<3){var e=ans+k*(fmtf?1:5);if(!seen[e]){seen[e]=1;out.push(e);}k++;}
+    out.push(ans);shuffle(out);
+    var s=[];for(var j=0;j<out.length;j++){s.push(fmtf?String(out[j]):fmt(out[j]));}
+    return s;
+  }
+  function makeQuestion(type){
+    var t=type||level||rnd(1,3),q;
+    if(t===1){
+      var n=rnd(3,6),pool=Math.random()<0.5?[1,2,5,10,20,50]:[1,2,5,10,20,50,100,200],cs=[];
+      for(var i=0;i<n;i++){cs.push(pool[rnd(0,pool.length-1)]);}
+      cs.sort(function(x,y){return y-x;});
+      var tot=sumCoins(cs);
+      q={type:1,coins:cs,html:"How much money is this altogether?",ansN:tot,why:"Start with the biggest coin and count on: "+cs.map(function(c){return BYV[c].label;}).join(" + ")+" = "+fmt(tot)+"."};
+      q.opts=opts(tot,[tot+cs[cs.length-1],tot-cs[cs.length-1],tot+10,tot-10,tot+cs[0],tot-1,tot+1]);
+    } else if(t===2){
+      var p=Math.random()<0.7?rnd(6,99):rnd(101,399),best=fewest(p);
+      q={type:2,amount:p,html:"What is the smallest number of coins that makes <span class=\"n\">"+fmt(p)+"</span>?",ansN:best.length,why:"Biggest coin first: "+coinsWords(best)+". That is "+best.length+" coins."};
+      q.opts=opts(best.length,[best.length+1,best.length-1,best.length+2,best.length+3],true);
+    } else {
+      var paid=[100,200,500,1000][rnd(0,3)],price;
+      do{price=paid===100?rnd(5,95):paid===200?rnd(20,190):paid===500?rnd(50,495):rnd(100,990);}while(price%100===0&&paid>=500&&Math.random()<0.7);
+      if(price>=paid){price=paid-rnd(1,9)*5;}
+      var ch=paid-price;
+      q={type:3,paid:paid,price:price,html:"A toy costs <span class=\"n\">"+fmt(price)+"</span>. You pay with "+(paid===100?"a £1 coin":paid===200?"a £2 coin":paid===500?"a £5 note":"a £10 note")+". How much change do you get?",ansN:ch,why:fmt(paid)+" − "+fmt(price)+" = "+fmt(ch)+". Check: "+fmt(price)+" + "+fmt(ch)+" = "+fmt(paid)+"."};
+      q.opts=opts(ch,[ch+10,ch-10,ch+100,ch-1,ch+1,price,ch+5]);
+    }
+    q.ans=q.type===2?String(q.ansN):fmt(q.ansN);
+    return q;
+  }
+  function showQ(){
+    answered=false;cur=uniqQ(function(){return makeQuestion();});
+    $("qText").innerHTML=cur.html;
+    var sh=$("qShow");
+    if(cur.coins){var h="";for(var i=0;i<cur.coins.length;i++){h+=coinSVG(cur.coins[i],1.8);}sh.innerHTML=h;sh.style.display="";sh.setAttribute("role","img");sh.setAttribute("aria-label","Coins: "+coinsWords(cur.coins));}
+    else{sh.innerHTML="";sh.style.display="none";}
+    $("qFb").textContent="";$("qFb").className="fb";
+    $("qNext").style.display="none";
+    $("qCount").textContent="Question "+(qi+1)+" of "+QN;
+    $("qBar").style.width=(qi/QN*100)+"%";
+    var box=$("qChoices");box.innerHTML="";
+    for(var k=0;k<cur.opts.length;k++){
+      (function(opt){
+        var b=document.createElement("button");b.className="choice";b.type="button";b.textContent=opt;
+        b.addEventListener("click",function(){answer(b,opt);});
+        box.appendChild(b);
+      })(cur.opts[k]);
+    }
+  }
+  function answer(btn,opt){
+    if(answered){return;}
+    answered=true;
+    var bs=$("qChoices").getElementsByTagName("button");
+    for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(bs[k].textContent===cur.ans){bs[k].className="choice ok";}}
+    if(opt===cur.ans){qRight++;$("qFb").textContent="Correct! "+cur.why;$("qFb").className="fb ok";}
+    else{btn.className="choice no";$("qFb").textContent="Not quite. "+cur.why;$("qFb").className="fb no";}
+    $("qScore").textContent="Score: "+qRight;
+    $("qNext").style.display="";$("qNext").focus();
+  }
+  $("qNext").addEventListener("click",function(){
+    qi++;
+    if(qi>=QN){
+      $("qBar").style.width="100%";
+      $("qBox").style.display="none";$("qEnd").style.display="";
+      var stars=qRight>=9?"🌟🌟🌟":qRight>=6?"🌟🌟":qRight>=3?"🌟":"";
+      var msg=qRight===QN?"Perfect, money master! ":qRight>=7?"Brilliant work! ":qRight>=4?"Good effort! ":"Keep practising! ";
+      $("qEndText").textContent=msg+"You scored "+qRight+" out of "+QN+". "+stars;
+      $("qAgain").focus();
+    } else {showQ();}
+  });
+  function startQuiz(){qi=0;qRight=0;__usedQ={};$("qScore").textContent="Score: 0";$("qEnd").style.display="none";$("qBox").style.display="";showQ();}
+  $("qAgain").addEventListener("click",startQuiz);
+  var lvls=document.querySelectorAll(".ql");
+  for(var li=0;li<lvls.length;li++){
+    lvls[li].addEventListener("click",function(){
+      for(var j=0;j<lvls.length;j++){lvls[j].setAttribute("aria-pressed",lvls[j]===this?"true":"false");}
+      level=parseInt(this.getAttribute("data-l"),10);startQuiz();
+    });
+  }
+  startQuiz();
+
+  /* ---------- tabs ---------- */
+  var tabs=document.querySelectorAll(".tab");
+  function setTab(t){
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i]===t;
+      tabs[i].setAttribute("aria-selected",on?"true":"false");
+      tabs[i].setAttribute("tabindex",on?"0":"-1");
+      $(tabs[i].getAttribute("data-p")).className="panel"+(on?" on":"");
+    }
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener("click",function(){setTab(this);});
+    tabs[ti].addEventListener("keydown",function(e){
+      var idx=Array.prototype.indexOf.call(tabs,this);
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        var n=(idx+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;
+        setTab(tabs[n]);tabs[n].focus();e.preventDefault();
+      }
+    });
+  }
+  window.__mn={fmt:fmt,fewest:fewest,makeQuestion:makeQuestion,sumCoins:sumCoins,cur:function(){return cur;},getGoal:function(){return goal;}};
+})();
+</script>
+</body>
+</html>
